@@ -1,0 +1,127 @@
+{
+  "morfiraExport": 1,
+  "exportedAt": "2026-10-19T20:00:00.000Z",
+  "application": {
+    "slug": "pruefstand-planung",
+    "name": "Prüfstand — Einsatzplanung (ohne Kalender)",
+    "meta": {
+      "color": "#ea580c"
+    }
+  },
+  "connectors": [],
+  "httpConnectors": [],
+  "stylesheets": [],
+  "actions": [],
+  "reports": [],
+  "variables": [],
+  "recordSchemas": [
+    {
+      "collection": "auftraege",
+      "keyField": "nr",
+      "fields": [
+        {
+          "name": "nr",
+          "type": "number",
+          "label": "Nr",
+          "unique": true,
+          "required": true
+        },
+        {
+          "name": "titel",
+          "type": "text",
+          "label": "Titel",
+          "required": true
+        },
+        {
+          "name": "termin_start",
+          "type": "date",
+          "label": "Termin Beginn"
+        },
+        {
+          "name": "termin_ende",
+          "type": "date",
+          "label": "Termin Ende"
+        },
+        {
+          "name": "kolonne",
+          "type": "select",
+          "label": "Kolonne",
+          "options": ["Kolonne 1", "Kolonne 2"]
+        }
+      ]
+    }
+  ],
+  "fragments": [],
+  "jsFunctions": [],
+  "pages": [
+    {
+      "slug": "einsatz",
+      "parentSlug": null,
+      "meta": {
+        "title": "Einsatzplanung",
+        "pageType": "standard"
+      },
+      "sortOrder": 0,
+      "elements": [
+        {
+          "element_type": "text",
+          "ref_name": "kopf",
+          "config": {
+            "content": "# Einsatzplanung\nWer arbeitet wann wo.",
+            "renderMode": "markdown"
+          },
+          "data_source": null,
+          "sort_order": 0
+        }
+      ],
+      "layouts": {
+        "default": {
+          "gap": 8,
+          "items": [
+            {
+              "h": 2,
+              "w": 12,
+              "x": 0,
+              "y": 0,
+              "elementId": 0
+            }
+          ],
+          "version": 3,
+          "gridCols": 12,
+          "rowHeight": 60
+        },
+        "tablet": {
+          "gap": 8,
+          "items": [
+            {
+              "h": 2,
+              "w": 12,
+              "x": 0,
+              "y": 0,
+              "elementId": 0
+            }
+          ],
+          "version": 3,
+          "gridCols": 12,
+          "rowHeight": 60
+        },
+        "mobile": {
+          "gap": 8,
+          "items": [
+            {
+              "h": 2,
+              "w": 12,
+              "x": 0,
+              "y": 0,
+              "elementId": 0
+            }
+          ],
+          "version": 3,
+          "gridCols": 12,
+          "rowHeight": 60
+        }
+      },
+      "uiRules": []
+    }
+  ]
+}

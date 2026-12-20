@@ -1,0 +1,30 @@
+# Guard of the convention “Keine Geschäftslogik in Routern” (no business logic in routers)
+# (CLAUDE.md): routers under app/api/routes/ import no sqlalchemy — queries/domain logic belong in services
+# (app/db/…, model: monitoring_service.py). Nested ruff config: applies only to this
+# directory and inherits the main gate from backend/pyproject.toml.
+extend = "../../../pyproject.toml"
+
+[lint]
+extend-select = ["TID251"]
+
+[lint.flake8-tidy-imports.banned-api]
+"sqlalchemy".msg = "Kein direkter DB-Zugriff im Router — in einen Service unter app/db/ verschieben (Konvention 'Keine Geschäftslogik in Routern'). Bestand ist unten geduldet; die Liste darf nur schrumpfen."
+
+# Ratchet: existing data as of 2026-07-02 — when a file is reworked, remove its entry here.
+# New router files get NO entry.
+[lint.per-file-ignores]
+"admin_agents.py" = ["TID251"]
+"admin_auth.py" = ["TID251"]
+"admin_autonomy.py" = ["TID251"]
+"admin_budgets.py" = ["TID251"]
+"admin_eval.py" = ["TID251"]
+"admin_knowledge.py" = ["TID251"]
+"admin_mcp.py" = ["TID251"]
+"admin_models.py" = ["TID251"]
+"admin_plugins.py" = ["TID251"]
+"admin_prompts.py" = ["TID251"]
+"admin_setups.py" = ["TID251"]
+"admin_skills.py" = ["TID251"]
+"admin_tools.py" = ["TID251"]
+"admin_tracing.py" = ["TID251"]
+"health.py" = ["TID251"]

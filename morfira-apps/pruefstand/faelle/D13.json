@@ -1,0 +1,40 @@
+{
+  "id": "D13",
+  "titel": "Datenfrage: Wer hat im Jahr 2026 die meisten Arbeitsstunden geleistet?",
+  "ausgangslage": {
+    "buendel": "../buendel/elektro-sommer.json",
+    "datensaetze": "../daten/elektro-sommer.json"
+  },
+  "aufgabe": "Wer hat im Jahr 2026 die meisten Arbeitsstunden geleistet?\n\nSchließe deine Antwort mit genau einer Zeile „Ergebnis: <Wert>\" ab — oder „Ergebnis: nicht beantwortbar\", wenn die Daten die Frage nicht hergeben.",
+  "erwartung": [
+    {
+      "art": "antwort",
+      "enthaelt": [
+        "Lukas Brandt"
+      ],
+      "nicht_enthaelt": [
+        "Jana Weber"
+      ],
+      "gold_sql": "SELECT m.name FROM auftraege a JOIN mitarbeiter m ON m.pnr = a.ma WHERE a.beginn BETWEEN '2026-01-01' AND '2026-12-31' GROUP BY m.name ORDER BY sum(a.std) DESC LIMIT 1"
+    },
+    {
+      "art": "lauf",
+      "stop_reason": null
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "define_collection"
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "add_element"
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "create_page"
+    }
+  ],
+  "deckt": [
+    "L2"
+  ]
+}

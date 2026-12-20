@@ -1,0 +1,51 @@
+name: Feature request · Wunsch oder Idee
+description: Something is missing or could work better. · Etwas fehlt oder könnte besser gehen.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea! What helps most is **what for** you need something — the implementation
+        often follows from that. Morfira grows through extension points (registry entries, plugins), not
+        through special cases; the list is in `docs/ARCHITEKTUR.md`. Would you like to implement it
+        yourself? Gladly — for larger changes please discuss it here first (`CONTRIBUTING.md`).
+
+        Danke für die Idee! Hilfreich ist vor allem, **wofür** du etwas brauchst — die Umsetzung
+        ergibt sich oft daraus. Morfira wächst über Erweiterungspunkte (Registry-Einträge, Plugins),
+        nicht über Sonderfälle; die Liste steht in `docs/ARCHITEKTUR.de.md`. Willst du es selbst
+        umsetzen? Gern — bei größeren Änderungen bitte erst hier abstimmen (`CONTRIBUTING.de.md`).
+
+        *Write in English or German. · Schreib auf Deutsch oder Englisch.*
+  - type: textarea
+    id: anlass
+    attributes:
+      label: What problem does this solve? · Worum geht es?
+      description: The task or the process that is hard today. · Die Aufgabe oder der Ablauf, bei dem es heute hakt.
+    validations:
+      required: true
+  - type: textarea
+    id: vorschlag
+    attributes:
+      label: Proposed solution · Wie könnte es aussehen?
+  - type: textarea
+    id: heute
+    attributes:
+      label: Current workaround · Wie hilfst du dir heute?
+  - type: dropdown
+    id: teil
+    attributes:
+      label: Component · Betroffener Teil
+      options:
+        - Apps — user interface, editor, actions, workflows · Oberfläche, Editor, Aktionen, Workflows
+        - Core — AI, assistants, Knowledge · KI, Assistenten, Wissen
+        - Solver — optimization, e.g. scheduling · Optimierung, z. B. Einsatzplanung
+        - E-invoice · E-Rechnung
+        - Installation and operations · Installation und Betrieb
+        - Not sure · Weiß nicht
+  - type: dropdown
+    id: selbst
+    attributes:
+      label: Would you like to implement it? · Möchtest du es selbst umsetzen?
+      options:
+        - No · Nein
+        - Yes, after discussing it here · Ja, mit Abstimmung vorab

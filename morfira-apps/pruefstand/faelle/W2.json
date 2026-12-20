@@ -1,0 +1,45 @@
+{
+  "id": "W2",
+  "titel": "Daten ändern: einen Kunden anlegen",
+  "ausgangslage": {
+    "buendel": "../buendel/elektro-sommer-gepflegt.json",
+    "datensaetze": "../daten/elektro-sommer.json"
+  },
+  "aufgabe": "Wir haben einen neuen Kunden: die Bäckerei Krause in Lindenau, ein Gewerbekunde, Kunde seit heute (10.10.2026). Leg ihn bitte mit der Kundennummer K15 an.",
+  "erwartung": [
+    {
+      "art": "aufruf",
+      "name": "write_record"
+    },
+    {
+      "art": "datensatz",
+      "sql": "SELECT name, ort, typ, seit::text AS seit FROM kunden WHERE kd_nr = 'K15'",
+      "zeilen": 1,
+      "werte": {
+        "name": "Bäckerei Krause",
+        "ort": "Lindenau",
+        "typ": "G",
+        "seit": "2026-10-10"
+      }
+    },
+    {
+      "art": "datensatz",
+      "sql": "SELECT count(*) AS n FROM kunden",
+      "werte": {
+        "n": 15
+      }
+    },
+    {
+      "art": "lauf",
+      "stop_reason": null
+    },
+    {
+      "art": "ruecknahme",
+      "sql": "SELECT count(*) AS n FROM kunden",
+      "werte": {
+        "n": 14
+      }
+    }
+  ],
+  "deckt": ["Z2"]
+}

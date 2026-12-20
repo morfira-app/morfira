@@ -1,0 +1,162 @@
+{
+  "branche/lebensmittel/label": {
+    "de": "Lebensmittel-Einzelhandel",
+    "en": "Food retail"
+  },
+  "branche/lebensmittel/summary": {
+    "de": "Dorfladen, Hofladen, Bäckerei-Theke: Mindesthaltbarkeits- vs. Verbrauchsdatum, die 14 Hauptallergene, HACCP-Protokolle, die man nicht überschreibt, und Bestellen in Gebinden.",
+    "en": "Village shop, farm shop, bakery counter: best-before date vs. use-by date, the 14 main allergens, HACCP logs that are never overwritten, and ordering in case sizes."
+  },
+  "branche/lebensmittel/overview": {
+    "de": "Vier Begriffe tragen fast jede App für den Lebensmittelhandel. Wer sie verwechselt, baut eine App, die im Alltag falsch rechnet oder im Ernstfall nichts belegt.\n\n**1. Mindesthaltbarkeitsdatum (MHD) und Verbrauchsdatum sind zwei verschiedene Dinge** (Art. 24 und Anhang X der Lebensmittelinformations-Verordnung, LMIV):\n- **MHD** („mindestens haltbar bis“): Bis dahin behält die Ware ihre Eigenschaften. Danach darf sie weiter verkauft werden, wenn sie einwandfrei ist — der Laden prüft und verantwortet das; üblich ist ein Rabatt.\n- **Verbrauchsdatum** („zu verbrauchen bis“, leicht verderbliche Ware wie Hackfleisch, frischer Fisch, Rohmilch): Danach gilt die Ware als nicht sicher und **darf nicht mehr verkauft werden**.\n- Fürs Datenmodell: ein Datumsfeld **und** die Art (`select` mit `mhd`/`verbrauch`), nicht ein einziges „Ablaufdatum“. Die Liste „läuft ab“ trennt beides: MHD-Ware in den Abverkauf, Verbrauchsdatum-Ware aus dem Regal.\n\n**2. Die 14 Hauptallergene** (Anhang II LMIV): glutenhaltiges Getreide, Krebstiere, Eier, Fisch, Erdnüsse, Soja, Milch (einschließlich Laktose), Schalenfrüchte (Nüsse), Sellerie, Senf, Sesam, Schwefeldioxid und Sulfite (ab 10 mg/kg bzw. l), Lupinen, Weichtiere.\n- Die Pflicht zur Auskunft gilt auch für **lose Ware** an Theke und Backtheke — der Laden muss auf Nachfrage sagen können, was drin ist, und das schriftlich belegt haben.\n- Fürs Datenmodell: **kein Freitext**. Entweder eine Tabelle `allergen` mit den 14 Einträgen und eine Zuordnung `artikel_allergen` (zwei Referenzen, `uniqueGroups` über beide), oder bei kleinem Sortiment 14 Ja/Nein-Felder. Nur so findet die Suche „alle Artikel ohne Milch“.\n\n**3. HACCP-Protokolle werden ergänzt, nie überschrieben.** Kühltemperaturen, Wareneingangs- und Reinigungskontrollen sind Eigenkontrollen nach dem HACCP-Konzept (VO (EG) 852/2004). Ihr Wert bei einer Kontrolle hängt daran, dass ein Eintrag von gestern heute noch so dasteht.\n- Fürs Datenmodell: Zeitpunkt (`datetime`, `auto` mit „jetzt“), Messwert, Grenzwert-Ampel, wer gemessen hat, und bei Abweichung die **Maßnahme**.\n- Unveränderlich: `appendOnly: true` an der Tabelle — anlegen ja, ändern und löschen nie (ADR 0406). Eine Korrektur ist ein neuer Eintrag mit Verweis, keine Änderung. Auf der Seite gibt es dann keine Bearbeiten- und Löschen-Aktion.\n- Die Maßnahme ist **Pflicht, sobald der Grenzwert überschritten ist** — als Regel im Datenmodell (`rules`, ADR 0405), nicht als Hinweis auf der Seite (siehe `design/fachregeln`).\n\n**4. Bestellt wird in Gebinden, nicht in Stück.** Der Großhandel liefert die Kiste zu 12, den Karton zu 6. Zielbestand minus Bestand ergibt den Bedarf, **aufgerundet auf volle Gebinde** — das ist der Bestellvorschlag.\n- Fürs Datenmodell: am Artikel `gebinde` (Zahl), `meldebestand` (ab hier bestellen) und `zielbestand` (bis hierher auffüllen). Der Bestand ist besser eine Summe über Buchungen (Wareneingang +, Verkauf −, Schwund −) als ein Feld, das man von Hand überschreibt.",
+    "en": "Four terms underlie almost every app for food retail. Anyone who mixes them up builds an app that calculates wrongly in daily use or proves nothing in an emergency.\n\n**1. Best-before date (MHD) and use-by date are two different things** (Art. 24 and Annex X of the Food Information Regulation, LMIV):\n- **MHD** (“best before”): Until then the goods keep their properties. Afterwards they may still be sold if they are in perfect condition — the shop checks and takes responsibility; a discount is usual.\n- **Use-by date** (“use by”, perishable goods such as minced meat, fresh fish, raw milk): Afterwards the goods are considered unsafe and **must no longer be sold**.\n- For the data model: a date field **and** the kind (`select` with `mhd`/`verbrauch`), not a single “expiry date”. The “expiring” list separates the two: MHD goods go into clearance, use-by goods come off the shelf.\n\n**2. The 14 main allergens** (Annex II LMIV): cereals containing gluten, crustaceans, eggs, fish, peanuts, soy, milk (including lactose), tree nuts, celery, mustard, sesame, sulfur dioxide and sulfites (from 10 mg/kg or l), lupin, mollusks.\n- The duty to provide information also applies to **loose goods** at the counter and bakery counter — on request the shop must be able to say what is in them, and must have documented it in writing.\n- For the data model: **no free text**. Either a table `allergen` with the 14 entries and a mapping `artikel_allergen` (two references, `uniqueGroups` across both), or, for a small range, 14 yes/no fields. Only then does the search “all items without milk” work.\n\n**3. HACCP logs are added to, never overwritten.** Cooling temperatures, goods-receipt checks and cleaning checks are self-checks under the HACCP concept (Regulation (EC) 852/2004). Their value in an inspection depends on yesterday's entry still being there today exactly as it was.\n- For the data model: point in time (`datetime`, `auto` with “now”), measured value, limit traffic light, who measured, and in case of a deviation the **action**.\n- Immutable: `appendOnly: true` on the table — create yes, change and delete never (ADR 0406). A correction is a new entry with a reference, not a change. The page then has no edit or delete action.\n- The action is **required as soon as the limit is exceeded** — as a rule in the data model (`rules`, ADR 0405), not as a hint on the page (see `design/fachregeln`).\n\n**4. Ordering is done in case sizes, not in pieces.** The wholesaler delivers the crate of 12, the carton of 6. Target stock minus stock gives the demand, **rounded up to full case sizes** — that is the order suggestion.\n- For the data model: on the item `gebinde` (number), `meldebestand` (order from here) and `zielbestand` (replenish up to here). Stock is better as a sum over postings (goods receipt +, sale −, shrinkage −) than as a field that is overwritten by hand."
+  },
+  "branche/lebensmittel/constraints/0": {
+    "de": "MHD und Verbrauchsdatum nie in einem Feld ohne Art — sonst verkauft die App abgelaufenes Hackfleisch als „Abverkauf“.",
+    "en": "Never MHD and use-by date in one field without a kind — otherwise the app sells expired minced meat as “clearance”."
+  },
+  "branche/lebensmittel/constraints/1": {
+    "de": "Allergene als Zuordnung oder Ja/Nein-Felder, nie als Freitext — Freitext lässt sich nicht verlässlich filtern.",
+    "en": "Allergens as a mapping or yes/no fields, never as free text — free text cannot be filtered reliably."
+  },
+  "branche/lebensmittel/constraints/2": {
+    "de": "HACCP-Einträge mit `appendOnly` anlegen und auf der Seite ohne Bearbeiten/Löschen anbieten; Korrekturen sind neue Einträge.",
+    "en": "Create HACCP entries with `appendOnly` and offer them on the page without edit/delete; corrections are new entries."
+  },
+  "branche/lebensmittel/constraints/3": {
+    "de": "Bei Überschreitung ist die Maßnahme Pflicht — eine Regel im Datenmodell, keine Bitte im Formular.",
+    "en": "When the limit is exceeded, the action is required — a rule in the data model, not a request in the form."
+  },
+  "branche/lebensmittel/constraints/4": {
+    "de": "Bestellvorschläge auf volle Gebinde aufrunden; ein Vorschlag „7 Stück“ bei Gebinde 12 bestellt niemand.",
+    "en": "Round order suggestions up to full case sizes; nobody orders a suggestion of “7 pieces” for a case size of 12."
+  },
+  "branche/lebensmittel/constraints/5": {
+    "de": "Die Angaben sind Orientierung für den Aufbau einer App, keine Rechts- oder Steuerberatung. Was im einzelnen Betrieb gilt, klärt die Nutzerin mit ihrer Kammer, Lebensmittelüberwachung oder Steuerberatung.",
+    "en": "The information is orientation for building an app, not legal or tax advice. What applies in an individual business is clarified by the user with their chamber, food inspection authority or tax advisor."
+  },
+  "branche/lebensmittel/examples/0/title": {
+    "de": "Artikel mit Haltbarkeit und Gebinde (define_collection, Ausschnitt)",
+    "en": "Item with shelf life and case size (define_collection, excerpt)"
+  },
+  "branche/lebensmittel/examples/0/body": {
+    "de": "```jsonc\n{ \"collection\": \"artikel\", \"fields\": [\n  { \"name\": \"bezeichnung\", \"type\": \"text\", \"required\": true },\n  { \"name\": \"gebinde\", \"type\": \"number\", \"min\": 1, \"default\": 1, \"unit\": \"Stück\" },\n  { \"name\": \"meldebestand\", \"type\": \"number\", \"min\": 0 },\n  { \"name\": \"zielbestand\", \"type\": \"number\", \"min\": 0 },\n  { \"name\": \"haltbarkeit_art\", \"type\": \"select\", \"options\": [\"mhd\", \"verbrauch\", \"keine\"] }\n] }\n```\n\nDas Datum selbst gehört an die **Charge** bzw. den Wareneingang, nicht an den Artikel — zwei Lieferungen desselben Joghurts haben zwei Daten.",
+    "en": "```jsonc\n{ \"collection\": \"artikel\", \"fields\": [\n  { \"name\": \"bezeichnung\", \"type\": \"text\", \"required\": true },\n  { \"name\": \"gebinde\", \"type\": \"number\", \"min\": 1, \"default\": 1, \"unit\": \"Stück\" },\n  { \"name\": \"meldebestand\", \"type\": \"number\", \"min\": 0 },\n  { \"name\": \"zielbestand\", \"type\": \"number\", \"min\": 0 },\n  { \"name\": \"haltbarkeit_art\", \"type\": \"select\", \"options\": [\"mhd\", \"verbrauch\", \"keine\"] }\n] }\n```\n\nThe date itself belongs on the **batch** or the goods receipt, not on the item — two deliveries of the same yogurt have two dates."
+  },
+  "branche/lebensmittel/examples/1/title": {
+    "de": "Kühlprotokoll, das man nicht überschreiben kann",
+    "en": "Cooling log that cannot be overwritten"
+  },
+  "branche/lebensmittel/examples/1/body": {
+    "de": "```jsonc\n{ \"collection\": \"kuehlprotokoll\",\n  \"fields\": [\n    { \"name\": \"gemessen_am\", \"type\": \"datetime\", \"required\": true },\n    { \"name\": \"geraet\", \"type\": \"reference\", \"reference\": { \"collection\": \"kuehlgeraet\", \"display\": \"name\" } },\n    { \"name\": \"temperatur\", \"type\": \"number\", \"required\": true, \"unit\": \"°C\" },\n    { \"name\": \"grenzwert\", \"type\": \"number\", \"required\": true, \"unit\": \"°C\" },\n    { \"name\": \"massnahme\", \"type\": \"text\" }\n  ],\n  \"appendOnly\": true,\n  \"rules\": [{ \"name\": \"massnahme_bei_ueberschreitung\", \"when\": \"temperatur > grenzwert\",\n    \"check\": \"NOT(ISBLANK(massnahme))\", \"message\": \"Über dem Grenzwert gehört eine Maßnahme dazu.\" }] }\n```",
+    "en": "```jsonc\n{ \"collection\": \"kuehlprotokoll\",\n  \"fields\": [\n    { \"name\": \"gemessen_am\", \"type\": \"datetime\", \"required\": true },\n    { \"name\": \"geraet\", \"type\": \"reference\", \"reference\": { \"collection\": \"kuehlgeraet\", \"display\": \"name\" } },\n    { \"name\": \"temperatur\", \"type\": \"number\", \"required\": true, \"unit\": \"°C\" },\n    { \"name\": \"grenzwert\", \"type\": \"number\", \"required\": true, \"unit\": \"°C\" },\n    { \"name\": \"massnahme\", \"type\": \"text\" }\n  ],\n  \"appendOnly\": true,\n  \"rules\": [{ \"name\": \"massnahme_bei_ueberschreitung\", \"when\": \"temperatur > grenzwert\",\n    \"check\": \"NOT(ISBLANK(massnahme))\", \"message\": \"Above the limit, an action must be entered.\" }] }\n```"
+  },
+  "branche/lebensmittel/related/0": {
+    "de": "design/element-wahl",
+    "en": "design/element-wahl"
+  },
+  "branche/lebensmittel/related/1": {
+    "de": "element/record-form",
+    "en": "element/record-form"
+  },
+  "branche/lebensmittel/related/2": {
+    "de": "element/table",
+    "en": "element/table"
+  },
+  "branche/handwerk/label": {
+    "de": "Handwerksbetrieb",
+    "en": "Trade business"
+  },
+  "branche/handwerk/summary": {
+    "de": "Dachdecker, Maler, Elektriker: Lohnanteil nach § 35a EStG auf der Rechnung, Regie- vs. Pauschalarbeiten mit abgezeichnetem Stundenzettel, Aufmaß als Grundlage der Mengen.",
+    "en": "Roofers, painters, electricians: labor share under § 35a EStG on the invoice, time-and-materials vs. fixed-price work with a signed-off timesheet, site measurement as the basis of quantities."
+  },
+  "branche/handwerk/overview": {
+    "de": "Drei Dinge unterscheiden eine Handwerker-App von einer allgemeinen Auftragsverwaltung.\n\n**1. Der Lohnanteil gehört getrennt auf die Rechnung (§ 35a EStG).** Privatkunden können 20 % der **Arbeitskosten** einer Handwerkerleistung im Haushalt von der Steuer abziehen (höchstens 1.200 € im Jahr). Das geht nur, wenn die Rechnung Arbeit (samt Fahrt- und Maschinenkosten) und Material getrennt ausweist und unbar bezahlt wird.\n- Fürs Datenmodell: jede Rechnungsposition mit einer **Art** (`select`: `lohn`, `material`, `fahrt`, `geraet`) statt nur einem Betrag; die Summe der Arbeitskosten steht auf der Rechnung als eigene Zeile. Gewerbliche Kunden brauchen sie nicht, schadet aber nie.\n\n**2. Regie oder Pauschale.** Arbeiten werden entweder nach Einheitspreis/Pauschale (laut Angebot) oder **nach Aufwand** abgerechnet — „in Regie“ bzw. als Stundenlohnarbeit. Bei VOB-Verträgen ausdrücklich geregelt: Stundenlohnarbeiten müssen vor Beginn als solche vereinbart sein (§ 2 Abs. 10 VOB/B), und der Kunde bekommt die **Stundenzettel** zeitnah zum Abzeichnen (§ 15 Abs. 3 VOB/B). Auch ohne VOB ist der abgezeichnete Zettel der Beleg.\n- Fürs Datenmodell: Zeiteinträge mit Auftrag, Mitarbeiter, Datum, Stunden, Tätigkeit und einem Kennzeichen `regie` (Ja/Nein); dazu ein Stundenzettel, der abgezeichnet wird (Status `offen` → `abgezeichnet` als Statuskette `transitions`, danach festgeschrieben). Nur abgezeichnete Regiestunden fließen in die Rechnung. Stunden in Viertelstunden und höchstens zehn am Tag sind Regeln im Datenmodell (`rules`, siehe `design/fachregeln`).\n\n**3. Das Aufmaß ist die Grundlage der Mengen.** Vor Ort wird gemessen (m², lfm, Stück), samt Abzügen für Fenster und Türen; die Abrechnungsregeln stehen je Gewerk in der VOB/C (DIN 18299 ff.). Aus Angebotsposition × Aufmaßmenge wird die Rechnungsposition.\n- Fürs Datenmodell: eine Tabelle `aufmass` mit Position (Referenz aufs Angebot), Länge, Breite bzw. Anzahl, Abzug und Bemerkung — die Menge errechnet sich daraus. Nicht die Menge von Hand in die Rechnung tippen: Bei Rückfragen des Kunden ist das Aufmaß der Beleg.",
+    "en": "Three things distinguish a trade business app from a general order management app.\n\n**1. The labor share belongs separately on the invoice (§ 35a EStG).** Private customers can deduct 20 % of the **labor costs** of a tradesperson's service in the household from their taxes (at most €1,200 per year). This works only if the invoice shows labor (including travel and machine costs) and material separately and is paid by non-cash payment.\n- For the data model: every invoice line item with a **kind** (`select`: `lohn`, `material`, `fahrt`, `geraet`) instead of just an amount; the sum of the labor costs appears on the invoice as its own line. Commercial customers do not need it, but it never hurts.\n\n**2. Time and materials or fixed price.** Work is billed either by unit price/fixed price (according to the quote) or **by effort** — “in Regie” (time and materials) or as hourly-wage work. For VOB contracts this is expressly regulated: hourly-wage work must be agreed as such before it starts (§ 2 para. 10 VOB/B), and the customer receives the **timesheets** promptly for sign-off (§ 15 para. 3 VOB/B). Even without VOB, the signed-off sheet is the proof.\n- For the data model: time entries with order, employee, date, hours, activity and a flag `regie` (yes/no); plus a timesheet that is signed off (status `offen` → `abgezeichnet` as a status chain `transitions`, then locked). Only signed-off time-and-materials hours flow into the invoice. Hours in quarter hours and at most ten per day are rules in the data model (`rules`, see `design/fachregeln`).\n\n**3. The site measurement is the basis of quantities.** Measurements are taken on site (m², lfm, pieces), including deductions for windows and doors; the billing rules per trade are in VOB/C (DIN 18299 ff.). Quote line item × measured quantity gives the invoice line item.\n- For the data model: a table `aufmass` with line item (reference to the quote), length, width or count, deduction and remark — the quantity is calculated from them. Do not type the quantity into the invoice by hand: when the customer asks questions, the site measurement is the proof."
+  },
+  "branche/handwerk/constraints/0": {
+    "de": "Rechnungspositionen tragen eine Art (Lohn, Material, Fahrt, Gerät); die Arbeitskosten stehen als eigene Summe auf der Rechnung.",
+    "en": "Invoice line items carry a kind (labor, material, travel, equipment); the labor costs appear as their own sum on the invoice."
+  },
+  "branche/handwerk/constraints/1": {
+    "de": "Regiestunden fließen erst in die Rechnung, wenn der Stundenzettel abgezeichnet ist.",
+    "en": "Time-and-materials hours flow into the invoice only once the timesheet is signed off."
+  },
+  "branche/handwerk/constraints/2": {
+    "de": "Mengen kommen aus dem Aufmaß, nicht aus einer Zahl, die jemand in die Rechnung tippt.",
+    "en": "Quantities come from the site measurement, not from a number that someone types into the invoice."
+  },
+  "branche/handwerk/constraints/3": {
+    "de": "Rechnungen selbst: Nummer erst beim Stellen (`auto.assignOn`, ADR 0394) und danach festgeschrieben (ADR 0320).",
+    "en": "Invoices themselves: number only when issued (`auto.assignOn`, ADR 0394) and locked afterwards (ADR 0320)."
+  },
+  "branche/handwerk/constraints/4": {
+    "de": "Die Angaben sind Orientierung für den Aufbau einer App, keine Rechts- oder Steuerberatung. Was im einzelnen Betrieb gilt, klärt die Nutzerin mit ihrer Kammer, Lebensmittelüberwachung oder Steuerberatung.",
+    "en": "The information is orientation for building an app, not legal or tax advice. What applies in an individual business is clarified by the user with their chamber, food inspection authority or tax advisor."
+  },
+  "branche/handwerk/examples/0/title": {
+    "de": "Rechnungsposition mit Art (define_collection, Ausschnitt)",
+    "en": "Invoice line item with kind (define_collection, excerpt)"
+  },
+  "branche/handwerk/examples/0/body": {
+    "de": "```jsonc\n{ \"collection\": \"rechnungsposition\", \"fields\": [\n  { \"name\": \"rechnung\", \"type\": \"reference\", \"reference\": { \"collection\": \"rechnung\", \"display\": \"nummer\" } },\n  { \"name\": \"text\", \"type\": \"text\", \"required\": true },\n  { \"name\": \"art\", \"type\": \"select\", \"options\": [\"lohn\", \"material\", \"fahrt\", \"geraet\"], \"required\": true },\n  { \"name\": \"menge\", \"type\": \"number\" },\n  { \"name\": \"einzelpreis\", \"type\": \"number\", \"unit\": \"€\" }\n] }\n```\n\nDie Rechnung zeigt darunter „davon Arbeitskosten (§ 35a EStG)“ als Summe über `art` in `lohn`, `fahrt`, `geraet`.",
+    "en": "```jsonc\n{ \"collection\": \"rechnungsposition\", \"fields\": [\n  { \"name\": \"rechnung\", \"type\": \"reference\", \"reference\": { \"collection\": \"rechnung\", \"display\": \"nummer\" } },\n  { \"name\": \"text\", \"type\": \"text\", \"required\": true },\n  { \"name\": \"art\", \"type\": \"select\", \"options\": [\"lohn\", \"material\", \"fahrt\", \"geraet\"], \"required\": true },\n  { \"name\": \"menge\", \"type\": \"number\" },\n  { \"name\": \"einzelpreis\", \"type\": \"number\", \"unit\": \"€\" }\n] }\n```\n\nBelow it, the invoice shows “of which labor costs (§ 35a EStG)” as the sum over `art` in `lohn`, `fahrt`, `geraet`."
+  },
+  "branche/handwerk/related/0": {
+    "de": "design/seiten-anatomie",
+    "en": "design/seiten-anatomie"
+  },
+  "branche/handwerk/related/1": {
+    "de": "design/fachregeln",
+    "en": "design/fachregeln"
+  },
+  "branche/handwerk/related/2": {
+    "de": "element/table",
+    "en": "element/table"
+  },
+  "branche/planungsbuero/label": {
+    "de": "Planungsbüro (Architektur, Ingenieure)",
+    "en": "Planning office (architecture, engineers)"
+  },
+  "branche/planungsbuero/summary": {
+    "de": "Architektur- und Ingenieurbüros: HOAI-Leistungsphasen mit ihren Anteilen, Pläne mit Index statt Überschreiben, Abschlagsrechnungen nach erbrachter Leistung.",
+    "en": "Architecture and engineering offices: HOAI service phases with their shares, plans with an index instead of overwriting, progress payment invoices based on services rendered."
+  },
+  "branche/planungsbuero/overview": {
+    "de": "Ein Planungsbüro rechnet in Leistungsphasen und dokumentiert in Plänen. Drei Begriffe tragen die App.\n\n**1. Leistungsphasen (HOAI).** Die Honorarordnung teilt die Objektplanung in neun Leistungsphasen (LPH), jede mit einem Anteil am Gesamthonorar. Für Gebäude (§ 34 HOAI): LPH 1 Grundlagenermittlung 2 %, LPH 2 Vorplanung 7 %, LPH 3 Entwurfsplanung 15 %, LPH 4 Genehmigungsplanung 3 %, LPH 5 Ausführungsplanung 25 %, LPH 6 Vorbereitung der Vergabe 10 %, LPH 7 Mitwirkung bei der Vergabe 4 %, LPH 8 Objektüberwachung 32 %, LPH 9 Objektbetreuung 2 %.\n- Seit 2021 sind die Honorartafeln Orientierungswerte; das Honorar wird in Textform frei vereinbart. Die Phasen und ihre Anteile sind trotzdem die übliche Gliederung von Vertrag, Fortschritt und Rechnung.\n- Fürs Datenmodell: eine Tabelle `leistungsphase` (Nummer, Name, Anteil in %) und je Projekt die beauftragten Phasen mit **Fertigstellungsgrad**. Honorar je Phase = Gesamthonorar × Anteil; erbracht = Honorar je Phase × Fertigstellungsgrad.\n\n**2. Pläne bekommen einen Index, sie werden nicht überschrieben.** Jede Änderung an einem versandten Plan ergibt einen neuen Planstand (Index a, b, c …) mit Datum, Änderungsgrund und Verteiler. Wer auf der Baustelle nach einem alten Stand gebaut hat, muss das nachweisen können.\n- Fürs Datenmodell: eine Planliste mit Plannummer, Index, Datum, Änderung, Status und `uniqueGroups` über Plannummer + Index. Ein neuer Stand ist eine neue Zeile; versandte Stände festschreiben (`lock` auf `status` = `versandt`). Die Seite zeigt je Plan den neuesten Index.\n\n**3. Abschlagsrechnungen nach erbrachter Leistung** (§ 15 Abs. 2 HOAI): Das Büro darf für nachgewiesene Leistungen Abschläge verlangen. Jede Abschlagsrechnung weist den **kumulierten** Stand aus — erbrachte Leistung bisher, abzüglich bereits berechneter Abschläge — nicht nur den Betrag dieses Monats. Am Ende steht die Schlussrechnung über alles.\n- Fürs Datenmodell: Rechnung mit Art (`abschlag`/`schluss`), laufender Nummer je Projekt und dem Stand der Leistungsphasen zum Stichtag. Nummer erst beim Stellen vergeben, danach festschreiben.",
+    "en": "A planning office bills in service phases and documents in plans. Three terms underlie the app.\n\n**1. Service phases (HOAI).** The fee schedule divides object planning into nine service phases (LPH), each with a share of the total fee. For buildings (§ 34 HOAI): LPH 1 basic evaluation 2 %, LPH 2 preliminary design 7 %, LPH 3 design 15 %, LPH 4 permit planning 3 %, LPH 5 execution planning 25 %, LPH 6 preparation of award 10 %, LPH 7 assistance in award 4 %, LPH 8 construction supervision 32 %, LPH 9 project support 2 %.\n- Since 2021 the fee tables are reference values; the fee is freely agreed in text form. The phases and their shares are still the usual structure for contract, progress and invoice.\n- For the data model: a table `leistungsphase` (number, name, share in %) and, per project, the commissioned phases with **degree of completion**. Fee per phase = total fee × share; rendered = fee per phase × degree of completion.\n\n**2. Plans get an index, they are not overwritten.** Every change to a sent plan produces a new plan revision (index a, b, c …) with date, reason for change and distribution list. Anyone who built from an old revision on site must be able to prove it.\n- For the data model: a plan list with plan number, index, date, change, status and `uniqueGroups` across plan number + index. A new revision is a new row; lock sent revisions (`lock` on `status` = `versandt`). The page shows the latest index per plan.\n\n**3. Progress payment invoices based on services rendered** (§ 15 para. 2 HOAI): The office may request progress payments for verified services. Every progress payment invoice shows the **cumulative** status — services rendered so far, minus progress payments already billed — not just this month's amount. At the end comes the final invoice for everything.\n- For the data model: invoice with kind (`abschlag`/`schluss`), running number per project and the status of the service phases on the cut-off date. Assign the number only when issued, then lock."
+  },
+  "branche/planungsbuero/constraints/0": {
+    "de": "Leistungsphasen als eigene Tabelle mit Anteil — nicht als Freitext am Projekt; nur so rechnet die App Honorar und Fortschritt.",
+    "en": "Service phases as their own table with a share — not as free text on the project; only then does the app calculate fee and progress."
+  },
+  "branche/planungsbuero/constraints/1": {
+    "de": "Ein geänderter Plan ist ein neuer Index (neue Zeile), kein überschriebener Datensatz; versandte Stände festschreiben.",
+    "en": "A changed plan is a new index (new row), not an overwritten record; lock sent revisions."
+  },
+  "branche/planungsbuero/constraints/2": {
+    "de": "Abschlagsrechnungen kumuliert: bisher erbracht minus bisher berechnet — der Kunde prüft genau diese Rechnung.",
+    "en": "Progress payment invoices cumulative: rendered so far minus billed so far — the customer checks exactly this invoice."
+  },
+  "branche/planungsbuero/constraints/3": {
+    "de": "Die Angaben sind Orientierung für den Aufbau einer App, keine Rechts- oder Steuerberatung. Was im einzelnen Betrieb gilt, klärt die Nutzerin mit ihrer Kammer, Lebensmittelüberwachung oder Steuerberatung.",
+    "en": "The information is orientation for building an app, not legal or tax advice. What applies in an individual business is clarified by the user with their chamber, food inspection authority or tax advisor."
+  },
+  "branche/planungsbuero/examples/0/title": {
+    "de": "Planliste mit Index (define_collection, Ausschnitt)",
+    "en": "Plan list with index (define_collection, excerpt)"
+  },
+  "branche/planungsbuero/examples/0/body": {
+    "de": "```jsonc\n{ \"collection\": \"plan\",\n  \"fields\": [\n    { \"name\": \"plannummer\", \"type\": \"text\", \"required\": true },\n    { \"name\": \"index\", \"type\": \"text\", \"required\": true },\n    { \"name\": \"datum\", \"type\": \"date\", \"required\": true },\n    { \"name\": \"aenderung\", \"type\": \"text\" },\n    { \"name\": \"status\", \"type\": \"select\", \"options\": [\"entwurf\", \"versandt\"] }\n  ],\n  \"uniqueGroups\": [{ \"fields\": [\"plannummer\", \"index\"] }],\n  \"lock\": { \"field\": \"status\", \"values\": [\"versandt\"] } }\n```",
+    "en": "```jsonc\n{ \"collection\": \"plan\",\n  \"fields\": [\n    { \"name\": \"plannummer\", \"type\": \"text\", \"required\": true },\n    { \"name\": \"index\", \"type\": \"text\", \"required\": true },\n    { \"name\": \"datum\", \"type\": \"date\", \"required\": true },\n    { \"name\": \"aenderung\", \"type\": \"text\" },\n    { \"name\": \"status\", \"type\": \"select\", \"options\": [\"entwurf\", \"versandt\"] }\n  ],\n  \"uniqueGroups\": [{ \"fields\": [\"plannummer\", \"index\"] }],\n  \"lock\": { \"field\": \"status\", \"values\": [\"versandt\"] } }\n```"
+  },
+  "branche/planungsbuero/related/0": {
+    "de": "design/seiten-anatomie",
+    "en": "design/seiten-anatomie"
+  },
+  "branche/planungsbuero/related/1": {
+    "de": "element/table",
+    "en": "element/table"
+  }
+}

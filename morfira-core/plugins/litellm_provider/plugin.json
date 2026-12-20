@@ -1,0 +1,9 @@
+{
+  "name": "litellm",
+  "version": "0.1.0",
+  "type": "llm_provider",
+  "module_path": "litellm_provider",
+  "entrypoint": "LiteLlmProvider",
+  "config": {},
+  "description": "Standard-LLM-Provider über LiteLLM (Anthropic, OpenAI, Azure, Bedrock, Ollama, …)."
+}

@@ -1,0 +1,104 @@
+# Integration/release gate (ROADMAP block 4.6 + 7): brings up the bundled on-prem product as a
+# Docker Compose stack and checks it end to end. Deliberately NOT on every PR (heavy: build and boot
+# 5 images) — instead manually, weekly and before every release tag. That way a deploy is
+# "provably green" and the harnesses do not rot.
+#
+# `smoke` is deterministic (no LLM key) and blocks → it proves that the bundle comes up and
+# the Apps→Core seam holds. The Playwright K1 harness blocks **as well**: it is the product's only
+# browser coverage, and an informational run nobody reads is not coverage
+# (see the comment at the step — it silently did not run at all for six weeks).
+# K2/K3 (AI builds/operates) need an LLM key and are deliberately not wired up here.
+
+name: Validation (Stack)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 4 * * 1' # Mondays 04:00 UTC
+  push:
+    tags: ['v*'] # Release-Gate
+
+# The run's token may only read. No job writes to the repo, issues, PRs or packages;
+# artifacts go through their own runtime token. Without this block the repo setting's defaults
+# would apply — and depending on the repo's age those may allow writing.
+permissions:
+  contents: read
+
+jobs:
+  stack:
+    name: Bündel hochfahren · Smoke · K1-Harness
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 22
+
+      - name: Secrets erzeugen (.env)
+        run: ./scripts/bootstrap.sh
+
+      # The dev login no longer has a fixed password (ADR 0163): the harness reads it from the environment.
+      - name: Dev-Login-Passwort für die Harness bereitstellen
+        run: |
+          pw="$(grep -m1 '^APPS_DEV_LOGIN_PASSWORD=' .env | cut -d= -f2-)"
+          echo "::add-mask::$pw"
+          echo "DEV_LOGIN_PASSWORD=$pw" >> "$GITHUB_ENV"
+
+      - name: Bündel bauen + starten
+        run: docker compose -f docker-compose.morfira.yml --env-file .env up -d --build
+
+      - name: Auf Gesundheit warten (Apps-Frontend + Backend)
+        run: |
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:8081/ >/dev/null 2>&1 \
+               && curl -fsS http://localhost:8081/api/health >/dev/null 2>&1; then
+              echo "Bündel ist gesund."; exit 0
+            fi
+            echo "warte… ($i/60)"; sleep 5
+          done
+          echo "Bündel wurde nicht rechtzeitig gesund"; exit 1
+
+      - name: Suite-Smoke (deterministisch, blockt)
+        run: node validation/smoke.mjs
+        env:
+          APPS_URL: http://localhost:8081
+
+      # The Apps backend creates the Core administration and Knowledge itself at startup (Apps ADR 0451).
+      # This step sets up Core (key with act_as, knowledge base) and WAITS for the
+      # reconciliation: without the apps the Core console specs skip themselves ("bundle not
+      # imported"), and a green run would have checked nothing.
+      - name: Core einrichten, Bestandteile abwarten (Prüfobjekt der Browser-Abdeckung)
+        run: ./scripts/core-einrichten.sh
+
+      # From its creation (2026-06-21) until 2026-08-03 the harness **never** ran: the
+      # `package-lock.json` was excluded in `validation/.gitignore`, `npm ci` aborts without it
+      # ("can only install with an existing package-lock.json"), and `continue-on-error` +
+      # `|| echo` swallowed the abort — three green weekly runs in a row without a single
+      # spec having run. Both are gone now: the step fails visibly.
+      - name: K1-Browser-Harness (Playwright)
+        working-directory: validation/playwright
+        env:
+          APPS_URL: http://localhost:8081
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npx playwright test
+
+      - name: Diagnose bei Fehlschlag (Container-Logs)
+        if: failure()
+        run: docker compose -f docker-compose.morfira.yml --env-file .env logs --tail 200
+
+      - name: Artefakte sichern (Reports/Screenshots)
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: validation-artifacts
+          path: |
+            validation/artifacts/
+            validation/reports/
+          if-no-files-found: ignore
+
+      - name: Aufräumen
+        if: always()
+        run: docker compose -f docker-compose.morfira.yml --env-file .env down -v

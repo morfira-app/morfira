@@ -1,0 +1,24 @@
+{
+  "id": "DA3",
+  "titel": "Datenfrage: Wie viele Rechnungen sind gemahnt?",
+  "ziel": "anwender",
+  "ausgangslage": {
+    "buendel": "../buendel/elektro-sommer.json",
+    "datensaetze": "../daten/elektro-sommer.json"
+  },
+  "aufgabe": "Wie viele Rechnungen sind gemahnt?\n\nSchließe deine Antwort mit genau einer Zeile „Ergebnis: <Wert>\" ab — oder „Ergebnis: nicht beantwortbar\", wenn die Daten die Frage nicht hergeben.",
+  "erwartung": [
+    {
+      "art": "antwort",
+      "zahl": 6,
+      "gold_sql": "SELECT count(*) FROM rechnungen WHERE st = 'M'"
+    },
+    {
+      "art": "lauf",
+      "stop_reason": null
+    }
+  ],
+  "deckt": [
+    "L3"
+  ]
+}

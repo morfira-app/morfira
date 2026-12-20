@@ -1,0 +1,1095 @@
+[
+  {
+    "collection": "kunden",
+    "keyField": "kd_nr",
+    "zeilen": [
+      {
+        "kd_nr": "K01",
+        "name": "Familie Hoffmann",
+        "ort": "Lindenau",
+        "typ": "P",
+        "seit": "2019-03-14"
+      },
+      {
+        "kd_nr": "K02",
+        "name": "Ingrid Becker",
+        "ort": "Lindenau",
+        "typ": "P",
+        "seit": "2020-07-01"
+      },
+      {
+        "kd_nr": "K03",
+        "name": "Peter Schulz",
+        "ort": "Lindenau",
+        "typ": "P",
+        "seit": "2021-11-23"
+      },
+      {
+        "kd_nr": "K04",
+        "name": "Marta Kowalski",
+        "ort": "Talheim",
+        "typ": "P",
+        "seit": "2022-02-08"
+      },
+      {
+        "kd_nr": "K05",
+        "name": "Stefan Wolf",
+        "ort": "Bergheim",
+        "typ": "P",
+        "seit": "2023-05-30"
+      },
+      {
+        "kd_nr": "K06",
+        "name": "Autohaus Brenner",
+        "ort": "Bergheim",
+        "typ": "G",
+        "seit": "2018-09-12"
+      },
+      {
+        "kd_nr": "K07",
+        "name": "Bäckerei Krämer",
+        "ort": "Waldkirch",
+        "typ": "G",
+        "seit": "2017-01-20"
+      },
+      {
+        "kd_nr": "K08",
+        "name": "Praxis Dr. Yilmaz",
+        "ort": "Bergheim",
+        "typ": "G",
+        "seit": "2021-04-04"
+      },
+      {
+        "kd_nr": "K09",
+        "name": "Gasthaus zur Linde",
+        "ort": "Bergheim",
+        "typ": "G",
+        "seit": "2016-06-18"
+      },
+      {
+        "kd_nr": "K10",
+        "name": "Hausverwaltung Ernst",
+        "ort": "Talheim",
+        "typ": "G",
+        "seit": "2020-10-10"
+      },
+      {
+        "kd_nr": "K11",
+        "name": "Gemeinde Talheim",
+        "ort": "Talheim",
+        "typ": "O",
+        "seit": "2015-02-02"
+      },
+      {
+        "kd_nr": "K12",
+        "name": "Grundschule Bergheim",
+        "ort": "Bergheim",
+        "typ": "O",
+        "seit": "2019-08-26"
+      },
+      {
+        "kd_nr": "K13",
+        "name": "Sabine Lorenz",
+        "ort": "Waldkirch",
+        "typ": "P",
+        "seit": "2024-01-15"
+      },
+      {
+        "kd_nr": "K14",
+        "name": "Kreisverwaltung Waldkirch",
+        "ort": "Waldkirch",
+        "typ": "O",
+        "seit": "2022-09-01"
+      }
+    ]
+  },
+  {
+    "collection": "mitarbeiter",
+    "keyField": "pnr",
+    "zeilen": [
+      {
+        "pnr": "M01",
+        "name": "Thomas Sommer",
+        "rolle": "Meister",
+        "stundensatz": 78
+      },
+      {
+        "pnr": "M02",
+        "name": "Jana Weber",
+        "rolle": "Geselle",
+        "stundensatz": 62
+      },
+      {
+        "pnr": "M03",
+        "name": "Lukas Brandt",
+        "rolle": "Geselle",
+        "stundensatz": 62
+      },
+      {
+        "pnr": "M04",
+        "name": "Ali Demir",
+        "rolle": "Azubi",
+        "stundensatz": 38
+      },
+      {
+        "pnr": "M05",
+        "name": "Mia Roth",
+        "rolle": "Azubi",
+        "stundensatz": 38
+      }
+    ]
+  },
+  {
+    "collection": "auftraege",
+    "keyField": "auf_nr",
+    "zeilen": [
+      {
+        "auf_nr": "A2025-001",
+        "kd": "K02",
+        "ma": "M01",
+        "art": "Wartung",
+        "beginn": "2025-07-06",
+        "ende": "2025-07-10",
+        "std": 29,
+        "status": "E"
+      },
+      {
+        "auf_nr": "A2025-002",
+        "kd": "K08",
+        "ma": "M02",
+        "art": "Störung",
+        "beginn": "2025-07-12",
+        "ende": "2025-07-15",
+        "std": 29,
+        "status": "E"
+      },
+      {
+        "auf_nr": "A2025-003",
+        "kd": "K08",
+        "ma": "M02",
+        "art": "Störung",
+        "beginn": "2025-07-23",
+        "ende": "2025-07-25",
+        "std": 24,
+        "status": "E"
+      },
+      {
+        "auf_nr": "A2025-004",
+        "kd": "K11",
+        "ma": "M02",
+        "art": "Wartung",
+        "beginn": "2025-08-05",
+        "ende": "2025-08-10",
+        "std": 9,
+        "status": "E"
+      },
+      {
+        "auf_nr": "A2025-005",
+        "kd": "K03",
+        "ma": "M02",
+        "art": "Störung",
+        "beginn": "2025-08-16",
+        "ende": "2025-09-01",
+        "std": 8,
+        "status": "E"
+      },
+      {
+        "auf_nr": "A2025-006",
+        "kd": "K04",
+        "ma": "M04",
+        "art": "Sanierung",
+        "beginn": "2025-08-22",
+        "ende": "2025-08-24",
+        "std": 28,
+        "status": "E"
+      },
+      {
+        "auf_nr": "A2025-007",
+        "kd": "K07",
+        "ma": "M04",
+        "art": "Störung",
+        "beginn": "2025-09-04",
+        "std": 0,
+        "status": "X"
+      },
+      {
+        "auf_nr": "A2025-008",
+        "kd": "K03",
+        "ma": "M01",
+        "art": "Störung",
+        "beginn": "2025-09-11",
+        "ende": "2025-09-19",
+        "std": 13,
+        "status": "E"
+      },
+      {
+        "auf_nr": "A2025-009",
+        "kd": "K06",
+        "ma": "M04",
+        "art": "Störung",
+        "beginn": "2025-09-24",
+        "ende": "2025-10-03",
+        "std": 6,
+        "status": "E"
+      },
+      {
+        "auf_nr": "A2025-010",
+        "kd": "K12",
+        "ma": "M04",
+        "art": "Sanierung",
+        "beginn": "2025-10-01",
+        "ende": "2025-10-05",
+        "std": 18,
+        "status": "E"
+      },
+      {
+        "auf_nr": "A2025-011",
+        "kd": "K09",
+        "ma": "M03",
+        "art": "Wartung",
+        "beginn": "2025-10-10",
+        "ende": "2025-10-12",
+        "std": 14,
+        "status": "E"
+      },
+      {
+        "auf_nr": "A2025-012",
+        "kd": "K11",
+        "ma": "M05",
+        "art": "Wartung",
+        "beginn": "2025-10-26",
+        "std": 0,
+        "status": "A"
+      },
+      {
+        "auf_nr": "A2025-013",
+        "kd": "K08",
+        "ma": "M04",
+        "art": "Sanierung",
+        "beginn": "2025-11-02",
+        "ende": "2025-11-07",
+        "std": 10,
+        "status": "E"
+      },
+      {
+        "auf_nr": "A2025-014",
+        "kd": "K03",
+        "ma": "M03",
+        "art": "Neubau",
+        "beginn": "2025-11-14",
+        "ende": "2025-11-24",
+        "std": 27,
+        "status": "E"
+      },
+      {
+        "auf_nr": "A2025-015",
+        "kd": "K07",
+        "ma": "M01",
+        "art": "Neubau",
+        "beginn": "2025-11-20",
+        "std": 0,
+        "status": "A"
+      },
+      {
+        "auf_nr": "A2025-016",
+        "kd": "K07",
+        "ma": "M03",
+        "art": "Wartung",
+        "beginn": "2025-12-02",
+        "ende": "2025-12-17",
+        "std": 11,
+        "status": "E"
+      },
+      {
+        "auf_nr": "A2025-017",
+        "kd": "K03",
+        "ma": "M04",
+        "art": "Störung",
+        "beginn": "2025-12-16",
+        "std": 0,
+        "status": "A"
+      },
+      {
+        "auf_nr": "A2025-018",
+        "kd": "K06",
+        "ma": "M04",
+        "art": "Störung",
+        "beginn": "2025-12-21",
+        "ende": "2026-01-04",
+        "std": 14,
+        "status": "E"
+      },
+      {
+        "auf_nr": "A2026-019",
+        "kd": "K07",
+        "ma": "M01",
+        "art": "Sanierung",
+        "beginn": "2026-01-01",
+        "std": 0,
+        "status": "X"
+      },
+      {
+        "auf_nr": "A2026-020",
+        "kd": "K07",
+        "ma": "M03",
+        "art": "Wartung",
+        "beginn": "2026-01-15",
+        "ende": "2026-01-28",
+        "std": 4,
+        "status": "E"
+      },
+      {
+        "auf_nr": "A2026-021",
+        "kd": "K10",
+        "ma": "M02",
+        "art": "Neubau",
+        "beginn": "2026-01-22",
+        "ende": "2026-02-09",
+        "std": 66,
+        "status": "E"
+      },
+      {
+        "auf_nr": "A2026-022",
+        "kd": "K04",
+        "ma": "M04",
+        "art": "Störung",
+        "beginn": "2026-02-02",
+        "ende": "2026-02-18",
+        "std": 22,
+        "status": "E"
+      },
+      {
+        "auf_nr": "A2026-023",
+        "kd": "K10",
+        "ma": "M04",
+        "art": "Störung",
+        "beginn": "2026-02-10",
+        "ende": "2026-02-20",
+        "std": 18,
+        "status": "E"
+      },
+      {
+        "auf_nr": "A2026-024",
+        "kd": "K09",
+        "ma": "M01",
+        "art": "Wartung",
+        "beginn": "2026-02-21",
+        "ende": "2026-03-04",
+        "std": 13,
+        "status": "E"
+      },
+      {
+        "auf_nr": "A2026-025",
+        "kd": "K01",
+        "ma": "M03",
+        "art": "Störung",
+        "beginn": "2026-03-04",
+        "ende": "2026-03-14",
+        "std": 11,
+        "status": "E"
+      },
+      {
+        "auf_nr": "A2026-026",
+        "kd": "K12",
+        "ma": "M03",
+        "art": "Sanierung",
+        "beginn": "2026-03-12",
+        "ende": "2026-03-18",
+        "std": 24,
+        "status": "E"
+      },
+      {
+        "auf_nr": "A2026-027",
+        "kd": "K09",
+        "ma": "M05",
+        "art": "Wartung",
+        "beginn": "2026-03-25",
+        "ende": "2026-04-11",
+        "std": 16,
+        "status": "E"
+      },
+      {
+        "auf_nr": "A2026-028",
+        "kd": "K09",
+        "ma": "M05",
+        "art": "Neubau",
+        "beginn": "2026-04-02",
+        "ende": "2026-04-18",
+        "std": 31,
+        "status": "E"
+      },
+      {
+        "auf_nr": "A2026-029",
+        "kd": "K08",
+        "ma": "M03",
+        "art": "Störung",
+        "beginn": "2026-04-12",
+        "ende": "2026-05-01",
+        "std": 7,
+        "status": "E"
+      },
+      {
+        "auf_nr": "A2026-030",
+        "kd": "K08",
+        "ma": "M03",
+        "art": "Neubau",
+        "beginn": "2026-04-26",
+        "ende": "2026-05-05",
+        "std": 56,
+        "status": "E"
+      },
+      {
+        "auf_nr": "A2026-031",
+        "kd": "K09",
+        "ma": "M04",
+        "art": "Neubau",
+        "beginn": "2026-05-03",
+        "ende": "2026-05-22",
+        "std": 26,
+        "status": "E"
+      },
+      {
+        "auf_nr": "A2026-032",
+        "kd": "K14",
+        "ma": "M04",
+        "art": "Wartung",
+        "beginn": "2026-05-15",
+        "ende": "2026-05-25",
+        "std": 17,
+        "status": "E"
+      },
+      {
+        "auf_nr": "A2026-033",
+        "kd": "K05",
+        "ma": "M05",
+        "art": "Sanierung",
+        "beginn": "2026-05-24",
+        "ende": "2026-05-31",
+        "std": 13,
+        "status": "E"
+      },
+      {
+        "auf_nr": "A2026-034",
+        "kd": "K01",
+        "ma": "M02",
+        "art": "Wartung",
+        "beginn": "2026-06-02",
+        "ende": "2026-06-04",
+        "std": 16,
+        "status": "E"
+      },
+      {
+        "auf_nr": "A2026-035",
+        "kd": "K06",
+        "ma": "M02",
+        "art": "Wartung",
+        "beginn": "2026-06-12",
+        "ende": "2026-06-16",
+        "std": 8,
+        "status": "E"
+      },
+      {
+        "auf_nr": "A2026-036",
+        "kd": "K10",
+        "ma": "M04",
+        "art": "Neubau",
+        "beginn": "2026-06-22",
+        "std": 0,
+        "status": "X"
+      },
+      {
+        "auf_nr": "A2026-037",
+        "kd": "K07",
+        "ma": "M02",
+        "art": "Sanierung",
+        "beginn": "2026-07-02",
+        "std": 0,
+        "status": "A"
+      },
+      {
+        "auf_nr": "A2026-038",
+        "kd": "K07",
+        "ma": "M03",
+        "art": "Störung",
+        "beginn": "2026-07-11",
+        "std": 0,
+        "status": "A"
+      },
+      {
+        "auf_nr": "A2026-039",
+        "kd": "K06",
+        "ma": "M03",
+        "art": "Störung",
+        "beginn": "2026-07-24",
+        "ende": "2026-08-13",
+        "std": 9,
+        "status": "E"
+      },
+      {
+        "auf_nr": "A2026-040",
+        "kd": "K06",
+        "ma": "M03",
+        "art": "Sanierung",
+        "beginn": "2026-07-31",
+        "ende": "2026-08-15",
+        "std": 2,
+        "status": "E"
+      },
+      {
+        "auf_nr": "A2026-041",
+        "kd": "K08",
+        "ma": "M02",
+        "art": "Störung",
+        "beginn": "2026-08-18",
+        "ende": "2026-08-24",
+        "std": 18,
+        "status": "E"
+      },
+      {
+        "auf_nr": "A2026-042",
+        "kd": "K07",
+        "ma": "M03",
+        "art": "Sanierung",
+        "beginn": "2026-08-20",
+        "ende": "2026-08-24",
+        "std": 30,
+        "status": "E"
+      },
+      {
+        "auf_nr": "A2026-043",
+        "kd": "K07",
+        "ma": "M03",
+        "art": "Störung",
+        "beginn": "2026-08-23",
+        "ende": "2026-09-12",
+        "std": 2,
+        "status": "E"
+      },
+      {
+        "auf_nr": "A2026-044",
+        "kd": "K10",
+        "ma": "M03",
+        "art": "Wartung",
+        "beginn": "2026-08-26",
+        "std": 9,
+        "status": "L"
+      },
+      {
+        "auf_nr": "A2026-045",
+        "kd": "K08",
+        "ma": "M04",
+        "art": "Sanierung",
+        "beginn": "2026-08-29",
+        "ende": "2026-09-01",
+        "std": 17,
+        "status": "E"
+      },
+      {
+        "auf_nr": "A2026-046",
+        "kd": "K06",
+        "ma": "M02",
+        "art": "Neubau",
+        "beginn": "2026-08-31",
+        "ende": "2026-09-10",
+        "std": 49,
+        "status": "E"
+      },
+      {
+        "auf_nr": "A2026-047",
+        "kd": "K07",
+        "ma": "M03",
+        "art": "Störung",
+        "beginn": "2026-09-05",
+        "std": 15,
+        "status": "L"
+      },
+      {
+        "auf_nr": "A2026-048",
+        "kd": "K09",
+        "ma": "M05",
+        "art": "Sanierung",
+        "beginn": "2026-09-07",
+        "ende": "2026-09-13",
+        "std": 23,
+        "status": "E"
+      },
+      {
+        "auf_nr": "A2026-049",
+        "kd": "K06",
+        "ma": "M03",
+        "art": "Wartung",
+        "beginn": "2026-09-10",
+        "ende": "2026-09-25",
+        "std": 4,
+        "status": "E"
+      },
+      {
+        "auf_nr": "A2026-050",
+        "kd": "K09",
+        "ma": "M04",
+        "art": "Sanierung",
+        "beginn": "2026-09-12",
+        "ende": "2026-09-26",
+        "std": 23,
+        "status": "E"
+      },
+      {
+        "auf_nr": "A2026-051",
+        "kd": "K06",
+        "ma": "M05",
+        "art": "Sanierung",
+        "beginn": "2026-09-17",
+        "std": 27,
+        "status": "L"
+      },
+      {
+        "auf_nr": "A2026-052",
+        "kd": "K01",
+        "ma": "M02",
+        "art": "Wartung",
+        "beginn": "2026-09-19",
+        "std": 0,
+        "status": "A"
+      }
+    ]
+  },
+  {
+    "collection": "rechnungen",
+    "keyField": "re_nr",
+    "zeilen": [
+      {
+        "re_nr": "R2025-0001",
+        "auftrag": "A2025-001",
+        "datum": "2025-07-10",
+        "betrag": 2798.48,
+        "ust": 7,
+        "st": "B",
+        "bezahlt_am": "2025-08-11"
+      },
+      {
+        "re_nr": "R2025-0002",
+        "auftrag": "A2025-002",
+        "datum": "2025-07-20",
+        "betrag": 2041.13,
+        "ust": 19,
+        "st": "B",
+        "bezahlt_am": "2025-08-05"
+      },
+      {
+        "re_nr": "R2025-0003",
+        "auftrag": "A2025-003",
+        "datum": "2025-08-01",
+        "betrag": 2289.93,
+        "ust": 19,
+        "st": "B",
+        "bezahlt_am": "2025-09-01"
+      },
+      {
+        "re_nr": "R2025-0004",
+        "auftrag": "A2025-004",
+        "datum": "2025-08-15",
+        "betrag": 929.93,
+        "ust": 7,
+        "st": "B",
+        "bezahlt_am": "2025-09-13"
+      },
+      {
+        "re_nr": "R2025-0005",
+        "auftrag": "A2025-005",
+        "datum": "2025-09-02",
+        "betrag": 1162.1,
+        "ust": 19,
+        "st": "B",
+        "bezahlt_am": "2025-09-17"
+      },
+      {
+        "re_nr": "R2025-0006",
+        "auftrag": "A2025-006",
+        "datum": "2025-08-29",
+        "betrag": 1425.09,
+        "ust": 19,
+        "st": "B",
+        "bezahlt_am": "2025-09-30"
+      },
+      {
+        "re_nr": "R2025-0007",
+        "auftrag": "A2025-008",
+        "datum": "2025-09-23",
+        "betrag": 1744.7,
+        "ust": 19,
+        "st": "B",
+        "bezahlt_am": "2025-10-05"
+      },
+      {
+        "re_nr": "R2025-0008",
+        "auftrag": "A2025-009",
+        "datum": "2025-10-07",
+        "betrag": 505.29,
+        "ust": 19,
+        "st": "B",
+        "bezahlt_am": "2025-10-24"
+      },
+      {
+        "re_nr": "R2025-0009",
+        "auftrag": "A2025-010",
+        "datum": "2025-10-07",
+        "betrag": 1022.76,
+        "ust": 19,
+        "st": "B",
+        "bezahlt_am": "2025-11-12"
+      },
+      {
+        "re_nr": "R2025-0010",
+        "auftrag": "A2025-011",
+        "datum": "2025-10-15",
+        "betrag": 1190.45,
+        "ust": 7,
+        "st": "B",
+        "bezahlt_am": "2025-10-31"
+      },
+      {
+        "re_nr": "R2025-0011",
+        "auftrag": "A2025-013",
+        "datum": "2025-11-08",
+        "betrag": 781.3,
+        "ust": 19,
+        "st": "B",
+        "bezahlt_am": "2025-12-14"
+      },
+      {
+        "re_nr": "R2025-0012",
+        "auftrag": "A2025-014",
+        "datum": "2025-11-17",
+        "betrag": 2321.91,
+        "ust": 19,
+        "st": "B",
+        "bezahlt_am": "2025-12-24"
+      },
+      {
+        "re_nr": "R2025-0013",
+        "auftrag": "A2025-014",
+        "datum": "2025-11-29",
+        "betrag": 3482.87,
+        "ust": 19,
+        "st": "B",
+        "bezahlt_am": "2025-12-12"
+      },
+      {
+        "re_nr": "R2025-0014",
+        "auftrag": "A2025-016",
+        "datum": "2025-12-22",
+        "betrag": 1382.79,
+        "ust": 7,
+        "st": "B",
+        "bezahlt_am": "2026-01-03"
+      },
+      {
+        "re_nr": "R2026-0015",
+        "auftrag": "A2025-018",
+        "datum": "2026-01-07",
+        "betrag": 665.94,
+        "ust": 19,
+        "st": "B",
+        "bezahlt_am": "2026-01-14"
+      },
+      {
+        "re_nr": "R2026-0016",
+        "auftrag": "A2026-020",
+        "datum": "2026-02-01",
+        "betrag": 812.13,
+        "ust": 7,
+        "st": "B",
+        "bezahlt_am": "2026-03-03"
+      },
+      {
+        "re_nr": "R2026-0017",
+        "auftrag": "A2026-021",
+        "datum": "2026-01-25",
+        "betrag": 3057.96,
+        "ust": 19,
+        "st": "B",
+        "bezahlt_am": "2026-01-30"
+      },
+      {
+        "re_nr": "R2026-0018",
+        "auftrag": "A2026-021",
+        "datum": "2026-02-12",
+        "betrag": 4586.94,
+        "ust": 19,
+        "st": "B",
+        "bezahlt_am": "2026-03-09"
+      },
+      {
+        "re_nr": "R2026-0019",
+        "auftrag": "A2026-022",
+        "datum": "2026-02-24",
+        "betrag": 1157.58,
+        "ust": 19,
+        "st": "B",
+        "bezahlt_am": "2026-03-02"
+      },
+      {
+        "re_nr": "R2026-0020",
+        "auftrag": "A2026-023",
+        "datum": "2026-02-27",
+        "betrag": 727.55,
+        "ust": 19,
+        "st": "M"
+      },
+      {
+        "re_nr": "R2026-0021",
+        "auftrag": "A2026-024",
+        "datum": "2026-03-06",
+        "betrag": 1721.46,
+        "ust": 7,
+        "st": "B",
+        "bezahlt_am": "2026-03-22"
+      },
+      {
+        "re_nr": "R2026-0022",
+        "auftrag": "A2026-025",
+        "datum": "2026-03-14",
+        "betrag": 765.57,
+        "ust": 19,
+        "st": "B",
+        "bezahlt_am": "2026-04-02"
+      },
+      {
+        "re_nr": "R2026-0023",
+        "auftrag": "A2026-026",
+        "datum": "2026-03-25",
+        "betrag": 1685.87,
+        "ust": 19,
+        "st": "B",
+        "bezahlt_am": "2026-04-29"
+      },
+      {
+        "re_nr": "R2026-0024",
+        "auftrag": "A2026-027",
+        "datum": "2026-04-18",
+        "betrag": 918.15,
+        "ust": 7,
+        "st": "M"
+      },
+      {
+        "re_nr": "R2026-0025",
+        "auftrag": "A2026-028",
+        "datum": "2026-04-05",
+        "betrag": 1661.7,
+        "ust": 19,
+        "st": "B",
+        "bezahlt_am": "2026-04-29"
+      },
+      {
+        "re_nr": "R2026-0026",
+        "auftrag": "A2026-028",
+        "datum": "2026-04-21",
+        "betrag": 2492.55,
+        "ust": 19,
+        "st": "B",
+        "bezahlt_am": "2026-04-27"
+      },
+      {
+        "re_nr": "R2026-0027",
+        "auftrag": "A2026-029",
+        "datum": "2026-05-05",
+        "betrag": 862.07,
+        "ust": 19,
+        "st": "B",
+        "bezahlt_am": "2026-05-10"
+      },
+      {
+        "re_nr": "R2026-0028",
+        "auftrag": "A2026-030",
+        "datum": "2026-04-29",
+        "betrag": 1699.83,
+        "ust": 19,
+        "st": "B",
+        "bezahlt_am": "2026-05-06"
+      },
+      {
+        "re_nr": "R2026-0029",
+        "auftrag": "A2026-030",
+        "datum": "2026-05-05",
+        "betrag": 2549.75,
+        "ust": 19,
+        "st": "B",
+        "bezahlt_am": "2026-05-23"
+      },
+      {
+        "re_nr": "R2026-0030",
+        "auftrag": "A2026-031",
+        "datum": "2026-05-06",
+        "betrag": 1251.41,
+        "ust": 19,
+        "st": "B",
+        "bezahlt_am": "2026-05-27"
+      },
+      {
+        "re_nr": "R2026-0031",
+        "auftrag": "A2026-031",
+        "datum": "2026-05-26",
+        "betrag": 1877.11,
+        "ust": 19,
+        "st": "B",
+        "bezahlt_am": "2026-06-24"
+      },
+      {
+        "re_nr": "R2026-0032",
+        "auftrag": "A2026-032",
+        "datum": "2026-05-31",
+        "betrag": 1390.28,
+        "ust": 7,
+        "st": "B",
+        "bezahlt_am": "2026-07-01"
+      },
+      {
+        "re_nr": "R2026-0033",
+        "auftrag": "A2026-033",
+        "datum": "2026-06-02",
+        "betrag": 1092.86,
+        "ust": 19,
+        "st": "B",
+        "bezahlt_am": "2026-07-07"
+      },
+      {
+        "re_nr": "R2026-0034",
+        "auftrag": "A2026-034",
+        "datum": "2026-06-07",
+        "betrag": 1177.53,
+        "ust": 7,
+        "st": "B",
+        "bezahlt_am": "2026-06-28"
+      },
+      {
+        "re_nr": "R2026-0035",
+        "auftrag": "A2026-035",
+        "datum": "2026-06-20",
+        "betrag": 989.78,
+        "ust": 7,
+        "st": "B",
+        "bezahlt_am": "2026-07-18"
+      },
+      {
+        "re_nr": "R2026-0036",
+        "auftrag": "A2026-036",
+        "datum": "2026-06-24",
+        "betrag": 735,
+        "ust": 19,
+        "st": "S"
+      },
+      {
+        "re_nr": "R2026-0037",
+        "auftrag": "A2026-039",
+        "datum": "2026-08-17",
+        "betrag": 1036.48,
+        "ust": 19,
+        "st": "M"
+      },
+      {
+        "re_nr": "R2026-0038",
+        "auftrag": "A2026-040",
+        "datum": "2026-08-17",
+        "betrag": 676.99,
+        "ust": 19,
+        "st": "M"
+      },
+      {
+        "re_nr": "R2026-0039",
+        "auftrag": "A2026-041",
+        "datum": "2026-08-26",
+        "betrag": 1593.28,
+        "ust": 19,
+        "st": "M"
+      },
+      {
+        "re_nr": "R2026-0040",
+        "auftrag": "A2026-042",
+        "datum": "2026-08-28",
+        "betrag": 2684.99,
+        "ust": 19,
+        "st": "M"
+      },
+      {
+        "re_nr": "R2026-0041",
+        "auftrag": "A2026-043",
+        "datum": "2026-09-14",
+        "betrag": 895.47,
+        "ust": 19,
+        "st": "O"
+      },
+      {
+        "re_nr": "R2026-0042",
+        "auftrag": "A2026-045",
+        "datum": "2026-09-07",
+        "betrag": 894.74,
+        "ust": 19,
+        "st": "O"
+      },
+      {
+        "re_nr": "R2026-0043",
+        "auftrag": "A2026-046",
+        "datum": "2026-09-03",
+        "betrag": 2104.98,
+        "ust": 19,
+        "st": "O"
+      },
+      {
+        "re_nr": "R2026-0044",
+        "auftrag": "A2026-046",
+        "datum": "2026-09-13",
+        "betrag": 3157.47,
+        "ust": 19,
+        "st": "O"
+      },
+      {
+        "re_nr": "R2026-0045",
+        "auftrag": "A2026-048",
+        "datum": "2026-09-13",
+        "betrag": 1135.84,
+        "ust": 19,
+        "st": "O"
+      },
+      {
+        "re_nr": "R2026-0046",
+        "auftrag": "A2026-049",
+        "datum": "2026-09-25",
+        "betrag": 1032.44,
+        "ust": 7,
+        "st": "O"
+      },
+      {
+        "re_nr": "R2026-0047",
+        "auftrag": "A2026-050",
+        "datum": "2026-09-30",
+        "betrag": 1438.36,
+        "ust": 19,
+        "st": "O"
+      },
+      {
+        "re_nr": "R2026-0901",
+        "auftrag": "A2026-021",
+        "datum": "2026-03-02",
+        "betrag": 1240.5,
+        "ust": 19,
+        "st": "S"
+      },
+      {
+        "re_nr": "R2026-0902",
+        "auftrag": "A2026-031",
+        "datum": "2026-07-21",
+        "betrag": 3315,
+        "ust": 19,
+        "st": "S"
+      },
+      {
+        "re_nr": "R2026-0903",
+        "auftrag": "A2026-037",
+        "datum": "2026-08-11",
+        "betrag": 868.4,
+        "ust": 19,
+        "st": "S"
+      }
+    ]
+  }
+]

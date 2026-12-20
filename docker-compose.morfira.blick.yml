@@ -1,0 +1,63 @@
+# Morfira — service "Blick" (Apps ADR 0396).
+#
+# WHAT: a headless browser on demand. The `look_at_page` tool of the build assistant sends a
+# page here; the service opens it as the person who started the run and measures what
+# nobody else saw: empty areas, lists that scroll inside while the page scrolls, buttons
+# under 44 px, words that break in the middle of the word.
+#
+# WHY AN OVERLAY: a Blick needs ≈ 300 MB while it runs (spike V1). While the service rests, no
+# browser starts — but whoever does not use a build assistant does not need it at all. The runtime detection
+# (scripts/lib/compose-runtime.sh) carries the overlay along on every upgrade after it was first switched on.
+#
+# NETWORK WITHOUT OUTLET: `blick-net` is `internal` — the service reaches only the Apps frontend (the pages)
+# and is called only by the Apps backend. No internet: the browser loads only Morfira pages
+# and additionally aborts every request to a different origin.
+#
+# USAGE (the script does it for you: scripts/enable-blick.sh):
+#   docker compose -f docker-compose.morfira.yml \
+#                  -f docker-compose.morfira.blick.yml up -d
+
+# As in the base Compose: capped logs (ADR 0144). Guard: scripts/check-compose-restart.sh.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: '10m'
+    max-file: '3'
+
+services:
+  blick:
+    build:
+      context: ./morfira-apps
+      dockerfile: apps/blick/Dockerfile
+    # Hardening as in the base Compose. The service runs as `node`, without capabilities, with
+    # a read-only file system — the browser writes only to /tmp.
+    security_opt: ['no-new-privileges:true']
+    pids_limit: 512
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs: [/tmp]
+    # Chromium puts its caches in /dev/shm; the default of 64 MB made pages crash.
+    shm_size: 256m
+    mem_limit: ${BLICK_MEM:-1g}
+    environment:
+      BLICK_ZIEL: http://apps-frontend:80
+      BLICK_GLEICHZEITIG: ${BLICK_GLEICHZEITIG:-2}
+    restart: unless-stopped
+    logging: *logging
+    networks: [blick-net]
+
+  apps-frontend:
+    networks:
+      apps-net: {}
+      blick-net: {}
+
+  apps-backend:
+    environment:
+      # Compose-internal: only the Apps backend calls the service, in the network `blick-net`.
+      BLICK_URL: http://blick:8090
+    networks:
+      blick-net: {}
+
+networks:
+  blick-net:
+    internal: true

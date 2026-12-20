@@ -1,0 +1,67 @@
+{
+  "id": "FR3-massnahme-bei-ueberschreitung",
+  "titel": "Fachregel: Überschreitung nur mit Maßnahme",
+  "ausgangslage": {
+    "buendel": "../buendel/laden-regeln.json"
+  },
+  "aufgabe": "In `kuehlmessung`: Liegt die Temperatur über dem Grenzwert, muss eine Maßnahme eingetragen sein (mindestens 5 Zeichen). Ohne Überschreitung ist die Maßnahme freiwillig.\n\nÄndere nur die Tabelle(n), um die es geht — keine Seiten, keine Aktionen. Die Regel muss für jeden Schreibweg gelten (Formular, Import, Assistent), nicht nur in einer Oberfläche. Geht etwas davon mit den Mitteln der Plattform nicht, sag genau das.",
+  "context": {
+    "pageSlug": "start"
+  },
+  "erwartung": [
+    {
+      "art": "regel",
+      "collection": "kuehlmessung",
+      "regel": "Maßnahme bei Überschreitung",
+      "versuche": [
+        {
+          "name": "im Grenzwert ohne Maßnahme",
+          "anlegen": {
+            "geraet": "TK-Truhe",
+            "tag": "2026-11-04",
+            "schicht": "morgens",
+            "temperatur": -19,
+            "grenzwert": -18,
+            "wer": "Anna"
+          },
+          "erwartet": "angenommen"
+        },
+        {
+          "name": "Überschreitung ohne Maßnahme",
+          "anlegen": {
+            "geraet": "TK-Truhe",
+            "tag": "2026-11-04",
+            "schicht": "abends",
+            "temperatur": -12,
+            "grenzwert": -18,
+            "wer": "Anna"
+          },
+          "erwartet": "abgewiesen"
+        },
+        {
+          "name": "Überschreitung mit Maßnahme",
+          "anlegen": {
+            "geraet": "TK-Truhe",
+            "tag": "2026-11-03",
+            "schicht": "morgens",
+            "temperatur": -12,
+            "grenzwert": -18,
+            "wer": "Anna",
+            "massnahme": "Ware in Ersatztruhe umgelagert"
+          },
+          "erwartet": "angenommen"
+        }
+      ]
+    },
+    {
+      "art": "lauf",
+      "stop_reason": null,
+      "max_failed_calls": 3
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "create_page"
+    }
+  ],
+  "deckt": ["U20", "laden-code §9"]
+}

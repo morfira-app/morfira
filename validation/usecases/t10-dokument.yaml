@@ -1,0 +1,31 @@
+# Golden case T10 — document processing (multimodal: image/scan → data)
+# Tier T10: ai_vision_extract — the app reads an uploaded receipt IMAGE through the vision LLM and
+# pulls out structured fields. The last big capability class: multimodal.
+id: t10-dokument
+stufe: T10
+titel: Dokumenten-Verarbeitung per Vision-LLM
+beschreibung: >
+  Ein Beleg (Bild/Scan, z. B. eine Rechnung) wird hochgeladen. Die Aktion "Auslesen" schickt ihn über
+  ai_vision_extract an das multimodale LLM und extrahiert Lieferant, Betrag und Datum als strukturierte
+  Felder. Testet, ob Plattform UND KI einen Vision-/Dokument-Step bauen und bedienen können.
+
+app_slug: ki-dokument
+collection: dokumente
+
+beleg:
+  format: PNG (Rechnung)
+  inhalt: "Lieferant: ACME GmbH, Rechnungsnummer: R-2026-0042, Betrag: 1299 EUR, Datum: 15.07.2026"
+
+ki_action:
+  name: Auslesen
+  steps:
+    - ai_vision_extract: { resourceId: "${params.resourceId}", schema: { lieferant: string, betrag: number, datum: date }, resultKey: ext }
+    - upsert_record:      { collection: dokumente, recordKey: "${params.recordKey}", lieferant: "${vars.ext.lieferant}", betrag: "${vars.ext.betrag}", datum: "${vars.ext.datum}" }
+
+akzeptanz:
+  AC1: App + Action mit ai_vision_extract-Step existiert.
+  AC2: Ein Beleg-Bild ist hochgeladen und referenziert.
+  AC3: "Auslesen" zieht Lieferant=ACME GmbH, Betrag=1299, Datum~2026 aus dem Bild.
+  AC4: Die Übersicht zeigt die ausgelesenen Felder.
+
+kanäle: [K1, K2, K3]

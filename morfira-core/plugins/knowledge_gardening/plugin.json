@@ -1,0 +1,9 @@
+{
+  "name": "knowledge_gardening",
+  "version": "0.1.0",
+  "type": "tool",
+  "module_path": "knowledge_gardening",
+  "entrypoint": "KnowledgeGardeningTool",
+  "config": {},
+  "description": "Pflegebericht einer Wissens-Collection: überfällige Bestätigungen, benannte Lücken, verwaiste Notizen, mögliche Dubletten. Rein lesend."
+}

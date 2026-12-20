@@ -1,0 +1,182 @@
+{
+  "/pages/0/meta/title": {
+    "de": "Aufgaben",
+    "en": "Tasks"
+  },
+  "/pages/0/meta/heading": {
+    "de": "Aufgaben aus Besprechungen",
+    "en": "Tasks from meetings"
+  },
+  "/pages/0/meta/help": {
+    "de": "## Wofür ist diese Seite?\n\nAlles, was in Besprechungen beschlossen wurde — mit Verantwortlichem und Frist.\n\n## Bedienung\n\n- Gruppiert nach **Thema** der Besprechung.\n- **Grün** = erledigt, **Rot** = noch offen.\n- Über den Filter *Verantwortlich* sehen Sie, was bei einer Person liegt.",
+    "en": "## What is this page for?\n\nEverything that was decided in meetings — with the person responsible and a deadline.\n\n## Usage\n\n- Grouped by the meeting **topic**.\n- **Green** = done, **Red** = still open.\n- Use the *Responsible* filter to see what is on one person's plate."
+  },
+  "/pages/0/elements/0/config/columns/0/title": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/pages/0/elements/0/config/columns/1/title": {
+    "de": "Aufgabe",
+    "en": "Task"
+  },
+  "/pages/0/elements/0/config/columns/2/title": {
+    "de": "Verantwortlich",
+    "en": "Responsible"
+  },
+  "/pages/0/elements/0/config/columns/3/title": {
+    "de": "Fällig am",
+    "en": "Due on"
+  },
+  "/pages/0/elements/0/config/columns/4/title": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/1/meta/title": {
+    "de": "Protokoll erfassen",
+    "en": "Record minutes"
+  },
+  "/pages/1/meta/heading": {
+    "de": "Protokolleintrag erfassen",
+    "en": "Record a minutes entry"
+  },
+  "/pages/1/meta/help": {
+    "de": "## Wofür ist diese Seite?\n\nEin Ergebnis oder eine Aufgabe aus einer Besprechung festhalten.\n\n## Hinweise\n\n- **Ein Eintrag = eine Aufgabe.** Für mehrere Beschlüsse einer Besprechung legen Sie\n  mehrere Einträge mit demselben *Thema* und *Datum* an — die Übersicht gruppiert sie.\n- **Verantwortlich** und **Fällig am** sind der Unterschied zwischen einem Protokoll\n  und einer Aufgabenliste. Bitte ausfüllen.",
+    "en": "## What is this page for?\n\nRecord an outcome or a task from a meeting.\n\n## Notes\n\n- **One entry = one task.** For several decisions from one meeting, create\n  several entries with the same *Topic* and *Date* — the overview groups them.\n- **Responsible** and **Due on** are the difference between minutes\n  and a task list. Please fill them in."
+  },
+  "/pages/1/elements/0/config/successMessage": {
+    "de": "Eintrag gespeichert.",
+    "en": "Entry saved."
+  },
+  "/recordSchemas/0/fields/0/label": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/recordSchemas/0/fields/1/label": {
+    "de": "Thema",
+    "en": "Topic"
+  },
+  "/recordSchemas/0/fields/2/label": {
+    "de": "Teilnehmer",
+    "en": "Attendees"
+  },
+  "/recordSchemas/0/fields/3/label": {
+    "de": "Ergebnis",
+    "en": "Outcome"
+  },
+  "/recordSchemas/0/fields/4/label": {
+    "de": "Aufgabe",
+    "en": "Task"
+  },
+  "/recordSchemas/0/fields/5/label": {
+    "de": "Verantwortlich",
+    "en": "Responsible"
+  },
+  "/recordSchemas/0/fields/6/label": {
+    "de": "Fällig am",
+    "en": "Due on"
+  },
+  "/recordSchemas/0/fields/7/label": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/sampleRecords/0/rows/0/thema": {
+    "de": "Wochenstart Vertrieb",
+    "en": "Weekly sales kickoff"
+  },
+  "/sampleRecords/0/rows/0/teilnehmer": {
+    "de": "Vogt, Brehm, Kolb",
+    "en": "Vogt, Brehm, Kolb"
+  },
+  "/sampleRecords/0/rows/0/ergebnis": {
+    "de": "Angebotsvorlage wird vereinheitlicht",
+    "en": "Quote template will be standardized"
+  },
+  "/sampleRecords/0/rows/0/aufgabe": {
+    "de": "Neue Angebotsvorlage erstellen",
+    "en": "Create new quote template"
+  },
+  "/sampleRecords/0/rows/0/verantwortlich": {
+    "de": "Vogt",
+    "en": "Vogt"
+  },
+  "/sampleRecords/0/rows/1/thema": {
+    "de": "Wochenstart Vertrieb",
+    "en": "Weekly sales kickoff"
+  },
+  "/sampleRecords/0/rows/1/teilnehmer": {
+    "de": "Vogt, Brehm, Kolb",
+    "en": "Vogt, Brehm, Kolb"
+  },
+  "/sampleRecords/0/rows/1/ergebnis": {
+    "de": "Preisliste 2027 startet im September",
+    "en": "2027 price list starts in September"
+  },
+  "/sampleRecords/0/rows/1/aufgabe": {
+    "de": "Kalkulation vorbereiten",
+    "en": "Prepare costing"
+  },
+  "/sampleRecords/0/rows/1/verantwortlich": {
+    "de": "Kolb",
+    "en": "Kolb"
+  },
+  "/sampleRecords/0/rows/2/thema": {
+    "de": "Produktionsplanung",
+    "en": "Production planning"
+  },
+  "/sampleRecords/0/rows/2/teilnehmer": {
+    "de": "Ruf, Adam",
+    "en": "Ruf, Adam"
+  },
+  "/sampleRecords/0/rows/2/ergebnis": {
+    "de": "Engpass an DM-01 bis KW 36",
+    "en": "Bottleneck on DM-01 until week 36"
+  },
+  "/sampleRecords/0/rows/2/aufgabe": {
+    "de": "Zweitschicht prüfen",
+    "en": "Review second shift"
+  },
+  "/sampleRecords/0/rows/2/verantwortlich": {
+    "de": "Ruf",
+    "en": "Ruf"
+  },
+  "/sampleRecords/0/rows/3/thema": {
+    "de": "IT-Sicherheit",
+    "en": "IT security"
+  },
+  "/sampleRecords/0/rows/3/teilnehmer": {
+    "de": "Adam, Hoffmann",
+    "en": "Adam, Hoffmann"
+  },
+  "/sampleRecords/0/rows/3/ergebnis": {
+    "de": "Backup-Konzept wird dokumentiert",
+    "en": "Backup concept will be documented"
+  },
+  "/sampleRecords/0/rows/3/aufgabe": {
+    "de": "Wiederherstellung testen",
+    "en": "Test restore"
+  },
+  "/sampleRecords/0/rows/3/verantwortlich": {
+    "de": "Adam",
+    "en": "Adam"
+  },
+  "/sampleRecords/0/rows/4/thema": {
+    "de": "Lieferantengespräch Weber",
+    "en": "Supplier meeting Weber"
+  },
+  "/sampleRecords/0/rows/4/teilnehmer": {
+    "de": "Weber, Yildirim",
+    "en": "Weber, Yildirim"
+  },
+  "/sampleRecords/0/rows/4/ergebnis": {
+    "de": "Rahmenvertrag verlängert",
+    "en": "Framework agreement extended"
+  },
+  "/sampleRecords/0/rows/4/aufgabe": {
+    "de": "Vertrag ablegen",
+    "en": "File the contract"
+  },
+  "/sampleRecords/0/rows/4/verantwortlich": {
+    "de": "Yildirim",
+    "en": "Yildirim"
+  }
+}

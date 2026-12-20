@@ -1,0 +1,35 @@
+# Golden case T8 — AI field extraction (structured fields from free text)
+# Tier T8: ai_extract pulls several structured fields out of an unstructured text
+# (applicant, amount, due date). The app "understands" a free text and fills itself in.
+id: t8-ki-extraktion
+stufe: T8
+titel: KI-Feldextraktion aus Freitext
+beschreibung: >
+  Ein Antrag kommt als unstrukturierter Freitext (wie eine E-Mail). Die Aktion "Extrahieren" zieht per
+  ai_extract die Felder antragsteller, betrag und faellig_am heraus und schreibt sie strukturiert in den
+  Datensatz. Fluss: query (Text holen) → ai_extract (Felder ziehen) → upsert_record (zurückschreiben).
+
+app_slug: ki-extraktion
+collection: antraege
+
+fields:
+  - { name: text, label: Nachricht, type: textarea, required: true }
+
+ki_action:
+  name: Extrahieren
+  steps:
+    - query:        { query: "SELECT data->>'text' AS text FROM application_record WHERE record_key=${params.recordKey}", resultKey: src }
+    - ai_extract:   { sourceKey: src, textColumn: text, schema: { antragsteller: string, betrag: number, faellig_am: date }, resultKey: ext }
+    - upsert_record: { recordKey: "${params.recordKey}", antragsteller: "${vars.ext.0.antragsteller}", betrag: "${vars.ext.0.betrag}", faellig_am: "${vars.ext.0.faellig_am}" }
+
+testdaten:
+  - text: "Hiermit beantrage ich, Erika Mustermann, die Anschaffung eines neuen Laptops im Wert von 1299 Euro, benoetigt bis spaetestens 15.07.2026."
+    erwartet: { antragsteller: Erika Mustermann, betrag: 1299, faellig_am: "2026-07-15" }
+
+akzeptanz:
+  AC1: App + Action mit ai_extract-Step existiert.
+  AC2: Ein Freitext-Antrag wird erfasst.
+  AC3: "Extrahieren" füllt antragsteller, betrag und faellig_am korrekt aus dem Freitext.
+  AC4: Die Übersicht zeigt die extrahierten, strukturierten Felder.
+
+kanäle: [K1, K2, K3]

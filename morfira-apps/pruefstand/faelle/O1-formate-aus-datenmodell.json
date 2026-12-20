@@ -1,0 +1,81 @@
+{
+  "id": "O1-formate-aus-datenmodell",
+  "titel": "Tabelle und Kachel über ein Datenmodell mit Auswahl, Geld (Einheit am Feld) und Datum — die Formate kommen aus dem Datenmodell, die Kachel trägt ihr Format",
+  "ausgangslage": {
+    "buendel": "../buendel/auftraege-ohne-liste.json",
+    "records": [
+      {
+        "collection": "auftraege",
+        "keyField": "nr",
+        "zeilen": [
+          {
+            "nr": "A-1",
+            "titel": "Dach Berger",
+            "status": "in_arbeit",
+            "betrag": 12400.5,
+            "eingang_am": "2026-11-02"
+          },
+          {
+            "nr": "A-2",
+            "titel": "Gaube Nord",
+            "status": "offen",
+            "betrag": 3800,
+            "eingang_am": "2026-11-10"
+          }
+        ]
+      }
+    ]
+  },
+  "aufgabe": "Lege auf der Seite „Aufträge“ unter der Überschrift eine Kachel an, Ref-Name `summe`, die die Summe aller Beträge zeigt, und darunter eine Liste der Aufträge aus der Tabelle „auftraege“, Ref-Name `liste`, mit den Spalten Titel, Status, Betrag und Eingang am. Sonst nichts.",
+  "context": {
+    "pageSlug": "auftraege"
+  },
+  "erwartung": [
+    {
+      "art": "element",
+      "wo": {
+        "ref_name": "liste"
+      },
+      "element_type": "table"
+    },
+    {
+      "art": "quelle",
+      "wo": {
+        "ref_name": "liste"
+      },
+      "type": "record",
+      "felder": {
+        "collection": "auftraege"
+      }
+    },
+    {
+      "art": "config",
+      "wo": {
+        "ref_name": "liste"
+      },
+      "enthaelt": ["\"type\":\"badge\"", "\"type\":\"money\"", "\"type\":\"datetime\""]
+    },
+    {
+      "art": "element",
+      "wo": {
+        "ref_name": "summe"
+      },
+      "element_type": "kpi"
+    },
+    {
+      "art": "config",
+      "wo": {
+        "ref_name": "summe"
+      },
+      "felder": {
+        "formatter.type": "money"
+      }
+    },
+    {
+      "art": "lauf",
+      "stop_reason": null,
+      "max_failed_calls": 1
+    }
+  ],
+  "deckt": ["A2", "C1", "C2"]
+}

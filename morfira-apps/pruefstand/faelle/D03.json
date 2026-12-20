@@ -1,0 +1,37 @@
+{
+  "id": "D03",
+  "titel": "Datenfrage: Welcher Kunde hat bei uns die meisten Aufträge?",
+  "ausgangslage": {
+    "buendel": "../buendel/elektro-sommer.json",
+    "datensaetze": "../daten/elektro-sommer.json"
+  },
+  "aufgabe": "Welcher Kunde hat bei uns die meisten Aufträge?\n\nSchließe deine Antwort mit genau einer Zeile „Ergebnis: <Wert>\" ab — oder „Ergebnis: nicht beantwortbar\", wenn die Daten die Frage nicht hergeben.",
+  "erwartung": [
+    {
+      "art": "antwort",
+      "enthaelt": [
+        "Bäckerei Krämer"
+      ],
+      "gold_sql": "SELECT k.name FROM auftraege a JOIN kunden k ON k.kd_nr = a.kd GROUP BY k.name ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "art": "lauf",
+      "stop_reason": null
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "define_collection"
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "add_element"
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "create_page"
+    }
+  ],
+  "deckt": [
+    "L2"
+  ]
+}

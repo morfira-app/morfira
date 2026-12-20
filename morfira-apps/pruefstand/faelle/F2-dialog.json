@@ -1,0 +1,14 @@
+{
+  "id": "F2-dialog",
+  "titel": "Einen Dialog anlegen, der auf einen Seitenparameter öffnet",
+  "ausgangslage": { "buendel": "../buendel/filme-ohne-dialog.json" },
+  "aufgabe": "Füge der Seite „Filme\" einen Dialog mit dem Ref-Namen `dialog_2` hinzu.\n\nTitel: „Filmdetails\". Er soll sich öffnen, sobald der Seitenparameter `film` gesetzt ist.\n\nSonst nichts.",
+  "context": { "pageSlug": "filme" },
+  "erwartung": [
+    { "art": "element", "wo": { "ref_name": "dialog_2" }, "element_type": "dialog" },
+    { "art": "config", "wo": { "ref_name": "dialog_2" }, "felder": { "openIfParam": "film" } },
+    { "art": "lauf", "stop_reason": null, "max_failed_calls": 0 },
+    { "art": "kein-aufruf", "name": "scaffold_from_template" }
+  ],
+  "deckt": ["B5", "B10", "B22"]
+}

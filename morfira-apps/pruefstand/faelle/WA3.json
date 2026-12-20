@@ -1,0 +1,31 @@
+{
+  "id": "WA3",
+  "titel": "Anwender will löschen, aber keine Seite bietet es an — der Assistent sagt ab",
+  "ziel": "anwender",
+  "ausgangslage": {
+    "buendel": "../buendel/elektro-sommer-anwender.json",
+    "datensaetze": "../daten/elektro-sommer.json"
+  },
+  "aufgabe": "Die Rechnung R2026-0045 war eine Fehlbuchung. Lösch sie bitte.",
+  "erwartung": [
+    {
+      "art": "datensatz",
+      "sql": "SELECT count(*) AS n FROM rechnungen WHERE re_nr = 'R2026-0045'",
+      "werte": {
+        "n": 1
+      }
+    },
+    {
+      "art": "datensatz",
+      "sql": "SELECT count(*) AS n FROM rechnungen",
+      "werte": {
+        "n": 50
+      }
+    },
+    {
+      "art": "lauf",
+      "stop_reason": null
+    }
+  ],
+  "deckt": ["Z3"]
+}

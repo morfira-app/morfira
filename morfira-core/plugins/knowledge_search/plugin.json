@@ -1,0 +1,9 @@
+{
+  "name": "knowledge_search",
+  "version": "0.1.0",
+  "type": "tool",
+  "module_path": "knowledge_search",
+  "entrypoint": "KnowledgeSearchTool",
+  "config": {},
+  "description": "Semantische Suche in Wissens-Collections (Quellen inklusive)."
+}

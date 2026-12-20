@@ -1,0 +1,36 @@
+# Golden case T3 — amount-dependent approval (branching workflow)
+# Tier T3: BRANCHING logic — a condition decides between two status outcomes.
+id: t3-betragsgenehmigung
+stufe: T3
+titel: Betragsabhängige Genehmigung
+beschreibung: >
+  Ein Antrag trägt einen Betrag. Die Prüf-Aktion verzweigt: Betrag ≤ 1000 → automatisch
+  "auto-genehmigt", sonst → "manuelle-pruefung". Testet, ob Plattform UND KI eine condition-
+  Verzweigung (zwei Ausgänge) bauen und bedienen können.
+
+app_slug: betragsgenehmigung
+collection: antraege
+
+fields:
+  - { name: titel, label: Titel, type: text, required: true }
+  - { name: betrag, label: Betrag, type: number, required: true }
+
+# Branching check action: condition(betrag ≤ 1000) ? auto-genehmigt : manuelle-pruefung
+branch_action:
+  name: Pruefen
+  condition: "${params.betrag} <= 1000"
+  then_status: auto-genehmigt
+  else_status: manuelle-pruefung
+
+testdaten:
+  - { titel: Büromaterial, betrag: 500, erwartet: auto-genehmigt }
+  - { titel: Dienstwagen, betrag: 5000, erwartet: manuelle-pruefung }
+
+akzeptanz:
+  AC1: App + Seiten + verzweigte Prüf-Action existieren.
+  AC2: Zwei Anträge erfasst (Betrag 500 und 5000).
+  AC3a: Prüfen bei Betrag 500 → Status 'auto-genehmigt' (then-Zweig).
+  AC3b: Prüfen bei Betrag 5000 → Status 'manuelle-pruefung' (else-Zweig).
+  AC4: Übersicht zeigt beide Status korrekt.
+
+kanäle: [K1, K2, K3]

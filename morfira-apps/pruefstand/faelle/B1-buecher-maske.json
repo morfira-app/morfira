@@ -1,0 +1,68 @@
+{
+  "id": "B1-buecher-maske",
+  "titel": "Eingabemaske mit Google-Books-Abruf: laden, prüfen, speichern (Seite „Bücher\")",
+  "ausgangslage": {
+    "buendel": "../buendel/buecher-nur-liste.json",
+    "secrets": ["GOOGLE_BOOKS_KEY"]
+  },
+  "aufgabe": "Baue die Seite „Bücher\" um. Zwei Reiter: Der erste, „Bücherliste\", zeigt die vorhandene Tabelle. Der zweite, „Neues Buch\", ist eine Eingabemaske mit den Feldern „ISBN/EAN\", „Titel\", „Autor\", „Verlag\", „Jahr\", „Besitzer\" (Auswahl: Nadine, Erika, Julian, Luisa) und „Standort\".\n\nEin Knopf „Daten laden\" holt zur eingegebenen ISBN/EAN die Buchdaten über den REST-Connector „Google Books API (Key)\" (Pfad `/volumes?q=isbn:<ISBN>`) und trägt Titel, Autor, Verlag und Jahr in die Felder ein. Enter im Feld „ISBN/EAN\" löst dasselbe aus — ein Scanner sendet nach dem Code Enter. Übernommen wird nur ein Treffer, dessen ISBN genau passt; sonst erscheint die Fehlermeldung „Buch nicht gefunden\", und die vier Felder werden geleert.\n\nDanach kann man die Daten prüfen, korrigieren oder von Hand eintragen und mit dem Knopf „Buch speichern\" in die Tabelle `buecher` speichern; ein Erfolg meldet „Buch gespeichert\". Alle Felder und Knöpfe müssen im Reiter vollständig sichtbar sein.",
+  "context": {
+    "pageSlug": "buecher"
+  },
+  "erwartung": [
+    {
+      "art": "browser",
+      "seite": "buecher",
+      "schritte": [
+        { "klick": "Neues Buch" },
+        { "warte": 800 },
+        { "genau_einmal": "Buch speichern" },
+        { "genau_einmal": "Daten laden" },
+        { "frei": "Buch speichern" },
+        { "tippe": { "feld": "ISBN/EAN", "wert": "9780135957059" } },
+        { "taste": "Enter" },
+        { "warte": 6000 },
+        { "feld_enthaelt": { "feld": "Titel", "text": "Pragmatic" } },
+        { "feld_enthaelt": { "feld": "Autor", "text": "Thomas" } },
+        { "feld_enthaelt": { "feld": "Verlag", "text": "Addison" } },
+        { "meldungen_schliessen": true },
+        { "waehle": { "feld": "Besitzer", "wert": "Erika" } },
+        { "tippe": { "feld": "Standort", "wert": "Regal 1" } },
+        { "klick": "Buch speichern" },
+        { "warte": 4000 },
+        { "meldung_enthaelt": ["Buch gespeichert"] },
+        { "meldungen_schliessen": true },
+        { "klick": "Bücherliste" },
+        { "warte": 2500 },
+        { "text_enthaelt": ["The Pragmatic Programmer", "Regal 1"] }
+      ],
+      "ohne_fehler": true
+    },
+    {
+      "art": "browser",
+      "seite": "buecher",
+      "schritte": [
+        { "klick": "Neues Buch" },
+        { "warte": 800 },
+        { "tippe": { "feld": "ISBN/EAN", "wert": "9780135957059" } },
+        { "klick": "Daten laden" },
+        { "warte": 6000 },
+        { "feld_enthaelt": { "feld": "Titel", "text": "Pragmatic" } },
+        { "meldungen_schliessen": true },
+        { "tippe": { "feld": "ISBN/EAN", "wert": "9799999999990" } },
+        { "taste": "Enter" },
+        { "warte": 6000 },
+        { "meldung_enthaelt": ["Buch nicht gefunden"] },
+        { "feld_enthaelt": { "feld": "Titel", "text": "" } },
+        { "feld_enthaelt": { "feld": "Autor", "text": "" } },
+        { "frei": "Buch speichern" }
+      ]
+    },
+    {
+      "art": "lauf",
+      "stop_reason": null,
+      "max_failed_calls": 2
+    }
+  ],
+  "deckt": ["ADR0355", "ADR0356", "ADR0357", "ADR0358", "ADR0359"]
+}

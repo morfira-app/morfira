@@ -1,0 +1,9 @@
+{
+  "name": "web_source",
+  "version": "0.1.0",
+  "type": "data_source",
+  "module_path": "web_source",
+  "entrypoint": "WebSource",
+  "config": {},
+  "description": "Web-/Intranet-Seiten als Wissensquelle (URL-Liste oder Sitemap; HTML→Text, inkrementeller Sync)."
+}

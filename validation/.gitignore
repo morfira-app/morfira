@@ -1,0 +1,7 @@
+# Run evidence (regenerable) and installed dependencies.
+# The `package-lock.json` DELIBERATELY does NOT belong here: without it `npm ci` fails in CI
+# ("can only install with an existing package-lock.json") — the K1 harness therefore never ran since its
+# creation (2026-06-21), and `continue-on-error` made the failure invisible.
+artifacts/
+playwright/node_modules/
+playwright/test-results/

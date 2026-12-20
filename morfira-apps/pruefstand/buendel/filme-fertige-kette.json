@@ -1,0 +1,397 @@
+{
+  "morfiraExport": 1,
+  "exportedAt": "2026-09-03T04:50:32.902Z",
+  "application": {
+    "slug": "pruefstand-kette",
+    "name": "Prüfstand — Kette",
+    "meta": {
+      "color": "#6366f1"
+    }
+  },
+  "connectors": [],
+  "httpConnectors": [
+    {
+      "name": "TMDb",
+      "config": {
+        "auth": {
+          "kind": "bearer",
+          "tokenRef": "${secret:db:tmdb_v4_token}"
+        },
+        "test": {
+          "path": "/configuration",
+          "method": "GET",
+          "expectStatus": 200
+        },
+        "baseUrl": "https://api.themoviedb.org/3",
+        "defaultHeaders": {
+          "Accept": "application/json"
+        }
+      },
+      "secret_ref": null,
+      "is_active": true
+    },
+    {
+      "name": "TMDb Bilder",
+      "config": {
+        "auth": {
+          "kind": "none"
+        },
+        "test": {
+          "path": "/iVmDLujHcV1zaMnaahKWn4TcCS6.jpg",
+          "method": "GET",
+          "expectStatus": 200
+        },
+        "baseUrl": "https://image.tmdb.org/t/p/w500"
+      },
+      "secret_ref": null,
+      "is_active": true
+    }
+  ],
+  "stylesheets": [],
+  "actions": [],
+  "reports": [],
+  "variables": [],
+  "recordSchemas": [
+    {
+      "collection": "filme",
+      "fields": [
+        {
+          "name": "nr",
+          "type": "number",
+          "label": "Nr",
+          "unique": true,
+          "required": true
+        },
+        {
+          "name": "titel",
+          "type": "text",
+          "label": "Titel"
+        },
+        {
+          "name": "sortierbezeichnung",
+          "type": "text",
+          "label": "Sortierbezeichnung"
+        },
+        {
+          "name": "kategorie",
+          "type": "select",
+          "label": "Kategorie",
+          "options": [
+            "Cinemathek SZ",
+            "Dokumentation",
+            "Kinder",
+            "Musik",
+            "Serie",
+            "Spielfilm"
+          ]
+        },
+        {
+          "name": "disk",
+          "type": "select",
+          "label": "Disk",
+          "options": [
+            "BluRay",
+            "DVD"
+          ]
+        },
+        {
+          "name": "gekauft",
+          "type": "text",
+          "label": "Gekauft"
+        }
+      ],
+      "keyField": "nr"
+    }
+  ],
+  "fragments": [],
+  "jsFunctions": [],
+  "pages": [
+    {
+      "slug": "filme",
+      "parentSlug": null,
+      "meta": {
+        "title": "Filme",
+        "pageType": "standard"
+      },
+      "sortOrder": 0,
+      "elements": [
+        {
+          "element_type": "table",
+          "ref_name": "table_1",
+          "config": {
+            "columns": [
+              {
+                "edit": {
+                  "editable": true
+                },
+                "field": "nr",
+                "title": "Nr"
+              },
+              {
+                "edit": {
+                  "editable": true
+                },
+                "field": "titel",
+                "title": "Titel",
+                "filter": {
+                  "type": "text"
+                }
+              },
+              {
+                "field": "disk",
+                "title": "Disk",
+                "filter": {
+                  "type": "select"
+                }
+              },
+              {
+                "field": "sortierbezeichnung",
+                "title": "Sortierbezeichnung",
+                "visible": false
+              },
+              {
+                "field": "kategorie",
+                "title": "Kategorie",
+                "filter": {
+                  "type": "select"
+                }
+              },
+              {
+                "field": "gekauft",
+                "title": "Gekauft"
+              }
+            ],
+            "options": {
+              "rowActions": [
+                {
+                  "type": "navigate",
+                  "url": "?film=${row.record_key}",
+                  "label": "Details"
+                }
+              ]
+            }
+          },
+          "data_source": {
+            "type": "record",
+            "collection": "filme"
+          },
+          "sort_order": 0
+        },
+        {
+          "element_type": "text",
+          "ref_name": "text_1",
+          "config": {
+            "content": {
+              "$i18n": {
+                "de": "anders"
+              }
+            }
+          },
+          "data_source": null,
+          "sort_order": 1
+        },
+        {
+          "element_type": "dialog",
+          "ref_name": "dialog_2",
+          "config": {
+            "title": "Filmdetails",
+            "variant": "modal",
+            "children": [
+              3,
+              5,
+              6
+            ],
+            "openIfParam": "film"
+          },
+          "data_source": null,
+          "sort_order": 2
+        },
+        {
+          "element_type": "detail-card",
+          "ref_name": "sammlung",
+          "config": {
+            "fields": [
+              "nr",
+              "titel",
+              "disk",
+              "kategorie",
+              "gekauft"
+            ]
+          },
+          "data_source": {
+            "type": "record",
+            "collection": "filme",
+            "filters": {
+              "record_key": "${params.film}"
+            }
+          },
+          "sort_order": 3
+        },
+        {
+          "element_type": "text",
+          "ref_name": "text_4",
+          "config": {
+            "content": "# Filme\nDiese Seite zeigt eine Übersicht aller Filme sowie deren Details."
+          },
+          "data_source": null,
+          "sort_order": 4
+        },
+        {
+          "element_type": "detail-card",
+          "ref_name": "tmdb",
+          "sort_order": 10,
+          "config": {
+            "fields": [
+              {
+                "column": "title",
+                "label": "Titel"
+              },
+              {
+                "column": "release_date",
+                "label": "Erscheinung"
+              },
+              {
+                "column": "vote_average",
+                "label": "Bewertung"
+              }
+            ]
+          },
+          "data_source": {
+            "type": "api",
+            "_httpConnectorName": "TMDb",
+            "endpoint": "/search/movie",
+            "rootPath": "results.0",
+            "queryParams": {
+              "query": "${page.elements.sammlung.value.titel}",
+              "language": "de-DE"
+            }
+          }
+        },
+        {
+          "element_type": "image",
+          "ref_name": "poster",
+          "sort_order": 11,
+          "config": {
+            "src": "${page.elements.tmdb.value.poster_path}",
+            "alt": "${page.elements.tmdb.value.title}",
+            "_imageConnectorName": "TMDb Bilder",
+            "fit": "contain",
+            "rounded": true
+          },
+          "data_source": null
+        }
+      ],
+      "layouts": {
+        "default": {
+          "gap": 8,
+          "items": [
+            {
+              "h": 2,
+              "w": 12,
+              "x": 0,
+              "y": 0,
+              "elementId": 4
+            },
+            {
+              "h": 6,
+              "w": 8,
+              "x": 0,
+              "y": 2,
+              "elementId": 0
+            },
+            {
+              "h": 4,
+              "w": 4,
+              "x": 8,
+              "y": 2,
+              "elementId": 2
+            },
+            {
+              "h": 2,
+              "w": 12,
+              "x": 0,
+              "y": 13,
+              "elementId": 1
+            }
+          ],
+          "version": 3,
+          "gridCols": 12,
+          "rowHeight": 60
+        },
+        "mobile": {
+          "gap": 8,
+          "items": [
+            {
+              "h": 2,
+              "w": 12,
+              "x": 0,
+              "y": 0,
+              "elementId": 4
+            },
+            {
+              "h": 6,
+              "w": 12,
+              "x": 0,
+              "y": 2,
+              "elementId": 0
+            },
+            {
+              "h": 4,
+              "w": 12,
+              "x": 0,
+              "y": 13,
+              "elementId": 2
+            },
+            {
+              "h": 2,
+              "w": 12,
+              "x": 0,
+              "y": 17,
+              "elementId": 1
+            }
+          ],
+          "version": 3,
+          "gridCols": 12,
+          "rowHeight": 60
+        },
+        "tablet": {
+          "gap": 8,
+          "items": [
+            {
+              "h": 2,
+              "w": 12,
+              "x": 0,
+              "y": 0,
+              "elementId": 4
+            },
+            {
+              "h": 6,
+              "w": 12,
+              "x": 0,
+              "y": 2,
+              "elementId": 0
+            },
+            {
+              "h": 4,
+              "w": 12,
+              "x": 0,
+              "y": 13,
+              "elementId": 2
+            },
+            {
+              "h": 2,
+              "w": 12,
+              "x": 0,
+              "y": 17,
+              "elementId": 1
+            }
+          ],
+          "version": 3,
+          "gridCols": 12,
+          "rowHeight": 60
+        }
+      },
+      "uiRules": []
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "morfiraExport": 1,
+  "exportedAt": "2026-11-20T12:00:00.000Z",
+  "application": {
+    "slug": "pruefstand-seitenarten",
+    "name": "Prüfstand — Seitenarten (nur Datenmodell)",
+    "meta": {
+      "color": "#b45309",
+      "description": "Haustechnik Brandt — kleiner Betrieb für Heizung und Sanitär. Das Büro nimmt Aufträge an, plant sie und pflegt die Kunden.",
+      "theme": {
+        "preset": "warm-amber",
+        "generation": 2
+      }
+    }
+  },
+  "connectors": [],
+  "httpConnectors": [],
+  "stylesheets": [],
+  "actions": [],
+  "reports": [],
+  "variables": [],
+  "recordSchemas": [
+    {
+      "collection": "kunden",
+      "keyField": "kd_nr",
+      "fields": [
+        {
+          "name": "kd_nr",
+          "type": "text",
+          "label": "Kundennr.",
+          "unique": true,
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "label": "Name",
+          "required": true
+        },
+        {
+          "name": "ort",
+          "type": "text",
+          "label": "Ort"
+        },
+        {
+          "name": "telefon",
+          "type": "text",
+          "label": "Telefon"
+        },
+        {
+          "name": "art",
+          "type": "select",
+          "label": "Kundenart",
+          "options": [
+            "Privat",
+            "Gewerbe",
+            "Hausverwaltung"
+          ]
+        }
+      ]
+    },
+    {
+      "collection": "auftraege",
+      "keyField": "nr",
+      "fields": [
+        {
+          "name": "nr",
+          "type": "text",
+          "label": "Auftragsnr.",
+          "unique": true,
+          "required": true
+        },
+        {
+          "name": "kunde",
+          "type": "reference",
+          "label": "Kunde",
+          "reference": {
+            "collection": "kunden",
+            "display": "name",
+            "enforce": true
+          }
+        },
+        {
+          "name": "titel",
+          "type": "text",
+          "label": "Titel",
+          "required": true
+        },
+        {
+          "name": "status",
+          "type": "select",
+          "label": "Status",
+          "options": [
+            "Offen",
+            "In Arbeit",
+            "Erledigt"
+          ]
+        },
+        {
+          "name": "faellig_am",
+          "type": "date",
+          "label": "Fällig am"
+        },
+        {
+          "name": "betrag",
+          "type": "number",
+          "label": "Betrag netto",
+          "unit": "€"
+        }
+      ]
+    }
+  ],
+  "fragments": [],
+  "jsFunctions": [],
+  "pages": [
+    {
+      "slug": "start",
+      "parentSlug": null,
+      "meta": {
+        "title": "Start",
+        "pageType": "standard",
+        "icon": "boxicons:bx-home"
+      },
+      "sortOrder": 0,
+      "elements": [],
+      "layouts": {
+        "default": {
+          "gap": 8,
+          "items": [],
+          "version": 3,
+          "gridCols": 12,
+          "rowHeight": 60
+        },
+        "tablet": {
+          "gap": 8,
+          "items": [],
+          "version": 3,
+          "gridCols": 12,
+          "rowHeight": 60
+        },
+        "mobile": {
+          "gap": 8,
+          "items": [],
+          "version": 3,
+          "gridCols": 12,
+          "rowHeight": 60
+        }
+      }
+    }
+  ]
+}

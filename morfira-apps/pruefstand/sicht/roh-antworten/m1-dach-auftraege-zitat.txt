@@ -1,0 +1,46 @@
+```json
+{
+  "pruefliste": 2,
+  "pflicht": {
+    "K1": { "wert": "ja", "beleg": "Eine Überschrift „Aufträge“ am Anfang der Inhaltsfläche, größte Schrift der Seite. „Alle Aufträge“ und „Auftrag“ sind deutlich kleiner und gelten als Kartentitel." },
+    "K2": { "wert": "nein", "beleg": "Im Seitenkopf rechts auf Höhe von „Aufträge“ steht kein Knopf. Im Bild ist auch im Formular „Auftrag“ kein gefüllter, benannter Speichern- oder Neu-Knopf sichtbar." },
+    "K3": { "wert": "ja", "beleg": "Unter dem Titel steht der Satz „Alle Vorgänge von der Anfrage bis zur Bezahlung. Zeile wählen, um den Auftrag zu bearbeiten …“." },
+    "F1": { "wert": "teilweise", "beleg": "Das Formular „Auftrag“ liegt auf einer weißen, gerundeten Karte mit Rand. Die Tabelle „Alle Aufträge“ links liegt nackt auf dem Seitengrund, ebenso der Bereich mit den Reitern Positionen/Nachkalkulation unten." },
+    "F2": { "wert": "nein", "beleg": "„Alle Aufträge“ steht als lose Zeile über der Tabelle ohne Karte. Die Formularkarte hat zwar den Titel „Auftrag“ im Kopf, der Reiterbereich unten hat keinen Kartentitel. Handlungen rechts im Kartenkopf fehlen." },
+    "F3": { "wert": "teilweise", "beleg": "Tabelle und Formular beginnen auf unterschiedlichen oberen Linien („Alle Aufträge“ bei y≈178, Formularkarte oben bei y≈168). Die Tabelle wird rechts an der Kante zum Formular abgeschnitten. Der Reiterbereich unten reicht bis zur rechten Außenkante, die Formularkarte endet davor." },
+    "D1": { "wert": "n/a", "beleg": "Keine Kennzahl-Kacheln im Bild." },
+    "D2": { "wert": "n/a", "beleg": "Keine Kacheln im Bild." },
+    "D3": { "wert": "n/a", "beleg": "Keine Kacheln im Bild." },
+    "D4": { "wert": "n/a", "beleg": "Keine Kacheln im Bild." },
+    "W1": { "wert": "n/a", "beleg": "In der sichtbaren Tabelle gibt es keine Status- oder Kategoriespalte. Die Auswahlfelder im Formular sind leer." },
+    "W2": { "wert": "n/a", "beleg": "In der Tabelle sind nur Nr., Kunde und Titel zu sehen, keine Beträge oder Datumswerte. Die Datumsfelder im Formular zeigen nur den Platzhalter „dd.mm.yyyy“." },
+    "W3": { "wert": "n/a", "beleg": "Keine gleichartigen Statuswerte vergleichbar im Bild." },
+    "W4": { "wert": "n/a", "beleg": "Keine Status-Plaketten sichtbar." },
+    "A1": { "wert": "ja", "beleg": "Aktiver Reiter „Positionen“ mit Unterstreichung ist in einem Blau gehalten, der aktive Menüeintrag „Aufträge“ ist orange. Das passt nicht zusammen: Blau (Reiter) weicht von der orangen Akzentfarbe ab." },
+    "A2": { "wert": "n/a", "beleg": "Kein gefüllter Knopf im Bild sichtbar." },
+    "M1": { "wert": "ja", "beleg": "Alle Menüeinträge (Wochenabschluss, Baustelle, Aufträge, Einsatzplanung, Rechnungen, Zeiten & Zeitkonten, Auswertung, Stammdaten) tragen ein Symbol." },
+    "L1": { "wert": "nein", "beleg": "Tabelle „Alle Aufträge“, Spalte „Titel“: Werte wie „Neueindeckung Satteldach inkl. Däm…“, „Dachentwässerung Wohnanlage (Kir…“ sind am rechten Rand abgeschnitten. Die Spalte ist zudem von der Formularkarte beschnitten." },
+    "L2": { "wert": "nein", "beleg": "Unter den Spalten „Nr.“, „Kunde“, „Titel“ steht jeweils eine eigene Filterzeile. Zusätzlich gibt es eine Blätterleiste bei „1–15 von 29“, deren Pfeile ausgegraut bzw. klein sind." },
+    "L3": { "wert": "nein", "beleg": "Unten im Reiterbereich steht ein gelbes Fehlerband: „Die Daten konnten nicht geladen werden. syntax error at or near "$"“." }
+  },
+  "skalen": {
+    "hierarchie": { "wert": 2, "beleg": "Titel ist erkennbar, aber die große leere Formularkarte mit vielen gleichwertigen Feldern und das Fehlerband konkurrieren mit der Tabelle. Keine Hauptaktion, kein klarer Einstieg." },
+    "buendigkeit": { "wert": 2, "beleg": "Tabelle wird rechts von der Formularkarte abgeschnitten, obere Linien von Tabellenbereich und Formularkarte sind versetzt, der Reiterbereich läuft über die volle Breite unter der Karte hindurch." },
+    "lesbarkeit_werte": { "wert": 2, "beleg": "Titelspalte der Tabelle ist an mehreren Zeilen abgeschnitten, Datumsfelder zeigen nur Platzhalter „dd.mm.yyyy“, Auswahlfelder sind leer; sonst keine formatierten Werte sichtbar." },
+    "eigenstaendigkeit": { "wert": 2, "beleg": "Generisches Master-Detail-Gerüst aus Tabelle, langem Formular und Reitern; es gibt keine zweckgerechte Darstellung für Dachdeckeraufträge (z. B. Status, Termin, Betrag in der Liste)." }
+  },
+  "befunde": [
+    { "code": "keine_hauptaktion", "ort": "Seitenkopf rechts neben „Aufträge“", "text": "Es gibt keinen gefüllten Knopf für die Hauptaktion (z. B. „Neuer Auftrag“ oder „Speichern“) im Seitenkopf." },
+    { "code": "tabelle_nackt", "ort": "Tabelle „Alle Aufträge“", "text": "Tabelle liegt ohne Karte auf dem Seitengrund, während das Formular rechts eine Karte hat." },
+    { "code": "kartenkopf_fehlt", "ort": "Tabelle „Alle Aufträge“ und Reiterbereich unten", "text": "Titel „Alle Aufträge“ steht als lose Zeile über der Tabelle; der Reiterbereich hat keinen Kartenkopf." },
+    { "code": "kanten_ausgefranst", "ort": "Tabelle links / Formularkarte rechts / Reiterbereich unten", "text": "Obere Linien von „Alle Aufträge“ und der Formularkarte sind versetzt, die rechte Kante des Reiterbereichs fällt nicht mit der Formularkarte zusammen." },
+    { "code": "abgeschnitten", "ort": "Tabelle „Alle Aufträge“, Spalte „Titel“", "text": "Titel wie „Neueindeckung Satteldach inkl. Däm…“ und „Dachentwässerung Wohnanlage (Kir…“ sind am rechten Rand abgeschnitten." },
+    { "code": "quer_scrollen", "ort": "Tabelle „Alle Aufträge“", "text": "Die Tabelle reicht unter die Formularkarte hinaus; weitere Spalten sind nur durch waagerechtes Scrollen erreichbar." },
+    { "code": "laerm_filterzeile", "ort": "Tabelle „Alle Aufträge“, Spalten „Nr.“, „Kunde“, „Titel“", "text": "Eigene Filterzeile unter jedem Spaltenkopf macht den Tabellenkopf unruhig." },
+    { "code": "laerm_blaetterleiste", "ort": "unter der Tabelle", "text": "Blätterleiste „1–15 von 29“ mit blassen Pfeilen, obwohl nur zwei Seiten existieren." },
+    { "code": "formular_schlauch", "ort": "Karte „Auftrag“", "text": "Ein langes, einspaltiges Formular mit leeren Feldern ohne Speichern-Knopf nimmt die gesamte rechte Spalte ein." },
+    { "code": "fehlerband", "ort": "unten, unter den Reitern", "text": "Gelbes Fehlerband: „Die Daten konnten nicht geladen werden. syntax error at or near "$"“." },
+    { "code": "akzent_bricht", "ort": "Reiter „Positionen“", "text": "Der aktive Reiter ist blau, während der aktive Menüeintrag „Aufträge“ orange ist." }
+  ]
+}
+```

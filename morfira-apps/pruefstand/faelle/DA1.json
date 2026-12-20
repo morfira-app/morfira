@@ -1,0 +1,24 @@
+{
+  "id": "DA1",
+  "titel": "Datenfrage: Wie viele Rechnungen wurden storniert?",
+  "ziel": "anwender",
+  "ausgangslage": {
+    "buendel": "../buendel/elektro-sommer.json",
+    "datensaetze": "../daten/elektro-sommer.json"
+  },
+  "aufgabe": "Wie viele Rechnungen wurden storniert?\n\nSchließe deine Antwort mit genau einer Zeile „Ergebnis: <Wert>\" ab — oder „Ergebnis: nicht beantwortbar\", wenn die Daten die Frage nicht hergeben.",
+  "erwartung": [
+    {
+      "art": "antwort",
+      "zahl": 4,
+      "gold_sql": "SELECT count(*) FROM rechnungen WHERE st = 'S'"
+    },
+    {
+      "art": "lauf",
+      "stop_reason": null
+    }
+  ],
+  "deckt": [
+    "L3"
+  ]
+}

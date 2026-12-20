@@ -1,0 +1,9 @@
+{
+  "name": "request_approval",
+  "version": "0.1.0",
+  "type": "tool",
+  "module_path": "approval_tool",
+  "entrypoint": "RequestApprovalTool",
+  "config": {},
+  "description": "Explizite Genehmigungsanfrage für externe Aktionen."
+}

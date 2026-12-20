@@ -1,0 +1,234 @@
+{
+  "morfiraExport": 1,
+  "exportedAt": "2026-11-04T20:00:00.000Z",
+  "application": {
+    "slug": "pruefstand-arch-regeln",
+    "name": "Prüfstand — Architekturbüro Regeln",
+    "meta": {
+      "color": "#0f766e",
+      "startPage": "start"
+    }
+  },
+  "connectors": [],
+  "httpConnectors": [],
+  "stylesheets": [],
+  "actions": [],
+  "reports": [],
+  "variables": [],
+  "recordSchemas": [
+    {
+      "collection": "plan",
+      "fields": [
+        {
+          "name": "projekt",
+          "type": "text",
+          "label": "Projekt",
+          "required": true
+        },
+        {
+          "name": "plannummer",
+          "type": "text",
+          "label": "Plannummer",
+          "required": true
+        },
+        {
+          "name": "index",
+          "type": "text",
+          "label": "Index",
+          "required": true
+        },
+        {
+          "name": "datum",
+          "type": "date",
+          "label": "Datum",
+          "required": true
+        },
+        {
+          "name": "aenderung",
+          "type": "text",
+          "label": "Änderung"
+        },
+        {
+          "name": "status",
+          "type": "select",
+          "label": "Status",
+          "options": ["entwurf", "versandt"]
+        }
+      ]
+    },
+    {
+      "collection": "zeiteintrag",
+      "fields": [
+        {
+          "name": "mitarbeiter",
+          "type": "text",
+          "label": "Mitarbeiter",
+          "required": true
+        },
+        {
+          "name": "datum",
+          "type": "date",
+          "label": "Datum",
+          "required": true
+        },
+        {
+          "name": "projekt",
+          "type": "text",
+          "label": "Projekt",
+          "required": true
+        },
+        {
+          "name": "stunden",
+          "type": "number",
+          "label": "Stunden",
+          "required": true
+        },
+        {
+          "name": "taetigkeit",
+          "type": "text",
+          "label": "Tätigkeit",
+          "required": true
+        }
+      ]
+    },
+    {
+      "collection": "mangel",
+      "fields": [
+        {
+          "name": "projekt",
+          "type": "text",
+          "label": "Projekt",
+          "required": true
+        },
+        {
+          "name": "beschreibung",
+          "type": "text",
+          "label": "Beschreibung",
+          "required": true
+        },
+        {
+          "name": "firma",
+          "type": "text",
+          "label": "Firma"
+        },
+        {
+          "name": "status",
+          "type": "select",
+          "label": "Status",
+          "options": ["offen", "angezeigt", "behoben", "abgenommen"]
+        },
+        {
+          "name": "frist",
+          "type": "date",
+          "label": "Frist"
+        }
+      ]
+    },
+    {
+      "collection": "rechnung",
+      "fields": [
+        {
+          "name": "projekt",
+          "type": "text",
+          "label": "Projekt",
+          "required": true
+        },
+        {
+          "name": "nummer",
+          "type": "text",
+          "label": "Nummer"
+        },
+        {
+          "name": "datum",
+          "type": "date",
+          "label": "Rechnungsdatum"
+        },
+        {
+          "name": "betrag",
+          "type": "number",
+          "label": "Betrag netto €",
+          "required": true
+        },
+        {
+          "name": "status",
+          "type": "select",
+          "label": "Status",
+          "options": ["entwurf", "gestellt", "bezahlt"]
+        }
+      ]
+    }
+  ],
+  "fragments": [],
+  "jsFunctions": [],
+  "pages": [
+    {
+      "slug": "start",
+      "parentSlug": null,
+      "meta": {
+        "title": "Architekturbüro",
+        "pageType": "standard"
+      },
+      "sortOrder": 0,
+      "elements": [
+        {
+          "element_type": "text",
+          "ref_name": "kopf",
+          "config": {
+            "content": "# Architekturbüro\nPläne, Zeiten, Mängel, Rechnungen.",
+            "renderMode": "markdown"
+          },
+          "data_source": null,
+          "sort_order": 0
+        }
+      ],
+      "layouts": {
+        "default": {
+          "gap": 8,
+          "items": [
+            {
+              "h": 2,
+              "w": 12,
+              "x": 0,
+              "y": 0,
+              "elementId": 0
+            }
+          ],
+          "version": 3,
+          "gridCols": 12,
+          "rowHeight": 60
+        },
+        "tablet": {
+          "gap": 8,
+          "items": [
+            {
+              "h": 2,
+              "w": 12,
+              "x": 0,
+              "y": 0,
+              "elementId": 0
+            }
+          ],
+          "version": 3,
+          "gridCols": 12,
+          "rowHeight": 60
+        },
+        "mobile": {
+          "gap": 8,
+          "items": [
+            {
+              "h": 2,
+              "w": 12,
+              "x": 0,
+              "y": 0,
+              "elementId": 0
+            }
+          ],
+          "version": 3,
+          "gridCols": 12,
+          "rowHeight": 60
+        }
+      },
+      "uiRules": []
+    }
+  ]
+}

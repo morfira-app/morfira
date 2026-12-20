@@ -1,0 +1,117 @@
+# Morfira — TLS termination in front of both frontends.
+#
+# One entrance, two targets: `/` is Morfira, `/core/*` is Morfira Core. Separate ports would be
+# two certificates and two names; one path is the smaller burden for the operator.
+#
+# `{$MORFIRA_SITE}` decides the certificate source — without further action
+# (docker-compose.morfira.tls.yml passes it in from the `.env`).
+#   Domain name  ⇒ Let's Encrypt (requires ports 80/443 to be reachable from outside)
+#   IP / internal name ⇒ Caddy's own CA (import instructions in docs/HTTPS.md)
+
+# Deliberately WITHOUT a global `email` directive: Caddy requires an argument there, and in LAN operation
+# (own CA, no ACME) there is no sensible address. An empty variable is not an empty
+# argument but a syntax error — the proxy then starts in a restart loop while
+# the frontend ports are already closed. Let's Encrypt registers even without a contact address;
+# Caddy renews by itself, so expiry warnings by mail are dispensable.
+#
+# Whoever wants them anyway adds them in the global block below:
+#   email betrieb@example.com
+
+{
+	# DECISIVE FOR THE IP CASE: the TLS extension SNI does not allow IP addresses (RFC 6066).
+	# A browser that calls https://192.168.0.10 therefore sends NO server name — and
+	# without this line Caddy does not know which certificate to present. It then aborts the
+	# handshake with `tlsv1 alert internal error`: HTTPS would be completely unusable for every instance
+	# without a domain name.
+	#
+	# With a domain name the setting does no harm — the browser sends SNI there anyway and
+	# this value is never used.
+	default_sni {$MORFIRA_SITE}
+}
+
+{$MORFIRA_SITE} {
+	encode gzip
+
+	# Morfira Core under /core — the prefix stays on (`handle`, not `handle_path`).
+	#
+	# Until 2026-09-19 it was stripped here because "the SPA expects its assets at the
+	# root". But that solved only the server side: the delivered HTML still contained
+	# absolute addresses at the root (`/assets/…`, `/api/v1/…`), and the browser resolves those against **this**
+	# entrance — where Morfira stands. Result: 404 for the script,
+	# white page, and every API call to the wrong service. Since then the Core frontend carries
+	# the prefix itself (`vite.config.ts` → `base`, `nginx.conf`), and here it must no longer
+	# disappear.
+	handle /core/* {
+		reverse_proxy core-frontend:8080
+	}
+
+	# The root certificate of the own CA for download (Apps ADR 0425): an agent on a
+	# workstation (Claude Code, MCP Inspector) must trust it, otherwise the connection fails —
+	# in Claude Code **silently**. Until here the file existed only via
+	# `docker compose cp`. A root certificate is public (the key stays in the volume); with
+	# a domain name (Let's Encrypt) the file does not exist, and Caddy then answers 404.
+	handle /morfira-root.crt {
+		root * /data/caddy/pki/authorities/local
+		rewrite * /root.crt
+		header Content-Type application/x-x509-ca-cert
+		header Content-Disposition "attachment; filename=morfira-root.crt"
+		file_server
+	}
+
+	# The number of the check port as the devices reach it (Apps ADR 0587). The page “Dieses Gerät
+	# einrichten” (set up this device) asks for it here, because the port outside can differ from the one in the container
+	# (`TLS_PRUEF_PORT`). Just a number, public like the root.
+	handle /morfira-pruefport {
+		header Content-Type "text/plain; charset=utf-8"
+		header Cache-Control no-store
+		respond "{$MORFIRA_PRUEFPORT:8443}" 200
+	}
+
+	# Everything else is Morfira.
+	handle {
+		reverse_proxy apps-frontend:80 {
+			# For the CSP in the frontend (`connect-src`, nginx.conf): the page may query exactly its own
+			# check port. `header_up` sets the value, one sent along is overwritten.
+			header_up X-Morfira-Pruefport "{$MORFIRA_PRUEFPORT:8443}"
+		}
+	}
+
+	# HSTS only once the certificate is publicly trusted: with an internal CA the
+	# header would lock the browser out for months if the instance ever fell back to HTTP.
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options SAMEORIGIN
+		# `?` = set only if the service does not send its own (callback page: no-referrer, Apps ADR 0442).
+		?Referrer-Policy strict-origin-when-cross-origin
+	}
+
+	# **No CSP here** (ADR 0096): it lives in `morfira-apps/apps/frontend/nginx.conf` and travels
+	# with the frontend image — also in setups without this proxy. Two places for the same
+	# policy would inevitably drift apart, and the stricter one does not win automatically:
+	# the browser applies **both**, and what one allows, the other can still forbid.
+	# This block only adds what nginx does not set.
+}
+
+# The check port (Apps ADR 0587). It presents the same certificate
+# of the same CA and answers only one address, without the application behind it.
+#
+# WHY a second port: whether a device really trusts the own CA cannot be asked by a page. After a clicked-away warning
+# Firefox even starts the service worker, and the self-test
+# took that for trust. But it remembers the exception per address **and port**. A query
+# to here therefore succeeds only on a device that trusts the root; after a clicked-away warning
+# it fails (seen on an Android phone, 2026-12-04).
+#
+# Always 8443 in the container; outside `TLS_PRUEF_PORT` (docker-compose.morfira.tls.yml). With a
+# domain name the same certificate applies, but the port is not needed there.
+https://{$MORFIRA_SITE}:8443 {
+	handle /morfira-pruefung {
+		# The page lives on a different port, so a different origin. Without this permission
+		# the browser would refuse it the response. It contains nothing, and credentials do not travel with it.
+		header Access-Control-Allow-Origin *
+		header Cache-Control no-store
+		respond 204
+	}
+	handle {
+		respond 404
+	}
+}

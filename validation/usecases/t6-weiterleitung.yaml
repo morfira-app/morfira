@@ -1,0 +1,36 @@
+# Golden case T6 — approval with forwarding (outbound integration / app-to-app)
+# Tier T6: a branch calls OUTWARD (http_request) — here to the webhook of a second app of the
+# suite. Counterpart to T5 (inbound via webhook): T6 = outbound via HTTP, apps integrate with each other.
+id: t6-weiterleitung
+stufe: T6
+titel: Genehmigung mit Weiterleitung an eine zweite App
+beschreibung: >
+  App A (Genehmigung) leitet einen genehmigten Antrag per http_request an den Inbound-Webhook von
+  App B (Eingang) weiter; App B legt ihn automatisch an. Testet die ausgehende Integration
+  (http_request-Step) und cross-app Orchestrierung durch Plattform UND KI.
+
+apps:
+  empfaenger: { slug: eingang-extern, collection: eingaenge }     # App B: webhook receiver
+  sender:     { slug: genehmigung-weiterleitung, collection: antraege }  # App A: approval
+
+fields:  # App A request
+  - { name: titel, label: Titel, type: text, required: true }
+  - { name: betrag, label: Betrag, type: number, required: true }
+
+# App A: row action "Genehmigen & Weiterleiten" (approve & forward) → upsert_record(status genehmigt) + http_request to app B
+forward_action:
+  name: Genehmigen & Weiterleiten
+  steps:
+    - upsert_record: { recordKey: "${params.recordKey}", status: genehmigt }
+    - http_request: { method: POST, url: "http://backend:3001/api/hooks/<TOKEN_B>", body: "{titel, betrag}" }
+
+testdaten:
+  - { titel: Dienstreise Berlin, betrag: 800 }
+
+akzeptanz:
+  AC1: App A (Genehmigung) + App B (Eingang, Webhook) + Weiterleitungs-Action existieren.
+  AC2: Ein Antrag wird in App A erfasst.
+  AC3: "Genehmigen & Weiterleiten" setzt Status genehmigt UND ruft App B per http_request.
+  AC4: App B (Eingang) hat den weitergeleiteten Antrag automatisch angelegt.
+
+kanäle: [K1, K2, K3]

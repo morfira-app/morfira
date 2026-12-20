@@ -1,0 +1,254 @@
+[
+ {
+  "bild": "bild-d1.png",
+  "pflicht": {
+   "K1": {
+    "wert": "ja",
+    "beleg": "Titel 'Wochenstart' mit Untertitel 'Ihre Projekte, die Fristen der nächsten 14 Tage ...'"
+   },
+   "K2": {
+    "wert": "ja",
+    "beleg": "Knöpfe 'Zeit erfassen' (blau gefüllt) und 'Termin anlegen' oben rechts"
+   },
+   "F1": {
+    "wert": "ja",
+    "beleg": "Kacheln, Tabelle 'Meine Projekte' und untere Blöcke liegen alle auf weißen Karten mit Rand"
+   },
+   "F2": {
+    "wert": "ja",
+    "beleg": "Kachelreihe, Tabelle und untere Karten enden rechts bei ca. x=1415"
+   },
+   "W1": {
+    "wert": "ja",
+    "beleg": "Phasen als Plaketten (Objektbetreuung, Bauüberwachung ...), keine Rohkennungen"
+   },
+   "W2": {
+    "wert": "ja",
+    "beleg": "Spalten 'Leistung erbracht' und 'Deckung' mit €, rechtsbündig"
+   },
+   "W3": {
+    "wert": "ja",
+    "beleg": "Alle Phasen als Plaketten, Offene Mängel einheitlich als rote Zahlenplakette bzw. Strich"
+   },
+   "A1": {
+    "wert": "ja",
+    "beleg": "Aktiver Menüeintrag blau; 'Zeit erfassen' blau, übrige Knöpfe neutral umrandet"
+   },
+   "L1": {
+    "wert": "ja",
+    "beleg": "Kein abgeschnittener Text oder Datumsumbruch erkennbar; Bildunterkante schneidet nur den unteren Block ab (Bildausschnitt)"
+   },
+   "L2": {
+    "wert": "ja",
+    "beleg": "Keine große Leerfläche"
+   },
+   "L3": {
+    "wert": "ja",
+    "beleg": "Keine Blätterleiste, keine Filterzeile pro Spalte, kein Löschen in Zeilen"
+   },
+   "L4": {
+    "wert": "ja",
+    "beleg": "Keine Fehler- oder Ladehinweise"
+   },
+   "D1": {
+    "wert": "nein",
+    "beleg": "Kachel 'Offene Rechnungen': 49.385 € steht zweimal ('49.385 €' und 'davon überfällig: 49.385 €'); Warnkachel Mängel hebt sich sonst rot ab"
+   }
+  },
+  "skalen": {
+   "hierarchie": {
+    "wert": 4,
+    "beleg": "Titel, rot hervorgehobene Mängelkachel, dann Hauptliste; Reihenfolge klar"
+   },
+   "buendigkeit": {
+    "wert": 5,
+    "beleg": "Alle Blöcke auf gemeinsamen Kanten, gleichmäßige Abstände"
+   },
+   "dichte": {
+    "wert": 5,
+    "beleg": "Fläche genutzt, nichts leer oder gequetscht"
+   },
+   "lesbarkeit_werte": {
+    "wert": 5,
+    "beleg": "Beträge mit €, Plaketten, rechtsbündige Zahlen"
+   },
+   "eigenstaendigkeit": {
+    "wert": 3,
+    "beleg": "Kachelreihe plus Tabelle ist Schablone, aber zweckgerechte Details (Fristen, Mängel, Phasen-Plaketten, Leistung nach Phase)"
+   }
+  },
+  "befunde": [
+   {
+    "code": "kacheln_ohne_aussage",
+    "ort": "Kachel 'Offene Rechnungen'",
+    "text": "Betrag 49.385 € steht doppelt (Hauptwert und 'davon überfällig')"
+   }
+  ]
+ },
+ {
+  "bild": "bild-d2.png",
+  "pflicht": {
+   "K1": {
+    "wert": "ja",
+    "beleg": "Titel 'Materialstamm' mit Satz 'Artikel mit Einkaufs- und Verkaufspreis und Lagerbestand ...'"
+   },
+   "K2": {
+    "wert": "ja",
+    "beleg": "Knopf 'Neu' (orange gefüllt) in der Tabellenkarte, 'Preisliste importieren' oben rechts"
+   },
+   "F1": {
+    "wert": "ja",
+    "beleg": "Tabelle 'Artikel' und Formular 'FI-Schutzschalter' sind beide weiße Karten auf grauem Grund"
+   },
+   "F2": {
+    "wert": "n/a",
+    "beleg": "Nur eine Tabelle; daneben ein Formularpanel, keine untereinander stehenden Blöcke"
+   },
+   "W1": {
+    "wert": "ja",
+    "beleg": "Kategorie als Plakette (Kabel, Installation, Schutztechnik, Leuchten); Einheiten als 'Stk.'/'m'"
+   },
+   "W2": {
+    "wert": "ja",
+    "beleg": "Spalten Einkauf und Verkauf mit €, rechtsbündig; Preisfelder im Formular mit €"
+   },
+   "W3": {
+    "wert": "ja",
+    "beleg": "Alle Kategorien als Plaketten, Bestand einheitlich mit Einheit"
+   },
+   "A1": {
+    "wert": "ja",
+    "beleg": "Aktiver Menüeintrag orange; 'Neu' und 'Speichern' orange; Löschen-Symbol rot ist nur Papierkorb-Icon im Formular"
+   },
+   "L1": {
+    "wert": "ja",
+    "beleg": "Kein abgeschnittener Text, kein Querscrollen; Formularpanel scrollt intern (Abschnitt 'Lager' angeschnitten, Panel-Scroll)"
+   },
+   "L2": {
+    "wert": "ja",
+    "beleg": "Unter der Tabelle ca. 200 px frei (rund ein Viertel), daneben das Formular; kaum darüber"
+   },
+   "L3": {
+    "wert": "ja",
+    "beleg": "Keine Blätterleiste bei 8 Einträgen, keine Filterzeile unter Spalten, kein Löschen pro Zeile"
+   },
+   "L4": {
+    "wert": "ja",
+    "beleg": "Keine Fehler- oder Ladehinweise"
+   },
+   "D1": {
+    "wert": "n/a",
+    "beleg": "Keine Kennzahl-Kacheln"
+   }
+  },
+  "skalen": {
+   "hierarchie": {
+    "wert": 4,
+    "beleg": "Titel, Hauptliste mit hervorgehobener Zeile M-1006 und Warnung '15 Stk.', Formular daneben"
+   },
+   "buendigkeit": {
+    "wert": 4,
+    "beleg": "Tabellenkarte und Formularkarte bündig oben; Formularkarte endet etwas tiefer als Tabelle"
+   },
+   "dichte": {
+    "wert": 4,
+    "beleg": "Gut genutzt, Leerfläche unter der Tabelle"
+   },
+   "lesbarkeit_werte": {
+    "wert": 5,
+    "beleg": "Beträge mit €, Plaketten, Einheiten, bündige Zahlen"
+   },
+   "eigenstaendigkeit": {
+    "wert": 4,
+    "beleg": "Liste mit Detailformular, Lagerwarnung farbig, Aufschlag-Hinweis; zweckgerecht für Stammdaten"
+   }
+  },
+  "befunde": []
+ },
+ {
+  "bild": "bild-d3.png",
+  "pflicht": {
+   "K1": {
+    "wert": "ja",
+    "beleg": "Titel 'Wochenstart' mit Untertitel 'Ihre Projekte, die Fristen der nächsten 14 Tage ...'"
+   },
+   "K2": {
+    "wert": "ja",
+    "beleg": "Knöpfe 'Zeit erfassen' (blau gefüllt) und 'Termin anlegen' oben rechts"
+   },
+   "F1": {
+    "wert": "ja",
+    "beleg": "Kacheln, Tabelle 'Meine Projekte' und untere Blöcke sind umrandete Karten"
+   },
+   "F2": {
+    "wert": "ja",
+    "beleg": "Kachelreihe, Tabelle und untere Karten enden rechts bei ca. x=1415"
+   },
+   "W1": {
+    "wert": "ja",
+    "beleg": "Phasen als Plaketten mit Text, keine Rohkennungen"
+   },
+   "W2": {
+    "wert": "ja",
+    "beleg": "Spalten 'Leistung erbracht' und 'Deckung' mit €, rechtsbündig"
+   },
+   "W3": {
+    "wert": "ja",
+    "beleg": "Alle Phasen einheitlich als Plaketten, Mängel einheitlich als rote Zahlenplakette bzw. Strich"
+   },
+   "A1": {
+    "wert": "ja",
+    "beleg": "Aktiver Menüeintrag blau; 'Zeit erfassen' blau, übrige Knöpfe neutral"
+   },
+   "L1": {
+    "wert": "ja",
+    "beleg": "Kein Text abgeschnitten, kein Querscrollen; unterer Block nur durch Bildunterkante beschnitten"
+   },
+   "L2": {
+    "wert": "ja",
+    "beleg": "Keine große Leerfläche"
+   },
+   "L3": {
+    "wert": "ja",
+    "beleg": "Keine Blätterleiste, keine Filterzeile pro Spalte, kein Löschen in Zeilen"
+   },
+   "L4": {
+    "wert": "ja",
+    "beleg": "Keine Fehler- oder Ladehinweise"
+   },
+   "D1": {
+    "wert": "nein",
+    "beleg": "Kachel 'Offene Rechnungen': 49.385 € steht zweimal ('49.385 €' und 'davon überfällig: 49.385 €'); Mängelkachel hebt sich rot ab"
+   }
+  },
+  "skalen": {
+   "hierarchie": {
+    "wert": 4,
+    "beleg": "Fetter Titel mit Trennlinie, rote Mängelkachel, dunkle Tabellenkopfzeile; Reihenfolge klar"
+   },
+   "buendigkeit": {
+    "wert": 5,
+    "beleg": "Alle Blöcke auf gemeinsamen Kanten, gleichmäßige Abstände"
+   },
+   "dichte": {
+    "wert": 5,
+    "beleg": "Fläche genutzt, nichts leer oder gequetscht"
+   },
+   "lesbarkeit_werte": {
+    "wert": 5,
+    "beleg": "Beträge mit €, Plaketten, rechtsbündige Zahlen"
+   },
+   "eigenstaendigkeit": {
+    "wert": 3,
+    "beleg": "Kachelreihe plus Tabelle bleibt Schablone, mit zweckgerechten Details (Fristen, Mängel, Phasen)"
+   }
+  },
+  "befunde": [
+   {
+    "code": "kacheln_ohne_aussage",
+    "ort": "Kachel 'Offene Rechnungen'",
+    "text": "Betrag 49.385 € steht doppelt (Hauptwert und 'davon überfällig')"
+   }
+  ]
+ }
+]

@@ -1,0 +1,355 @@
+{
+  "morfiraExport": 1,
+  "exportedAt": "2026-10-30T16:52:53.936Z",
+  "application": {
+    "slug": "pruefstand-buecher",
+    "name": "Prüfstand — Bücher",
+    "meta": {
+      "color": "#6366f1"
+    }
+  },
+  "connectors": [],
+  "httpConnectors": [
+    {
+      "name": "Google Books API (Key)",
+      "config": {
+        "auth": {
+          "kind": "query",
+          "name": "key",
+          "valueRef": "${secret:db:GOOGLE_BOOKS_KEY}"
+        },
+        "test": {
+          "path": "/volumes?q=isbn:9780135957059",
+          "method": "GET",
+          "expectStatus": 200
+        },
+        "baseUrl": "https://www.googleapis.com/books/v1"
+      },
+      "secret_ref": null,
+      "is_active": true
+    }
+  ],
+  "stylesheets": [],
+  "actions": [],
+  "reports": [],
+  "variables": [],
+  "recordSchemas": [
+    {
+      "collection": "buecher",
+      "fields": [
+        {
+          "name": "isbn",
+          "type": "text",
+          "label": "ISBN",
+          "unique": true,
+          "required": true,
+          "maxLength": 20
+        },
+        {
+          "name": "titel",
+          "type": "text",
+          "label": "Titel",
+          "required": true,
+          "maxLength": 300
+        },
+        {
+          "name": "autor",
+          "type": "text",
+          "label": "Autor",
+          "maxLength": 300
+        },
+        {
+          "name": "verlag",
+          "type": "text",
+          "label": "Verlag",
+          "maxLength": 200
+        },
+        {
+          "name": "jahr",
+          "type": "text",
+          "label": "Jahr",
+          "maxLength": 20
+        },
+        {
+          "name": "cover_url",
+          "type": "text",
+          "label": "Cover",
+          "maxLength": 500
+        },
+        {
+          "name": "standort",
+          "type": "text",
+          "label": "Standort",
+          "maxLength": 200
+        },
+        {
+          "name": "besitzer",
+          "type": "select",
+          "label": "Besitzer",
+          "options": [
+            "Nadine",
+            "Erika",
+            "Julian",
+            "Luisa"
+          ]
+        },
+        {
+          "name": "hinzugefuegt_am",
+          "type": "date",
+          "label": "Hinzugefügt am"
+        }
+      ]
+    }
+  ],
+  "fragments": [],
+  "jsFunctions": [],
+  "pages": [
+    {
+      "slug": "buecher",
+      "parentSlug": null,
+      "meta": {
+        "title": "Bücher"
+      },
+      "sortOrder": 0,
+      "elements": [
+        {
+          "element_type": "text",
+          "ref_name": "kopf",
+          "config": {
+            "content": "## Bücher\nBuchbestand mit Standort und Besitzer.",
+            "renderMode": "markdown"
+          },
+          "data_source": null,
+          "sort_order": 0
+        },
+        {
+          "element_type": "table",
+          "ref_name": "buecher_tabelle",
+          "config": {
+            "title": "Bücher",
+            "columns": [
+              {
+                "edit": {
+                  "editable": true
+                },
+                "field": "titel",
+                "title": "Titel",
+                "filter": {
+                  "type": "text"
+                }
+              },
+              {
+                "edit": {
+                  "editable": true
+                },
+                "field": "autor",
+                "title": "Autor",
+                "filter": {
+                  "type": "text"
+                }
+              },
+              {
+                "edit": {
+                  "editable": true
+                },
+                "field": "verlag",
+                "title": "Verlag",
+                "filter": {
+                  "type": "text"
+                }
+              },
+              {
+                "edit": {
+                  "editable": true
+                },
+                "field": "jahr",
+                "title": "Jahr",
+                "filter": {
+                  "type": "text"
+                }
+              },
+              {
+                "edit": {
+                  "editable": true
+                },
+                "field": "isbn",
+                "title": "ISBN",
+                "filter": {
+                  "type": "text"
+                }
+              },
+              {
+                "edit": {
+                  "editable": true
+                },
+                "field": "standort",
+                "title": "Standort",
+                "filter": {
+                  "type": "text"
+                }
+              },
+              {
+                "edit": {
+                  "editable": true,
+                  "inputType": "select"
+                },
+                "field": "besitzer",
+                "title": "Besitzer",
+                "filter": {
+                  "type": "select",
+                  "options": [
+                    "Nadine",
+                    "Erika",
+                    "Julian",
+                    "Luisa"
+                  ]
+                }
+              },
+              {
+                "edit": {
+                  "editable": true,
+                  "inputType": "date"
+                },
+                "field": "hinzugefuegt_am",
+                "title": "Hinzugefügt am",
+                "filter": {
+                  "type": "date"
+                },
+                "formatter": {
+                  "type": "datetime"
+                }
+              }
+            ],
+            "options": {
+              "look": "zebra",
+              "editing": {
+                "addRow": {
+                  "mode": "inline",
+                  "builtin": "record_create"
+                },
+                "saveBuiltin": "record_save_cell"
+              },
+              "striped": true,
+              "exportCsv": true,
+              "exportJson": true,
+              "layoutMode": "fitData",
+              "pagination": false,
+              "rowActions": [
+                {
+                  "icon": "boxicons:bx-minus-circle",
+                  "type": "run_action",
+                  "builtin": "record_delete"
+                }
+              ],
+              "initialSort": [
+                {
+                  "dir": "desc",
+                  "column": "hinzugefuegt_am"
+                }
+              ],
+              "columnGroups": [
+                {
+                  "title": "Herkunft",
+                  "columns": [
+                    "verlag",
+                    "jahr",
+                    "isbn"
+                  ],
+                  "collapsed": true
+                },
+                {
+                  "title": "Verwaltung",
+                  "columns": [
+                    "standort",
+                    "besitzer",
+                    "hinzugefuegt_am"
+                  ],
+                  "collapsed": true
+                }
+              ],
+              "columnGroupLook": "centered"
+            }
+          },
+          "data_source": {
+            "type": "record",
+            "limit": 50,
+            "collection": "buecher"
+          },
+          "sort_order": 1
+        }
+      ],
+      "layouts": {
+        "default": {
+          "gap": 8,
+          "version": 3,
+          "gridCols": 12,
+          "rowHeight": 60,
+          "items": [
+            {
+              "elementId": 0,
+              "x": 0,
+              "y": 0,
+              "w": 12,
+              "h": 2
+            },
+            {
+              "elementId": 1,
+              "x": 0,
+              "y": 2,
+              "w": 12,
+              "h": 8,
+              "fillY": true
+            }
+          ]
+        },
+        "tablet": {
+          "gap": 8,
+          "version": 3,
+          "gridCols": 12,
+          "rowHeight": 60,
+          "items": [
+            {
+              "elementId": 0,
+              "x": 0,
+              "y": 0,
+              "w": 12,
+              "h": 2
+            },
+            {
+              "elementId": 1,
+              "x": 0,
+              "y": 2,
+              "w": 12,
+              "h": 6,
+              "fillY": true
+            }
+          ]
+        },
+        "mobile": {
+          "gap": 8,
+          "version": 3,
+          "gridCols": 12,
+          "rowHeight": 60,
+          "items": [
+            {
+              "elementId": 0,
+              "x": 0,
+              "y": 0,
+              "w": 12,
+              "h": 2
+            },
+            {
+              "elementId": 1,
+              "x": 0,
+              "y": 2,
+              "w": 12,
+              "h": 6,
+              "fillY": true
+            }
+          ]
+        }
+      },
+      "uiRules": []
+    }
+  ]
+}

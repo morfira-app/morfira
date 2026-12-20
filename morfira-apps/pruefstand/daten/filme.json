@@ -1,0 +1,248 @@
+[
+  {
+    "collection": "filme",
+    "keyField": "nr",
+    "zeilen": [
+      {
+        "nr": 1,
+        "titel": "Der Leuchtturm",
+        "sortierbezeichnung": "Leuchtturm",
+        "kategorie": "Serie",
+        "disk": "BluRay",
+        "gekauft": "2020"
+      },
+      {
+        "nr": 2,
+        "titel": "Nebel über Talheim",
+        "sortierbezeichnung": "Nebel über Talheim",
+        "kategorie": "Spielfilm",
+        "disk": "BluRay",
+        "gekauft": "2013"
+      },
+      {
+        "nr": 3,
+        "titel": "Die Uhrmacherin",
+        "sortierbezeichnung": "Uhrmacherin",
+        "kategorie": "Spielfilm",
+        "disk": "DVD",
+        "gekauft": "2017"
+      },
+      {
+        "nr": 4,
+        "titel": "Sternenstaub",
+        "sortierbezeichnung": "Sternenstaub",
+        "kategorie": "Spielfilm",
+        "disk": "BluRay",
+        "gekauft": "2013"
+      },
+      {
+        "nr": 5,
+        "titel": "Kleiner Fuchs",
+        "sortierbezeichnung": "Kleiner Fuchs",
+        "kategorie": "Serie",
+        "disk": "BluRay",
+        "gekauft": "2024"
+      },
+      {
+        "nr": 6,
+        "titel": "Das Orchester",
+        "sortierbezeichnung": "Orchester",
+        "kategorie": "Spielfilm",
+        "disk": "DVD",
+        "gekauft": "2023"
+      },
+      {
+        "nr": 7,
+        "titel": "Wilde Küste",
+        "sortierbezeichnung": "Wilde Küste",
+        "kategorie": "Dokumentation",
+        "disk": "BluRay",
+        "gekauft": "2024"
+      },
+      {
+        "nr": 8,
+        "titel": "Der lange Winter",
+        "sortierbezeichnung": "lange Winter",
+        "kategorie": "Serie",
+        "disk": "BluRay",
+        "gekauft": "2022"
+      },
+      {
+        "nr": 9,
+        "titel": "Paulas Garten",
+        "sortierbezeichnung": "Paulas Garten",
+        "kategorie": "Spielfilm",
+        "disk": "BluRay",
+        "gekauft": "2018"
+      },
+      {
+        "nr": 10,
+        "titel": "Brücken",
+        "sortierbezeichnung": "Brücken",
+        "kategorie": "Musik",
+        "disk": "DVD",
+        "gekauft": "2024"
+      },
+      {
+        "nr": 11,
+        "titel": "Unter Wasser",
+        "sortierbezeichnung": "Unter Wasser",
+        "kategorie": "Kinder",
+        "disk": "DVD",
+        "gekauft": "2017"
+      },
+      {
+        "nr": 12,
+        "titel": "Die Reise nach Osten",
+        "sortierbezeichnung": "Reise nach Osten",
+        "kategorie": "Musik",
+        "disk": "DVD",
+        "gekauft": "2023"
+      },
+      {
+        "nr": 13,
+        "titel": "Mondlicht",
+        "sortierbezeichnung": "Mondlicht",
+        "kategorie": "Musik",
+        "disk": "DVD",
+        "gekauft": "2020"
+      },
+      {
+        "nr": 14,
+        "titel": "Der Bäcker von Lindenau",
+        "sortierbezeichnung": "Bäcker von Lindenau",
+        "kategorie": "Dokumentation",
+        "disk": "DVD",
+        "gekauft": "2023"
+      },
+      {
+        "nr": 15,
+        "titel": "Funkstille",
+        "sortierbezeichnung": "Funkstille",
+        "kategorie": "Musik",
+        "disk": "DVD",
+        "gekauft": "2011"
+      },
+      {
+        "nr": 16,
+        "titel": "Abendrot",
+        "sortierbezeichnung": "Abendrot",
+        "kategorie": "Kinder",
+        "disk": "BluRay",
+        "gekauft": "2013"
+      },
+      {
+        "nr": 17,
+        "titel": "Die Erfinder",
+        "sortierbezeichnung": "Erfinder",
+        "kategorie": "Serie",
+        "disk": "DVD",
+        "gekauft": "2021"
+      },
+      {
+        "nr": 18,
+        "titel": "Hundert Schritte",
+        "sortierbezeichnung": "Hundert Schritte",
+        "kategorie": "Serie",
+        "disk": "DVD",
+        "gekauft": "2018"
+      },
+      {
+        "nr": 19,
+        "titel": "Polarlicht",
+        "sortierbezeichnung": "Polarlicht",
+        "kategorie": "Serie",
+        "disk": "BluRay",
+        "gekauft": "2020"
+      },
+      {
+        "nr": 20,
+        "titel": "Das grüne Haus",
+        "sortierbezeichnung": "grüne Haus",
+        "kategorie": "Kinder",
+        "disk": "DVD",
+        "gekauft": "2016"
+      },
+      {
+        "nr": 21,
+        "titel": "Kinder des Waldes",
+        "sortierbezeichnung": "Kinder des Waldes",
+        "kategorie": "Spielfilm",
+        "disk": "BluRay",
+        "gekauft": "2024"
+      },
+      {
+        "nr": 22,
+        "titel": "Sommer am See",
+        "sortierbezeichnung": "Sommer am See",
+        "kategorie": "Spielfilm",
+        "disk": "DVD",
+        "gekauft": "2020"
+      },
+      {
+        "nr": 23,
+        "titel": "Der Zug",
+        "sortierbezeichnung": "Zug",
+        "kategorie": "Musik",
+        "disk": "BluRay",
+        "gekauft": "2010"
+      },
+      {
+        "nr": 24,
+        "titel": "Klangwelten",
+        "sortierbezeichnung": "Klangwelten",
+        "kategorie": "Kinder",
+        "disk": "BluRay",
+        "gekauft": "2017"
+      },
+      {
+        "nr": 25,
+        "titel": "Die Insel",
+        "sortierbezeichnung": "Insel",
+        "kategorie": "Musik",
+        "disk": "DVD",
+        "gekauft": "2018"
+      },
+      {
+        "nr": 26,
+        "titel": "Schattenspiel",
+        "sortierbezeichnung": "Schattenspiel",
+        "kategorie": "Spielfilm",
+        "disk": "DVD",
+        "gekauft": "2017"
+      },
+      {
+        "nr": 27,
+        "titel": "Wolkenreiter",
+        "sortierbezeichnung": "Wolkenreiter",
+        "kategorie": "Musik",
+        "disk": "DVD",
+        "gekauft": "2014"
+      },
+      {
+        "nr": 28,
+        "titel": "Das Archiv",
+        "sortierbezeichnung": "Archiv",
+        "kategorie": "Serie",
+        "disk": "BluRay",
+        "gekauft": "2012"
+      },
+      {
+        "nr": 29,
+        "titel": "Herbstlaub",
+        "sortierbezeichnung": "Herbstlaub",
+        "kategorie": "Kinder",
+        "disk": "BluRay",
+        "gekauft": "2016"
+      },
+      {
+        "nr": 30,
+        "titel": "Am Fluss",
+        "sortierbezeichnung": "Am Fluss",
+        "kategorie": "Spielfilm",
+        "disk": "DVD",
+        "gekauft": "2013"
+      }
+    ]
+  }
+]

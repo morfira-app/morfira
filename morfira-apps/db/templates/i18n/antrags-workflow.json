@@ -1,0 +1,190 @@
+{
+  "/pages/0/meta/title": {
+    "de": "Übersicht",
+    "en": "Overview"
+  },
+  "/pages/0/meta/heading": {
+    "de": "Anträge",
+    "en": "Requests"
+  },
+  "/pages/0/meta/help": {
+    "de": "## Wofür ist diese Seite?\n\nAlle Beschaffungsanträge mit Betrag, Bedarfstermin und Stand.\n\n## Farben\n\n- **Grün** — genehmigt\n- **Rot** — abgelehnt\n- **Gelb** — in Prüfung\n\n## Aus der Liste eine echte Freigabe machen\n\nDiese Vorlage hält den Stand als Feld fest. Für eine verbindliche Freigabe-Strecke\nlegen Sie einen **Workflow** mit einem `approval`-Schritt an und schreiben die\nEntscheidung per `upsert_record` in das Feld *Status* zurück. Die Bausteine dafür\nerklärt das **Hilfe-Center** unter den Workflow-Schritten.",
+    "en": "## What is this page for?\n\nAll procurement requests with amount, required date and status.\n\n## Colors\n\n- **Green** — approved\n- **Red** — rejected\n- **Yellow** — under review\n\n## Turning the list into a real approval\n\nThis template keeps the status as a field. For a binding approval path,\ncreate a **workflow** with an `approval` step and write the\ndecision back into the field *Status* using `upsert_record`. The building blocks for this\nare explained by the **Help center** under the workflow steps."
+  },
+  "/pages/0/elements/0/config/columns/0/title": {
+    "de": "Antragsteller",
+    "en": "Requester"
+  },
+  "/pages/0/elements/0/config/columns/1/title": {
+    "de": "Abteilung",
+    "en": "Department"
+  },
+  "/pages/0/elements/0/config/columns/2/title": {
+    "de": "Gegenstand",
+    "en": "Item"
+  },
+  "/pages/0/elements/0/config/columns/3/title": {
+    "de": "Betrag",
+    "en": "Amount"
+  },
+  "/pages/0/elements/0/config/columns/4/title": {
+    "de": "Benötigt bis",
+    "en": "Needed by"
+  },
+  "/pages/0/elements/0/config/columns/5/title": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/1/meta/title": {
+    "de": "Antrag stellen",
+    "en": "Submit request"
+  },
+  "/pages/1/meta/heading": {
+    "de": "Antrag stellen",
+    "en": "Submit request"
+  },
+  "/pages/1/meta/help": {
+    "de": "## Wofür ist diese Seite?\n\nHier stellen Sie einen Beschaffungsantrag.\n\n## Hinweise\n\n- **Antragsteller** und **Gegenstand** sind Pflichtfelder.\n- Die **Begründung** entscheidet in der Praxis über die Freigabe — bitte ausfüllen.\n- **Betrag** als Zahl ohne Währungszeichen; der Status startet auf *Eingereicht*.",
+    "en": "## What is this page for?\n\nHere you submit a procurement request.\n\n## Notes\n\n- **Requester** and **Item** are required fields.\n- The **Justification** decides the approval in practice — please fill it in.\n- Enter **Amount** as a number without a currency symbol; the status starts as *Submitted*."
+  },
+  "/pages/1/elements/0/config/successMessage": {
+    "de": "Antrag eingereicht.",
+    "en": "Request submitted."
+  },
+  "/recordSchemas/0/fields/0/label": {
+    "de": "Antragsteller",
+    "en": "Requester"
+  },
+  "/recordSchemas/0/fields/1/label": {
+    "de": "Abteilung",
+    "en": "Department"
+  },
+  "/recordSchemas/0/fields/2/label": {
+    "de": "Gegenstand",
+    "en": "Item"
+  },
+  "/recordSchemas/0/fields/3/label": {
+    "de": "Begründung",
+    "en": "Justification"
+  },
+  "/recordSchemas/0/fields/4/label": {
+    "de": "Betrag",
+    "en": "Amount"
+  },
+  "/recordSchemas/0/fields/5/label": {
+    "de": "Benötigt bis",
+    "en": "Needed by"
+  },
+  "/recordSchemas/0/fields/6/label": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/recordSchemas/0/fields/7/label": {
+    "de": "Entschieden von",
+    "en": "Decided by"
+  },
+  "/sampleRecords/0/rows/0/antragsteller": {
+    "de": "Kevin Adam",
+    "en": "Kevin Adam"
+  },
+  "/sampleRecords/0/rows/0/gegenstand": {
+    "de": "Zwei Ersatz-Notebooks",
+    "en": "Two replacement laptops"
+  },
+  "/sampleRecords/0/rows/0/begruendung": {
+    "de": "Geräte aus 2020, Akkus defekt",
+    "en": "Devices from 2020, batteries defective"
+  },
+  "/sampleRecords/0/rows/0/entscheidung_von": {
+    "de": "Hoffmann",
+    "en": "Hoffmann"
+  },
+  "/sampleRecords/0/rows/1/antragsteller": {
+    "de": "Thomas Ruf",
+    "en": "Thomas Ruf"
+  },
+  "/sampleRecords/0/rows/1/abteilung": {
+    "de": "Lager",
+    "en": "Warehouse"
+  },
+  "/sampleRecords/0/rows/1/gegenstand": {
+    "de": "Regalsystem Halle 2",
+    "en": "Shelving system, Hall 2"
+  },
+  "/sampleRecords/0/rows/1/begruendung": {
+    "de": "Kapazität erschöpft",
+    "en": "Capacity exhausted"
+  },
+  "/sampleRecords/0/rows/2/antragsteller": {
+    "de": "Marie Weber",
+    "en": "Marie Weber"
+  },
+  "/sampleRecords/0/rows/2/abteilung": {
+    "de": "Einkauf",
+    "en": "Purchasing"
+  },
+  "/sampleRecords/0/rows/2/gegenstand": {
+    "de": "Schulung Vertragsrecht",
+    "en": "Contract law training"
+  },
+  "/sampleRecords/0/rows/2/begruendung": {
+    "de": "Neue Rahmenverträge ab 2027",
+    "en": "New framework agreements from 2027"
+  },
+  "/sampleRecords/0/rows/3/antragsteller": {
+    "de": "Sabine Vogt",
+    "en": "Sabine Vogt"
+  },
+  "/sampleRecords/0/rows/3/abteilung": {
+    "de": "Vertrieb",
+    "en": "Sales"
+  },
+  "/sampleRecords/0/rows/3/gegenstand": {
+    "de": "Messestand Halbjahr 2",
+    "en": "Trade fair booth, H2"
+  },
+  "/sampleRecords/0/rows/3/begruendung": {
+    "de": "Neukundengewinnung",
+    "en": "New customer acquisition"
+  },
+  "/sampleRecords/0/rows/4/antragsteller": {
+    "de": "Petra Kolb",
+    "en": "Petra Kolb"
+  },
+  "/sampleRecords/0/rows/4/abteilung": {
+    "de": "Buchhaltung",
+    "en": "Accounting"
+  },
+  "/sampleRecords/0/rows/4/gegenstand": {
+    "de": "Zweiter Monitor",
+    "en": "Second monitor"
+  },
+  "/sampleRecords/0/rows/4/begruendung": {
+    "de": "Arbeit mit zwei Systemen",
+    "en": "Working with two systems"
+  },
+  "/sampleRecords/0/rows/4/entscheidung_von": {
+    "de": "Hoffmann",
+    "en": "Hoffmann"
+  },
+  "/sampleRecords/0/rows/5/antragsteller": {
+    "de": "Jonas Brehm",
+    "en": "Jonas Brehm"
+  },
+  "/sampleRecords/0/rows/5/abteilung": {
+    "de": "Produktion",
+    "en": "Production"
+  },
+  "/sampleRecords/0/rows/5/gegenstand": {
+    "de": "Ersatz Handmessgeräte",
+    "en": "Replacement handheld measuring devices"
+  },
+  "/sampleRecords/0/rows/5/begruendung": {
+    "de": "Kalibrierung abgelaufen",
+    "en": "Calibration expired"
+  },
+  "/sampleRecords/0/rows/5/entscheidung_von": {
+    "de": "Ruf",
+    "en": "Ruf"
+  }
+}

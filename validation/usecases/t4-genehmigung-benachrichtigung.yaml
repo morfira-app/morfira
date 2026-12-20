@@ -1,0 +1,35 @@
+# Golden case T4 — approval with notification (multi-step branches + side effect)
+# Tier T4: every condition branch runs SEVERAL steps — set status AND notify.
+id: t4-genehmigung-benachrichtigung
+stufe: T4
+titel: Genehmigung mit Benachrichtigung
+beschreibung: >
+  Wie T3 (betragsabhängige Verzweigung), aber jeder Zweig macht zwei Dinge: Status setzen UND eine
+  Benachrichtigung erzeugen (notify-Step). Testet, ob Plattform UND KI mehrstufige Zweige mit
+  Side-Effect bauen und bedienen können.
+
+app_slug: genehmigung-benachrichtigung
+collection: antraege
+
+fields:
+  - { name: titel, label: Titel, type: text, required: true }
+  - { name: betrag, label: Betrag, type: number, required: true }
+
+# Branching check action; every branch: upsert_record(status) + notify(...)
+branch_action:
+  name: Pruefen
+  then: { status: auto-genehmigt, notify: { level: success, title: "Antrag automatisch genehmigt" } }
+  else: { status: manuelle-pruefung, notify: { level: warning, title: "Antrag braucht manuelle Pruefung" } }
+
+testdaten:
+  - { titel: Büromaterial, betrag: 500, erwartet_status: auto-genehmigt, erwartet_level: success }
+  - { titel: Dienstwagen, betrag: 5000, erwartet_status: manuelle-pruefung, erwartet_level: warning }
+
+akzeptanz:
+  AC1: App + Seiten + verzweigte Action mit notify-Steps existieren.
+  AC2: Zwei Anträge erfasst (500 / 5000).
+  AC3a: Betrag 500 → Status auto-genehmigt UND Benachrichtigung (success) erzeugt.
+  AC3b: Betrag 5000 → Status manuelle-pruefung UND Benachrichtigung (warning) erzeugt.
+  AC4: Genau zwei Benachrichtigungen mit den erwarteten Levels/Titeln liegen vor.
+
+kanäle: [K1, K2, K3]

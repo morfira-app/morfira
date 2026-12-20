@@ -1,0 +1,46 @@
+# Morfira — check-service overlay for e-invoices (Apps ADR 0316).
+#
+# WHAT: the KoSIT validator in daemon mode — the check tool that the public
+# invoice inboxes use as well. The step `e_invoice` sends every generated invoice here and
+# keeps the check report. Without this service the step still generates, but reports "not
+# checked", never "valid".
+#
+# WHY AN OVERLAY and not a service in the base Compose: it permanently holds ≈ 420 MB of memory
+# (measured 2026-10-23) — for an instance that writes no invoices that is ballast. The
+# runtime detection (scripts/lib/compose-runtime.sh) carries the overlay along on every upgrade
+# by itself after it was first switched on, just like TLS and embedder.
+#
+# USAGE (the script does it for you: scripts/enable-einvoice.sh):
+#   docker compose -f docker-compose.morfira.yml \
+#                  -f docker-compose.morfira.einvoice.yml up -d
+
+# As in the base Compose: capped logs (ADR 0144). Guard: scripts/check-compose-restart.sh.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: '10m'
+    max-file: '3'
+
+services:
+  einvoice-validator:
+    build:
+      context: ./morfira-einvoice-validator
+      dockerfile: Dockerfile
+    # Hardening as in the base Compose. The service runs as `kosit` (uid 10002) and needs neither
+    # capabilities nor a writable file system — only /tmp for the JVM.
+    security_opt: ['no-new-privileges:true']
+    pids_limit: 256
+    cap_drop: [ALL]
+    read_only: true
+    # noexec stays: the console library Jansi reports an UnsatisfiedLinkError once at startup
+    # (it wants to load a native file from /tmp), then simply does not colorize — the service checks normally.
+    tmpfs: [/tmp]
+    mem_limit: ${EINVOICE_VALIDATOR_MEM:-768m}
+    restart: unless-stopped
+    logging: *logging
+    networks: [apps-net]
+
+  apps-backend:
+    environment:
+      # Compose-internal: only the Apps backend reaches the service, in the network `apps-net`.
+      EINVOICE_VALIDATOR_URL: http://einvoice-validator:8080

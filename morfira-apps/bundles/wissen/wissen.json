@@ -1,0 +1,5869 @@
+{
+  "morfiraExport": 1,
+  "application": {
+    "slug": "wissen",
+    "name": "Wissen",
+    "meta": {
+      "description": "Notizen, Tagesnotiz, Suche, Sichten und Wissensgraph für die tägliche Arbeit — ohne Zugang zur Core-Verwaltung.",
+      "startPage": "tag"
+    }
+  },
+  "variables": [
+    {
+      "description": "Knowledge-Collection in Morfira Core, in der die Notizen dieser App liegen.",
+      "key": "COLLECTION",
+      "sortOrder": 0,
+      "value": "wissen"
+    },
+    {
+      "description": null,
+      "key": "CORE_BASE_URL",
+      "sortOrder": 1,
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "WISSENS_SETUP",
+      "value": "",
+      "description": "Modellbezeichner des RAG-Setups, das die Seite „Fragen“ befragt — mit Verbindung: @<verbindung>/<setup>, z. B. @env/wissen-fragen. Ohne den @-Teil landet die Frage beim Standardanbieter, der den Namen nicht kennt. Leer = instanzweites Standardmodell (dann ohne Wissensbezug und ohne Fundstellen).",
+      "sortOrder": 2
+    },
+    {
+      "key": "WISSEN_CONNECTOR",
+      "value": "core-notes",
+      "description": "HTTP-Connector, über den der Anwender-Assistent Cores Notiz-Suche erreicht (ADR 0159). Leer = der Assistent beantwortet keine Wissensfragen.",
+      "sortOrder": 3
+    },
+    {
+      "key": "WISSEN_COLLECTION",
+      "value": "wissen",
+      "description": "Bereich, in dem der Anwender-Assistent sucht. Gesucht wird mit der Identität des Fragenden — er sieht nur, was er ohnehin sehen darf.",
+      "sortOrder": 4
+    },
+    {
+      "description": "Ordner, in dem die Vorlagen liegen. Muss Cores Einstellung „notes_template_folder“ entsprechen (Vorgabe „Vorlagen“) — sonst findet „Aus Vorlage anlegen“ die neue Vorlage nicht.",
+      "key": "VORLAGEN_ORDNER",
+      "sortOrder": 5,
+      "value": "Vorlagen"
+    },
+    {
+      "key": "PRUEF_MODELL",
+      "value": "",
+      "description": "Modell für die Prüfung auf Widersprüche (Pflege → Auf Widersprüche prüfen), z. B. @anthropic-api/claude-sonnet-5-5. Leer = das Modell des Assistenten. Die App braucht die Freigabe des Modells (Datenzugriff).",
+      "sortOrder": 6
+    },
+    {
+      "key": "WISSEN_ZIELBEREICHE",
+      "value": "",
+      "description": "Bereiche (Collections in Core), in die eine Seite im Notizbuch verschoben werden darf — kommagetrennt, z. B. „projekte, personal“. Leer = kein Verschieben in einen anderen Bereich. Core prüft zusätzlich das Schreibrecht an der Seite (ADR 0506).",
+      "sortOrder": 7
+    }
+  ],
+  "connectors": [],
+  "httpConnectors": [
+    {
+      "config": {
+        "allowPrivateHosts": [
+          "localhost"
+        ],
+        "auth": {
+          "kind": "bearer",
+          "tokenRef": "${secret:db:CORE_API_KEY}"
+        },
+        "baseUrl": "http://localhost:8000",
+        "defaultHeaders": {},
+        "test": {
+          "expectStatus": 200,
+          "method": "GET",
+          "path": "/health"
+        },
+        "forwardEndUser": true,
+        "forwardRequestId": true
+      },
+      "is_active": true,
+      "name": "core-notes",
+      "secret_ref": null
+    }
+  ],
+  "recordSchemas": [],
+  "jsFunctions": [],
+  "fragments": [],
+  "reports": [],
+  "actions": [
+    {
+      "config": {
+        "edges": [
+          {
+            "id": "e1",
+            "source": "s",
+            "sourceHandle": "out",
+            "target": "h"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "type": "start"
+          },
+          {
+            "bodyJson": {
+              "body_md": "${params.body_md}",
+              "base_version": {
+                "$fromJson": "${params.base_version}"
+              },
+              "ai_assisted": {
+                "$fromJson": "${params.ai_assisted}"
+              }
+            },
+            "expectOk": true,
+            "id": "h",
+            "method": "PUT",
+            "onError": "abort",
+            "position": {
+              "x": 0,
+              "y": 1
+            },
+            "type": "http_request",
+            "url": "/api/v1/notes/${params.id}",
+            "_httpConnectorName": "core-notes",
+            "resultKey": "notiz"
+          }
+        ]
+      },
+      "description": "PUT /api/v1/notes/{id} — Text einer Notiz schreiben. base_version meldet gleichzeitige Änderungen als Konflikt (409); die Antwort liegt unter vars.notiz, der Editor liest daraus die neue Version.",
+      "name": "notiz_speichern"
+    },
+    {
+      "config": {
+        "edges": [
+          {
+            "id": "e1",
+            "source": "s",
+            "sourceHandle": "out",
+            "target": "h"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "type": "start"
+          },
+          {
+            "expectOk": true,
+            "id": "h",
+            "method": "DELETE",
+            "onError": "abort",
+            "position": {
+              "x": 0,
+              "y": 1
+            },
+            "type": "http_request",
+            "url": "/api/v1/notes/${params.id}",
+            "_httpConnectorName": "core-notes"
+          }
+        ]
+      },
+      "description": "DELETE /api/v1/notes/{id} — verschiebt die Notiz in den Papierkorb.",
+      "name": "notiz_loeschen"
+    },
+    {
+      "config": {
+        "edges": [
+          {
+            "id": "e1",
+            "source": "s",
+            "sourceHandle": "out",
+            "target": "h"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "type": "start"
+          },
+          {
+            "bodyJson": {
+              "collection": "${app.COLLECTION}",
+              "text": "${params.text}"
+            },
+            "expectOk": true,
+            "id": "h",
+            "method": "POST",
+            "onError": "abort",
+            "position": {
+              "x": 0,
+              "y": 1
+            },
+            "type": "http_request",
+            "url": "/api/v1/notes/capture",
+            "_httpConnectorName": "core-notes"
+          }
+        ]
+      },
+      "description": "POST /api/v1/notes/capture — hängt eine Zeile mit Uhrzeit an die Tagesnotiz an (K10). Legt den Tag an, falls es ihn noch nicht gibt.",
+      "name": "schnell_erfassen"
+    },
+    {
+      "config": {
+        "edges": [
+          {
+            "id": "e1",
+            "source": "s",
+            "sourceHandle": "out",
+            "target": "h"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "type": "start"
+          },
+          {
+            "bodyJson": {
+              "collection": "${app.COLLECTION}",
+              "template": "${params.template}",
+              "title": "${params.titel}"
+            },
+            "expectOk": true,
+            "id": "h",
+            "method": "POST",
+            "onError": "abort",
+            "position": {
+              "x": 0,
+              "y": 1
+            },
+            "type": "http_request",
+            "url": "/api/v1/notes/from-template",
+            "_httpConnectorName": "core-notes",
+            "resultKey": "notiz"
+          }
+        ]
+      },
+      "description": "POST /api/v1/notes/from-template — neue Notiz aus einer Vorlage; Platzhalter wie {{date}} löst der Core beim Anlegen auf.",
+      "name": "notiz_aus_vorlage"
+    },
+    {
+      "config": {
+        "edges": [
+          {
+            "id": "e1",
+            "source": "s",
+            "sourceHandle": "out",
+            "target": "h"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "type": "start"
+          },
+          {
+            "expectOk": true,
+            "id": "h",
+            "method": "POST",
+            "onError": "abort",
+            "position": {
+              "x": 0,
+              "y": 1
+            },
+            "type": "http_request",
+            "url": "/api/v1/notes/${params.id}/approve",
+            "_httpConnectorName": "core-notes"
+          }
+        ]
+      },
+      "description": "POST /api/v1/notes/{id}/approve - macht aus einem KI-Entwurf auffindbares Wissen.",
+      "name": "notiz_freigeben"
+    },
+    {
+      "config": {
+        "edges": [
+          {
+            "id": "e1",
+            "source": "s",
+            "sourceHandle": "out",
+            "target": "h"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "type": "start"
+          },
+          {
+            "expectOk": true,
+            "id": "h",
+            "method": "POST",
+            "onError": "abort",
+            "position": {
+              "x": 0,
+              "y": 1
+            },
+            "type": "http_request",
+            "url": "/api/v1/notes/${params.id}/review",
+            "_httpConnectorName": "core-notes"
+          }
+        ]
+      },
+      "description": "POST /api/v1/notes/{id}/review - bestaetigt eine Notiz, ohne sie zu aendern.",
+      "name": "notiz_bestaetigen"
+    },
+    {
+      "config": {
+        "edges": [
+          {
+            "id": "e1",
+            "source": "s",
+            "sourceHandle": "out",
+            "target": "h"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "type": "start"
+          },
+          {
+            "expectOk": true,
+            "id": "h",
+            "method": "POST",
+            "onError": "abort",
+            "position": {
+              "x": 0,
+              "y": 1
+            },
+            "type": "http_request",
+            "url": "/api/v1/notes/${params.id}/restore",
+            "_httpConnectorName": "core-notes"
+          }
+        ]
+      },
+      "description": "POST /api/v1/notes/{id}/restore - holt eine Notiz aus dem Papierkorb zurueck.",
+      "name": "notiz_wiederherstellen"
+    },
+    {
+      "config": {
+        "edges": [
+          {
+            "id": "e1",
+            "source": "s",
+            "sourceHandle": "out",
+            "target": "h"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "type": "start"
+          },
+          {
+            "expectOk": true,
+            "id": "h",
+            "method": "DELETE",
+            "onError": "abort",
+            "position": {
+              "x": 0,
+              "y": 1
+            },
+            "type": "http_request",
+            "url": "/api/v1/notes/${params.id}?permanent=true",
+            "_httpConnectorName": "core-notes"
+          }
+        ]
+      },
+      "description": "DELETE /api/v1/notes/{id}?permanent=true - loescht Notiz und Historie unwiderruflich.",
+      "name": "notiz_endgueltig_loeschen"
+    },
+    {
+      "config": {
+        "edges": [
+          {
+            "id": "e1",
+            "source": "s",
+            "sourceHandle": "out",
+            "target": "h"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "type": "start"
+          },
+          {
+            "bodyJson": {
+              "collection": "${app.COLLECTION}",
+              "session_id": "${params.session_id}",
+              "title": "${params.title}",
+              "sources": {
+                "$fromJson": "${params.sources}"
+              }
+            },
+            "expectOk": true,
+            "id": "h",
+            "method": "POST",
+            "onError": "abort",
+            "position": {
+              "x": 0,
+              "y": 1
+            },
+            "type": "http_request",
+            "url": "/api/v1/notes/harvest",
+            "_httpConnectorName": "core-notes",
+            "resultKey": "ernte"
+          }
+        ]
+      },
+      "description": "POST /api/v1/notes/harvest - macht aus der letzten Antwort eines Gespraechs einen Entwurf; trägt schon eine Notiz den Titel, einen Änderungsvorschlag an ihr (Antwort unter vars.ernte, `proposed_for`). Den Text holt Core aus seinem Verlauf.",
+      "name": "notiz_ernten"
+    },
+    {
+      "config": {
+        "edges": [
+          {
+            "id": "e1",
+            "source": "s",
+            "sourceHandle": "out",
+            "target": "h"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "type": "start"
+          },
+          {
+            "bodyJson": {
+              "rating": "${params.rating}",
+              "session_id": "${params.session_id}",
+              "message_no": "${params.message_no}",
+              "setup": "${params.setup}",
+              "question": "${params.question}",
+              "comment": "${params.comment}",
+              "correction": "${params.correction}",
+              "document_id": "${params.document_id}",
+              "heading": "${params.heading}"
+            },
+            "expectOk": true,
+            "id": "h",
+            "method": "POST",
+            "onError": "abort",
+            "position": {
+              "x": 0,
+              "y": 1
+            },
+            "type": "http_request",
+            "url": "/api/v1/notes/answer-feedback",
+            "_httpConnectorName": "core-notes",
+            "resultKey": "rueckmeldung"
+          }
+        ]
+      },
+      "description": "POST /api/v1/notes/answer-feedback — 👍/👎 an einer Antwort der Seite Fragen. 👎 mit „Wie wäre es richtig?“ wird ein Vorschlag an der Belegnotiz, eingefügt am zitierten Abschnitt (Antwort unter vars.rueckmeldung, `proposal`).",
+      "name": "antwort_bewerten"
+    },
+    {
+      "config": {
+        "edges": [
+          {
+            "id": "e1",
+            "source": "s",
+            "sourceHandle": "out",
+            "target": "h"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "type": "start"
+          },
+          {
+            "_httpConnectorName": "core-notes",
+            "bodyJson": {
+              "body_md": "# {{title}}\n\n",
+              "collection": "${app.COLLECTION}",
+              "folder": "${app.VORLAGEN_ORDNER}",
+              "title": "${params.title}"
+            },
+            "expectOk": true,
+            "id": "h",
+            "method": "POST",
+            "onError": "abort",
+            "position": {
+              "x": 0,
+              "y": 1
+            },
+            "type": "http_request",
+            "url": "/api/v1/notes",
+            "resultKey": "notiz"
+          }
+        ]
+      },
+      "description": "POST /api/v1/notes — neue Vorlage im Vorlagen-Ordner dieser App.",
+      "name": "vorlage_anlegen"
+    },
+    {
+      "name": "befund_verwerfen",
+      "description": "POST /api/v1/notes/gardening/dismiss — einen Befund des Gärtners verwerfen („keine Dublette“, „darf allein stehen“, „Lücke ist gewollt“; Core ADR-042). Er verschwindet aus dem Bericht und wird dort als verworfen gezählt.",
+      "config": {
+        "edges": [
+          {
+            "id": "e1",
+            "source": "s",
+            "sourceHandle": "out",
+            "target": "h"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "type": "start"
+          },
+          {
+            "id": "h",
+            "position": {
+              "x": 0,
+              "y": 1
+            },
+            "type": "http_request",
+            "_httpConnectorName": "core-notes",
+            "method": "POST",
+            "url": "/api/v1/notes/gardening/dismiss",
+            "expectOk": true,
+            "onError": "abort",
+            "bodyJson": {
+              "collection": "${app.COLLECTION}",
+              "kind": "${params.kind}",
+              "note_id": "${params.note_id}",
+              "other_key": "${params.other_key}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "befund_zusammenfuehren",
+      "description": "POST /api/v1/notes/{id}/merge — eine Dublette auflösen: die andere Notiz geht in dieser auf (Text unter ihrer Überschrift, Titel als Alias, Schlagworte, Anhänge, eingehende Verweise) und kommt in den Papierkorb (Core ADR-079).",
+      "config": {
+        "edges": [
+          {
+            "id": "e1",
+            "source": "s",
+            "sourceHandle": "out",
+            "target": "h"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "type": "start"
+          },
+          {
+            "id": "h",
+            "position": {
+              "x": 0,
+              "y": 1
+            },
+            "type": "http_request",
+            "_httpConnectorName": "core-notes",
+            "method": "POST",
+            "url": "/api/v1/notes/${params.target}/merge",
+            "expectOk": true,
+            "onError": "abort",
+            "bodyJson": {
+              "source_id": "${params.source}"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "config": {
+        "edges": [
+          {
+            "id": "e1",
+            "source": "s",
+            "sourceHandle": "out",
+            "target": "h"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "type": "start"
+          },
+          {
+            "expectOk": true,
+            "id": "h",
+            "method": "POST",
+            "onError": "abort",
+            "position": {
+              "x": 0,
+              "y": 1
+            },
+            "type": "http_request",
+            "url": "/api/v1/notes/proposals/${params.id}/accept",
+            "_httpConnectorName": "core-notes",
+            "resultKey": "vorschlag"
+          }
+        ]
+      },
+      "description": "POST /api/v1/notes/proposals/{id}/accept — schreibt den Vorschlag über den normalen Speicherweg in die Notiz (neue Fassung) und bestätigt sie. 409, wenn die Notiz an derselben Stelle geändert wurde oder noch Konflikt-Markierungen im Text stehen.",
+      "name": "vorschlag_uebernehmen"
+    },
+    {
+      "config": {
+        "edges": [
+          {
+            "id": "e1",
+            "source": "s",
+            "sourceHandle": "out",
+            "target": "h"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "type": "start"
+          },
+          {
+            "bodyJson": {
+              "reason": "${params.reason}"
+            },
+            "expectOk": true,
+            "id": "h",
+            "method": "POST",
+            "onError": "abort",
+            "position": {
+              "x": 0,
+              "y": 1
+            },
+            "type": "http_request",
+            "url": "/api/v1/notes/proposals/${params.id}/reject",
+            "_httpConnectorName": "core-notes"
+          }
+        ]
+      },
+      "description": "POST /api/v1/notes/proposals/{id}/reject — mit Grund; die Notiz bleibt, wie sie ist.",
+      "name": "vorschlag_ablehnen"
+    },
+    {
+      "config": {
+        "edges": [
+          {
+            "id": "e1",
+            "source": "s",
+            "sourceHandle": "out",
+            "target": "h"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "type": "start"
+          },
+          {
+            "bodyJson": {
+              "body_md": "${params.edit_body_md}"
+            },
+            "expectOk": true,
+            "id": "h",
+            "method": "PUT",
+            "onError": "abort",
+            "position": {
+              "x": 0,
+              "y": 1
+            },
+            "type": "http_request",
+            "url": "/api/v1/notes/proposals/${params.id}",
+            "_httpConnectorName": "core-notes",
+            "resultKey": "vorschlag"
+          }
+        ]
+      },
+      "description": "PUT /api/v1/notes/proposals/{id} — den Vorschlag ändern. Speicher-Aktion des Editors auf der Prüfseite; er schickt den Text unter seinem valueField `edit_body_md`. Der Vorschlag wird dabei auf den aktuellen Stand der Notiz umgestellt.",
+      "name": "vorschlag_bearbeiten"
+    },
+    {
+      "config": {
+        "edges": [
+          {
+            "id": "e1",
+            "source": "s",
+            "sourceHandle": "out",
+            "target": "h"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "type": "start"
+          },
+          {
+            "_httpConnectorName": "core-notes",
+            "expectOk": true,
+            "id": "h",
+            "method": "PUT",
+            "onError": "abort",
+            "position": {
+              "x": 0,
+              "y": 1
+            },
+            "type": "http_request",
+            "url": "/api/v1/notes/folder-policies",
+            "bodyJson": {
+              "collection": "${app.COLLECTION}",
+              "folder": "${params.folder}",
+              "steward_user": "${params.steward_user}",
+              "steward_group": "${params.steward_group}",
+              "review_interval_days": "${params.review_interval_days}"
+            }
+          }
+        ]
+      },
+      "description": "PUT /api/v1/notes/folder-policies — Vorgabe für Zuständigkeit und Prüffrist eines Ordners (leerer Ordner = ganzer Bereich); beide Angaben leer entfernt die Vorgabe. Nur die Freigabe-Gruppe.",
+      "name": "ordner_vorgabe"
+    },
+    {
+      "config": {
+        "edges": [
+          {
+            "id": "e1",
+            "source": "s",
+            "sourceHandle": "out",
+            "target": "h"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "s",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "type": "start"
+          },
+          {
+            "_httpConnectorName": "core-notes",
+            "expectOk": true,
+            "id": "h",
+            "method": "POST",
+            "onError": "abort",
+            "position": {
+              "x": 0,
+              "y": 1
+            },
+            "type": "http_request",
+            "url": "/api/v1/notes/stewardship/handover",
+            "bodyJson": {
+              "collection": "${app.COLLECTION}",
+              "from_user": "${params.von}",
+              "to_user": "${params.an}",
+              "apply": true
+            },
+            "resultKey": "uebergabe"
+          }
+        ]
+      },
+      "description": "POST /api/v1/notes/stewardship/handover mit apply — alles, was eine Person betreut (Notizen mit eigener Angabe und Ordner-Vorgaben), geht an eine andere. Die Liste davor zeigt dieselbe Abfrage ohne apply.",
+      "name": "uebergabe"
+    },
+    {
+      "name": "wissen_pruefen",
+      "description": "Prüflauf des inhaltlichen Gärtners (ADR 0347): bis zu zehn noch ungeprüfte Abschnittspaare bei Core holen, je Paar ein Modell urteilen lassen, das Urteil an Core zurückgeben — und das Ergebnis als Benachrichtigung melden. Ändert keine Notiz.",
+      "config": {
+        "nodes": [
+          {
+            "id": "s",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "type": "start"
+          },
+          {
+            "id": "k",
+            "position": {
+              "x": 0,
+              "y": 1
+            },
+            "type": "knowledge_check",
+            "_httpConnectorName": "core-notes",
+            "collection": "${app.COLLECTION}",
+            "limit": 10,
+            "model": "${app.PRUEF_MODELL|}",
+            "resultKey": "pruefung",
+            "onError": "abort"
+          },
+          {
+            "id": "n",
+            "position": {
+              "x": 0,
+              "y": 2
+            },
+            "type": "notify",
+            "level": "info",
+            "title": "Wissen geprüft: ${vars.pruefung.checked} Paare",
+            "body": "${vars.pruefung.contradiction} Widersprüche, ${vars.pruefung.outdated} vermutlich veraltet, ${vars.pruefung.none} ohne Befund. Noch ungeprüft: ${vars.pruefung.open}.",
+            "onError": "abort"
+          }
+        ],
+        "edges": [
+          {
+            "id": "e1",
+            "source": "s",
+            "sourceHandle": "out",
+            "target": "k"
+          },
+          {
+            "id": "e2",
+            "source": "k",
+            "sourceHandle": "out",
+            "target": "n"
+          }
+        ]
+      }
+    }
+  ],
+  "pages": [
+    {
+      "elements": [
+        {
+          "config": {
+            "content": {
+              "$i18n": {
+                "de": "Die **Notiz des Tages** entsteht beim Öffnen, falls sie noch fehlt. Die **Schnellerfassung** hängt eine Zeile mit Uhrzeit an — sie überschreibt nie. Wie die Tagesnotiz aufgebaut ist, bestimmen die **Vorlagen**.",
+                "en": "The **note of the day** is created when you open the page, if it does not exist yet. **Quick capture** appends a line with the time — it never overwrites. How the daily note is structured is determined by the **templates**."
+              }
+            },
+            "renderMode": "markdown"
+          },
+          "data_source": null,
+          "element_type": "text",
+          "ref_name": "tag_kopf",
+          "sort_order": 0
+        },
+        {
+          "config": {
+            "label": {
+              "$i18n": {
+                "de": "Schnellerfassung",
+                "en": "Quick capture"
+              }
+            },
+            "placeholder": {
+              "$i18n": {
+                "de": "z. B. Anruf Meier: Angebot bis Freitag",
+                "en": "e.g. Call with Meier: quote by Friday"
+              }
+            },
+            "submitRef": "erfassen_button"
+          },
+          "data_source": null,
+          "element_type": "input",
+          "ref_name": "erfassung",
+          "sort_order": 1
+        },
+        {
+          "config": {
+            "action": {
+              "_actionName": "schnell_erfassen",
+              "params": {
+                "text": "${page.elements.erfassung.value}"
+              },
+              "type": "run_action"
+            },
+            "label": {
+              "$i18n": {
+                "de": "Anhängen",
+                "en": "Append"
+              }
+            },
+            "reloadRefs": [
+              "tagesnotiz",
+              "zuletzt"
+            ],
+            "variant": "primary",
+            "clearRefs": [
+              "erfassung"
+            ]
+          },
+          "data_source": null,
+          "element_type": "button",
+          "ref_name": "erfassen_button",
+          "sort_order": 2
+        },
+        {
+          "config": {
+            "_saveActionName": "notiz_speichern",
+            "attachmentConnector": "core-notes",
+            "height": "45vh",
+            "idField": "id",
+            "preview": true,
+            "saveDebounceMs": 2000,
+            "valueField": "body_md",
+            "versionField": "version",
+            "aiAssist": true
+          },
+          "data_source": {
+            "_httpConnectorName": "core-notes",
+            "body": {
+              "collection": "${app.COLLECTION}"
+            },
+            "endpoint": "/api/v1/notes/daily",
+            "method": "POST",
+            "type": "api"
+          },
+          "element_type": "note-editor",
+          "ref_name": "tagesnotiz",
+          "sort_order": 3
+        },
+        {
+          "element_type": "table",
+          "ref_name": "zuletzt",
+          "config": {
+            "title": {
+              "$i18n": {
+                "de": "Zuletzt bearbeitet",
+                "en": "Recently edited"
+              }
+            },
+            "columns": [
+              {
+                "field": "title",
+                "title": {
+                  "$i18n": {
+                    "de": "Notiz",
+                    "en": "Note"
+                  }
+                }
+              },
+              {
+                "field": "updated_at",
+                "title": {
+                  "$i18n": {
+                    "de": "Geändert",
+                    "en": "Changed"
+                  }
+                },
+                "formatter": {
+                  "type": "relativeTime",
+                  "params": {}
+                }
+              }
+            ],
+            "options": {
+              "pagination": false,
+              "emptyText": {
+                "$i18n": {
+                  "de": "Noch keine Notizen — die erste entsteht oben.",
+                  "en": "No notes yet — the first one is created above."
+                }
+              },
+              "onRowClick": {
+                "type": "navigate",
+                "url": "/${app.APP_SLUG}/notizen?note_id=${row.id}"
+              },
+              "layoutMode": "fill"
+            }
+          },
+          "data_source": {
+            "_httpConnectorName": "core-notes",
+            "method": "GET",
+            "type": "api",
+            "endpoint": "/api/v1/notes?collection=${app.COLLECTION}&sort=updated&limit=6"
+          },
+          "sort_order": 4
+        },
+        {
+          "element_type": "text",
+          "ref_name": "wegweiser",
+          "config": {
+            "renderMode": "markdown",
+            "content": {
+              "$i18n": {
+                "de": "**So arbeitet Wissen**\n\n1. **Heute** — festhalten, was anfällt. Enter genügt.\n2. **[Notizen](/${app.APP_SLUG}/notizen)** — ausarbeiten und mit `[[` verknüpfen.\n3. **[Fragen](/${app.APP_SLUG}/fragen)** — die Wissensbasis fragen, mit Fundstellen.\n4. **[Pflege](/${app.APP_SLUG}/pflege)** — sehen, was veraltet, doppelt oder verwaist ist.\n\nDas **?** oben rechts erklärt jede Seite.",
+                "en": "**How Knowledge works**\n\n1. **Today** — capture what comes up. Enter is enough.\n2. **[Notes](/${app.APP_SLUG}/notizen)** — flesh them out and link with `[[`.\n3. **[Ask](/${app.APP_SLUG}/fragen)** — ask the knowledge base, with citations.\n4. **[Maintenance](/${app.APP_SLUG}/pflege)** — see what is outdated, duplicated or orphaned.\n\nThe **?** at the top right explains each page."
+              }
+            }
+          },
+          "data_source": null,
+          "sort_order": 5
+        },
+        {
+          "element_type": "metric-group",
+          "ref_name": "auf_einen_blick",
+          "sort_order": 6,
+          "config": {
+            "columns": 4,
+            "metrics": [
+              {
+                "label": {
+                  "$i18n": {
+                    "de": "Wartet im Eingang",
+                    "en": "Waiting in the inbox"
+                  }
+                },
+                "column": "drafts"
+              },
+              {
+                "label": {
+                  "$i18n": {
+                    "de": "Als falsch gemeldet",
+                    "en": "Reported as wrong"
+                  }
+                },
+                "column": "disputed"
+              },
+              {
+                "label": {
+                  "$i18n": {
+                    "de": "Gefragt, ohne Notiz",
+                    "en": "Asked, without a note"
+                  }
+                },
+                "column": "asked_unanswered"
+              },
+              {
+                "label": {
+                  "$i18n": {
+                    "de": "Nicht bestätigt",
+                    "en": "Not confirmed"
+                  }
+                },
+                "column": "stale"
+              }
+            ]
+          },
+          "data_source": {
+            "_httpConnectorName": "core-notes",
+            "method": "GET",
+            "type": "api",
+            "rootPath": "counts",
+            "endpoint": "/api/v1/notes/gardening?collection=${app.COLLECTION}&stale_days=90"
+          }
+        },
+        {
+          "element_type": "table",
+          "ref_name": "pruefaufgaben",
+          "data_source": {
+            "_httpConnectorName": "core-notes",
+            "endpoint": "/api/v1/notes/review-tasks?collection=${app.COLLECTION}",
+            "method": "GET",
+            "type": "api"
+          },
+          "config": {
+            "title": {
+              "$i18n": {
+                "de": "Meine Prüfaufgaben",
+                "en": "My review tasks"
+              }
+            },
+            "columns": [
+              {
+                "field": "title",
+                "title": {
+                  "$i18n": {
+                    "de": "Notiz",
+                    "en": "Note"
+                  }
+                }
+              },
+              {
+                "field": "due_label",
+                "title": {
+                  "$i18n": {
+                    "de": "Fällig",
+                    "en": "Due"
+                  }
+                },
+                "responsivePriority": 1
+              },
+              {
+                "field": "explanation",
+                "title": {
+                  "$i18n": {
+                    "de": "Warum",
+                    "en": "Why"
+                  }
+                },
+                "responsivePriority": 2
+              }
+            ],
+            "options": {
+              "pagination": false,
+              "frozenActions": true,
+              "responsive": true,
+              "emptyText": {
+                "$i18n": {
+                  "de": "Keine Prüfaufgaben — was Sie betreuen, ist bestätigt.",
+                  "en": "No review tasks — what you look after is confirmed."
+                }
+              },
+              "onRowClick": {
+                "type": "navigate",
+                "url": "/${app.APP_SLUG}/notizen?note_id=${row.id}"
+              },
+              "rowActions": [
+                {
+                  "_actionName": "notiz_bestaetigen",
+                  "confirm": false,
+                  "label": {
+                    "$i18n": {
+                      "de": "Bestätigen",
+                      "en": "Confirm"
+                    }
+                  },
+                  "params": {
+                    "id": "${row.id}"
+                  },
+                  "reloadRefs": [
+                    "pruefaufgaben",
+                    "auf_einen_blick"
+                  ],
+                  "type": "run_action"
+                }
+              ],
+              "layoutMode": "fill"
+            }
+          },
+          "sort_order": 7
+        }
+      ],
+      "layouts": {
+        "default": {
+          "gap": 8,
+          "gridCols": 12,
+          "items": [
+            {
+              "elementId": 0,
+              "x": 0,
+              "y": 0,
+              "w": 12,
+              "h": 2
+            },
+            {
+              "elementId": 1,
+              "x": 0,
+              "y": 2,
+              "w": 10,
+              "h": 1
+            },
+            {
+              "elementId": 2,
+              "x": 10,
+              "y": 2,
+              "w": 2,
+              "h": 1
+            },
+            {
+              "elementId": 3,
+              "x": 0,
+              "y": 3,
+              "w": 8,
+              "h": 12
+            },
+            {
+              "elementId": 6,
+              "x": 8,
+              "y": 3,
+              "w": 4,
+              "h": 3
+            },
+            {
+              "elementId": 4,
+              "x": 8,
+              "y": 6,
+              "w": 4,
+              "h": 5
+            },
+            {
+              "elementId": 5,
+              "x": 8,
+              "y": 11,
+              "w": 4,
+              "h": 4
+            },
+            {
+              "elementId": 7,
+              "x": 0,
+              "y": 15,
+              "w": 8,
+              "h": 5
+            }
+          ]
+        },
+        "mobile": {
+          "gap": 8,
+          "gridCols": 12,
+          "items": [
+            {
+              "elementId": 0,
+              "x": 0,
+              "y": 0,
+              "w": 12,
+              "h": 2
+            },
+            {
+              "elementId": 1,
+              "x": 0,
+              "y": 2,
+              "w": 12,
+              "h": 1
+            },
+            {
+              "elementId": 2,
+              "x": 0,
+              "y": 3,
+              "w": 12,
+              "h": 1
+            },
+            {
+              "elementId": 6,
+              "x": 0,
+              "y": 4,
+              "w": 12,
+              "h": 3
+            },
+            {
+              "elementId": 3,
+              "x": 0,
+              "y": 12,
+              "w": 12,
+              "h": 9
+            },
+            {
+              "elementId": 4,
+              "x": 0,
+              "y": 21,
+              "w": 12,
+              "h": 5
+            },
+            {
+              "elementId": 5,
+              "x": 0,
+              "y": 26,
+              "w": 12,
+              "h": 4
+            },
+            {
+              "elementId": 7,
+              "x": 0,
+              "y": 7,
+              "w": 12,
+              "h": 5
+            }
+          ]
+        }
+      },
+      "meta": {
+        "icon": "boxicons:bx-calendar",
+        "title": {
+          "$i18n": {
+            "de": "Heute",
+            "en": "Today"
+          }
+        },
+        "heading": {
+          "$i18n": {
+            "de": "Heute",
+            "en": "Today"
+          }
+        },
+        "help": {
+          "$i18n": {
+            "de": "Die Notiz des Tages entsteht beim Öffnen, falls sie noch fehlt.\n\n**Schnellerfassung** hängt eine Zeile mit Uhrzeit an — Enter genügt, danach ist das Feld leer für den nächsten Gedanken. Rechts stehen die Zahlen, die einen Blick verdienen (was im **Eingang** wartet, was die **Pflege** meldet), woran zuletzt gearbeitet wurde und der Weg durch die App.\n\n### Woran man hängen bleibt\n\n- **Zweimal öffnen legt nicht zweimal an.** Der Titel des Tages ist eindeutig.\n- Die **Uhrzeit** ist die des Hauses (Zeitzone der Wissensbasis), nicht die des Servers.\n- Eine **Vorlage** wirkt nur beim Anlegen, nie beim erneuten Öffnen. Wer sie ändert, ändert damit die Notizen der kommenden Tage, nicht die von gestern.\n\n### Meine Prüfaufgaben\n\nNotizen, für die Sie zuständig sind — selbst oder über Ihre Gruppe — und die fällig sind oder in den nächsten zwei Wochen fällig werden. **Bestätigen** sagt: stimmt noch. Wer zuständig ist, steht über jeder Notiz; ändern lässt es sich dort unter **Zuständigkeit …**.",
+            "en": "The note of the day is created when you open the page, if it does not exist yet.\n\n**Quick capture** appends a line with the time — Enter is enough, after which the field is empty for the next thought. On the right are the numbers worth a glance (what is waiting in the **Inbox**, what **Maintenance** reports), what was worked on most recently, and the way through the app.\n\n### Where people get stuck\n\n- **Opening twice does not create twice.** The title of the day is unique.\n- The **time** is the office's (time zone of the knowledge base), not the server's.\n- A **template** only takes effect on creation, never on reopening. Whoever changes it changes the notes of the coming days, not yesterday's.\n\n### My review tasks\n\nNotes you are responsible for — yourself or through your group — that are due or will be due in the next two weeks. **Confirm** means: still correct. Who is responsible is shown above each note; you can change it there under **Responsibility …**."
+          }
+        }
+      },
+      "parentSlug": null,
+      "slug": "tag",
+      "sortOrder": 0,
+      "uiRules": []
+    },
+    {
+      "slug": "teilen",
+      "parentSlug": "tag",
+      "sortOrder": 1,
+      "meta": {
+        "title": {
+          "$i18n": {
+            "de": "Geteiltes",
+            "en": "Shared"
+          }
+        },
+        "heading": {
+          "$i18n": {
+            "de": "Geteiltes",
+            "en": "Shared"
+          }
+        },
+        "help": {
+          "$i18n": {
+            "de": "Diese Seite öffnet das Telefon, wenn man dort etwas mit Morfira teilt. Das Geteilte steht im Feld und lässt sich vor dem Übernehmen noch ändern.\n\n### Woran man hängen bleibt\n\nÜber das Menü ist die Seite nicht zu erreichen — ohne geteilten Inhalt gäbe es nichts zu übernehmen. Wer etwas notieren will, nimmt die **Schnellerfassung** auf der Seite *Heute*.",
+            "en": "This page is opened by the phone when you share something with Morfira. The shared content is in the field and can still be edited before you accept it.\n\n### Where people get stuck\n\nThe page cannot be reached through the menu — without shared content there would be nothing to accept. To note something down, use **Quick capture** on the *Today* page."
+          }
+        },
+        "shareTarget": true,
+        "showInMenu": false
+      },
+      "elements": [
+        {
+          "element_type": "text",
+          "ref_name": "teilen_kopf",
+          "sort_order": 0,
+          "config": {
+            "title": {
+              "$i18n": {
+                "de": "Geteiltes übernehmen",
+                "en": "Accept shared content"
+              }
+            },
+            "content": {
+              "$i18n": {
+                "de": "Was vom Telefon hierher geteilt wurde, steht im Feld. Ein Klick hängt es mit Uhrzeit an die Tagesnotiz — der kürzeste Weg von „das ist interessant“ zu „das steht im Wissen“.",
+                "en": "What was shared here from the phone is in the field. One click appends it with the time to the daily note — the shortest way from \"that is interesting\" to \"that is in Knowledge\"."
+              }
+            }
+          }
+        },
+        {
+          "element_type": "input",
+          "ref_name": "geteilt",
+          "sort_order": 1,
+          "data_source": null,
+          "config": {
+            "label": {
+              "$i18n": {
+                "de": "Geteilter Inhalt",
+                "en": "Shared content"
+              }
+            },
+            "multiline": true,
+            "defaultValue": "${params.title} ${params.text} ${params.url}",
+            "helpText": {
+              "$i18n": {
+                "de": "Vor dem Übernehmen noch änderbar.",
+                "en": "Can still be edited before you accept it."
+              }
+            }
+          }
+        },
+        {
+          "element_type": "button",
+          "ref_name": "uebernehmen",
+          "sort_order": 2,
+          "data_source": null,
+          "config": {
+            "label": {
+              "$i18n": {
+                "de": "In die Tagesnotiz",
+                "en": "Into the daily note"
+              }
+            },
+            "action": {
+              "type": "run_action",
+              "_actionName": "schnell_erfassen",
+              "params": {
+                "text": "${page.elements.geteilt.value} (geteilt vom Gerät)"
+              }
+            },
+            "clearRefs": [
+              "geteilt"
+            ],
+            "successUrl": "/${app.APP_SLUG}/tag"
+          }
+        }
+      ],
+      "layouts": {
+        "default": {
+          "gap": 8,
+          "gridCols": 12,
+          "items": [
+            {
+              "elementId": 0,
+              "x": 0,
+              "y": 0,
+              "w": 12,
+              "h": 1
+            },
+            {
+              "elementId": 1,
+              "x": 0,
+              "y": 1,
+              "w": 12,
+              "h": 3
+            },
+            {
+              "elementId": 2,
+              "x": 0,
+              "y": 4,
+              "w": 3,
+              "h": 1
+            }
+          ]
+        },
+        "mobile": {
+          "gap": 8,
+          "gridCols": 12,
+          "items": [
+            {
+              "elementId": 0,
+              "x": 0,
+              "y": 0,
+              "w": 12,
+              "h": 1
+            },
+            {
+              "elementId": 1,
+              "x": 0,
+              "y": 1,
+              "w": 12,
+              "h": 3
+            },
+            {
+              "elementId": 2,
+              "x": 0,
+              "y": 4,
+              "w": 12,
+              "h": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "elements": [
+        {
+          "config": {
+            "allowCreate": true,
+            "noteParam": "note_id",
+            "aiAssist": true,
+            "attachmentConnector": "core-notes",
+            "emptyText": {
+              "$i18n": {
+                "de": "Links eine Seite wählen oder eine neue anlegen.",
+                "en": "Choose a page on the left or create a new one."
+              }
+            }
+          },
+          "data_source": null,
+          "element_type": "notebook",
+          "ref_name": "notizbuch",
+          "sort_order": 0
+        }
+      ],
+      "layouts": {
+        "default": {
+          "gap": 8,
+          "gridCols": 12,
+          "items": [
+            {
+              "elementId": 0,
+              "fillY": true,
+              "x": 0,
+              "y": 0,
+              "w": 12,
+              "h": 8
+            }
+          ],
+          "rowHeight": 60,
+          "version": 3
+        },
+        "mobile": {
+          "gap": 8,
+          "gridCols": 12,
+          "items": [
+            {
+              "elementId": 0,
+              "fillY": true,
+              "x": 0,
+              "y": 0,
+              "w": 12,
+              "h": 8
+            }
+          ],
+          "rowHeight": 60,
+          "version": 3
+        }
+      },
+      "meta": {
+        "title": {
+          "$i18n": {
+            "de": "Notizen",
+            "en": "Notes"
+          }
+        },
+        "heading": {
+          "$i18n": {
+            "de": "Notizen",
+            "en": "Notes"
+          }
+        },
+        "help": {
+          "$i18n": {
+            "de": "Links die **Abschnitte**, daneben ihre **Seiten**, rechts die offene Seite. Gespeichert wird von selbst, kurz nach der letzten Eingabe.\n\n**+ Seite** legt sofort eine Seite im gewählten Abschnitt an — den Titel oben gleich überschreiben; **▾** daneben legt eine aus einer **Vorlage** an. **+ Abschnitt** legt einen (leeren) Abschnitt an. Seiten **ziehen** Sie vor eine andere Seite, ans Ende oder auf einen Abschnitt; Abschnitte unter ihren Geschwistern. **Suchen** (Strg+E) findet über alle Seiten, **☑ Aufgaben** zeigt alle offenen `- [ ]` zum Abhaken, **📅 Heute** öffnet die Notiz des Tages.\n\n### Auf der Seite\n\n**Schreiben** zeigt die Seite fertig formatiert — die Markdown-Zeichen erscheinen nur in der Zeile, in der Sie gerade schreiben. Häkchen lassen sich anklicken, `[[Verweise]]` öffnen die Seite. **Lesen** zeigt die fertige Seite, **Markdown** den Quelltext. **📎 Anhang** hängt Bilder und Dateien an (auch per Ablegen oder Einfügen), **✨ KI** hilft beim Formulieren. Hinter **⋯** liegen Verschieben, Unterseite, Zuständigkeit, Teilen bzw. Nur für mich und Löschen (Papierkorb). **Leiste einblenden** zeigt Verweise, Versionen (mit **Vergleichen** und **Zurückholen**), Vorschläge, Verwandtes und Erwähnungen — jeder Reiter lädt erst, wenn Sie ihn öffnen. Der Reiter **Netz** zeigt, womit die Seite verbunden ist: Linien mit Pfeil sind Verweise, gestrichelte Linien Vorschläge (ähnliche oder erwähnte Seiten), hohle Punkte Seiten, die es noch nicht gibt. Ein Klick auf eine Seite öffnet sie; einen Vorschlag wählen und **Verlinken** — so wächst das Netz, und die Antworten unter *Fragen* werden besser.\n\n### Woran man hängen bleibt\n\nSpeichert jemand anderes dieselbe Seite dazwischen, bleibt Ihr Text stehen — Sie entscheiden, ob er gilt oder ob Sie neu laden. Ein Abschnitt lässt sich nur entfernen, wenn nichts mehr darin liegt — auch nichts im Papierkorb.",
+            "en": "On the left the **sections**, next to them their **pages**, on the right the open page. Saving happens automatically, shortly after the last input.\n\n**+ Page** immediately creates a page in the selected section — overwrite the title at the top right away; **▾** next to it creates one from a **template**. **+ Section** creates an (empty) section. **Drag** pages in front of another page, to the end, or onto a section; sections below their siblings. **Search** (Ctrl+E) searches across all pages, **☑ Tasks** shows all open `- [ ]` to tick off, **📅 Today** opens the note of the day.\n\n### On the page\n\n**Write** shows the page fully formatted — the Markdown characters appear only on the line you are currently writing. Checkboxes can be clicked, `[[Verweise]]` open the page. **Read** shows the finished page, **Markdown** the source. **📎 Attachment** attaches images and files (also by dropping or pasting), **✨ AI** helps with wording. Behind **⋯** are Move, Subpage, Responsibility, Share or Only for me, and Delete (trash). **Show sidebar** shows references, versions (with **Compare** and **Restore**), suggestions, related items and mentions — each tab loads only when you open it. The **Network** tab shows what the page is connected to: lines with an arrow are references, dashed lines are suggestions (similar or mentioned pages), hollow dots are pages that do not exist yet. A click on a page opens it; select a suggestion and **Link** — that is how the network grows, and the answers under *Ask* get better.\n\n### Where people get stuck\n\nIf someone else saves the same page in the meantime, your text stays as it is — you decide whether it applies or whether you reload. A section can only be removed when nothing is left in it — not even anything in the trash."
+          }
+        },
+        "collapseMode": "collapsed"
+      },
+      "parentSlug": null,
+      "slug": "notizen",
+      "sortOrder": 2,
+      "uiRules": []
+    },
+    {
+      "elements": [
+        {
+          "config": {
+            "content": {
+              "$i18n": {
+                "de": "Eine Vorlage ist eine gewöhnliche Notiz im Ordner `${app.VORLAGEN_ORDNER}`. Platzhalter wie `{{date}}`, `{{time}}`, `{{title}}` und `{{weekday}}` werden beim Anlegen aufgelöst.",
+                "en": "A template is an ordinary note in the folder `${app.VORLAGEN_ORDNER}`. Placeholders like `{{date}}`, `{{time}}`, `{{title}}` and `{{weekday}}` are resolved on creation."
+              }
+            },
+            "renderMode": "markdown"
+          },
+          "data_source": null,
+          "element_type": "text",
+          "ref_name": "vorlagen_kopf",
+          "sort_order": 0
+        },
+        {
+          "config": {
+            "columns": [
+              {
+                "field": "title",
+                "title": {
+                  "$i18n": {
+                    "de": "Vorlage",
+                    "en": "Template"
+                  }
+                }
+              }
+            ],
+            "options": {
+              "pagination": false,
+              "rowActions": [
+                {
+                  "label": {
+                    "$i18n": {
+                      "de": "Öffnen",
+                      "en": "Open"
+                    }
+                  },
+                  "type": "navigate",
+                  "url": "/${app.APP_SLUG}/notizen?note_id=${row.id}"
+                }
+              ],
+              "emptyText": {
+                "$i18n": {
+                  "de": "Noch keine Vorlage — rechts eine anlegen.",
+                  "en": "No template yet — create one on the right."
+                }
+              },
+              "frozenActions": true,
+              "layoutMode": "fill"
+            }
+          },
+          "data_source": {
+            "_httpConnectorName": "core-notes",
+            "endpoint": "/api/v1/notes/templates?collection=${app.COLLECTION}",
+            "method": "GET",
+            "type": "api"
+          },
+          "element_type": "table",
+          "ref_name": "vorlagen",
+          "sort_order": 1
+        },
+        {
+          "config": {
+            "label": {
+              "$i18n": {
+                "de": "Vorlage",
+                "en": "Template"
+              }
+            },
+            "placeholder": {
+              "$i18n": {
+                "de": "Vorlage wählen",
+                "en": "Choose template"
+              }
+            },
+            "valueField": "title",
+            "labelField": "title",
+            "autoApply": false
+          },
+          "data_source": {
+            "_httpConnectorName": "core-notes",
+            "method": "GET",
+            "type": "api",
+            "endpoint": "/api/v1/notes/templates?collection=${app.COLLECTION}"
+          },
+          "element_type": "dropdown",
+          "ref_name": "vorlage_name",
+          "sort_order": 2
+        },
+        {
+          "config": {
+            "label": {
+              "$i18n": {
+                "de": "Titel der neuen Notiz",
+                "en": "Title of the new note"
+              }
+            },
+            "placeholder": {
+              "$i18n": {
+                "de": "z. B. Jour fixe 2027-03-01",
+                "en": "e.g. Weekly sync 2027-03-01"
+              }
+            },
+            "submitRef": "vorlage_button"
+          },
+          "data_source": null,
+          "element_type": "input",
+          "ref_name": "vorlage_titel",
+          "sort_order": 3
+        },
+        {
+          "config": {
+            "action": {
+              "_actionName": "notiz_aus_vorlage",
+              "params": {
+                "template": "${page.elements.vorlage_name.value}",
+                "titel": "${page.elements.vorlage_titel.value}"
+              },
+              "type": "run_action"
+            },
+            "label": {
+              "$i18n": {
+                "de": "Aus Vorlage anlegen",
+                "en": "Create from template"
+              }
+            },
+            "reloadRefs": [
+              "vorlagen"
+            ],
+            "variant": "primary",
+            "clearRefs": [
+              "vorlage_titel"
+            ],
+            "successUrl": "/${app.APP_SLUG}/notizen?note_id=${result.notiz.body.id}"
+          },
+          "data_source": null,
+          "element_type": "button",
+          "ref_name": "vorlage_button",
+          "sort_order": 4
+        },
+        {
+          "config": {
+            "label": {
+              "$i18n": {
+                "de": "Name der neuen Vorlage",
+                "en": "Name of the new template"
+              }
+            },
+            "placeholder": {
+              "$i18n": {
+                "de": "z. B. Besprechung",
+                "en": "e.g. Meeting"
+              }
+            },
+            "submitRef": "vorlage_neu_button"
+          },
+          "data_source": null,
+          "element_type": "input",
+          "ref_name": "neue_vorlage",
+          "sort_order": 5
+        },
+        {
+          "config": {
+            "action": {
+              "_actionName": "vorlage_anlegen",
+              "params": {
+                "title": "${page.elements.neue_vorlage.value}"
+              },
+              "type": "run_action"
+            },
+            "label": {
+              "$i18n": {
+                "de": "Vorlage anlegen",
+                "en": "Create template"
+              }
+            },
+            "reloadRefs": [
+              "vorlagen"
+            ],
+            "variant": "secondary",
+            "clearRefs": [
+              "neue_vorlage"
+            ],
+            "successUrl": "/${app.APP_SLUG}/notizen?note_id=${result.notiz.body.id}"
+          },
+          "data_source": null,
+          "element_type": "button",
+          "ref_name": "vorlage_neu_button",
+          "sort_order": 6
+        }
+      ],
+      "meta": {
+        "icon": "boxicons:bx-copy",
+        "title": {
+          "$i18n": {
+            "de": "Vorlagen",
+            "en": "Templates"
+          }
+        },
+        "heading": {
+          "$i18n": {
+            "de": "Vorlagen",
+            "en": "Templates"
+          }
+        },
+        "help": {
+          "$i18n": {
+            "de": "Vorlagen geben neuen Notizen ihren Aufbau — der Tagesnotiz ebenso wie einer Besprechung.\n\n**Aus Vorlage anlegen**: Vorlage wählen, Titel eingeben, Enter — die neue Notiz öffnet sich.\n\n### Woran man hängen bleibt\n\n- Eine Vorlage ist eine **gewöhnliche Notiz** — ihren Aufbau sieht und ändert man über **Öffnen**.\n- Wer sie ändert, ändert nur, was danach entsteht. Schon angelegte Notizen bleiben, wie sie sind.",
+            "en": "Templates give new notes their structure — the daily note as well as a meeting.\n\n**Create from template**: choose a template, enter a title, Enter — the new note opens.\n\n### Where people get stuck\n\n- A template is an **ordinary note** — you see and change its structure via **Open**.\n- Changing it only changes what is created afterwards. Notes already created stay as they are."
+          }
+        }
+      },
+      "parentSlug": "notizen",
+      "slug": "vorlagen",
+      "sortOrder": 3,
+      "uiRules": [],
+      "layouts": {
+        "default": {
+          "gap": 8,
+          "gridCols": 12,
+          "items": [
+            {
+              "elementId": 0,
+              "x": 0,
+              "y": 0,
+              "w": 12,
+              "h": 2
+            },
+            {
+              "elementId": 1,
+              "x": 0,
+              "y": 2,
+              "w": 8,
+              "h": 8
+            },
+            {
+              "elementId": 2,
+              "x": 8,
+              "y": 2,
+              "w": 4,
+              "h": 1
+            },
+            {
+              "elementId": 3,
+              "x": 8,
+              "y": 3,
+              "w": 4,
+              "h": 1
+            },
+            {
+              "elementId": 4,
+              "x": 8,
+              "y": 4,
+              "w": 4,
+              "h": 1
+            },
+            {
+              "elementId": 5,
+              "x": 8,
+              "y": 6,
+              "w": 4,
+              "h": 1
+            },
+            {
+              "elementId": 6,
+              "x": 8,
+              "y": 7,
+              "w": 4,
+              "h": 1
+            }
+          ]
+        },
+        "mobile": {
+          "gap": 8,
+          "gridCols": 12,
+          "items": [
+            {
+              "elementId": 0,
+              "x": 0,
+              "y": 0,
+              "w": 12,
+              "h": 2
+            },
+            {
+              "elementId": 1,
+              "x": 0,
+              "y": 2,
+              "w": 12,
+              "h": 8
+            },
+            {
+              "elementId": 2,
+              "x": 0,
+              "y": 10,
+              "w": 12,
+              "h": 1
+            },
+            {
+              "elementId": 3,
+              "x": 0,
+              "y": 11,
+              "w": 12,
+              "h": 1
+            },
+            {
+              "elementId": 4,
+              "x": 0,
+              "y": 12,
+              "w": 12,
+              "h": 1
+            },
+            {
+              "elementId": 5,
+              "x": 0,
+              "y": 13,
+              "w": 12,
+              "h": 1
+            },
+            {
+              "elementId": 6,
+              "x": 0,
+              "y": 14,
+              "w": 12,
+              "h": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "interview",
+      "parentSlug": "notizen",
+      "sortOrder": 4,
+      "uiRules": [],
+      "meta": {
+        "title": {
+          "$i18n": {
+            "de": "Interview",
+            "en": "Interview"
+          }
+        },
+        "heading": {
+          "$i18n": {
+            "de": "Interview",
+            "en": "Interview"
+          }
+        },
+        "help": {
+          "$i18n": {
+            "de": "Wissen, das nur im Kopf steckt, kommt selten von selbst aufs Papier. Hier fragt die KI — Sie antworten.\n\n### So geht es\n\n1. **Tabelle wählen**: Sie sehen jede Tabelle Ihrer Apps, die Sie öffnen dürfen. Aus **Pflege → Abdeckung** führt „Interview führen“ direkt hierher.\n2. **Fragen stellen**: Ein Programm liest die Daten und sucht, was sich nur mit Erfahrung erklären lässt — fehlende Nummern, ein Datum, das sich häuft, Kürzel ohne Erklärung, Werte in anderer Schreibweise, vereinzelte negative Zahlen, Felder, die meist leer bleiben. Zu jedem Befund stellt die KI genau eine Frage.\n3. **Antworten und festhalten**: Ihre Antwort wird eine Notiz an der Tabelle oder dem Feld, um das es ging. Sie steht in Ihren Worten da; darunter, aus welchem Interview sie stammt.\n\n### Woran man hängen bleibt\n\n- Eine bereits beantwortete Frage erscheint beim nächsten Mal als „bereits beantwortet“.\n- Werte aus vertraulichen Feldern sieht die KI nie — dort fragt sie nur nach dem Füllgrad.\n- Jeder Durchgang ist ein KI-Aufruf und zählt zum Verbrauch.",
+            "en": "Knowledge that only lives in people's heads rarely makes it onto paper by itself. Here the AI asks — you answer.\n\n### How it works\n\n1. **Choose a table**: You see every table of your apps that you may open. From **Maintenance → Coverage**, \"Conduct interview\" leads straight here.\n2. **Ask questions**: A program reads the data and looks for what can only be explained with experience — missing numbers, a date that keeps recurring, abbreviations without explanation, values in a different spelling, isolated negative numbers, fields that mostly stay empty. For each finding the AI asks exactly one question.\n3. **Answer and record**: Your answer becomes a note on the table or field it was about. It stands in your own words; below it, which interview it came from.\n\n### Where people get stuck\n\n- A question that has already been answered appears next time as \"already answered\".\n- The AI never sees values from confidential fields — there it only asks about the fill rate.\n- Each pass is an AI call and counts toward usage."
+          }
+        }
+      },
+      "elements": [
+        {
+          "element_type": "text",
+          "ref_name": "interview_kopf",
+          "data_source": null,
+          "sort_order": 0,
+          "config": {
+            "renderMode": "markdown",
+            "content": {
+              "$i18n": {
+                "de": "**Die KI fragt, Sie antworten.** Zu jeder Auffälligkeit in den Daten eine Frage — Ihre Antwort wird eine Notiz, die neben der Tabelle steht, wo gearbeitet wird.",
+                "en": "**The AI asks, you answer.** One question for every anomaly in the data — your answer becomes a note that sits next to the table, where the work is done."
+              }
+            }
+          }
+        },
+        {
+          "element_type": "knowledge-interview",
+          "ref_name": "interview",
+          "data_source": null,
+          "sort_order": 1,
+          "config": {
+            "app": "${params.app}",
+            "collection": "${params.table}",
+            "notePage": "/${app.APP_SLUG}/notizen",
+            "title": {
+              "$i18n": {
+                "de": "Fragen zu Ihren Daten",
+                "en": "Questions about your data"
+              }
+            }
+          }
+        }
+      ],
+      "layouts": {
+        "default": {
+          "gap": 8,
+          "gridCols": 12,
+          "items": [
+            {
+              "elementId": 0,
+              "x": 0,
+              "y": 0,
+              "w": 12,
+              "h": 2
+            },
+            {
+              "elementId": 1,
+              "x": 0,
+              "y": 2,
+              "w": 12,
+              "h": 16
+            }
+          ]
+        },
+        "mobile": {
+          "gap": 8,
+          "gridCols": 12,
+          "items": [
+            {
+              "elementId": 0,
+              "x": 0,
+              "y": 0,
+              "w": 12,
+              "h": 3
+            },
+            {
+              "elementId": 1,
+              "x": 0,
+              "y": 3,
+              "w": 12,
+              "h": 24
+            }
+          ]
+        }
+      }
+    },
+    {
+      "elements": [
+        {
+          "config": {
+            "content": {
+              "$i18n": {
+                "de": "Sucht in Titel und Text — auch in Wortteilen: „Rechnung“ findet „Rechnungsnummer“. **Gefunden über** sagt, wie der Treffer zustande kam: über den **Wortlaut**, einen **Wortteil** oder die **Bedeutung**.",
+                "en": "Searches title and text — also in word parts: \"invoice\" finds \"invoice number\". **Found via** says how the hit came about: through the **wording**, a **word part** or the **meaning**."
+              }
+            },
+            "renderMode": "markdown"
+          },
+          "data_source": null,
+          "element_type": "text",
+          "ref_name": "such_kopf",
+          "sort_order": 0
+        },
+        {
+          "config": {
+            "defaultValue": "${params.q|}",
+            "label": {
+              "$i18n": {
+                "de": "Suchbegriff",
+                "en": "Search term"
+              }
+            },
+            "placeholder": {
+              "$i18n": {
+                "de": "z. B. Rechnungsnummer oder AZ-2026-4711",
+                "en": "e.g. invoice number or AZ-2026-4711"
+              }
+            },
+            "submitRef": "suchen_button"
+          },
+          "data_source": null,
+          "element_type": "input",
+          "ref_name": "suchfeld",
+          "sort_order": 1
+        },
+        {
+          "config": {
+            "action": {
+              "type": "navigate",
+              "url": "?q=${page.elements.suchfeld.value|}"
+            },
+            "label": {
+              "$i18n": {
+                "de": "Suchen",
+                "en": "Search"
+              }
+            },
+            "variant": "primary"
+          },
+          "data_source": null,
+          "element_type": "button",
+          "ref_name": "suchen_button",
+          "sort_order": 2
+        },
+        {
+          "config": {
+            "columns": [
+              {
+                "field": "title",
+                "title": {
+                  "$i18n": {
+                    "de": "Titel",
+                    "en": "Title"
+                  }
+                }
+              },
+              {
+                "field": "folder",
+                "title": {
+                  "$i18n": {
+                    "de": "Ordner",
+                    "en": "Folder"
+                  }
+                },
+                "responsivePriority": 3
+              },
+              {
+                "field": "snippet",
+                "title": {
+                  "$i18n": {
+                    "de": "Fundstelle",
+                    "en": "Citation"
+                  }
+                },
+                "formatter": {
+                  "type": "highlight",
+                  "params": {
+                    "termsField": "terms"
+                  }
+                },
+                "responsivePriority": 1
+              },
+              {
+                "field": "matched_by",
+                "title": {
+                  "$i18n": {
+                    "de": "Gefunden über",
+                    "en": "Found via"
+                  }
+                },
+                "formatter": {
+                  "type": "badge",
+                  "params": {
+                    "labels": {
+                      "fulltext": {
+                        "$i18n": {
+                          "de": "Wortlaut",
+                          "en": "Wording"
+                        }
+                      },
+                      "trigram": {
+                        "$i18n": {
+                          "de": "Wortteil",
+                          "en": "Word part"
+                        }
+                      },
+                      "vector": {
+                        "$i18n": {
+                          "de": "Bedeutung",
+                          "en": "Meaning"
+                        }
+                      }
+                    },
+                    "colors": {
+                      "fulltext": "green",
+                      "trigram": "blue",
+                      "vector": "gray"
+                    }
+                  }
+                },
+                "responsivePriority": 2
+              }
+            ],
+            "options": {
+              "pageSize": 25,
+              "pagination": true,
+              "rowActions": [
+                {
+                  "label": {
+                    "$i18n": {
+                      "de": "Öffnen",
+                      "en": "Open"
+                    }
+                  },
+                  "type": "navigate",
+                  "url": "/${app.APP_SLUG}/notizen?note_id=${row.id}"
+                }
+              ],
+              "pendingParams": [
+                "params.q"
+              ],
+              "pendingParamsMessage": {
+                "$i18n": {
+                  "de": "Suchbegriff eingeben und Enter drücken.",
+                  "en": "Enter a search term and press Enter."
+                }
+              },
+              "emptyText": {
+                "$i18n": {
+                  "de": "Kein Treffer. Ein Wortteil oder eine andere Schreibweise hilft oft — wer eine Antwort sucht, fragt auf der Seite „Fragen“.",
+                  "en": "No hit. A word part or a different spelling often helps — if you are looking for an answer, ask on the \"Ask\" page."
+                }
+              },
+              "frozenActions": true,
+              "responsive": true,
+              "layoutMode": "fill"
+            }
+          },
+          "data_source": {
+            "_httpConnectorName": "core-notes",
+            "endpoint": "/api/v1/notes/search?collection=${app.COLLECTION}&q=${params.q|}&limit=50",
+            "method": "GET",
+            "type": "api"
+          },
+          "element_type": "table",
+          "ref_name": "suchtreffer",
+          "sort_order": 3
+        }
+      ],
+      "layouts": {
+        "default": {
+          "gap": 8,
+          "gridCols": 12,
+          "items": [
+            {
+              "elementId": 0,
+              "x": 0,
+              "y": 0,
+              "w": 12,
+              "h": 1
+            },
+            {
+              "elementId": 1,
+              "x": 0,
+              "y": 1,
+              "w": 5,
+              "h": 1
+            },
+            {
+              "elementId": 2,
+              "x": 5,
+              "y": 1,
+              "w": 2,
+              "h": 1
+            },
+            {
+              "elementId": 3,
+              "x": 0,
+              "y": 2,
+              "w": 12,
+              "h": 9
+            }
+          ]
+        },
+        "mobile": {
+          "gap": 8,
+          "gridCols": 12,
+          "items": [
+            {
+              "elementId": 0,
+              "x": 0,
+              "y": 0,
+              "w": 12,
+              "h": 1
+            },
+            {
+              "elementId": 1,
+              "x": 0,
+              "y": 1,
+              "w": 12,
+              "h": 1
+            },
+            {
+              "elementId": 2,
+              "x": 0,
+              "y": 2,
+              "w": 12,
+              "h": 1
+            },
+            {
+              "elementId": 3,
+              "x": 0,
+              "y": 3,
+              "w": 12,
+              "h": 9
+            }
+          ]
+        }
+      },
+      "meta": {
+        "title": {
+          "$i18n": {
+            "de": "Suchen",
+            "en": "Search"
+          }
+        },
+        "heading": {
+          "$i18n": {
+            "de": "Wissen durchsuchen",
+            "en": "Search knowledge"
+          }
+        },
+        "help": {
+          "$i18n": {
+            "de": "Sucht in Titel und Text — auch in Wortteilen: „Rechnung“ findet „Rechnungsnummer“. Enter im Suchfeld genügt.\n\n**Gefunden über** nennt, was den Treffer gebracht hat: **Wortlaut** (das Wort steht so da), **Wortteil** (ähnlich geschrieben oder Teil eines längeren Worts) oder **Bedeutung** (inhaltlich nah, auch ohne dasselbe Wort). In der Fundstelle ist der Suchbegriff markiert.\n\n### Woran man hängen bleibt\n\nWer eine **Antwort** sucht statt einer Notiz, ist auf der Seite *Fragen* besser aufgehoben — sie fragt die Wissensbasis und nennt ihre Fundstellen.",
+            "en": "Searches title and text — also in word parts: \"invoice\" finds \"invoice number\". Enter in the search field is enough.\n\n**Found via** names what produced the hit: **Wording** (the word is there as typed), **Word part** (similarly spelled or part of a longer word) or **Meaning** (close in content, even without the same word). The search term is highlighted in the citation.\n\n### Where people get stuck\n\nIf you are looking for an **answer** rather than a note, the *Ask* page is a better place — it queries the knowledge base and names its citations."
+          }
+        },
+        "collapseMode": "collapsed"
+      },
+      "parentSlug": null,
+      "slug": "suche",
+      "sortOrder": 5,
+      "uiRules": []
+    },
+    {
+      "slug": "fragen",
+      "parentSlug": "suche",
+      "sortOrder": 6,
+      "meta": {
+        "title": {
+          "$i18n": {
+            "de": "Fragen",
+            "en": "Ask"
+          }
+        },
+        "heading": {
+          "$i18n": {
+            "de": "Fragen",
+            "en": "Ask"
+          }
+        },
+        "help": {
+          "$i18n": {
+            "de": "Eine Frage an die Wissensbasis. Jede Antwort nennt ihre **Fundstellen** — und was sich zu behalten lohnt, wird mit einem Klick zum **Entwurf im Eingang**.\n\n### Woran man hängen bleibt\n\n- Geantwortet wird **nur aus dem, was da ist**. Fehlt das Wissen, sagt die Antwort das — sie erfindet nichts.\n- Eine Antwort ist kein Beleg. Die Fundstellen sind es; ein Klick auf `[1]` führt an den Abschnitt der Notiz, aus dem die Aussage stammt.\n- Stimmt etwas nicht, **👎** und sagen, was falsch ist. Mit „Wie wäre es richtig?“ wird daraus ein **Vorschlag an der Notiz** — wer sie pflegt, prüft ihn unter *Vorschläge*.\n- Ein geernteter Entwurf zählt erst zum Wissen, wenn ihn jemand im **Eingang** freigibt.",
+            "en": "A question to the knowledge base. Every answer names its **citations** — and what is worth keeping becomes a **draft in the inbox** with one click.\n\n### Where people get stuck\n\n- It answers **only from what is there**. If the knowledge is missing, the answer says so — it invents nothing.\n- An answer is not evidence. The citations are; a click on `[1]` leads to the section of the note the statement comes from.\n- If something is wrong, click **👎** and say what is wrong. With \"How would it be right?\" this becomes a **suggestion on the note** — whoever maintains it reviews it under *Suggestions*.\n- A harvested draft only counts as knowledge once someone approves it in the **Inbox**."
+          }
+        }
+      },
+      "elements": [
+        {
+          "element_type": "text",
+          "ref_name": "fragen_kopf",
+          "sort_order": 0,
+          "config": {
+            "title": {
+              "$i18n": {
+                "de": "Fragen",
+                "en": "Ask"
+              }
+            },
+            "content": {
+              "$i18n": {
+                "de": "Fragen Sie die Wissensbasis. Jede Antwort nennt ihre Fundstellen — was sich zu behalten lohnt, wird mit einem Klick zum Entwurf im Eingang, und was nicht stimmt, mit 👎 zum Vorschlag an der Notiz.",
+                "en": "Ask the knowledge base. Every answer names its citations — what is worth keeping becomes a draft in the Inbox with one click, and what is wrong goes to a suggestion on the note with 👎."
+              }
+            }
+          }
+        },
+        {
+          "element_type": "knowledge",
+          "ref_name": "wissensfrage",
+          "sort_order": 1,
+          "config": {
+            "title": {
+              "$i18n": {
+                "de": "Wissensbasis fragen",
+                "en": "Ask the knowledge base"
+              }
+            },
+            "placeholder": {
+              "$i18n": {
+                "de": "Was möchten Sie wissen?",
+                "en": "What would you like to know?"
+              }
+            },
+            "emptyText": {
+              "$i18n": {
+                "de": "Noch keine Frage gestellt.",
+                "en": "No question asked yet."
+              }
+            },
+            "knowledgeBase": "${app.WISSENS_SETUP}",
+            "maxHeight": "420px",
+            "sourceLinkPrefix": "/${app.APP_SLUG}/notizen?note_id=",
+            "_harvestActionName": "notiz_ernten",
+            "_feedbackActionName": "antwort_bewerten"
+          }
+        }
+      ],
+      "layouts": {
+        "default": {
+          "gap": 8,
+          "gridCols": 12,
+          "items": [
+            {
+              "elementId": 0,
+              "x": 0,
+              "y": 0,
+              "w": 12,
+              "h": 1
+            },
+            {
+              "elementId": 1,
+              "x": 0,
+              "y": 1,
+              "w": 12,
+              "h": 8
+            }
+          ]
+        },
+        "mobile": {
+          "gap": 8,
+          "gridCols": 12,
+          "items": [
+            {
+              "elementId": 0,
+              "x": 0,
+              "y": 0,
+              "w": 12,
+              "h": 1
+            },
+            {
+              "elementId": 1,
+              "x": 0,
+              "y": 1,
+              "w": 12,
+              "h": 8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "elements": [
+        {
+          "config": {
+            "content": {
+              "$i18n": {
+                "de": "Eine Sicht ist die Notizliste, eingegrenzt auf eine **Eigenschaft** — z. B. `status` = `offen`. Die Auswahl zeigt, welche Eigenschaften es im Bestand gibt. Eine Eigenschaft steht oben in der Notiz zwischen zwei `---`-Zeilen, etwa `status: offen`. Ohne Auswahl steht hier der ganze Bestand.",
+                "en": "A view is the note list narrowed to one **property** — e.g. `status` = `offen`. The selection shows which properties exist in the stock. A property sits at the top of the note between two `---` lines, such as `status: offen`. With nothing selected, the whole stock is shown here."
+              }
+            },
+            "renderMode": "markdown"
+          },
+          "data_source": null,
+          "element_type": "text",
+          "ref_name": "sicht_kopf",
+          "sort_order": 0
+        },
+        {
+          "config": {
+            "label": {
+              "$i18n": {
+                "de": "Eigenschaft",
+                "en": "Property"
+              }
+            },
+            "placeholder": {
+              "$i18n": {
+                "de": "Eigenschaft wählen",
+                "en": "Select a property"
+              }
+            },
+            "valueField": "key",
+            "labelField": "key",
+            "defaultValue": "${params.feld|}",
+            "autoApply": true
+          },
+          "data_source": {
+            "_httpConnectorName": "core-notes",
+            "method": "GET",
+            "type": "api",
+            "endpoint": "/api/v1/notes/properties?collection=${app.COLLECTION}"
+          },
+          "element_type": "dropdown",
+          "ref_name": "feld",
+          "sort_order": 1
+        },
+        {
+          "config": {
+            "label": {
+              "$i18n": {
+                "de": "Wert",
+                "en": "Value"
+              }
+            },
+            "placeholder": {
+              "$i18n": {
+                "de": "Wert wählen",
+                "en": "Select a value"
+              }
+            },
+            "valueField": "value",
+            "labelField": "value",
+            "defaultValue": "${params.wert|}",
+            "autoApply": true
+          },
+          "data_source": {
+            "_httpConnectorName": "core-notes",
+            "method": "GET",
+            "type": "api",
+            "endpoint": "/api/v1/notes/properties?collection=${app.COLLECTION}&key=${page.elements.feld.value|}"
+          },
+          "element_type": "dropdown",
+          "ref_name": "wert",
+          "sort_order": 2
+        },
+        {
+          "config": {
+            "action": {
+              "type": "navigate",
+              "url": "?feld=${page.elements.feld.value|}&wert=${page.elements.wert.value|}"
+            },
+            "label": {
+              "$i18n": {
+                "de": "Sicht anzeigen",
+                "en": "Show view"
+              }
+            },
+            "variant": "primary"
+          },
+          "data_source": null,
+          "element_type": "button",
+          "ref_name": "sicht_button",
+          "sort_order": 3
+        },
+        {
+          "config": {
+            "columns": [
+              {
+                "field": "title",
+                "title": {
+                  "$i18n": {
+                    "de": "Titel",
+                    "en": "Title"
+                  }
+                }
+              },
+              {
+                "field": "folder",
+                "title": {
+                  "$i18n": {
+                    "de": "Ordner",
+                    "en": "Folder"
+                  }
+                },
+                "responsivePriority": 1
+              },
+              {
+                "field": "properties",
+                "title": {
+                  "$i18n": {
+                    "de": "Eigenschaften",
+                    "en": "Properties"
+                  }
+                },
+                "responsivePriority": 2
+              },
+              {
+                "field": "tags",
+                "title": {
+                  "$i18n": {
+                    "de": "Schlagworte",
+                    "en": "Tags"
+                  }
+                },
+                "formatter": {
+                  "type": "badge",
+                  "params": {}
+                },
+                "responsivePriority": 3
+              }
+            ],
+            "options": {
+              "pageSize": 25,
+              "pagination": true,
+              "rowActions": [
+                {
+                  "label": {
+                    "$i18n": {
+                      "de": "Öffnen",
+                      "en": "Open"
+                    }
+                  },
+                  "type": "navigate",
+                  "url": "/${app.APP_SLUG}/notizen?note_id=${row.id}"
+                }
+              ],
+              "emptyText": {
+                "$i18n": {
+                  "de": "Keine Notiz trägt diese Eigenschaft mit diesem Wert.",
+                  "en": "No note carries this property with this value."
+                }
+              },
+              "frozenActions": true,
+              "responsive": true,
+              "layoutMode": "fill"
+            }
+          },
+          "data_source": {
+            "_httpConnectorName": "core-notes",
+            "endpoint": "/api/v1/notes?collection=${app.COLLECTION}&property=${params.feld|}=${params.wert|}",
+            "method": "GET",
+            "type": "api"
+          },
+          "element_type": "table",
+          "ref_name": "sicht_treffer",
+          "sort_order": 4
+        }
+      ],
+      "layouts": {
+        "default": {
+          "gap": 8,
+          "gridCols": 12,
+          "items": [
+            {
+              "elementId": 0,
+              "x": 0,
+              "y": 0,
+              "w": 12,
+              "h": 2
+            },
+            {
+              "elementId": 1,
+              "x": 0,
+              "y": 2,
+              "w": 4,
+              "h": 1
+            },
+            {
+              "elementId": 2,
+              "x": 4,
+              "y": 2,
+              "w": 4,
+              "h": 1
+            },
+            {
+              "elementId": 3,
+              "x": 8,
+              "y": 2,
+              "w": 2,
+              "h": 1
+            },
+            {
+              "elementId": 4,
+              "x": 0,
+              "y": 3,
+              "w": 12,
+              "h": 9
+            }
+          ]
+        },
+        "mobile": {
+          "gap": 8,
+          "gridCols": 12,
+          "items": [
+            {
+              "elementId": 0,
+              "x": 0,
+              "y": 0,
+              "w": 12,
+              "h": 2
+            },
+            {
+              "elementId": 1,
+              "x": 0,
+              "y": 2,
+              "w": 12,
+              "h": 1
+            },
+            {
+              "elementId": 2,
+              "x": 0,
+              "y": 3,
+              "w": 12,
+              "h": 1
+            },
+            {
+              "elementId": 3,
+              "x": 0,
+              "y": 4,
+              "w": 12,
+              "h": 1
+            },
+            {
+              "elementId": 4,
+              "x": 0,
+              "y": 5,
+              "w": 12,
+              "h": 9
+            }
+          ]
+        }
+      },
+      "meta": {
+        "title": {
+          "$i18n": {
+            "de": "Sichten",
+            "en": "Views"
+          }
+        },
+        "heading": {
+          "$i18n": {
+            "de": "Sichten",
+            "en": "Views"
+          }
+        },
+        "help": {
+          "$i18n": {
+            "de": "Eine Sicht ist die Notizliste, eingegrenzt auf eine **Eigenschaft** — etwa `status` = `offen`. Die Auswahl **Eigenschaft** nennt, was es im Bestand gibt; **Wert** dann die Werte dazu.\n\n### Eine Eigenschaft setzen\n\nGanz oben in der Notiz, zwischen zwei Zeilen mit `---`:\n\n```\n---\nstatus: offen\n---\n```\n\n### Woran man hängen bleibt\n\nEine Notiz ohne dieses Feld erscheint in keiner Sicht darauf — auch dann nicht, wenn das Wort im Text vorkommt. Steht die Auswahl leer, trägt noch keine Notiz eine Eigenschaft.",
+            "en": "A view is the note list narrowed to one **property** — for example `status` = `offen`. The **Property** selection lists what exists in the stock; **Value** then lists the values for it.\n\n### Setting a property\n\nAt the very top of the note, between two lines with `---`:\n\n```\n---\nstatus: offen\n---\n```\n\n### Where people get stuck\n\nA note without this field appears in no view on it — even if the word occurs in the text. If the selection is empty, no note carries a property yet."
+          }
+        }
+      },
+      "parentSlug": "suche",
+      "slug": "sichten",
+      "sortOrder": 7,
+      "uiRules": []
+    },
+    {
+      "elements": [
+        {
+          "config": {
+            "content": {
+              "$i18n": {
+                "de": "Jeder Punkt ist eine Notiz, jede Linie ein `[[Verweis]]` (Pfeil = Richtung). Die Farbe zeigt den Abschnitt — ein Klick auf einen Abschnitt darüber blendet ihn aus. Wer gut verlinkt, verbessert die Antworten der Wissensbasis.",
+                "en": "Every dot is a note, every line a `[[Verweis]]` (arrow = direction). The color shows the section — a click on a section above hides it. Good linking improves the answers of the knowledge base."
+              }
+            },
+            "renderMode": "markdown"
+          },
+          "data_source": null,
+          "element_type": "text",
+          "ref_name": "graph_kopf",
+          "sort_order": 0
+        },
+        {
+          "config": {
+            "edgesField": "edges",
+            "labelField": "title",
+            "nodesField": "nodes",
+            "itemUrl": "/${app.APP_SLUG}/notizen?note_id=${row.id}",
+            "isolatedMode": "list",
+            "groupField": "folder",
+            "tagsField": "tags",
+            "missingField": "missing",
+            "directed": true
+          },
+          "data_source": {
+            "_httpConnectorName": "core-notes",
+            "endpoint": "/api/v1/notes/graph?collection=${app.COLLECTION}&unresolved=true",
+            "method": "GET",
+            "type": "api"
+          },
+          "element_type": "graph",
+          "ref_name": "wissensgraph",
+          "sort_order": 1
+        }
+      ],
+      "layouts": {
+        "default": {
+          "gap": 8,
+          "gridCols": 12,
+          "items": [
+            {
+              "elementId": 0,
+              "x": 0,
+              "y": 0,
+              "w": 12,
+              "h": 1
+            },
+            {
+              "elementId": 1,
+              "x": 0,
+              "y": 1,
+              "w": 12,
+              "h": 12
+            }
+          ]
+        },
+        "mobile": {
+          "gap": 8,
+          "gridCols": 12,
+          "items": [
+            {
+              "elementId": 0,
+              "x": 0,
+              "y": 0,
+              "w": 12,
+              "h": 1
+            },
+            {
+              "elementId": 1,
+              "x": 0,
+              "y": 1,
+              "w": 12,
+              "h": 12
+            }
+          ]
+        }
+      },
+      "meta": {
+        "title": {
+          "$i18n": {
+            "de": "Wissensnetz",
+            "en": "Knowledge graph"
+          }
+        },
+        "heading": {
+          "$i18n": {
+            "de": "Wissensnetz",
+            "en": "Knowledge graph"
+          }
+        },
+        "help": {
+          "$i18n": {
+            "de": "Jeder Punkt ist eine Notiz, jede Linie ein `[[Verweis]]`, der Pfeil zeigt die Richtung. Ein Klick öffnet die Notiz; Mausrad zoomt, Ziehen verschiebt, **Alles zeigen** passt wieder ein. Überfahren hebt die Nachbarn hervor und zeigt ihre Namen.\n\n### Ordnen und finden\n\nDie **Farbe** ist der oberste Abschnitt der Notiz; die Knöpfe darüber blenden einen Abschnitt aus und wieder ein. **Schlagwort** zeigt nur Notizen mit diesem Schlagwort, **Suchen** hebt passende Titel hervor. **Hohle Punkte** sind Seiten, auf die ein Verweis zeigt, die es aber noch nicht gibt. Bei vielen Notizen stehen nur die Namen der meistverbundenen da — hineinzoomen zeigt mehr. Oben steht, welcher Anteil der Notizen verbunden ist.\n\n### Woran man hängen bleibt\n\nNotizen **ohne Verbindung** stehen als Liste unter dem Netz — eine Notiz, die niemand verlinkt, findet nur, wer gezielt sucht. Wer gut verlinkt, verbessert die Antworten auf der Seite *Fragen*.\n\n### Das Netz einer einzelnen Seite\n\nIm Notizbuch zeigt der Reiter **Netz** in der Seitenleiste die Umgebung der offenen Seite — mit Vorschlägen, welche Seiten noch verlinkt werden sollten.",
+            "en": "Every dot is a note, every line a `[[Verweis]]` (link), and the arrow shows the direction. A click opens the note; the mouse wheel zooms, dragging pans, **Show all** fits the view again. Hovering highlights the neighbors and shows their names.\n\n### Sorting and finding\n\nThe **color** is the note's top-level section; the buttons above hide a section and show it again. **Tag** shows only notes with that tag, **Search** highlights matching titles. **Hollow dots** are pages that a link points to but that do not exist yet. With many notes, only the names of the most connected ones are shown — zooming in shows more. At the top you see what share of the notes is connected.\n\n### Where people get stuck\n\nNotes **without a connection** are listed below the graph — a note nobody links to is found only by someone who searches for it. Good linking improves the answers on the page *Ask*.\n\n### The graph of a single page\n\nIn the notebook, the **Graph** tab in the sidebar shows the surroundings of the open page — with suggestions for which pages should still be linked."
+          }
+        }
+      },
+      "parentSlug": "suche",
+      "slug": "graph",
+      "sortOrder": 8,
+      "uiRules": []
+    },
+    {
+      "slug": "pflege",
+      "parentSlug": null,
+      "sortOrder": 9,
+      "meta": {
+        "icon": "boxicons:bx-leaf",
+        "title": {
+          "$i18n": {
+            "de": "Pflege",
+            "en": "Maintenance"
+          }
+        },
+        "heading": {
+          "$i18n": {
+            "de": "Pflege",
+            "en": "Maintenance"
+          }
+        },
+        "help": {
+          "$i18n": {
+            "de": "Oben die Zahlen, darunter der **Bericht**: was überfällig ist, wohin ein Verweis ins Leere zeigt, was niemand verlinkt und was doppelt sein könnte — jeder Befund mit einem Satz, warum. **Befund** grenzt die Liste auf eine Art ein. Unten die Notizen nach **Herkunft**: Was von der KI stammt, verdient einen zweiten Blick.\n\n### Was man mit einem Befund tut\n\n- **Bestätigen** (nicht bestätigt): Die Notiz stimmt noch — ändert nichts am Inhalt.\n- **Keine Dublette**, **Darf allein stehen**, **Lücke ist gewollt**, **Kein Widerspruch**, **Passt so**: Der Befund ist geprüft und kein Problem — er bleibt danach weg.\n- Ein Klick auf die **Zeile** öffnet die Notiz, **Andere öffnen** bei einer Dublette die zweite, **Gegenstück öffnen** bei einem Widerspruch die andere Seite: ansehen und selbst entscheiden.\n\n### Woran man hängen bleibt\n\n- **Der Bericht schlägt nichts vor.** Er zeigt, wo jemand hinsehen sollte — was daraus folgt, entscheidet ein Mensch.\n- Eine **Dublette** heißt: fast gleicher Titel oder fast gleicher Text. Dass eine Notiz eine andere nur **erwähnt**, ist keine.\n\n### Was die Nutzung zeigt\n\n- **Als falsch gemeldet** — jemand hat unter einer Antwort 👎 gegeben und diese Notiz als Fundstelle genannt. Bestätigen, wenn sie stimmt; sonst den Vorschlag unter *Vorschläge* übernehmen.\n- **Oft genutzt, unbestätigt** — die Notiz war oft Beleg einer Antwort, aber niemand hat sie zuletzt geprüft.\n- **Gefragt, ohne Notiz** — dieselbe Frage kam mehrmals, und kein Abschnitt passte. Gezählt wird ohne Person: nur die Frage, bereinigt um E-Mail-Adressen, Telefonnummern und Ähnliches.\n\n### Widersprüche\n\n- **Widerspruch** — zwei Notizen nennen zur selben Sache verschiedene Werte (Preis, Frist, Grenzwert). **Vermutlich veraltet** — eine von beiden ist erkennbar ein älterer Stand; der Befund steht an der veralteten. Welcher Wert stimmt, weiß nur ein Mensch: Die falsche Stelle korrigieren, dann verschwindet der Befund von selbst.\n- **Auf Widersprüche prüfen** lässt bis zu zehn noch ungeprüfte Paare von der KI beurteilen. Die Paare findet der Bericht ohne KI: ähnliche Abschnitte mit verschiedenen Zahlen. **Paare ungeprüft** sagt, wie viele noch warten. Prüfen darf nur die Freigabe-Gruppe; jedes Paar kostet einen Modellaufruf.\n- Ein Urteil gilt für genau diese beiden Texte. Ändert jemand einen davon, wird das Paar beim nächsten Lauf neu geprüft.\n- **Frist abgelaufen** — im Text steht ein „gilt bis …“, das vorbei ist. Ohne KI gefunden; ein Zitat in Anführungszeichen zählt nicht.",
+            "en": "At the top are the numbers, below them the **report**: what is overdue, where a link points to nothing, what nobody links to and what might be a duplicate — each finding with a sentence on why. **Finding** narrows the list to one kind. At the bottom are the notes by **origin**: what comes from the AI deserves a second look.\n\n### What to do with a finding\n\n- **Confirm** (not confirmed): The note is still correct — changes nothing in the content.\n- **Not a duplicate**, **May stand alone**, **Gap is intended**, **No contradiction**, **Fine as is**: The finding has been checked and is not a problem — it stays away afterward.\n- A click on the **row** opens the note, **Open other** opens the second note of a duplicate, **Open counterpart** opens the other side of a contradiction: take a look and decide yourself.\n\n### Where people get stuck\n\n- **The report suggests nothing.** It shows where someone should look — what follows from it is for a person to decide.\n- A **duplicate** means: nearly the same title or nearly the same text. That a note merely **mentions** another is not one.\n\n### What usage shows\n\n- **Reported as wrong** — someone gave 👎 under an answer and named this note as a citation. Confirm it if it is correct; otherwise accept the suggestion under *Suggestions*.\n- **Often used, unconfirmed** — the note was often the evidence for an answer, but nobody has checked it recently.\n- **Asked, without note** — the same question came up several times, and no section fit. Counting is done without the person: only the question, cleaned of email addresses, phone numbers and the like.\n\n### Contradictions\n\n- **Contradiction** — two notes give different values for the same thing (price, deadline, limit). **Probably outdated** — one of the two is recognizably an older state; the finding sits on the outdated one. Only a person knows which value is correct: correct the wrong place, and the finding disappears by itself.\n- **Check for contradictions** has the AI assess up to ten pairs not yet checked. The report finds the pairs without AI: similar sections with different numbers. **Pairs unchecked** says how many are still waiting. Only the approval group may check; each pair costs one model call.\n- A verdict applies to exactly these two texts. If someone changes one of them, the pair is checked again on the next run.\n- **Deadline passed** — the text contains a “valid until …” that is over. Found without AI; a quote in quotation marks does not count."
+          }
+        },
+        "collapseMode": "collapsed"
+      },
+      "elements": [
+        {
+          "config": {
+            "content": {
+              "$i18n": {
+                "de": "Zwei Fragen halten eine Wissensbasis am Leben: **Woher kommt das?** Und **gilt es noch?** Oben, was die **Nutzung** zeigt: als falsch gemeldet, oft als Beleg gebraucht und nie bestätigt, gefragt und nicht vorhanden. Dazu **Widersprüche**: Zwei Notizen nennen zur selben Sache verschiedene Werte — die Kandidaten findet der Bericht selbst, beurteilen lässt er sie auf Knopfdruck von der KI. Jeder Befund sagt, warum er da ist; was keiner ist, lässt sich verwerfen und bleibt weg.",
+                "en": "Two questions keep a knowledge base alive: **Where does this come from?** And **is it still valid?** At the top, what **usage** shows: reported as wrong, often used as evidence and never confirmed, asked for and not present. In addition, **contradictions**: two notes give different values for the same thing — the report finds the candidates itself and has the AI assess them at the press of a button. Every finding says why it is there; what is not one can be dismissed and stays away."
+              }
+            },
+            "renderMode": "markdown"
+          },
+          "data_source": null,
+          "element_type": "text",
+          "ref_name": "pflege_kopf",
+          "sort_order": 0
+        },
+        {
+          "element_type": "dropdown",
+          "ref_name": "bericht_alter",
+          "sort_order": 1,
+          "data_source": null,
+          "config": {
+            "label": {
+              "$i18n": {
+                "de": "Nicht bestätigt seit",
+                "en": "Not confirmed for"
+              }
+            },
+            "defaultValue": "90",
+            "autoApply": true,
+            "staticData": [
+              {
+                "label": {
+                  "$i18n": {
+                    "de": "mehr als 30 Tagen",
+                    "en": "more than 30 days"
+                  }
+                },
+                "value": "30"
+              },
+              {
+                "label": {
+                  "$i18n": {
+                    "de": "mehr als 90 Tagen",
+                    "en": "more than 90 days"
+                  }
+                },
+                "value": "90"
+              },
+              {
+                "label": {
+                  "$i18n": {
+                    "de": "mehr als 180 Tagen",
+                    "en": "more than 180 days"
+                  }
+                },
+                "value": "180"
+              }
+            ],
+            "helpText": {
+              "$i18n": {
+                "de": "Nie bestätigte Notizen stehen immer im Bericht — auch eine von heute.",
+                "en": "Never-confirmed notes always appear in the report — even one from today."
+              }
+            }
+          }
+        },
+        {
+          "element_type": "table",
+          "ref_name": "befunde",
+          "sort_order": 2,
+          "data_source": {
+            "_httpConnectorName": "core-notes",
+            "endpoint": "/api/v1/notes/gardening?collection=${app.COLLECTION}&stale_days=${page.elements.bericht_alter.value|90}&kind=${page.elements.befund_art.value|}",
+            "method": "GET",
+            "type": "api",
+            "rootPath": "findings"
+          },
+          "config": {
+            "columns": [
+              {
+                "field": "kind",
+                "title": {
+                  "$i18n": {
+                    "de": "Befund",
+                    "en": "Finding"
+                  }
+                },
+                "formatter": {
+                  "type": "badge",
+                  "params": {
+                    "labels": {
+                      "stale": {
+                        "$i18n": {
+                          "de": "Nicht bestätigt",
+                          "en": "Not confirmed"
+                        }
+                      },
+                      "gap": {
+                        "$i18n": {
+                          "de": "Lücke",
+                          "en": "Gap"
+                        }
+                      },
+                      "orphan": {
+                        "$i18n": {
+                          "de": "Verwaist",
+                          "en": "Orphaned"
+                        }
+                      },
+                      "duplicate": {
+                        "$i18n": {
+                          "de": "Mögliche Dublette",
+                          "en": "Possible duplicate"
+                        }
+                      },
+                      "disputed": {
+                        "$i18n": {
+                          "de": "Als falsch gemeldet",
+                          "en": "Reported as wrong"
+                        }
+                      },
+                      "hot_unreviewed": {
+                        "$i18n": {
+                          "de": "Oft genutzt, unbestätigt",
+                          "en": "Often used, unconfirmed"
+                        }
+                      },
+                      "asked_unanswered": {
+                        "$i18n": {
+                          "de": "Gefragt, ohne Notiz",
+                          "en": "Asked, without note"
+                        }
+                      },
+                      "contradiction": {
+                        "$i18n": {
+                          "de": "Widerspruch",
+                          "en": "Contradiction"
+                        }
+                      },
+                      "outdated": {
+                        "$i18n": {
+                          "de": "Vermutlich veraltet",
+                          "en": "Probably outdated"
+                        }
+                      },
+                      "expired": {
+                        "$i18n": {
+                          "de": "Frist abgelaufen",
+                          "en": "Deadline passed"
+                        }
+                      }
+                    },
+                    "colors": {
+                      "stale": "yellow",
+                      "gap": "red",
+                      "orphan": "gray",
+                      "duplicate": "blue",
+                      "disputed": "red",
+                      "hot_unreviewed": "yellow",
+                      "asked_unanswered": "blue",
+                      "contradiction": "red",
+                      "outdated": "yellow",
+                      "expired": "yellow"
+                    }
+                  }
+                },
+                "responsivePriority": 1
+              },
+              {
+                "field": "title",
+                "title": {
+                  "$i18n": {
+                    "de": "Notiz / Frage",
+                    "en": "Note / question"
+                  }
+                }
+              },
+              {
+                "field": "explanation",
+                "title": {
+                  "$i18n": {
+                    "de": "Begründung",
+                    "en": "Reason"
+                  }
+                },
+                "responsivePriority": 2
+              }
+            ],
+            "options": {
+              "pageSize": 25,
+              "pagination": true,
+              "rowActions": [
+                {
+                  "label": {
+                    "$i18n": {
+                      "de": "Andere öffnen",
+                      "en": "Open other"
+                    }
+                  },
+                  "type": "navigate",
+                  "url": "/${app.APP_SLUG}/notizen?note_id=${row.other_key}",
+                  "visibleIf": [
+                    {
+                      "field": "kind",
+                      "op": "==",
+                      "value": "duplicate"
+                    }
+                  ]
+                },
+                {
+                  "label": {
+                    "$i18n": {
+                      "de": "Gegenstück öffnen",
+                      "en": "Open counterpart"
+                    }
+                  },
+                  "type": "navigate",
+                  "url": "/${app.APP_SLUG}/notizen?note_id=${row.other_id}",
+                  "visibleIf": [
+                    {
+                      "field": "kind",
+                      "op": "in",
+                      "value": "contradiction,outdated"
+                    }
+                  ]
+                },
+                {
+                  "_actionName": "notiz_bestaetigen",
+                  "confirm": false,
+                  "label": {
+                    "$i18n": {
+                      "de": "Bestätigen",
+                      "en": "Confirm"
+                    }
+                  },
+                  "params": {
+                    "id": "${row.note_id}"
+                  },
+                  "reloadRefs": [
+                    "befunde",
+                    "befund_zahlen"
+                  ],
+                  "type": "run_action",
+                  "visibleIf": [
+                    {
+                      "field": "kind",
+                      "op": "in",
+                      "value": "stale,hot_unreviewed,disputed"
+                    }
+                  ]
+                },
+                {
+                  "_actionName": "befund_zusammenfuehren",
+                  "confirm": {
+                    "title": {
+                      "$i18n": {
+                        "de": "Dublette zusammenführen?",
+                        "en": "Merge duplicate?"
+                      }
+                    },
+                    "text": {
+                      "$i18n": {
+                        "de": "Die andere Notiz geht in „${row.title}“ auf: Ihr Text kommt unter einer Überschrift ans Ende, ihr Titel wird ein Alias, Verweise auf sie zeigen danach hierher. Sie selbst kommt in den Papierkorb.",
+                        "en": "The other note is merged into “${row.title}”: its text goes to the end under a heading, its title becomes an alias, and links to it point here afterward. The note itself goes to the trash."
+                      }
+                    }
+                  },
+                  "label": {
+                    "$i18n": {
+                      "de": "Zusammenführen",
+                      "en": "Merge"
+                    }
+                  },
+                  "type": "run_action",
+                  "params": {
+                    "target": "${row.note_id}",
+                    "source": "${row.other_key}"
+                  },
+                  "reloadRefs": [
+                    "befunde",
+                    "befund_zahlen"
+                  ],
+                  "visibleIf": [
+                    {
+                      "field": "kind",
+                      "op": "==",
+                      "value": "duplicate"
+                    }
+                  ]
+                },
+                {
+                  "_actionName": "befund_verwerfen",
+                  "confirm": false,
+                  "label": {
+                    "$i18n": {
+                      "de": "Keine Dublette",
+                      "en": "Not a duplicate"
+                    }
+                  },
+                  "type": "run_action",
+                  "params": {
+                    "kind": "${row.kind}",
+                    "note_id": "${row.note_id}",
+                    "other_key": "${row.other_key}"
+                  },
+                  "reloadRefs": [
+                    "befunde",
+                    "befund_zahlen"
+                  ],
+                  "visibleIf": [
+                    {
+                      "field": "kind",
+                      "op": "==",
+                      "value": "duplicate"
+                    }
+                  ]
+                },
+                {
+                  "_actionName": "befund_verwerfen",
+                  "confirm": false,
+                  "label": {
+                    "$i18n": {
+                      "de": "Darf allein stehen",
+                      "en": "May stand alone"
+                    }
+                  },
+                  "type": "run_action",
+                  "params": {
+                    "kind": "${row.kind}",
+                    "note_id": "${row.note_id}",
+                    "other_key": "${row.other_key}"
+                  },
+                  "reloadRefs": [
+                    "befunde",
+                    "befund_zahlen"
+                  ],
+                  "visibleIf": [
+                    {
+                      "field": "kind",
+                      "op": "==",
+                      "value": "orphan"
+                    }
+                  ]
+                },
+                {
+                  "_actionName": "befund_verwerfen",
+                  "confirm": false,
+                  "label": {
+                    "$i18n": {
+                      "de": "Lücke ist gewollt",
+                      "en": "Gap is intended"
+                    }
+                  },
+                  "type": "run_action",
+                  "params": {
+                    "kind": "${row.kind}",
+                    "note_id": "${row.note_id}",
+                    "other_key": "${row.other_key}"
+                  },
+                  "reloadRefs": [
+                    "befunde",
+                    "befund_zahlen"
+                  ],
+                  "visibleIf": [
+                    {
+                      "field": "kind",
+                      "op": "==",
+                      "value": "gap"
+                    }
+                  ]
+                },
+                {
+                  "label": {
+                    "$i18n": {
+                      "de": "Notiz anlegen",
+                      "en": "Create note"
+                    }
+                  },
+                  "type": "navigate",
+                  "url": "/${app.APP_SLUG}/notizen?titel=${row.title}",
+                  "visibleIf": [
+                    {
+                      "field": "kind",
+                      "op": "==",
+                      "value": "asked_unanswered"
+                    }
+                  ]
+                },
+                {
+                  "_actionName": "befund_verwerfen",
+                  "confirm": false,
+                  "label": {
+                    "$i18n": {
+                      "de": "Braucht keine Notiz",
+                      "en": "Needs no note"
+                    }
+                  },
+                  "type": "run_action",
+                  "params": {
+                    "kind": "${row.kind}",
+                    "note_id": "${row.note_id}",
+                    "other_key": "${row.other_key}"
+                  },
+                  "reloadRefs": [
+                    "befunde",
+                    "befund_zahlen"
+                  ],
+                  "visibleIf": [
+                    {
+                      "field": "kind",
+                      "op": "==",
+                      "value": "asked_unanswered"
+                    }
+                  ]
+                },
+                {
+                  "_actionName": "befund_verwerfen",
+                  "confirm": false,
+                  "type": "run_action",
+                  "params": {
+                    "kind": "${row.kind}",
+                    "note_id": "${row.note_id}",
+                    "other_key": "${row.other_key}"
+                  },
+                  "reloadRefs": [
+                    "befunde",
+                    "befund_zahlen"
+                  ],
+                  "label": {
+                    "$i18n": {
+                      "de": "Kein Widerspruch",
+                      "en": "No contradiction"
+                    }
+                  },
+                  "visibleIf": [
+                    {
+                      "field": "kind",
+                      "op": "in",
+                      "value": "contradiction,outdated"
+                    }
+                  ]
+                },
+                {
+                  "_actionName": "befund_verwerfen",
+                  "confirm": false,
+                  "type": "run_action",
+                  "params": {
+                    "kind": "${row.kind}",
+                    "note_id": "${row.note_id}",
+                    "other_key": "${row.other_key}"
+                  },
+                  "reloadRefs": [
+                    "befunde",
+                    "befund_zahlen"
+                  ],
+                  "label": {
+                    "$i18n": {
+                      "de": "Passt so",
+                      "en": "Fine as is"
+                    }
+                  },
+                  "visibleIf": [
+                    {
+                      "field": "kind",
+                      "op": "==",
+                      "value": "expired"
+                    }
+                  ]
+                }
+              ],
+              "emptyText": {
+                "$i18n": {
+                  "de": "Nichts zu tun — der Bestand ist gepflegt.",
+                  "en": "Nothing to do — the stock is well maintained."
+                }
+              },
+              "frozenActions": true,
+              "responsive": true,
+              "onRowClick": {
+                "type": "navigate",
+                "url": "/${app.APP_SLUG}/notizen?note_id=${row.note_id}"
+              },
+              "layoutMode": "fill"
+            }
+          }
+        },
+        {
+          "element_type": "dropdown",
+          "ref_name": "herkunft",
+          "sort_order": 3,
+          "data_source": null,
+          "config": {
+            "label": {
+              "$i18n": {
+                "de": "Notizen nach Herkunft",
+                "en": "Notes by origin"
+              }
+            },
+            "defaultValue": "agent",
+            "autoApply": true,
+            "staticData": [
+              {
+                "label": {
+                  "$i18n": {
+                    "de": "Von der KI",
+                    "en": "From the AI"
+                  }
+                },
+                "value": "agent"
+              },
+              {
+                "label": {
+                  "$i18n": {
+                    "de": "Von Hand",
+                    "en": "By hand"
+                  }
+                },
+                "value": "human"
+              }
+            ]
+          }
+        },
+        {
+          "element_type": "table",
+          "ref_name": "nach_herkunft",
+          "sort_order": 4,
+          "data_source": {
+            "_httpConnectorName": "core-notes",
+            "endpoint": "/api/v1/notes?collection=${app.COLLECTION}&origin=${page.elements.herkunft.value}",
+            "method": "GET",
+            "type": "api"
+          },
+          "config": {
+            "columns": [
+              {
+                "field": "title",
+                "title": {
+                  "$i18n": {
+                    "de": "Titel",
+                    "en": "Title"
+                  }
+                }
+              },
+              {
+                "field": "reviewed_at",
+                "title": {
+                  "$i18n": {
+                    "de": "Zuletzt bestätigt",
+                    "en": "Last confirmed"
+                  }
+                },
+                "formatter": {
+                  "type": "datetime",
+                  "params": {
+                    "dateStyle": "medium",
+                    "invalidPlaceholder": {
+                      "$i18n": {
+                        "de": "noch nie",
+                        "en": "never"
+                      }
+                    }
+                  }
+                },
+                "responsivePriority": 1
+              },
+              {
+                "field": "folder",
+                "title": {
+                  "$i18n": {
+                    "de": "Ordner",
+                    "en": "Folder"
+                  }
+                },
+                "responsivePriority": 2
+              }
+            ],
+            "options": {
+              "pageSize": 25,
+              "pagination": true,
+              "rowActions": [
+                {
+                  "_actionName": "notiz_bestaetigen",
+                  "confirm": false,
+                  "label": {
+                    "$i18n": {
+                      "de": "Bestätigen",
+                      "en": "Confirm"
+                    }
+                  },
+                  "params": {
+                    "id": "${row.id}"
+                  },
+                  "reloadRefs": [
+                    "nach_herkunft"
+                  ],
+                  "type": "run_action"
+                }
+              ],
+              "emptyText": {
+                "$i18n": {
+                  "de": "Keine Notizen dieser Herkunft.",
+                  "en": "No notes of this origin."
+                }
+              },
+              "frozenActions": true,
+              "responsive": true,
+              "onRowClick": {
+                "type": "navigate",
+                "url": "/${app.APP_SLUG}/notizen?note_id=${row.id}"
+              },
+              "layoutMode": "fill"
+            }
+          }
+        },
+        {
+          "element_type": "metric-group",
+          "ref_name": "befund_zahlen",
+          "config": {
+            "columns": 4,
+            "metrics": [
+              {
+                "label": {
+                  "$i18n": {
+                    "de": "Als falsch gemeldet",
+                    "en": "Reported as wrong"
+                  }
+                },
+                "column": "disputed"
+              },
+              {
+                "label": {
+                  "$i18n": {
+                    "de": "Oft genutzt, unbestätigt",
+                    "en": "Often used, unconfirmed"
+                  }
+                },
+                "column": "hot_unreviewed"
+              },
+              {
+                "label": {
+                  "$i18n": {
+                    "de": "Gefragt, ohne Notiz",
+                    "en": "Asked, without note"
+                  }
+                },
+                "column": "asked_unanswered"
+              },
+              {
+                "label": {
+                  "$i18n": {
+                    "de": "Nicht bestätigt",
+                    "en": "Not confirmed"
+                  }
+                },
+                "column": "stale"
+              },
+              {
+                "label": {
+                  "$i18n": {
+                    "de": "Lücken",
+                    "en": "Gaps"
+                  }
+                },
+                "column": "gap"
+              },
+              {
+                "label": {
+                  "$i18n": {
+                    "de": "Verwaist",
+                    "en": "Orphaned"
+                  }
+                },
+                "column": "orphan"
+              },
+              {
+                "label": {
+                  "$i18n": {
+                    "de": "Mögliche Dubletten",
+                    "en": "Possible duplicates"
+                  }
+                },
+                "column": "duplicate"
+              },
+              {
+                "label": {
+                  "$i18n": {
+                    "de": "Widersprüche",
+                    "en": "Contradictions"
+                  }
+                },
+                "column": "contradiction"
+              },
+              {
+                "label": {
+                  "$i18n": {
+                    "de": "Vermutlich veraltet",
+                    "en": "Probably outdated"
+                  }
+                },
+                "column": "outdated"
+              },
+              {
+                "label": {
+                  "$i18n": {
+                    "de": "Frist abgelaufen",
+                    "en": "Deadline passed"
+                  }
+                },
+                "column": "expired"
+              },
+              {
+                "label": {
+                  "$i18n": {
+                    "de": "Paare ungeprüft",
+                    "en": "Pairs unchecked"
+                  }
+                },
+                "column": "contradiction_open"
+              },
+              {
+                "label": {
+                  "$i18n": {
+                    "de": "Verbunden",
+                    "en": "Connected"
+                  }
+                },
+                "column": "linked_pct",
+                "suffix": " %"
+              }
+            ]
+          },
+          "data_source": {
+            "_httpConnectorName": "core-notes",
+            "method": "GET",
+            "type": "api",
+            "rootPath": "counts",
+            "endpoint": "/api/v1/notes/gardening?collection=${app.COLLECTION}&stale_days=${page.elements.bericht_alter.value|90}"
+          },
+          "sort_order": 5
+        },
+        {
+          "element_type": "dropdown",
+          "ref_name": "befund_art",
+          "config": {
+            "label": {
+              "$i18n": {
+                "de": "Befund",
+                "en": "Finding"
+              }
+            },
+            "defaultValue": "",
+            "autoApply": true,
+            "staticData": [
+              {
+                "label": {
+                  "$i18n": {
+                    "de": "Als falsch gemeldet",
+                    "en": "Reported as wrong"
+                  }
+                },
+                "value": "disputed"
+              },
+              {
+                "label": {
+                  "$i18n": {
+                    "de": "Widerspruch",
+                    "en": "Contradiction"
+                  }
+                },
+                "value": "contradiction"
+              },
+              {
+                "label": {
+                  "$i18n": {
+                    "de": "Vermutlich veraltet",
+                    "en": "Probably outdated"
+                  }
+                },
+                "value": "outdated"
+              },
+              {
+                "label": {
+                  "$i18n": {
+                    "de": "Oft genutzt, unbestätigt",
+                    "en": "Often used, unconfirmed"
+                  }
+                },
+                "value": "hot_unreviewed"
+              },
+              {
+                "label": {
+                  "$i18n": {
+                    "de": "Gefragt, ohne Notiz",
+                    "en": "Asked, without note"
+                  }
+                },
+                "value": "asked_unanswered"
+              },
+              {
+                "label": {
+                  "$i18n": {
+                    "de": "Nicht bestätigt",
+                    "en": "Not confirmed"
+                  }
+                },
+                "value": "stale"
+              },
+              {
+                "label": {
+                  "$i18n": {
+                    "de": "Lücke",
+                    "en": "Gap"
+                  }
+                },
+                "value": "gap"
+              },
+              {
+                "label": {
+                  "$i18n": {
+                    "de": "Verwaist",
+                    "en": "Orphaned"
+                  }
+                },
+                "value": "orphan"
+              },
+              {
+                "label": {
+                  "$i18n": {
+                    "de": "Mögliche Dublette",
+                    "en": "Possible duplicate"
+                  }
+                },
+                "value": "duplicate"
+              },
+              {
+                "label": {
+                  "$i18n": {
+                    "de": "Frist abgelaufen",
+                    "en": "Deadline passed"
+                  }
+                },
+                "value": "expired"
+              }
+            ]
+          },
+          "data_source": null,
+          "sort_order": 6
+        },
+        {
+          "element_type": "button",
+          "ref_name": "widersprueche_pruefen",
+          "data_source": null,
+          "config": {
+            "label": {
+              "$i18n": {
+                "de": "Auf Widersprüche prüfen",
+                "en": "Check for contradictions"
+              }
+            },
+            "variant": "secondary",
+            "action": {
+              "type": "run_action",
+              "_actionName": "wissen_pruefen",
+              "params": {}
+            },
+            "confirm": {
+              "title": {
+                "$i18n": {
+                  "de": "Bis zu zehn Paare von der KI prüfen lassen?",
+                  "en": "Have the AI check up to ten pairs?"
+                }
+              },
+              "text": {
+                "$i18n": {
+                  "de": "Jedes Paar ist ein Modellaufruf und zählt zum KI-Verbrauch. Das Urteil erscheint im Bericht; keine Notiz wird geändert.",
+                  "en": "Each pair is a model call and counts toward AI usage. The verdict appears in the report; no note is changed."
+                }
+              }
+            },
+            "reloadRefs": [
+              "befunde",
+              "befund_zahlen"
+            ]
+          },
+          "sort_order": 7
+        }
+      ],
+      "layouts": {
+        "default": {
+          "gap": 8,
+          "gridCols": 12,
+          "items": [
+            {
+              "elementId": 0,
+              "x": 0,
+              "y": 0,
+              "w": 12,
+              "h": 2
+            },
+            {
+              "elementId": 5,
+              "x": 0,
+              "y": 2,
+              "w": 12,
+              "h": 4
+            },
+            {
+              "elementId": 1,
+              "x": 0,
+              "y": 6,
+              "w": 4,
+              "h": 1
+            },
+            {
+              "elementId": 6,
+              "x": 4,
+              "y": 6,
+              "w": 4,
+              "h": 1
+            },
+            {
+              "elementId": 2,
+              "x": 0,
+              "y": 7,
+              "w": 12,
+              "h": 8
+            },
+            {
+              "elementId": 3,
+              "x": 0,
+              "y": 15,
+              "w": 4,
+              "h": 1
+            },
+            {
+              "elementId": 4,
+              "x": 0,
+              "y": 16,
+              "w": 12,
+              "h": 6
+            },
+            {
+              "elementId": 7,
+              "x": 8,
+              "y": 6,
+              "w": 4,
+              "h": 1
+            }
+          ]
+        },
+        "mobile": {
+          "gap": 8,
+          "gridCols": 12,
+          "items": [
+            {
+              "elementId": 0,
+              "x": 0,
+              "y": 0,
+              "w": 12,
+              "h": 2
+            },
+            {
+              "elementId": 5,
+              "x": 0,
+              "y": 2,
+              "w": 12,
+              "h": 6
+            },
+            {
+              "elementId": 1,
+              "x": 0,
+              "y": 8,
+              "w": 12,
+              "h": 1
+            },
+            {
+              "elementId": 6,
+              "x": 0,
+              "y": 9,
+              "w": 12,
+              "h": 1
+            },
+            {
+              "elementId": 2,
+              "x": 0,
+              "y": 11,
+              "w": 12,
+              "h": 8
+            },
+            {
+              "elementId": 3,
+              "x": 0,
+              "y": 19,
+              "w": 12,
+              "h": 1
+            },
+            {
+              "elementId": 4,
+              "x": 0,
+              "y": 20,
+              "w": 12,
+              "h": 6
+            },
+            {
+              "elementId": 7,
+              "x": 0,
+              "y": 10,
+              "w": 12,
+              "h": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "eingang",
+      "parentSlug": "pflege",
+      "sortOrder": 10,
+      "meta": {
+        "title": {
+          "$i18n": {
+            "de": "Eingang",
+            "en": "Inbox"
+          }
+        },
+        "heading": {
+          "$i18n": {
+            "de": "Eingang",
+            "en": "Inbox"
+          }
+        },
+        "help": {
+          "$i18n": {
+            "de": "Was ein Agent vorgeschlagen hat, wartet hier auf einen Menschen.\n\n### Woran man hängen bleibt\n\n**Ein Entwurf ist unsichtbar für die Suche** und für die Seite *Fragen*. Er zählt erst zur\nWissensbasis, wenn ihn jemand freigibt — bis dahin hat ihn der Agent umsonst geschrieben.",
+            "en": "What an agent has suggested waits here for a person.\n\n### Where people get stuck\n\n**A draft is invisible to search** and to the page *Ask*. It becomes part of the\nknowledge base only when someone approves it — until then the agent has written it for nothing."
+          }
+        },
+        "navCount": {
+          "element": "eingang_liste"
+        }
+      },
+      "elements": [
+        {
+          "element_type": "text",
+          "ref_name": "eingang_kopf",
+          "sort_order": 0,
+          "config": {
+            "title": {
+              "$i18n": {
+                "de": "Eingang",
+                "en": "Inbox"
+              }
+            },
+            "content": {
+              "$i18n": {
+                "de": "Was ein Agent vorgeschlagen hat, wartet hier auf einen Menschen. Ein Entwurf ist unsichtbar für die Suche und für jede KI-Antwort — erst die Freigabe macht ihn zu Wissen.",
+                "en": "What an agent has suggested waits here for a person. A draft is invisible to search and to every AI answer — only approval turns it into knowledge."
+              }
+            }
+          }
+        },
+        {
+          "element_type": "table",
+          "ref_name": "eingang_liste",
+          "sort_order": 1,
+          "data_source": {
+            "_httpConnectorName": "core-notes",
+            "endpoint": "/api/v1/notes?collection=${app.COLLECTION}&drafts=true",
+            "method": "GET",
+            "type": "api"
+          },
+          "config": {
+            "columns": [
+              {
+                "field": "title",
+                "title": {
+                  "$i18n": {
+                    "de": "Titel",
+                    "en": "Title"
+                  }
+                }
+              },
+              {
+                "field": "origin",
+                "title": {
+                  "$i18n": {
+                    "de": "Herkunft",
+                    "en": "Origin"
+                  }
+                },
+                "formatter": {
+                  "type": "badge",
+                  "params": {
+                    "labels": {
+                      "agent": {
+                        "$i18n": {
+                          "de": "Von der KI",
+                          "en": "From the AI"
+                        }
+                      },
+                      "human": {
+                        "$i18n": {
+                          "de": "Von Hand",
+                          "en": "By hand"
+                        }
+                      }
+                    },
+                    "colors": {
+                      "agent": "blue",
+                      "human": "gray"
+                    }
+                  }
+                },
+                "responsivePriority": 1
+              },
+              {
+                "field": "created_at",
+                "title": {
+                  "$i18n": {
+                    "de": "Vorgeschlagen",
+                    "en": "Suggested"
+                  }
+                },
+                "formatter": {
+                  "type": "relativeTime",
+                  "params": {}
+                },
+                "responsivePriority": 2
+              }
+            ],
+            "options": {
+              "pageSize": 25,
+              "pagination": true,
+              "rowActions": [
+                {
+                  "label": {
+                    "$i18n": {
+                      "de": "Öffnen",
+                      "en": "Open"
+                    }
+                  },
+                  "type": "navigate",
+                  "url": "/${app.APP_SLUG}/notizen?note_id=${row.id}"
+                },
+                {
+                  "_actionName": "notiz_freigeben",
+                  "confirm": {
+                    "title": {
+                      "$i18n": {
+                        "de": "„${row.title}“ freigeben?",
+                        "en": "Approve “${row.title}”?"
+                      }
+                    },
+                    "text": {
+                      "$i18n": {
+                        "de": "Danach findet die Suche den Entwurf, und „Fragen“ antwortet daraus.",
+                        "en": "Afterward, search will find the draft, and “Ask” will answer from it."
+                      }
+                    }
+                  },
+                  "label": {
+                    "$i18n": {
+                      "de": "Freigeben",
+                      "en": "Approve"
+                    }
+                  },
+                  "params": {
+                    "id": "${row.id}"
+                  },
+                  "reloadRefs": [
+                    "eingang_liste"
+                  ],
+                  "type": "run_action"
+                },
+                {
+                  "_actionName": "notiz_loeschen",
+                  "confirm": {
+                    "title": {
+                      "$i18n": {
+                        "de": "„${row.title}“ verwerfen?",
+                        "en": "Discard “${row.title}”?"
+                      }
+                    },
+                    "text": {
+                      "$i18n": {
+                        "de": "Der Entwurf wandert in den Papierkorb.",
+                        "en": "The draft moves to the trash."
+                      }
+                    }
+                  },
+                  "label": {
+                    "$i18n": {
+                      "de": "Verwerfen",
+                      "en": "Discard"
+                    }
+                  },
+                  "params": {
+                    "id": "${row.id}"
+                  },
+                  "reloadRefs": [
+                    "eingang_liste"
+                  ],
+                  "type": "run_action"
+                }
+              ],
+              "emptyText": {
+                "$i18n": {
+                  "de": "Nichts wartet — neue Vorschläge der KI erscheinen hier.",
+                  "en": "Nothing waiting — new suggestions from the AI appear here."
+                }
+              },
+              "frozenActions": true,
+              "responsive": true,
+              "layoutMode": "fill"
+            }
+          }
+        }
+      ],
+      "layouts": {
+        "default": {
+          "gap": 8,
+          "gridCols": 12,
+          "items": [
+            {
+              "elementId": 0,
+              "x": 0,
+              "y": 0,
+              "w": 12,
+              "h": 1
+            },
+            {
+              "elementId": 1,
+              "x": 0,
+              "y": 1,
+              "w": 12,
+              "h": 8
+            }
+          ]
+        },
+        "mobile": {
+          "gap": 8,
+          "gridCols": 12,
+          "items": [
+            {
+              "elementId": 0,
+              "x": 0,
+              "y": 0,
+              "w": 12,
+              "h": 1
+            },
+            {
+              "elementId": 1,
+              "x": 0,
+              "y": 1,
+              "w": 12,
+              "h": 8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "vorschlaege",
+      "parentSlug": "pflege",
+      "sortOrder": 11,
+      "meta": {
+        "title": {
+          "$i18n": {
+            "de": "Vorschläge",
+            "en": "Suggestions"
+          }
+        },
+        "heading": {
+          "$i18n": {
+            "de": "Änderungsvorschläge",
+            "en": "Change suggestions"
+          }
+        },
+        "help": {
+          "$i18n": {
+            "de": "Hier warten Verbesserungen an **vorhandenen** Notizen — von der KI, aus einem Gespräch („Merk dir das“) oder von Kolleginnen und Kollegen.\n\nEin Vorschlag ändert nichts, solange ihn niemand übernimmt. Übernommen wird er in die Notiz selbst: Es entsteht eine neue Fassung, keine zweite Notiz.\n\n### Woran man hängen bleibt\n\n**Übernehmen dürfen nur die Freigabe-Berechtigten** — bei einer persönlichen Notiz ihr Autor. Alle anderen sehen die Vorschläge, können aber nur lesen.\n\n**„Geändert seit dem Vorschlag“** heißt: Jemand hat die Notiz inzwischen bearbeitet. Beides wird zusammengeführt; nur wenn dieselbe Stelle betroffen ist, muss ein Mensch entscheiden.",
+            "en": "Improvements to **existing** notes wait here — from the AI, from a conversation (“Remember this”) or from colleagues.\n\nA suggestion changes nothing as long as nobody accepts it. It is accepted into the note itself: a new version is created, not a second note.\n\n### Where people get stuck\n\n**Only those with approval permission may accept** — for a personal note, its author. Everyone else sees the suggestions but can only read.\n\n**“Changed since the suggestion”** means: someone has edited the note in the meantime. Both are merged; only if the same spot is affected must a person decide."
+          }
+        },
+        "navCount": {
+          "element": "vorschlag_liste"
+        }
+      },
+      "elements": [
+        {
+          "element_type": "text",
+          "ref_name": "vorschlaege_kopf",
+          "sort_order": 0,
+          "config": {
+            "title": {
+              "$i18n": {
+                "de": "Änderungsvorschläge",
+                "en": "Change suggestions"
+              }
+            },
+            "content": {
+              "$i18n": {
+                "de": "Verbesserungen an vorhandenen Notizen. Prüfen zeigt den Vergleich — übernommen wird in die Notiz selbst, nie als zweite Notiz daneben.",
+                "en": "Improvements to existing notes. Review shows the comparison — changes are accepted into the note itself, never as a second note beside it."
+              }
+            }
+          }
+        },
+        {
+          "element_type": "table",
+          "ref_name": "vorschlag_liste",
+          "sort_order": 1,
+          "data_source": {
+            "_httpConnectorName": "core-notes",
+            "endpoint": "/api/v1/notes/proposals?collection=${app.COLLECTION}",
+            "method": "GET",
+            "type": "api"
+          },
+          "config": {
+            "columns": [
+              {
+                "field": "note_title",
+                "title": {
+                  "$i18n": {
+                    "de": "Notiz",
+                    "en": "Note"
+                  }
+                }
+              },
+              {
+                "field": "reason",
+                "title": {
+                  "$i18n": {
+                    "de": "Begründung",
+                    "en": "Reason"
+                  }
+                },
+                "responsivePriority": 3
+              },
+              {
+                "field": "origin",
+                "title": {
+                  "$i18n": {
+                    "de": "Herkunft",
+                    "en": "Origin"
+                  }
+                },
+                "formatter": {
+                  "type": "badge",
+                  "params": {
+                    "labels": {
+                      "agent": {
+                        "$i18n": {
+                          "de": "Von der KI",
+                          "en": "From the AI"
+                        }
+                      },
+                      "harvest": {
+                        "$i18n": {
+                          "de": "Aus einem Gespräch",
+                          "en": "From a conversation"
+                        }
+                      },
+                      "human": {
+                        "$i18n": {
+                          "de": "Von Hand",
+                          "en": "By hand"
+                        }
+                      },
+                      "feedback": {
+                        "$i18n": {
+                          "de": "Aus einer Rückmeldung",
+                          "en": "From feedback"
+                        }
+                      }
+                    },
+                    "colors": {
+                      "agent": "blue",
+                      "harvest": "green",
+                      "human": "gray",
+                      "feedback": "yellow"
+                    }
+                  }
+                },
+                "responsivePriority": 1
+              },
+              {
+                "field": "stale",
+                "title": {
+                  "$i18n": {
+                    "de": "Notiz geändert",
+                    "en": "Note changed"
+                  }
+                },
+                "formatter": {
+                  "type": "tickCross",
+                  "params": {}
+                },
+                "responsivePriority": 4
+              },
+              {
+                "field": "created_at",
+                "title": {
+                  "$i18n": {
+                    "de": "Vorgeschlagen",
+                    "en": "Suggested"
+                  }
+                },
+                "formatter": {
+                  "type": "relativeTime",
+                  "params": {}
+                },
+                "responsivePriority": 2
+              }
+            ],
+            "options": {
+              "pageSize": 25,
+              "pagination": true,
+              "rowActions": [
+                {
+                  "label": {
+                    "$i18n": {
+                      "de": "Prüfen",
+                      "en": "Review"
+                    }
+                  },
+                  "type": "navigate",
+                  "url": "/${app.APP_SLUG}/vorschlag?proposal_id=${row.id}"
+                }
+              ],
+              "emptyText": {
+                "$i18n": {
+                  "de": "Nichts wartet — Verbesserungen an Notizen erscheinen hier.",
+                  "en": "Nothing waiting — improvements to notes appear here."
+                }
+              },
+              "frozenActions": true,
+              "responsive": true,
+              "layoutMode": "fill"
+            }
+          }
+        }
+      ],
+      "layouts": {
+        "default": {
+          "gap": 8,
+          "gridCols": 12,
+          "items": [
+            {
+              "elementId": 0,
+              "x": 0,
+              "y": 0,
+              "w": 12,
+              "h": 1
+            },
+            {
+              "elementId": 1,
+              "x": 0,
+              "y": 1,
+              "w": 12,
+              "h": 8
+            }
+          ]
+        },
+        "mobile": {
+          "gap": 8,
+          "gridCols": 12,
+          "items": [
+            {
+              "elementId": 0,
+              "x": 0,
+              "y": 0,
+              "w": 12,
+              "h": 1
+            },
+            {
+              "elementId": 1,
+              "x": 0,
+              "y": 1,
+              "w": 12,
+              "h": 8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "vorschlag",
+      "parentSlug": "vorschlaege",
+      "sortOrder": 12,
+      "meta": {
+        "title": {
+          "$i18n": {
+            "de": "Vorschlag prüfen",
+            "en": "Review suggestion"
+          }
+        },
+        "heading": {
+          "$i18n": {
+            "de": "Vorschlag prüfen",
+            "en": "Review suggestion"
+          }
+        },
+        "help": {
+          "$i18n": {
+            "de": "Der Vergleich zeigt die Notiz **jetzt** (rot) und **nach dem Übernehmen** (grün).\n\n- **Übernehmen** schreibt den Vorschlag in die Notiz — als neue Fassung, die sich in den Versionen der Notiz zurückholen lässt — und bestätigt sie.\n- **Bearbeiten** ändert den Vorschlag, bevor er übernommen wird.\n- **Ablehnen** lässt die Notiz, wie sie ist; der Grund bleibt am Vorschlag stehen.\n\n### Woran man hängen bleibt\n\n**Steht im Vergleich `<<<<<<< Aktueller Stand`**, wurde die Notiz an derselben Stelle geändert wie im Vorschlag. Unter *Bearbeiten* stehen beide Fassungen: die gewünschte behalten, die andere und die drei Markierungszeilen löschen — erst dann lässt sich übernehmen.",
+            "en": "The comparison shows the note **now** (red) and **after accepting** (green).\n\n- **Accept** writes the suggestion into the note — as a new version that can be restored from the note's versions — and confirms it.\n- **Edit** changes the suggestion before it is accepted.\n- **Reject** leaves the note as it is; the reason stays with the suggestion.\n\n### Where people get stuck\n\n**If the comparison shows `<<<<<<< Aktueller Stand`**, the note was changed at the same spot as in the suggestion. Under *Edit* both versions are shown: keep the one you want, delete the other and the three marker lines — only then can it be accepted."
+          }
+        },
+        "showInMenu": false
+      },
+      "elements": [
+        {
+          "element_type": "detail-card",
+          "ref_name": "vorschlag_karte",
+          "sort_order": 0,
+          "data_source": {
+            "_httpConnectorName": "core-notes",
+            "endpoint": "/api/v1/notes/proposals/${params.proposal_id}?nach=${params.bearbeiten|}",
+            "method": "GET",
+            "type": "api"
+          },
+          "config": {
+            "title": {
+              "$i18n": {
+                "de": "Änderungsvorschlag",
+                "en": "Change suggestion"
+              }
+            },
+            "fields": [
+              {
+                "column": "note_title",
+                "label": {
+                  "$i18n": {
+                    "de": "Notiz",
+                    "en": "Note"
+                  }
+                }
+              },
+              {
+                "column": "reason",
+                "label": {
+                  "$i18n": {
+                    "de": "Begründung",
+                    "en": "Reason"
+                  }
+                }
+              },
+              {
+                "column": "origin",
+                "label": {
+                  "$i18n": {
+                    "de": "Herkunft",
+                    "en": "Origin"
+                  }
+                },
+                "formatter": {
+                  "type": "badge",
+                  "params": {
+                    "labels": {
+                      "agent": {
+                        "$i18n": {
+                          "de": "Von der KI",
+                          "en": "From the AI"
+                        }
+                      },
+                      "harvest": {
+                        "$i18n": {
+                          "de": "Aus einem Gespräch",
+                          "en": "From a conversation"
+                        }
+                      },
+                      "human": {
+                        "$i18n": {
+                          "de": "Von Hand",
+                          "en": "By hand"
+                        }
+                      },
+                      "feedback": {
+                        "$i18n": {
+                          "de": "Aus einer Rückmeldung",
+                          "en": "From feedback"
+                        }
+                      }
+                    },
+                    "colors": {
+                      "agent": "blue",
+                      "harvest": "green",
+                      "human": "gray",
+                      "feedback": "yellow"
+                    }
+                  }
+                }
+              },
+              {
+                "column": "author",
+                "label": {
+                  "$i18n": {
+                    "de": "Von",
+                    "en": "By"
+                  }
+                }
+              },
+              {
+                "column": "created_at",
+                "label": {
+                  "$i18n": {
+                    "de": "Vorgeschlagen",
+                    "en": "Suggested"
+                  }
+                },
+                "formatter": {
+                  "type": "relativeTime",
+                  "params": {}
+                }
+              },
+              {
+                "column": "status",
+                "label": {
+                  "$i18n": {
+                    "de": "Stand",
+                    "en": "Status"
+                  }
+                },
+                "formatter": {
+                  "type": "badge",
+                  "params": {
+                    "labels": {
+                      "open": {
+                        "$i18n": {
+                          "de": "Offen",
+                          "en": "Open"
+                        }
+                      },
+                      "accepted": {
+                        "$i18n": {
+                          "de": "Übernommen",
+                          "en": "Accepted"
+                        }
+                      },
+                      "rejected": {
+                        "$i18n": {
+                          "de": "Abgelehnt",
+                          "en": "Rejected"
+                        }
+                      }
+                    },
+                    "colors": {
+                      "open": "yellow",
+                      "accepted": "green",
+                      "rejected": "gray"
+                    }
+                  }
+                }
+              },
+              {
+                "column": "decision_note",
+                "label": {
+                  "$i18n": {
+                    "de": "Grund der Ablehnung",
+                    "en": "Reason for rejection"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "element_type": "text",
+          "ref_name": "hinweis_zusammengefuehrt",
+          "sort_order": 1,
+          "config": {
+            "content": {
+              "$i18n": {
+                "de": "Die Notiz wurde seit dem Vorschlag geändert. Beides wird zusammengeführt — der Vergleich zeigt das Ergebnis.",
+                "en": "The note has been changed since the suggestion. Both are merged — the comparison shows the result."
+              }
+            },
+            "visibility": [
+              {
+                "sourceRef": "vorschlag_karte.stale",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "sourceRef": "vorschlag_karte.conflict",
+                "operator": "==",
+                "value": false
+              },
+              {
+                "sourceRef": "vorschlag_karte.status",
+                "operator": "==",
+                "value": "open"
+              }
+            ],
+            "renderMode": "markdown"
+          }
+        },
+        {
+          "element_type": "text",
+          "ref_name": "hinweis_konflikt",
+          "sort_order": 2,
+          "config": {
+            "content": {
+              "$i18n": {
+                "de": "**Die Notiz wurde an derselben Stelle geändert.** Unter *Bearbeiten* stehen beide Fassungen zwischen Markierungen — die richtige behalten, den Rest samt Markierungen löschen, dann übernehmen.",
+                "en": "**The note was changed at the same spot.** Under *Edit* both versions sit between markers — keep the right one, delete the rest including the markers, then accept."
+              }
+            },
+            "visibility": [
+              {
+                "sourceRef": "vorschlag_karte.conflict",
+                "operator": "==",
+                "value": true
+              },
+              {
+                "sourceRef": "vorschlag_karte.status",
+                "operator": "==",
+                "value": "open"
+              }
+            ],
+            "renderMode": "markdown"
+          }
+        },
+        {
+          "element_type": "button",
+          "ref_name": "uebernehmen_knopf",
+          "sort_order": 3,
+          "config": {
+            "label": {
+              "$i18n": {
+                "de": "Übernehmen",
+                "en": "Accept"
+              }
+            },
+            "variant": "primary",
+            "action": {
+              "type": "run_action",
+              "_actionName": "vorschlag_uebernehmen",
+              "params": {
+                "id": "${params.proposal_id}"
+              }
+            },
+            "confirm": {
+              "title": {
+                "$i18n": {
+                  "de": "In „${page.elements.vorschlag_karte.value.note_title}“ übernehmen?",
+                  "en": "Accept into “${page.elements.vorschlag_karte.value.note_title}”?"
+                }
+              },
+              "text": {
+                "$i18n": {
+                  "de": "Der Text wird zur neuen Fassung der Notiz — die bisherige bleibt in den Versionen und lässt sich zurückholen.",
+                  "en": "The text becomes the new version of the note — the previous one stays in the versions and can be restored."
+                }
+              }
+            },
+            "successUrl": "/${app.APP_SLUG}/notizen?note_id=${page.elements.vorschlag_karte.value.document_id}",
+            "visibility": [
+              {
+                "sourceRef": "vorschlag_karte.status",
+                "operator": "==",
+                "value": "open"
+              },
+              {
+                "sourceRef": "vorschlag_karte.may_decide",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          }
+        },
+        {
+          "element_type": "button",
+          "ref_name": "bearbeiten_knopf",
+          "sort_order": 4,
+          "config": {
+            "label": {
+              "$i18n": {
+                "de": "Bearbeiten",
+                "en": "Edit"
+              }
+            },
+            "variant": "secondary",
+            "action": {
+              "type": "navigate",
+              "url": "?proposal_id=${params.proposal_id}&bearbeiten=1"
+            },
+            "visibility": [
+              {
+                "sourceRef": "vorschlag_karte.status",
+                "operator": "==",
+                "value": "open"
+              },
+              {
+                "sourceRef": "vorschlag_karte.may_decide",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          }
+        },
+        {
+          "element_type": "button",
+          "ref_name": "ablehnen_knopf",
+          "sort_order": 5,
+          "config": {
+            "label": {
+              "$i18n": {
+                "de": "Ablehnen",
+                "en": "Reject"
+              }
+            },
+            "variant": "secondary",
+            "action": {
+              "type": "navigate",
+              "url": "?proposal_id=${params.proposal_id}&ablehnen=1"
+            },
+            "visibility": [
+              {
+                "sourceRef": "vorschlag_karte.status",
+                "operator": "==",
+                "value": "open"
+              },
+              {
+                "sourceRef": "vorschlag_karte.may_decide",
+                "operator": "==",
+                "value": true
+              }
+            ]
+          }
+        },
+        {
+          "element_type": "diff",
+          "ref_name": "vorschlag_vergleich",
+          "sort_order": 6,
+          "data_source": {
+            "_httpConnectorName": "core-notes",
+            "endpoint": "/api/v1/notes/proposals/${params.proposal_id}?nach=${params.bearbeiten|}",
+            "method": "GET",
+            "type": "api"
+          },
+          "config": {
+            "title": {
+              "$i18n": {
+                "de": "Jetzt (rot) → nach dem Übernehmen (grün)",
+                "en": "Now (red) → after accepting (green)"
+              }
+            },
+            "beforeField": "current_body_md",
+            "afterField": "edit_body_md",
+            "visibility": [
+              {
+                "sourceRef": "vorschlag_karte.status",
+                "operator": "==",
+                "value": "open"
+              }
+            ]
+          }
+        },
+        {
+          "element_type": "dialog",
+          "ref_name": "bearbeiten_dialog",
+          "sort_order": 7,
+          "config": {
+            "title": {
+              "$i18n": {
+                "de": "Vorschlag bearbeiten",
+                "en": "Edit suggestion"
+              }
+            },
+            "variant": "drawer",
+            "openIfParam": "bearbeiten",
+            "width": "56rem",
+            "children": [
+              8,
+              9
+            ]
+          }
+        },
+        {
+          "element_type": "note-editor",
+          "ref_name": "vorschlag_editor",
+          "sort_order": 8,
+          "data_source": {
+            "_httpConnectorName": "core-notes",
+            "endpoint": "/api/v1/notes/proposals/${params.proposal_id}",
+            "method": "GET",
+            "type": "api"
+          },
+          "config": {
+            "valueField": "edit_body_md",
+            "idField": "id",
+            "saveDebounceMs": 600,
+            "height": "60vh",
+            "_saveActionName": "vorschlag_bearbeiten"
+          }
+        },
+        {
+          "element_type": "button",
+          "ref_name": "bearbeiten_fertig",
+          "sort_order": 9,
+          "config": {
+            "label": {
+              "$i18n": {
+                "de": "Fertig",
+                "en": "Done"
+              }
+            },
+            "variant": "primary",
+            "action": {
+              "type": "navigate",
+              "url": "?proposal_id=${params.proposal_id}&bearbeiten="
+            }
+          }
+        },
+        {
+          "element_type": "dialog",
+          "ref_name": "ablehnen_dialog",
+          "sort_order": 10,
+          "config": {
+            "title": {
+              "$i18n": {
+                "de": "Vorschlag ablehnen",
+                "en": "Reject suggestion"
+              }
+            },
+            "openIfParam": "ablehnen",
+            "children": [
+              11,
+              12
+            ]
+          }
+        },
+        {
+          "element_type": "input",
+          "ref_name": "ablehn_grund",
+          "sort_order": 11,
+          "config": {
+            "label": {
+              "$i18n": {
+                "de": "Warum? (bleibt am Vorschlag stehen)",
+                "en": "Why? (stays with the suggestion)"
+              }
+            },
+            "placeholder": {
+              "$i18n": {
+                "de": "z. B. Der Satz gilt erst ab Januar",
+                "en": "e.g. The sentence only applies from January"
+              }
+            }
+          }
+        },
+        {
+          "element_type": "button",
+          "ref_name": "ablehnen_bestaetigen",
+          "sort_order": 12,
+          "config": {
+            "label": {
+              "$i18n": {
+                "de": "Ablehnen",
+                "en": "Reject"
+              }
+            },
+            "variant": "danger",
+            "action": {
+              "type": "run_action",
+              "_actionName": "vorschlag_ablehnen",
+              "params": {
+                "id": "${params.proposal_id}",
+                "reason": "${page.elements.ablehn_grund.value}"
+              }
+            },
+            "successUrl": "/${app.APP_SLUG}/vorschlaege"
+          }
+        },
+        {
+          "element_type": "diff",
+          "ref_name": "vorschlag_damals",
+          "sort_order": 13,
+          "data_source": {
+            "_httpConnectorName": "core-notes",
+            "endpoint": "/api/v1/notes/proposals/${params.proposal_id}?nach=${params.bearbeiten|}",
+            "method": "GET",
+            "type": "api"
+          },
+          "config": {
+            "title": {
+              "$i18n": {
+                "de": "Damals vorgeschlagen: Ausgangsstand (rot) → Vorschlag (grün)",
+                "en": "Suggested back then: original state (red) → suggestion (green)"
+              }
+            },
+            "beforeField": "base_body_md",
+            "afterField": "body_md",
+            "visibility": [
+              {
+                "sourceRef": "vorschlag_karte.status",
+                "operator": "!=",
+                "value": "open"
+              }
+            ]
+          }
+        },
+        {
+          "element_type": "text",
+          "ref_name": "hinweis_rueckmeldung",
+          "sort_order": 14,
+          "config": {
+            "content": {
+              "$i18n": {
+                "de": "**Aus einer Rückmeldung zu einer Antwort.** Die Korrektur steht am Ende des zitierten Abschnitts; den bisherigen Satz kennt das System nicht. Unter *Bearbeiten* die alte Angabe anpassen oder entfernen, dann übernehmen.",
+                "en": "**From feedback on an answer.** The correction sits at the end of the cited section; the system does not know the previous sentence. Under *Edit*, adjust or remove the old statement, then accept."
+              }
+            },
+            "visibility": [
+              {
+                "sourceRef": "vorschlag_karte.origin",
+                "operator": "==",
+                "value": "feedback"
+              },
+              {
+                "sourceRef": "vorschlag_karte.status",
+                "operator": "==",
+                "value": "open"
+              }
+            ],
+            "renderMode": "markdown"
+          }
+        }
+      ],
+      "layouts": {
+        "default": {
+          "gap": 8,
+          "gridCols": 12,
+          "items": [
+            {
+              "elementId": 0,
+              "x": 0,
+              "y": 0,
+              "w": 8,
+              "h": 4
+            },
+            {
+              "elementId": 3,
+              "x": 8,
+              "y": 0,
+              "w": 4,
+              "h": 1
+            },
+            {
+              "elementId": 4,
+              "x": 8,
+              "y": 1,
+              "w": 2,
+              "h": 1
+            },
+            {
+              "elementId": 5,
+              "x": 10,
+              "y": 1,
+              "w": 2,
+              "h": 1
+            },
+            {
+              "elementId": 1,
+              "x": 0,
+              "y": 4,
+              "w": 12,
+              "h": 1
+            },
+            {
+              "elementId": 2,
+              "x": 0,
+              "y": 5,
+              "w": 12,
+              "h": 1
+            },
+            {
+              "elementId": 6,
+              "x": 0,
+              "y": 6,
+              "w": 12,
+              "h": 12
+            },
+            {
+              "elementId": 7,
+              "x": 0,
+              "y": 18,
+              "w": 1,
+              "h": 1
+            },
+            {
+              "elementId": 10,
+              "x": 1,
+              "y": 18,
+              "w": 1,
+              "h": 1
+            },
+            {
+              "elementId": 13,
+              "x": 0,
+              "y": 6,
+              "w": 12,
+              "h": 12
+            },
+            {
+              "elementId": 14,
+              "x": 8,
+              "y": 2,
+              "w": 4,
+              "h": 2
+            }
+          ]
+        },
+        "mobile": {
+          "gap": 8,
+          "gridCols": 12,
+          "items": [
+            {
+              "elementId": 0,
+              "x": 0,
+              "y": 0,
+              "w": 12,
+              "h": 4
+            },
+            {
+              "elementId": 3,
+              "x": 0,
+              "y": 4,
+              "w": 12,
+              "h": 1
+            },
+            {
+              "elementId": 4,
+              "x": 0,
+              "y": 5,
+              "w": 12,
+              "h": 1
+            },
+            {
+              "elementId": 5,
+              "x": 0,
+              "y": 6,
+              "w": 12,
+              "h": 1
+            },
+            {
+              "elementId": 1,
+              "x": 0,
+              "y": 8,
+              "w": 12,
+              "h": 1
+            },
+            {
+              "elementId": 2,
+              "x": 0,
+              "y": 9,
+              "w": 12,
+              "h": 1
+            },
+            {
+              "elementId": 6,
+              "x": 0,
+              "y": 10,
+              "w": 12,
+              "h": 12
+            },
+            {
+              "elementId": 7,
+              "x": 0,
+              "y": 22,
+              "w": 1,
+              "h": 1
+            },
+            {
+              "elementId": 10,
+              "x": 0,
+              "y": 23,
+              "w": 1,
+              "h": 1
+            },
+            {
+              "elementId": 13,
+              "x": 0,
+              "y": 10,
+              "w": 12,
+              "h": 12
+            },
+            {
+              "elementId": 14,
+              "x": 0,
+              "y": 7,
+              "w": 12,
+              "h": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "papierkorb",
+      "parentSlug": "pflege",
+      "sortOrder": 13,
+      "meta": {
+        "title": {
+          "$i18n": {
+            "de": "Papierkorb",
+            "en": "Trash"
+          }
+        },
+        "heading": {
+          "$i18n": {
+            "de": "Papierkorb",
+            "en": "Trash"
+          }
+        },
+        "help": {
+          "$i18n": {
+            "de": "Gelöscht heißt hier **verschoben**. Zurückholen geht jederzeit.\n\n### Woran man hängen bleibt\n\n**Endgültig löschen entfernt die Notiz samt ihrer Historie** — auch die Versionen. Dafür gibt es\nkeinen Rückweg, und Verweise anderer Notizen zeigen danach ins Leere.",
+            "en": "Deleted here means **moved**. You can restore it at any time.\n\n### Where people get stuck\n\n**Delete permanently removes the note along with its history** — including the versions. There is no\nway back, and links from other notes then point to nothing."
+          }
+        }
+      },
+      "elements": [
+        {
+          "element_type": "text",
+          "ref_name": "papierkorb_kopf",
+          "sort_order": 0,
+          "config": {
+            "title": {
+              "$i18n": {
+                "de": "Papierkorb",
+                "en": "Trash"
+              }
+            },
+            "content": {
+              "$i18n": {
+                "de": "Gelöscht heißt hier verschoben. Zurückholen geht jederzeit; endgültig löschen entfernt die Notiz samt Historie und ist nicht umkehrbar.",
+                "en": "Deleted here means moved. You can restore it at any time; deleting permanently removes the note along with its history and cannot be undone."
+              }
+            }
+          }
+        },
+        {
+          "element_type": "table",
+          "ref_name": "papierkorb_liste",
+          "sort_order": 1,
+          "data_source": {
+            "_httpConnectorName": "core-notes",
+            "endpoint": "/api/v1/notes/trash?collection=${app.COLLECTION}",
+            "method": "GET",
+            "type": "api"
+          },
+          "config": {
+            "columns": [
+              {
+                "field": "title",
+                "title": {
+                  "$i18n": {
+                    "de": "Titel",
+                    "en": "Title"
+                  }
+                }
+              },
+              {
+                "field": "deleted_at",
+                "title": {
+                  "$i18n": {
+                    "de": "Gelöscht",
+                    "en": "Deleted"
+                  }
+                },
+                "formatter": {
+                  "type": "datetime",
+                  "params": {
+                    "dateStyle": "medium",
+                    "timeStyle": "short"
+                  }
+                },
+                "responsivePriority": 1
+              },
+              {
+                "field": "folder",
+                "title": {
+                  "$i18n": {
+                    "de": "Ordner",
+                    "en": "Folder"
+                  }
+                },
+                "responsivePriority": 2
+              }
+            ],
+            "options": {
+              "pageSize": 25,
+              "pagination": true,
+              "rowActions": [
+                {
+                  "_actionName": "notiz_wiederherstellen",
+                  "confirm": false,
+                  "label": {
+                    "$i18n": {
+                      "de": "Zurückholen",
+                      "en": "Restore"
+                    }
+                  },
+                  "params": {
+                    "id": "${row.id}"
+                  },
+                  "reloadRefs": [
+                    "papierkorb_liste"
+                  ],
+                  "type": "run_action"
+                },
+                {
+                  "_actionName": "notiz_endgueltig_loeschen",
+                  "confirm": {
+                    "title": {
+                      "$i18n": {
+                        "de": "„${row.title}“ endgültig löschen?",
+                        "en": "Delete “${row.title}” permanently?"
+                      }
+                    },
+                    "text": {
+                      "$i18n": {
+                        "de": "Die Notiz und alle ihre Versionen sind danach weg, Verweise anderer Notizen zeigen ins Leere. Das lässt sich nicht rückgängig machen.",
+                        "en": "The note and all its versions are gone afterward, and links from other notes point to nothing. This cannot be undone."
+                      }
+                    }
+                  },
+                  "label": {
+                    "$i18n": {
+                      "de": "Endgültig löschen",
+                      "en": "Delete permanently"
+                    }
+                  },
+                  "params": {
+                    "id": "${row.id}"
+                  },
+                  "reloadRefs": [
+                    "papierkorb_liste"
+                  ],
+                  "type": "run_action"
+                }
+              ],
+              "emptyText": {
+                "$i18n": {
+                  "de": "Der Papierkorb ist leer.",
+                  "en": "The trash is empty."
+                }
+              },
+              "frozenActions": true,
+              "responsive": true,
+              "layoutMode": "fill"
+            }
+          }
+        }
+      ],
+      "layouts": {
+        "default": {
+          "gap": 8,
+          "gridCols": 12,
+          "items": [
+            {
+              "elementId": 0,
+              "x": 0,
+              "y": 0,
+              "w": 12,
+              "h": 1
+            },
+            {
+              "elementId": 1,
+              "x": 0,
+              "y": 1,
+              "w": 12,
+              "h": 8
+            }
+          ]
+        },
+        "mobile": {
+          "gap": 8,
+          "gridCols": 12,
+          "items": [
+            {
+              "elementId": 0,
+              "x": 0,
+              "y": 0,
+              "w": 12,
+              "h": 1
+            },
+            {
+              "elementId": 1,
+              "x": 0,
+              "y": 1,
+              "w": 12,
+              "h": 8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "zustaendigkeit",
+      "parentSlug": "pflege",
+      "sortOrder": 14,
+      "uiRules": [],
+      "meta": {
+        "title": {
+          "$i18n": {
+            "de": "Zuständigkeit",
+            "en": "Responsibility"
+          }
+        },
+        "heading": {
+          "$i18n": {
+            "de": "Zuständigkeit",
+            "en": "Responsibility"
+          }
+        },
+        "help": {
+          "$i18n": {
+            "de": "Wer sich um welche Notizen kümmert und wie oft sie geprüft werden.\n\n### Vorgaben je Ordner\n\nEine Vorgabe gilt für jede Notiz im Ordner und darunter, die selbst nichts angibt — der nächstgelegene Ordner gewinnt, ein leerer Ordner steht für den ganzen Bereich. Zuständig ist eine Person (Anmeldename) **oder** eine Gruppe. Vorgaben setzt die Freigabe-Gruppe.\n\n### Übergabe\n\nVerlässt jemand das Team oder wechselt die Aufgabe, geht hier alles, was diese Person betreut, an eine andere: Notizen mit eigener Angabe und Ordner-Vorgaben. Die Liste zeigt vorher jeden Eintrag. Die eigenen Notizen übergibt jede Person selbst, fremde die Freigabe-Gruppe. **Persönliche Notizen gehen nie mit** — sie gehören ihrem Autor.\n\n### Woran man hängen bleibt\n\n- Die **Prüffrist** zählt ab der letzten Bestätigung. Eine nie bestätigte Notiz ist sofort fällig.\n- Der **Pflegebericht** misst „nicht bestätigt“ an der Frist der Notiz; die Auswahl dort gilt nur für Notizen ohne eigene.",
+            "en": "Who takes care of which notes and how often they are reviewed.\n\n### Defaults per folder\n\nA default applies to every note in the folder and below that states nothing itself — the nearest folder wins, and an empty folder stands for the whole area. Responsible is a person (login name) **or** a group. Defaults are set by the approval group.\n\n### Handover\n\nWhen someone leaves the team or changes duties, everything this person looks after goes to someone else here: notes with their own entry and folder defaults. The list shows every entry beforehand. Each person hands over their own notes themselves, the approval group hands over those of others. **Personal notes never go along** — they belong to their author.\n\n### Where people get stuck\n\n- The **review interval** counts from the last confirmation. A note that was never confirmed is due immediately.\n- The **maintenance report** measures “not confirmed” against the note's interval; the selection there applies only to notes without their own."
+          }
+        }
+      },
+      "elements": [
+        {
+          "element_type": "text",
+          "ref_name": "zustaendigkeit_kopf",
+          "data_source": null,
+          "config": {
+            "renderMode": "markdown",
+            "content": {
+              "$i18n": {
+                "de": "Jede Notiz kann jemanden meinen. **Zuständig** ist, wer sie prüft und über Vorschläge an ihr entscheidet; die **Prüffrist** sagt, wie oft. Steht an der Notiz nichts, gilt die Vorgabe ihres Ordners.",
+                "en": "Every note can name someone. **Responsible** is whoever reviews it and decides on suggestions for it; the **review interval** says how often. If the note states nothing, the default of its folder applies."
+              }
+            }
+          },
+          "sort_order": 0
+        },
+        {
+          "element_type": "table",
+          "ref_name": "vorgaben",
+          "data_source": {
+            "_httpConnectorName": "core-notes",
+            "endpoint": "/api/v1/notes/folder-policies?collection=${app.COLLECTION}",
+            "method": "GET",
+            "type": "api"
+          },
+          "config": {
+            "title": {
+              "$i18n": {
+                "de": "Vorgaben je Ordner",
+                "en": "Defaults per folder"
+              }
+            },
+            "columns": [
+              {
+                "field": "folder_label",
+                "title": {
+                  "$i18n": {
+                    "de": "Ordner",
+                    "en": "Folder"
+                  }
+                }
+              },
+              {
+                "field": "steward_label",
+                "title": {
+                  "$i18n": {
+                    "de": "Zuständig",
+                    "en": "Responsible"
+                  }
+                },
+                "responsivePriority": 1
+              },
+              {
+                "field": "review_interval_days",
+                "title": {
+                  "$i18n": {
+                    "de": "Prüffrist (Tage)",
+                    "en": "Review interval (days)"
+                  }
+                },
+                "responsivePriority": 1
+              },
+              {
+                "field": "updated_by",
+                "title": {
+                  "$i18n": {
+                    "de": "Geändert von",
+                    "en": "Changed by"
+                  }
+                },
+                "responsivePriority": 2
+              }
+            ],
+            "options": {
+              "pagination": false,
+              "frozenActions": true,
+              "responsive": true,
+              "emptyText": {
+                "$i18n": {
+                  "de": "Noch keine Vorgabe — rechts eine anlegen.",
+                  "en": "No default yet — create one on the right."
+                }
+              },
+              "rowActions": [
+                {
+                  "_actionName": "ordner_vorgabe",
+                  "label": {
+                    "$i18n": {
+                      "de": "Entfernen",
+                      "en": "Remove"
+                    }
+                  },
+                  "type": "run_action",
+                  "params": {
+                    "folder": "${row.folder}"
+                  },
+                  "reloadRefs": [
+                    "vorgaben"
+                  ],
+                  "confirm": {
+                    "title": {
+                      "$i18n": {
+                        "de": "Vorgabe für „${row.folder_label}“ entfernen?",
+                        "en": "Remove the default for “${row.folder_label}”?"
+                      }
+                    },
+                    "text": {
+                      "$i18n": {
+                        "de": "Notizen ohne eigene Angabe folgen danach dem übergeordneten Ordner oder der allgemeinen Frist.",
+                        "en": "Notes without their own entry then follow the parent folder or the general interval."
+                      }
+                    }
+                  }
+                }
+              ],
+              "layoutMode": "fill"
+            }
+          },
+          "sort_order": 1
+        },
+        {
+          "element_type": "record-form",
+          "ref_name": "vorgabe_form",
+          "data_source": null,
+          "config": {
+            "_submitActionName": "ordner_vorgabe",
+            "fields": [
+              {
+                "label": {
+                  "$i18n": {
+                    "de": "Ordner",
+                    "en": "Folder"
+                  }
+                },
+                "name": "folder",
+                "type": "text",
+                "helpText": {
+                  "$i18n": {
+                    "de": "Pfad wie Projekte/2026. Leer = der ganze Bereich.",
+                    "en": "Path like Projekte/2026. Empty = the whole area."
+                  }
+                }
+              },
+              {
+                "label": {
+                  "$i18n": {
+                    "de": "Zuständige Person",
+                    "en": "Responsible person"
+                  }
+                },
+                "name": "steward_user",
+                "type": "text",
+                "helpText": {
+                  "$i18n": {
+                    "de": "Anmeldename, z. B. anna.",
+                    "en": "Login name, e.g. anna."
+                  }
+                }
+              },
+              {
+                "label": {
+                  "$i18n": {
+                    "de": "… oder Gruppe",
+                    "en": "… or group"
+                  }
+                },
+                "name": "steward_group",
+                "type": "text"
+              },
+              {
+                "label": {
+                  "$i18n": {
+                    "de": "Prüffrist in Tagen",
+                    "en": "Review interval in days"
+                  }
+                },
+                "name": "review_interval_days",
+                "type": "number"
+              }
+            ],
+            "reloadRefs": [
+              "vorgaben"
+            ],
+            "submitLabel": {
+              "$i18n": {
+                "de": "Vorgabe speichern",
+                "en": "Save default"
+              }
+            },
+            "successMessage": {
+              "$i18n": {
+                "de": "Gespeichert — gilt ab sofort für jede Notiz ohne eigene Angabe.",
+                "en": "Saved — applies immediately to every note without its own entry."
+              }
+            }
+          },
+          "sort_order": 2
+        },
+        {
+          "element_type": "text",
+          "ref_name": "uebergabe_kopf",
+          "data_source": null,
+          "config": {
+            "renderMode": "markdown",
+            "content": {
+              "$i18n": {
+                "de": "**Übergabe** — alles, was eine Person betreut, geht an eine andere. Die Liste zeigt vorher jeden Eintrag; persönliche Notizen bleiben bei ihrem Autor.",
+                "en": "**Handover** — everything one person looks after goes to another. The list shows every entry beforehand; personal notes stay with their author."
+              }
+            }
+          },
+          "sort_order": 3
+        },
+        {
+          "element_type": "input",
+          "ref_name": "von",
+          "data_source": null,
+          "config": {
+            "label": {
+              "$i18n": {
+                "de": "Von (Anmeldename)",
+                "en": "From (login name)"
+              }
+            },
+            "defaultValue": "${user.USERNAME}"
+          },
+          "sort_order": 4
+        },
+        {
+          "element_type": "input",
+          "ref_name": "an",
+          "data_source": null,
+          "config": {
+            "label": {
+              "$i18n": {
+                "de": "An (Anmeldename)",
+                "en": "To (login name)"
+              }
+            },
+            "placeholder": {
+              "$i18n": {
+                "de": "z. B. bernd",
+                "en": "e.g. bernd"
+              }
+            }
+          },
+          "sort_order": 5
+        },
+        {
+          "element_type": "button",
+          "ref_name": "uebergeben",
+          "data_source": null,
+          "config": {
+            "label": {
+              "$i18n": {
+                "de": "Übergeben",
+                "en": "Hand over"
+              }
+            },
+            "variant": "primary",
+            "action": {
+              "type": "run_action",
+              "_actionName": "uebergabe",
+              "params": {
+                "von": "${page.elements.von.value|}",
+                "an": "${page.elements.an.value|}"
+              }
+            },
+            "confirm": {
+              "title": {
+                "$i18n": {
+                  "de": "Alles von ${page.elements.von.value|} an ${page.elements.an.value|} übergeben?",
+                  "en": "Hand over everything from ${page.elements.von.value|} to ${page.elements.an.value|}?"
+                }
+              },
+              "text": {
+                "$i18n": {
+                  "de": "Jeder Eintrag der Liste geht über. Persönliche Notizen bleiben bei ihrem Autor.",
+                  "en": "Every entry in the list is handed over. Personal notes stay with their author."
+                }
+              }
+            },
+            "reloadRefs": [
+              "uebergabe_liste",
+              "vorgaben"
+            ]
+          },
+          "sort_order": 6
+        },
+        {
+          "element_type": "table",
+          "ref_name": "uebergabe_liste",
+          "data_source": {
+            "_httpConnectorName": "core-notes",
+            "endpoint": "/api/v1/notes/stewardship/handover",
+            "method": "POST",
+            "type": "api",
+            "rootPath": "items",
+            "body": {
+              "collection": "${app.COLLECTION}",
+              "from_user": "${page.elements.von.value|}",
+              "to_user": "${page.elements.an.value|}"
+            }
+          },
+          "config": {
+            "title": {
+              "$i18n": {
+                "de": "Würde übergeben",
+                "en": "Would be handed over"
+              }
+            },
+            "columns": [
+              {
+                "field": "kind",
+                "title": {
+                  "$i18n": {
+                    "de": "Art",
+                    "en": "Type"
+                  }
+                },
+                "formatter": {
+                  "type": "badge",
+                  "params": {
+                    "labels": {
+                      "note": {
+                        "$i18n": {
+                          "de": "Notiz",
+                          "en": "Note"
+                        }
+                      },
+                      "folder": {
+                        "$i18n": {
+                          "de": "Ordner-Vorgabe",
+                          "en": "Folder default"
+                        }
+                      }
+                    },
+                    "colors": {
+                      "note": "blue",
+                      "folder": "gray"
+                    }
+                  }
+                }
+              },
+              {
+                "field": "label",
+                "title": {
+                  "$i18n": {
+                    "de": "Notiz / Ordner",
+                    "en": "Note / folder"
+                  }
+                }
+              },
+              {
+                "field": "folder",
+                "title": {
+                  "$i18n": {
+                    "de": "Liegt in",
+                    "en": "Located in"
+                  }
+                },
+                "responsivePriority": 2
+              }
+            ],
+            "options": {
+              "pagination": false,
+              "responsive": true,
+              "emptyText": {
+                "$i18n": {
+                  "de": "Nichts zu übergeben — oben Von und An eintragen.",
+                  "en": "Nothing to hand over — enter From and To above."
+                }
+              },
+              "layoutMode": "fill"
+            }
+          },
+          "sort_order": 7
+        }
+      ],
+      "layouts": {
+        "default": {
+          "gap": 8,
+          "gridCols": 12,
+          "items": [
+            {
+              "elementId": 0,
+              "x": 0,
+              "y": 0,
+              "w": 12,
+              "h": 2
+            },
+            {
+              "elementId": 1,
+              "x": 0,
+              "y": 2,
+              "w": 8,
+              "h": 7
+            },
+            {
+              "elementId": 2,
+              "x": 8,
+              "y": 2,
+              "w": 4,
+              "h": 7
+            },
+            {
+              "elementId": 3,
+              "x": 0,
+              "y": 9,
+              "w": 12,
+              "h": 1
+            },
+            {
+              "elementId": 4,
+              "x": 0,
+              "y": 10,
+              "w": 4,
+              "h": 1
+            },
+            {
+              "elementId": 5,
+              "x": 4,
+              "y": 10,
+              "w": 4,
+              "h": 1
+            },
+            {
+              "elementId": 6,
+              "x": 8,
+              "y": 10,
+              "w": 4,
+              "h": 1
+            },
+            {
+              "elementId": 7,
+              "x": 0,
+              "y": 11,
+              "w": 12,
+              "h": 6
+            }
+          ]
+        },
+        "mobile": {
+          "gap": 8,
+          "gridCols": 12,
+          "items": [
+            {
+              "elementId": 0,
+              "x": 0,
+              "y": 0,
+              "w": 12,
+              "h": 2
+            },
+            {
+              "elementId": 1,
+              "x": 0,
+              "y": 2,
+              "w": 12,
+              "h": 6
+            },
+            {
+              "elementId": 2,
+              "x": 0,
+              "y": 8,
+              "w": 12,
+              "h": 6
+            },
+            {
+              "elementId": 3,
+              "x": 0,
+              "y": 14,
+              "w": 12,
+              "h": 2
+            },
+            {
+              "elementId": 4,
+              "x": 0,
+              "y": 16,
+              "w": 12,
+              "h": 1
+            },
+            {
+              "elementId": 5,
+              "x": 0,
+              "y": 17,
+              "w": 12,
+              "h": 1
+            },
+            {
+              "elementId": 6,
+              "x": 0,
+              "y": 18,
+              "w": 12,
+              "h": 1
+            },
+            {
+              "elementId": 7,
+              "x": 0,
+              "y": 19,
+              "w": 12,
+              "h": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "abdeckung",
+      "parentSlug": "pflege",
+      "sortOrder": 15,
+      "uiRules": [],
+      "meta": {
+        "title": {
+          "$i18n": {
+            "de": "Abdeckung",
+            "en": "Coverage"
+          }
+        },
+        "heading": {
+          "$i18n": {
+            "de": "Wissen in den Apps",
+            "en": "Knowledge in the apps"
+          }
+        },
+        "help": {
+          "$i18n": {
+            "de": "Welche Tabellen Ihrer Apps Wissen haben — und welche Notizen an etwas hängen, das es nicht mehr gibt.\n\n### Abdeckung\n\nEine Notiz gehört zu einer Tabelle, einem Feld oder einem Datensatz, wenn ihre Eigenschaft `data_ref` das sagt (z. B. `app:dach/auftraege#A-1042`). So entsteht sie, wenn jemand in einer Fach-App mit dem Element „Wissen zum Kontext“ eine Notiz anlegt. Je Tabelle steht hier, wie viele Notizen an ihr hängen, an welchen Feldern und an wie vielen Datensätzen. **Nur Tabellen ohne Wissen** zeigt, wo noch nichts notiert ist.\n\n### Anker ohne Ziel\n\nBenennt jemand eine App, Tabelle oder ein Feld um, ziehen die Anker mit — außer Morfira Core war in dem Moment nicht erreichbar. Dann zeigt die Notiz ins Leere und steht hier. Öffnen Sie sie und korrigieren Sie `data_ref`, oder lassen Sie einen Administrator den Anker **umhängen**: Das ändert jede Notiz mit diesem Anker auf einmal.\n\n### Woran man hängen bleibt\n\n- Gezählt wird, was **Sie** sehen dürfen — eine private Notiz eines Kollegen zählt nicht mit.\n- Ein Anker an einem gelöschten Datensatz gilt nicht als tot: Das Wissen über einen Kunden stimmt auch nach dem letzten Auftrag noch.",
+            "en": "Which tables of your apps have knowledge — and which notes are attached to something that no longer exists.\n\n### Coverage\n\nA note belongs to a table, a field or a record if its property `data_ref` says so (e.g. `app:dach/auftraege#A-1042`). It comes about when someone creates a note in a business app with the “Knowledge in context” element. For each table, this shows how many notes are attached to it, to which fields and to how many records. **Only tables without knowledge** shows where nothing has been noted yet.\n\n### Anchors without a target\n\nIf someone renames an app, table or field, the anchors follow — unless Morfira Core could not be reached at that moment. Then the note points to nothing and is listed here. Open it and correct `data_ref`, or have an administrator **re-anchor** the anchor: that changes every note with this anchor at once.\n\n### Where people get stuck\n\n- What is counted is what **you** may see — a colleague's private note does not count.\n- An anchor on a deleted record does not count as dead: knowledge about a customer is still correct after the last order."
+          }
+        }
+      },
+      "elements": [
+        {
+          "element_type": "text",
+          "ref_name": "abdeckung_kopf",
+          "data_source": null,
+          "sort_order": 0,
+          "config": {
+            "renderMode": "markdown",
+            "content": {
+              "$i18n": {
+                "de": "Wissen hilft dort, wo gearbeitet wird. Hier steht, **welche Tabellen** Ihrer Apps schon Notizen haben und wo noch keine — und welche Notizen an einer App, Tabelle oder einem Feld hängen, die es **nicht mehr gibt**.",
+                "en": "Knowledge helps where work happens. This shows **which tables** of your apps already have notes and where there are none yet — and which notes are attached to an app, table or field that **no longer exists**."
+              }
+            }
+          }
+        },
+        {
+          "element_type": "knowledge-coverage",
+          "ref_name": "abdeckung",
+          "data_source": null,
+          "sort_order": 1,
+          "config": {
+            "notePage": "/${app.APP_SLUG}/notizen",
+            "title": {
+              "$i18n": {
+                "de": "Abdeckung je Tabelle",
+                "en": "Coverage per table"
+              }
+            },
+            "interviewPage": "/${app.APP_SLUG}/interview"
+          }
+        }
+      ],
+      "layouts": {
+        "default": {
+          "gap": 8,
+          "gridCols": 12,
+          "items": [
+            {
+              "elementId": 0,
+              "x": 0,
+              "y": 0,
+              "w": 12,
+              "h": 2
+            },
+            {
+              "elementId": 1,
+              "x": 0,
+              "y": 2,
+              "w": 12,
+              "h": 14
+            }
+          ]
+        },
+        "mobile": {
+          "gap": 8,
+          "gridCols": 12,
+          "items": [
+            {
+              "elementId": 0,
+              "x": 0,
+              "y": 0,
+              "w": 12,
+              "h": 3
+            },
+            {
+              "elementId": 1,
+              "x": 0,
+              "y": 3,
+              "w": 12,
+              "h": 24
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

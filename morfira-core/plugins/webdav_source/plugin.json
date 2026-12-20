@@ -1,0 +1,9 @@
+{
+  "name": "webdav_source",
+  "version": "0.1.0",
+  "type": "data_source",
+  "module_path": "webdav_source",
+  "entrypoint": "WebdavSource",
+  "config": {},
+  "description": "WebDAV-Freigabe (Nextcloud/ownCloud) als Wissensquelle (rekursiv; Basic-Auth-Passwort über verschlüsseltes Source-Secret)."
+}

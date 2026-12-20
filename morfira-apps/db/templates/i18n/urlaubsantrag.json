@@ -1,0 +1,150 @@
+{
+  "/pages/0/meta/title": {
+    "de": "Übersicht",
+    "en": "Overview"
+  },
+  "/pages/0/meta/heading": {
+    "de": "Urlaubsanträge",
+    "en": "Leave requests"
+  },
+  "/pages/0/meta/help": {
+    "de": "## Wofür ist diese Seite?\n\nAlle Urlaubsanträge mit ihrem Bearbeitungsstand.\n\n## Farben\n\n- **Grün** — genehmigt\n- **Rot** — abgelehnt\n- ohne Farbe — noch nicht entschieden\n\n## Und die Genehmigung?\n\nDiese Vorlage bildet den Antrag und die Übersicht ab. Für eine echte Freigabe-Strecke\nergänzen Sie einen **Workflow** mit einem `approval`-Schritt und tragen die Entscheidung\nin das Feld *Status* zurück — siehe Hilfe-Center, Eintrag „Genehmigung\".",
+    "en": "## What is this page for?\n\nAll leave requests with their processing status.\n\n## Colors\n\n- **Green** — approved\n- **Red** — rejected\n- no color — not yet decided\n\n## What about approval?\n\nThis template covers the request and the overview. For a real approval path,\nadd a **workflow** with an `approval` step and write the decision back\ninto the *Status* field — see Help center, entry \"Approval\"."
+  },
+  "/pages/0/elements/0/config/columns/0/title": {
+    "de": "Mitarbeiter",
+    "en": "Employee"
+  },
+  "/pages/0/elements/0/config/columns/1/title": {
+    "de": "Abteilung",
+    "en": "Department"
+  },
+  "/pages/0/elements/0/config/columns/2/title": {
+    "de": "Von",
+    "en": "From"
+  },
+  "/pages/0/elements/0/config/columns/3/title": {
+    "de": "Bis",
+    "en": "To"
+  },
+  "/pages/0/elements/0/config/columns/4/title": {
+    "de": "Tage",
+    "en": "Days"
+  },
+  "/pages/0/elements/0/config/columns/5/title": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "/pages/0/elements/0/config/columns/6/title": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/1/meta/title": {
+    "de": "Antrag stellen",
+    "en": "Submit request"
+  },
+  "/pages/1/meta/heading": {
+    "de": "Urlaub beantragen",
+    "en": "Request leave"
+  },
+  "/pages/1/meta/help": {
+    "de": "## Wofür ist diese Seite?\n\nHier stellen Sie einen Urlaubsantrag.\n\n## Hinweise\n\n- **Von**, **Bis** und **Mitarbeiter** sind Pflichtfelder.\n- **Arbeitstage** bitte ohne Wochenenden und Feiertage zählen.\n- Der Status steht nach dem Absenden auf *Eingereicht*.",
+    "en": "## What is this page for?\n\nHere you submit a leave request.\n\n## Notes\n\n- **From**, **To**, and **Employee** are required fields.\n- Please count **working days** without weekends and public holidays.\n- After submitting, the status is *Submitted*."
+  },
+  "/pages/1/elements/0/config/successMessage": {
+    "de": "Antrag eingereicht.",
+    "en": "Request submitted."
+  },
+  "/recordSchemas/0/fields/0/label": {
+    "de": "Mitarbeiter",
+    "en": "Employee"
+  },
+  "/recordSchemas/0/fields/1/label": {
+    "de": "Abteilung",
+    "en": "Department"
+  },
+  "/recordSchemas/0/fields/2/label": {
+    "de": "Von",
+    "en": "From"
+  },
+  "/recordSchemas/0/fields/3/label": {
+    "de": "Bis",
+    "en": "To"
+  },
+  "/recordSchemas/0/fields/4/label": {
+    "de": "Arbeitstage",
+    "en": "Working days"
+  },
+  "/recordSchemas/0/fields/5/label": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "/recordSchemas/0/fields/6/label": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/recordSchemas/0/fields/7/label": {
+    "de": "Bemerkung",
+    "en": "Remarks"
+  },
+  "/sampleRecords/0/rows/0/mitarbeiter": {
+    "de": "Sabine Vogt",
+    "en": "Sabine Vogt"
+  },
+  "/sampleRecords/0/rows/0/abteilung": {
+    "de": "Vertrieb",
+    "en": "Sales"
+  },
+  "/sampleRecords/0/rows/1/mitarbeiter": {
+    "de": "Jonas Brehm",
+    "en": "Jonas Brehm"
+  },
+  "/sampleRecords/0/rows/1/abteilung": {
+    "de": "Produktion",
+    "en": "Production"
+  },
+  "/sampleRecords/0/rows/1/bemerkung": {
+    "de": "Vertretung geklärt",
+    "en": "Cover arranged"
+  },
+  "/sampleRecords/0/rows/2/mitarbeiter": {
+    "de": "Petra Kolb",
+    "en": "Petra Kolb"
+  },
+  "/sampleRecords/0/rows/2/abteilung": {
+    "de": "Buchhaltung",
+    "en": "Accounting"
+  },
+  "/sampleRecords/0/rows/2/bemerkung": {
+    "de": "Umzug",
+    "en": "Move"
+  },
+  "/sampleRecords/0/rows/3/mitarbeiter": {
+    "de": "Kevin Adam",
+    "en": "Kevin Adam"
+  },
+  "/sampleRecords/0/rows/4/mitarbeiter": {
+    "de": "Marie Weber",
+    "en": "Marie Weber"
+  },
+  "/sampleRecords/0/rows/4/abteilung": {
+    "de": "Einkauf",
+    "en": "Purchasing"
+  },
+  "/sampleRecords/0/rows/4/bemerkung": {
+    "de": "Kollision mit Inventur",
+    "en": "Conflicts with inventory count"
+  },
+  "/sampleRecords/0/rows/5/mitarbeiter": {
+    "de": "Thomas Ruf",
+    "en": "Thomas Ruf"
+  },
+  "/sampleRecords/0/rows/5/abteilung": {
+    "de": "Lager",
+    "en": "Warehouse"
+  },
+  "/sampleRecords/0/rows/5/bemerkung": {
+    "de": "Weihnachten",
+    "en": "Christmas"
+  }
+}

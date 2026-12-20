@@ -1,0 +1,45 @@
+# The old product name (any spelling) may appear in a published file only if the file is listed here.
+# Format: <file><TAB><regex the line must match><TAB><reason>. Checked by scripts/audit/old-name.py;
+# an entry whose file no longer names the old name is stale and red. New code, tests and
+# migrations use the new name — this list only holds history that cannot change.
+#
+# Migrations are the installation path of every new instance and run in order; they stay as written.
+# The renaming itself happened in 225/226 (texts, triggers, session variables), Core 0053 (key,
+# sender) and 323 (stored bundles). The audit functions still fall back to the old session variable
+# (246, 251) — only in applied migrations.
+morfira-apps/db/migrations/015_report_system.sql	.	migration from before the renaming
+morfira-apps/db/migrations/052_seed_app_templates.sql	.	migration from before the renaming
+morfira-apps/db/migrations/054_ai_element_model.sql	.	migration from before the renaming
+morfira-apps/db/migrations/068_knowledge_element.sql	.	migration from before the renaming
+morfira-apps/db/migrations/069_core_model_picker.sql	.	migration from before the renaming
+morfira-apps/db/migrations/072_seed_more_app_templates.sql	.	migration from before the renaming
+morfira-apps/db/migrations/079_backup_run.sql	.	migration from before the renaming
+morfira-apps/db/migrations/110_seed_substantial_app_templates.sql	.	migration from before the renaming
+morfira-apps/db/migrations/128_council_element.sql	.	migration from before the renaming
+morfira-apps/db/migrations/169_app_db_schema.sql	.	migration from before the renaming
+morfira-apps/db/migrations/170_collection_tabellen.sql	.	migration from before the renaming
+morfira-apps/db/migrations/172_app_rollen_und_freigaben.sql	.	migration from before the renaming
+morfira-apps/db/migrations/188_historie_je_lauf.sql	.	migration from before the renaming
+morfira-apps/db/migrations/191_auto_werte.sql	.	migration from before the renaming
+morfira-apps/db/migrations/211_festschreiben_aufbewahren.sql	.	migration from before the renaming
+morfira-apps/db/migrations/212_seed_app_templates_rechnungen_handwerk.sql	.	migration from before the renaming
+morfira-apps/db/migrations/213_seed_app_templates_rechnungen_handwerk_leitweg.sql	.	migration from before the renaming
+morfira-apps/db/migrations/221_wissen_am_arbeitsort.sql	.	migration from before the renaming
+morfira-apps/db/migrations/225_produktname_morfira.sql	.	renaming migration
+morfira-apps/db/migrations/226_kennungen_morfira_datenbank.sql	.	renaming migration
+morfira-apps/db/migrations/246_workflow_lauf_gedaechtnis.sql	.	migration from before the renaming
+morfira-apps/db/migrations/251_nachweis_verantwortlich.sql	.	migration from before the renaming
+morfira-apps/db/migrations/323_formatmarker_morfira.sql	.	renaming migration
+morfira-core/backend/alembic/versions/0053_kennungen_morfira.py	.	renaming migration (Core key and sender)
+#
+# Tests of that history.
+morfira-apps/apps/backend/src/__tests__/kennungen-morfira-pg.test.ts	.	tests renaming migration 226 against Postgres
+morfira-apps/apps/backend/src/__tests__/formatmarker-morfira-pg.test.ts	autarkiExport	tests renaming migration 323
+morfira-apps/apps/backend/src/__tests__/produktname-morfira.test.ts	.	the guard for the brand spelling names what it looks for
+morfira-apps/apps/backend/src/__tests__/app-templates-seed.test.ts	autarkiExport	reads seed migration 052 and renames the key like 323
+morfira-apps/apps/backend/src/__tests__/app-templates-seed-072.test.ts	autarkiExport	reads seed migration 072 and renames the key like 323
+morfira-apps/apps/backend/src/__tests__/vorlage-rechnungen-handwerk.test.ts	autarki	reads seed migrations 212/213 and renames the key like 323
+morfira-apps/apps/frontend/src/features/elements/table/__tests__/seed-template-configs.test.ts	autarki	reads the seed migrations and renames the key like 323
+#
+# Encrypted secrets depend on it.
+morfira-apps/apps/backend/src/services/secrets/crypto.ts	'autarki-secrets-v1'	key derivation salt of all stored secrets — changing it means re-encrypting them

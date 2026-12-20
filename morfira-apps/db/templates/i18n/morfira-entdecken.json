@@ -1,0 +1,250 @@
+{
+  "/pages/0/meta/title": {
+    "de": "Start",
+    "en": "Start"
+  },
+  "/pages/0/meta/heading": {
+    "de": "Morfira entdecken",
+    "en": "Discover Morfira"
+  },
+  "/pages/0/meta/help": {
+    "de": "## Wofür ist diese App?\n\nSie ist ein **begehbares Beispiel**. Jede Seite zeigt eine Familie von Bausteinen\nmit echten Daten — und daneben steht, wie sie gebaut ist.\n\n## So lernen Sie am schnellsten\n\n1. Seite ansehen.\n2. Den Erklärkasten lesen.\n3. Auf **Seiten-Builder** wechseln und dieselbe Seite im Editor öffnen.\n4. Etwas ändern und speichern.\n\nSie können hier nichts kaputt machen: Die App lässt sich über\n**Verwaltung → Werkszustand** jederzeit auf den Auslieferungsstand zurücksetzen.",
+    "en": "## What is this app for?\n\nIt is a **walkable example**. Each page shows a family of building blocks\nwith real data — and next to it, how it is built.\n\n## The fastest way to learn\n\n1. Look at the page.\n2. Read the explainer box.\n3. Switch to the **Page builder** and open the same page in the editor.\n4. Change something and save.\n\nYou cannot break anything here: you can reset the app to its shipped state at any time via\n**Administration → Factory state**."
+  },
+  "/pages/0/elements/0/config/content": {
+    "de": "## Willkommen\n\nDiese App ist ein **begehbares Beispiel**. Jede Seite zeigt Bausteine mit echten Daten —\nund erklärt daneben, wie sie gebaut sind.\n\n### Das mentale Modell\n\n| Begriff | Bedeutung |\n|---|---|\n| **App** | Ein abgegrenzter Anwendungsfall — was in der Seitenleiste steht. |\n| **Seite** | Eine Ansicht innerhalb der App. |\n| **Element** | Ein Baustein auf einer Seite: Tabelle, Diagramm, Formular … |\n| **Datenquelle** | Woher ein Element seine Werte holt: Datensätze, SQL, API, statisch. |\n| **Aktion** | Was auf Knopfdruck passiert — als Ablauf aus Schritten. |\n| **Workflow** | Dasselbe app-übergreifend, mit Zeitplan und Freigaben. |\n\n### Wo Sie was finden\n\n- **Bauen:** in der Seitenleiste unter *Seiten-Builder*.\n- **Nachschlagen:** Buch-Symbol oben rechts → **Hilfe-Center** (jeder Baustein erklärt).\n- **Bauen lassen:** Funken-Symbol oben rechts → der KI-Assistent baut auf Zuruf.\n\n> Nichts hier ist heilig. Ändern Sie etwas — der Werkszustand holt alles zurück.",
+    "en": "## Welcome\n\nThis app is a **walkable example**. Each page shows building blocks with real data —\nand explains next to them how they are built.\n\n### The mental model\n\n| Term | Meaning |\n|---|---|\n| **App** | A self-contained use case — what is listed in the sidebar. |\n| **Page** | A view within the app. |\n| **Element** | A building block on a page: table, chart, form … |\n| **Data source** | Where an element gets its values: records, SQL, API, static. |\n| **Action** | What happens at the press of a button — as a flow of steps. |\n| **Workflow** | The same across apps, with a schedule and approvals. |\n\n### Where to find what\n\n- **Build:** in the sidebar under *Page builder*.\n- **Look things up:** book icon at the top right → **Help center** (every building block explained).\n- **Have it built:** spark icon at the top right → the AI assistant builds on request.\n\n> Nothing here is sacred. Change something — the factory state brings everything back."
+  },
+  "/pages/0/elements/1/config/content": {
+    "de": "### Der Rundgang\n\n1. **Listen & Tabellen** — das Arbeitspferd jeder App\n2. **Kennzahlen** — Zahlen auf einen Blick\n3. **Diagramme** — Verläufe und Anteile\n4. **Formulare** — Daten erfassen und ändern\n5. **Weitere Ansichten** — Kanban, Kalender, Zeitachse\n\nNehmen Sie die Seiten der Reihe nach — sie bauen aufeinander auf.",
+    "en": "### The walkthrough\n\n1. **Lists & tables** — the workhorse of every app\n2. **KPIs** — numbers at a glance\n3. **Charts** — trends and shares\n4. **Forms** — capture and change data\n5. **More views** — Kanban, calendar, timeline\n\nTake the pages in order — they build on each other."
+  },
+  "/pages/1/meta/title": {
+    "de": "1 · Listen & Tabellen",
+    "en": "1 · Lists & tables"
+  },
+  "/pages/1/meta/heading": {
+    "de": "Listen & Tabellen",
+    "en": "Lists & tables"
+  },
+  "/pages/1/meta/help": {
+    "de": "## Was Sie hier sehen\n\nEine `table` mit echten Datensätzen aus dem App-Datenspeicher.\n\n## Zum Ausprobieren\n\n- In der **Filterzeile** unter den Überschriften einen Zuständigen wählen.\n- Auf **Aufwand** klicken — die Summenzeile unten rechnet nur die gefilterten Zeilen.\n- Eine Spalte am Rand **breiter ziehen**; die Breite wird pro Nutzer gemerkt.\n- **CSV-Export** in der Werkzeugleiste.",
+    "en": "## What you see here\n\nA `table` with real records from the app data store.\n\n## Try it out\n\n- In the **filter row** below the headings, pick an assignee.\n- Click **Effort** — the summary row at the bottom only adds up the filtered rows.\n- **Drag a column wider** at its edge; the width is remembered per user.\n- **CSV export** in the toolbar."
+  },
+  "/pages/1/elements/0/config/content": {
+    "de": "## Die Tabelle\n\nDas meistgenutzte Element. Rechts sehen Sie sie in Aktion.\n\n### So ist sie gebaut\n\n**Datenquelle** (Reiter *Daten*) — die Datensätze der Tabelle `entdecken_aufgaben`:\n\n```json\n{ \"type\": \"record\", \"collection\": \"entdecken_aufgaben\", \"orderBy\": \"faellig_am\", \"orderDir\": \"asc\" }\n```\n\n**Spalten** — jede mit Feld und Überschrift, optional mit Filter, Formatierung und Summe:\n\n```json\n{ \"field\": \"aufwand\", \"title\": \"Aufwand (h)\", \"align\": \"right\", \"footer\": \"sum\" }\n```\n\n**Zeilenfarben** — eine Regel je Bedingung:\n\n```json\n{ \"field\": \"status\", \"op\": \"==\", \"value\": \"Fertig\", \"style\": \"green\" }\n```\n\n> Alle Optionen stehen im **Hilfe-Center** unter *Seiten-Elemente → Tabelle*.",
+    "en": "## The table\n\nThe most used element. You see it in action on the right.\n\n### How it is built\n\n**Data source** (tab *Data*) — the records of the table `entdecken_aufgaben`:\n\n```json\n{ \"type\": \"record\", \"collection\": \"entdecken_aufgaben\", \"orderBy\": \"faellig_am\", \"orderDir\": \"asc\" }\n```\n\n**Columns** — each with a field and a heading, optionally with filter, formatting and total:\n\n```json\n{ \"field\": \"aufwand\", \"title\": \"Aufwand (h)\", \"align\": \"right\", \"footer\": \"sum\" }\n```\n\n**Row colors** — one rule per condition:\n\n```json\n{ \"field\": \"status\", \"op\": \"==\", \"value\": \"Fertig\", \"style\": \"green\" }\n```\n\n> All options are in the **Help center** under *Page elements → Table*."
+  },
+  "/pages/1/elements/1/config/columns/0/title": {
+    "de": "Aufgabe",
+    "en": "Task"
+  },
+  "/pages/1/elements/1/config/columns/1/title": {
+    "de": "Zuständig",
+    "en": "Responsible"
+  },
+  "/pages/1/elements/1/config/columns/2/title": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/1/elements/1/config/columns/3/title": {
+    "de": "Fällig am",
+    "en": "Due on"
+  },
+  "/pages/1/elements/1/config/columns/4/title": {
+    "de": "Aufwand (h)",
+    "en": "Effort (h)"
+  },
+  "/pages/2/meta/title": {
+    "de": "2 · Kennzahlen",
+    "en": "2 · KPIs"
+  },
+  "/pages/2/meta/heading": {
+    "de": "Kennzahlen",
+    "en": "KPIs"
+  },
+  "/pages/2/meta/help": {
+    "de": "## Was Sie hier sehen\n\nVier Arten, eine Zahl zu zeigen — Kachel, Skala, Balken und Mini-Verlauf.\n\n## Die Regel dahinter\n\nKennzahl-Elemente lesen **eine Zeile** aus ihrer Datenquelle und daraus **eine Spalte**\n(`valueColumn`). Liefert die Quelle mehrere Zeilen, zählt die erste.\n\n`sparkline` ist die Ausnahme: Sie braucht mehrere Zeilen — sie zeichnet ja einen Verlauf.",
+    "en": "## What you see here\n\nFour ways to show a number — tile, scale, bar and mini trend.\n\n## The rule behind it\n\nKPI elements read **one row** from their data source and from it **one column**\n(`valueColumn`). If the source returns several rows, the first one counts.\n\n`sparkline` is the exception: it needs several rows — after all, it draws a trend."
+  },
+  "/pages/2/elements/0/config/content": {
+    "de": "## Zahlen zeigen\n\nVier Elemente, vier Zwecke:\n\n- **kpi** — die nackte Zahl mit Trend und Ampelfarbe\n- **gauge** — ein Wert auf einer Skala (Auslastung, Zielerreichung)\n- **progress** — Fortschritt in Prozent\n- **sparkline** — der Verlauf im Kleinformat\n\n### Gemeinsames Muster\n\nDie Quelle liefert eine Zeile, `valueColumn` benennt die Spalte:\n\n```json\n{ \"label\": \"Umsatz laufender Monat\", \"valueColumn\": \"wert\", \"suffix\": \" €\" }\n```\n\n### Ampelfarben\n\nSchwellen färben den Wert ab dem jeweiligen Betrag:\n\n```json\n[ { \"value\": 0, \"color\": \"#ef4444\" }, { \"value\": 95, \"color\": \"#22c55e\" } ]\n```\n\n> Die Zahlen rechts stehen fest in der Konfiguration (*statische* Datenquelle).\n> Für echte Werte im Reiter *Daten* auf **SQL** oder **Datensätze** umstellen.",
+    "en": "## Showing numbers\n\nFour elements, four purposes:\n\n- **kpi** — the bare number with trend and traffic-light color\n- **gauge** — a value on a scale (utilization, target achievement)\n- **progress** — progress in percent\n- **sparkline** — the trend in small format\n\n### Common pattern\n\nThe source returns one row, `valueColumn` names the column:\n\n```json\n{ \"label\": \"Umsatz laufender Monat\", \"valueColumn\": \"wert\", \"suffix\": \" €\" }\n```\n\n### Traffic-light colors\n\nThresholds color the value from the given amount on:\n\n```json\n[ { \"value\": 0, \"color\": \"#ef4444\" }, { \"value\": 95, \"color\": \"#22c55e\" } ]\n```\n\n> The numbers on the right are fixed in the configuration (*static* data source).\n> For real values, switch to **SQL** or **Records** in the *Data* tab."
+  },
+  "/pages/2/elements/1/config/label": {
+    "de": "Umsatz laufender Monat",
+    "en": "Revenue current month"
+  },
+  "/pages/2/elements/2/config/label": {
+    "de": "Auslastung Produktion",
+    "en": "Production utilization"
+  },
+  "/pages/2/elements/4/config/label": {
+    "de": "Umsatz 7 Monate",
+    "en": "Revenue 7 months"
+  },
+  "/pages/3/meta/title": {
+    "de": "3 · Diagramme",
+    "en": "3 · Charts"
+  },
+  "/pages/3/meta/heading": {
+    "de": "Diagramme",
+    "en": "Charts"
+  },
+  "/pages/3/meta/help": {
+    "de": "## Was Sie hier sehen\n\nDasselbe Zahlenmaterial als Balken, Linie und Kreis.\n\n## Die Regel dahinter\n\n`labelColumn` bestimmt die Beschriftung (die x-Achse), `datasetColumns` die Reihen.\nEs gibt **keine** `valueColumn` — auch eine einzelne Reihe steht in `datasetColumns`.\n\nBeim Kreisdiagramm wird nur die **erste** Reihe gezeichnet.",
+    "en": "## What you see here\n\nThe same figures as bars, line and pie.\n\n## The rule behind it\n\n`labelColumn` determines the labels (the x-axis), `datasetColumns` the series.\nThere is **no** `valueColumn` — even a single series goes in `datasetColumns`.\n\nA pie chart draws only the **first** series."
+  },
+  "/pages/3/elements/0/config/content": {
+    "de": "## Verläufe und Anteile\n\nEin Element, vier Darstellungen — `chartType` entscheidet:\n`bar`, `line`, `pie`, `doughnut`.\n\n### So ist es gebaut\n\n```json\n{\n  \"chartType\": \"bar\",\n  \"labelColumn\": \"monat\",\n  \"datasetColumns\": [\n    { \"field\": \"umsatz\", \"label\": \"Umsatz\", \"color\": \"#6366f1\" },\n    { \"field\": \"plan\", \"label\": \"Plan\", \"color\": \"#94a3b8\" }\n  ]\n}\n```\n\n### Häufigster Fehlgriff\n\nEine `valueColumn` gibt es hier nicht. Auch **eine** Reihe wird als Liste\nin `datasetColumns` angegeben — sonst bleibt das Diagramm leer.\n\n> Die drei Diagramme rechts teilen sich dieselben Beispielzahlen.",
+    "en": "## Trends and shares\n\nOne element, four displays — `chartType` decides:\n`bar`, `line`, `pie`, `doughnut`.\n\n### How it's built\n\n```json\n{\n  \"chartType\": \"bar\",\n  \"labelColumn\": \"monat\",\n  \"datasetColumns\": [\n    { \"field\": \"umsatz\", \"label\": \"Umsatz\", \"color\": \"#6366f1\" },\n    { \"field\": \"plan\", \"label\": \"Plan\", \"color\": \"#94a3b8\" }\n  ]\n}\n```\n\n### Most common mistake\n\nThere is no `valueColumn` here. Even **one** series is given as a list\nin `datasetColumns` — otherwise the chart stays empty.\n\n> The three charts on the right share the same sample numbers."
+  },
+  "/pages/3/elements/1/config/datasetColumns/0/label": {
+    "de": "Umsatz",
+    "en": "Revenue"
+  },
+  "/pages/3/elements/1/config/datasetColumns/1/label": {
+    "de": "Plan",
+    "en": "Target"
+  },
+  "/pages/3/elements/2/config/datasetColumns/0/label": {
+    "de": "Aufträge",
+    "en": "Orders"
+  },
+  "/pages/3/elements/3/config/datasetColumns/0/label": {
+    "de": "Umsatz",
+    "en": "Revenue"
+  },
+  "/pages/4/meta/title": {
+    "de": "4 · Formulare",
+    "en": "4 · Forms"
+  },
+  "/pages/4/meta/heading": {
+    "de": "Daten erfassen",
+    "en": "Capture data"
+  },
+  "/pages/4/meta/help": {
+    "de": "## Was Sie hier sehen\n\nEin `record-form`, das seine Felder **aus dem Datenmodell** erzeugt — nicht aus einer\nzweiten Feldliste in der Element-Konfiguration.\n\n## Zum Ausprobieren\n\nLegen Sie eine Aufgabe an. Sie erscheint sofort in der Tabelle darunter, weil das\nFormular per `reloadRefs` sagt, welches Element danach neu laden soll.\n\nIhre Testdaten verschwinden beim Zurücksetzen auf den Werkszustand nicht — der\nsetzt die **Konfiguration** zurück, nicht die Daten. Löschen Sie sie bei Bedarf\nunter *Verwaltung → Daten*.",
+    "en": "## What you see here\n\nA `record-form` that generates its fields **from the data model** — not from a\nsecond field list in the element configuration.\n\n## Try it out\n\nCreate a task. It appears immediately in the table below, because the\nform uses `reloadRefs` to say which element should reload afterwards.\n\nYour test data does not disappear when you reset to factory state — that\nresets the **configuration**, not the data. Delete it if needed\nunder *Administration → Data*."
+  },
+  "/pages/4/elements/0/config/content": {
+    "de": "## Vom Feld zum Datensatz\n\nDas Formular kennt seine Felder aus dem **Collection-Schema** — Typ, Pflicht,\nAuswahlwerte stehen einmal im Datenmodell und gelten überall.\n\n### So ist es gebaut\n\n```json\n{ \"collection\": \"entdecken_aufgaben\", \"successMessage\": \"Gespeichert.\", \"reloadRefs\": \"aufgabenliste\" }\n```\n\nMehr braucht es nicht: `collection` bestimmt, wohin geschrieben wird,\n`reloadRefs` nennt die Elemente, die danach neu laden.\n\n> **Achtung:** `reloadRefs` wirkt nur **innerhalb derselben Seite**. Liegt die Liste auf\n> einer anderen Seite, läuft der Verweis ins Leere — dort lädt die Tabelle beim\n> Aufrufen ohnehin frisch.\n\n### Das Datenmodell dahinter\n\nZu sehen unter **Verwaltung → Datenmodell**: `titel` (Text, Pflicht),\n`zustaendig` (Text), `status` (Auswahl), `faellig_am` (Datum), `aufwand` (Zahl).\nEin neues Feld dort erscheint ohne weiteres Zutun im Formular.\n\n> Zum **Bearbeiten** statt Anlegen bekommt das Formular eine Datenquelle, die\n> genau einen Datensatz lädt — dann schaltet es selbst auf „Aktualisieren\".",
+    "en": "## From field to record\n\nThe form knows its fields from the **collection schema** — type, required flag,\nchoice values are defined once in the data model and apply everywhere.\n\n### How it's built\n\n```json\n{ \"collection\": \"entdecken_aufgaben\", \"successMessage\": \"Gespeichert.\", \"reloadRefs\": \"aufgabenliste\" }\n```\n\nThat's all it takes: `collection` determines where data is written,\n`reloadRefs` names the elements that reload afterwards.\n\n> **Note:** `reloadRefs` only works **within the same page**. If the list is on\n> another page, the reference points nowhere — there the table loads fresh\n> on open anyway.\n\n### The data model behind it\n\nVisible under **Administration → Data model**: `titel` (text, required),\n`zustaendig` (text), `status` (choice), `faellig_am` (date), `aufwand` (number).\nA new field there appears in the form without any further effort.\n\n> For **editing** instead of creating, give the form a data source that\n> loads exactly one record — then it switches to \"Update\" by itself."
+  },
+  "/pages/4/elements/1/config/successMessage": {
+    "de": "Aufgabe gespeichert.",
+    "en": "Task saved."
+  },
+  "/pages/4/elements/2/config/columns/0/title": {
+    "de": "Aufgabe",
+    "en": "Task"
+  },
+  "/pages/4/elements/2/config/columns/1/title": {
+    "de": "Zuständig",
+    "en": "Responsible"
+  },
+  "/pages/4/elements/2/config/columns/2/title": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/5/meta/title": {
+    "de": "5 · Weitere Ansichten",
+    "en": "5 · More views"
+  },
+  "/pages/5/meta/heading": {
+    "de": "Dieselben Daten, drei Blickwinkel",
+    "en": "Same data, three perspectives"
+  },
+  "/pages/5/meta/help": {
+    "de": "## Was Sie hier sehen\n\n**Dieselbe Tabelle** wie auf Seite 1 — als Kanban-Brett, Kalender und Zeitachse.\n\n## Der Punkt dieser Seite\n\nDie Ansicht ist eine Frage der Darstellung, nicht der Datenhaltung. Sie brauchen keine\nKopie der Daten für eine zweite Sicht: Jedes Element bekommt dieselbe Datenquelle und\nsagt nur, welche Spalte welche Rolle spielt.",
+    "en": "## What you see here\n\nThe **same table** as on page 1 — as a Kanban board, calendar, and timeline.\n\n## The point of this page\n\nThe view is a matter of display, not of data storage. You don't need a\ncopy of the data for a second view: each element gets the same data source and\njust says which column plays which role."
+  },
+  "/pages/5/elements/0/config/content": {
+    "de": "## Eine Datenquelle, drei Ansichten\n\nAlle drei Elemente rechts lesen dieselbe Tabelle wie die Tabelle auf Seite 1.\nUnterschiedlich ist nur, welche Spalte welche Rolle bekommt:\n\n**Kanban** — Spalten aus einem Statusfeld:\n\n```json\n{ \"groupColumn\": \"status\", \"titleColumn\": \"titel\", \"columns\": [\"Offen\", \"In Arbeit\", \"Fertig\"] }\n```\n\n**Kalender** — ein Datumsfeld bestimmt den Tag:\n\n```json\n{ \"dateColumn\": \"faellig_am\", \"titleColumn\": \"titel\" }\n```\n\n**Zeitachse** — chronologisch statt kalendarisch:\n\n```json\n{ \"dateColumn\": \"faellig_am\", \"titleColumn\": \"titel\", \"descriptionColumn\": \"zustaendig\" }\n```\n\n> Und weiter? Das **Hilfe-Center** listet alle Bausteine — darunter Pivot-Tabelle,\n> Tabellenkalkulation, Baum, Sankey-Diagramm und die KI-Elemente.",
+    "en": "## One data source, three views\n\nAll three elements on the right read the same table as the table element on page 1.\nThe only difference is which column gets which role:\n\n**Kanban** — columns from a status field:\n\n```json\n{ \"groupColumn\": \"status\", \"titleColumn\": \"titel\", \"columns\": [\"Offen\", \"In Arbeit\", \"Fertig\"] }\n```\n\n**Calendar** — a date field determines the day:\n\n```json\n{ \"dateColumn\": \"faellig_am\", \"titleColumn\": \"titel\" }\n```\n\n**Timeline** — chronological instead of calendar-based:\n\n```json\n{ \"dateColumn\": \"faellig_am\", \"titleColumn\": \"titel\", \"descriptionColumn\": \"zustaendig\" }\n```\n\n> What's next? The **Help center** lists all building blocks — including pivot table,\n> spreadsheet, tree, Sankey diagram, and the AI elements."
+  },
+  "/recordSchemas/0/fields/0/label": {
+    "de": "Aufgabe",
+    "en": "Task"
+  },
+  "/recordSchemas/0/fields/1/label": {
+    "de": "Zuständig",
+    "en": "Responsible"
+  },
+  "/recordSchemas/0/fields/2/label": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/recordSchemas/0/fields/3/label": {
+    "de": "Fällig am",
+    "en": "Due on"
+  },
+  "/recordSchemas/0/fields/4/label": {
+    "de": "Aufwand (h)",
+    "en": "Effort (h)"
+  },
+  "/sampleRecords/0/rows/0/titel": {
+    "de": "Angebot Meier GmbH erstellen",
+    "en": "Prepare quote for Meier GmbH"
+  },
+  "/sampleRecords/0/rows/0/zustaendig": {
+    "de": "Vogt",
+    "en": "Vogt"
+  },
+  "/sampleRecords/0/rows/1/titel": {
+    "de": "Lieferantenbewertung Q3",
+    "en": "Supplier evaluation Q3"
+  },
+  "/sampleRecords/0/rows/1/zustaendig": {
+    "de": "Weber",
+    "en": "Weber"
+  },
+  "/sampleRecords/0/rows/2/titel": {
+    "de": "Wartung Kompressor K-3",
+    "en": "Maintenance of compressor K-3"
+  },
+  "/sampleRecords/0/rows/2/zustaendig": {
+    "de": "Ruf",
+    "en": "Ruf"
+  },
+  "/sampleRecords/0/rows/3/titel": {
+    "de": "Backup-Wiederherstellung testen",
+    "en": "Test backup restore"
+  },
+  "/sampleRecords/0/rows/3/zustaendig": {
+    "de": "Adam",
+    "en": "Adam"
+  },
+  "/sampleRecords/0/rows/4/titel": {
+    "de": "Preisliste 2027 kalkulieren",
+    "en": "Calculate 2027 price list"
+  },
+  "/sampleRecords/0/rows/4/zustaendig": {
+    "de": "Kolb",
+    "en": "Kolb"
+  },
+  "/sampleRecords/0/rows/5/titel": {
+    "de": "Messestand buchen",
+    "en": "Book trade fair booth"
+  },
+  "/sampleRecords/0/rows/5/zustaendig": {
+    "de": "Vogt",
+    "en": "Vogt"
+  },
+  "/sampleRecords/0/rows/6/titel": {
+    "de": "Inventur vorbereiten",
+    "en": "Prepare inventory count"
+  },
+  "/sampleRecords/0/rows/6/zustaendig": {
+    "de": "Ruf",
+    "en": "Ruf"
+  },
+  "/sampleRecords/0/rows/7/titel": {
+    "de": "Schulung Vertragsrecht buchen",
+    "en": "Book contract law training"
+  },
+  "/sampleRecords/0/rows/7/zustaendig": {
+    "de": "Weber",
+    "en": "Weber"
+  }
+}

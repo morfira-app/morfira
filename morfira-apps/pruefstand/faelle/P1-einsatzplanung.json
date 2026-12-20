@@ -1,0 +1,96 @@
+{
+  "id": "P1-einsatzplanung",
+  "titel": "Eine Einsatzplanung je Kolonne bauen: Balken, Feiertage, Fenster, Ziehen",
+  "ausgangslage": {
+    "buendel": "../buendel/planung-ohne-kalender.json",
+    "records": [
+      {
+        "collection": "auftraege",
+        "keyField": "nr",
+        "zeilen": [
+          {
+            "nr": 1,
+            "titel": "Dach Berger",
+            "termin_start": "2026-10-19",
+            "termin_ende": "2026-10-22",
+            "kolonne": "Kolonne 1"
+          },
+          {
+            "nr": 2,
+            "titel": "Gaube Nord",
+            "termin_start": "2026-10-21",
+            "termin_ende": "2026-10-27",
+            "kolonne": "Kolonne 2"
+          },
+          {
+            "nr": 3,
+            "titel": "Rinne Süd",
+            "termin_start": null,
+            "termin_ende": null,
+            "kolonne": null
+          }
+        ]
+      }
+    ]
+  },
+  "aufgabe": "Baue auf der Seite „Einsatzplanung“ unter die Überschrift einen Plan der Aufträge aus der Tabelle „auftraege“.\n\n- Je Kolonne eine Zeile, die Tage einer Woche als Spalten; jeder Auftrag ist ein Balken von „Termin Beginn“ bis „Termin Ende“.\n- Gearbeitet wird Montag bis Freitag; die gesetzlichen Feiertage von Niedersachsen sind frei.\n- Ein Klick auf einen Auftrag öffnet ihn in einem Fenster zum Bearbeiten; ein Klick auf einen freien Tag legt dort einen neuen Auftrag für diese Kolonne an.\n- Aufträge lassen sich mit der Maus auf einen anderen Tag oder in die andere Kolonne ziehen.\n\nNenne den Plan `plan` und das Fenster `auftrag_fenster`. Der Plan soll den Bildschirm füllen.",
+  "context": {
+    "pageSlug": "einsatz"
+  },
+  "erwartung": [
+    {
+      "art": "element",
+      "wo": {
+        "ref_name": "plan"
+      },
+      "element_type": "calendar"
+    },
+    {
+      "art": "config",
+      "wo": {
+        "ref_name": "plan"
+      },
+      "felder": {
+        "view": "resources",
+        "resourceColumn": "kolonne",
+        "endColumn": "termin_ende",
+        "dateColumn": "termin_start",
+        "editable": "true",
+        "holidayRegion": "NI",
+        "workdays": "1,2,3,4,5"
+      }
+    },
+    {
+      "art": "config",
+      "wo": {
+        "ref_name": "plan"
+      },
+      "enthaelt": ["onItemClick", "onDayClick"]
+    },
+    {
+      "art": "element",
+      "wo": {
+        "ref_name": "auftrag_fenster"
+      },
+      "element_type": "dialog"
+    },
+    {
+      "art": "im-layout",
+      "wo": {
+        "ref_name": "plan"
+      }
+    },
+    {
+      "art": "lauf",
+      "stop_reason": null,
+      "max_failed_calls": 2
+    },
+    {
+      "art": "browser",
+      "seite": "einsatz",
+      "ohne_fehler": true,
+      "ohne_hinweis": true
+    }
+  ],
+  "deckt": ["P9"]
+}

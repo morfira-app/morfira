@@ -1,0 +1,9 @@
+{
+  "name": "session_search",
+  "version": "0.1.0",
+  "type": "tool",
+  "module_path": "session_search",
+  "entrypoint": "SessionSearchTool",
+  "config": {},
+  "description": "Suche über Chat-Historien (Keyword-basiert, v1)."
+}

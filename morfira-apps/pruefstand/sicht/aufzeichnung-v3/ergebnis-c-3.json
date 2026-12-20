@@ -1,0 +1,320 @@
+[
+ {
+  "bild": "bild-c1.png",
+  "pflicht": {
+   "K1": {
+    "wert": "ja",
+    "beleg": "Titel 'Wochenstart' mit Satz 'Ihre Projekte, die Fristen ...'"
+   },
+   "K2": {
+    "wert": "n/a",
+    "beleg": "Reine Übersicht ohne Handlung"
+   },
+   "F1": {
+    "wert": "nein",
+    "beleg": "Kacheln haben Karten, Tabellen 'Meine Projekte' und 'Fristen und Termine' liegen nackt auf dem Seitengrund"
+   },
+   "F2": {
+    "wert": "nein",
+    "beleg": "Tabelle 1 endet bei ca. x=1282, Tabelle 2 bei ca. x=1338, Kacheln bei ca. x=1415"
+   },
+   "W1": {
+    "wert": "ja",
+    "beleg": "Status als lesbare Wörter (Bauüberwachung, Genehmigung)"
+   },
+   "W2": {
+    "wert": "ja",
+    "beleg": "Beträge mit € und rechtsbündig in Tabelle 1"
+   },
+   "W3": {
+    "wert": "ja",
+    "beleg": "Status durchgehend als Text"
+   },
+   "A1": {
+    "wert": "ja",
+    "beleg": "Keine abweichenden Knöpfe; Blau durchgängig"
+   },
+   "L1": {
+    "wert": "ja",
+    "beleg": "Kein abgeschnittener Text, kein Querscrollen sichtbar"
+   },
+   "L2": {
+    "wert": "ja",
+    "beleg": "Keine große Leerfläche"
+   },
+   "L3": {
+    "wert": "ja",
+    "beleg": "Keine überflüssigen Bedienelemente"
+   },
+   "L4": {
+    "wert": "ja",
+    "beleg": "Keine Fehler oder Ladehinweise"
+   },
+   "D1": {
+    "wert": "nein",
+    "beleg": "Kachel 'Überfällige Mängel' (9) ist nicht hervorgehoben, alle vier Kacheln gleich gewichtet"
+   }
+  },
+  "skalen": {
+   "hierarchie": {
+    "wert": 3,
+    "beleg": "Titel, Kacheln, Tabellen erkennbar, Warnung 9 Mängel fällt nicht auf"
+   },
+   "buendigkeit": {
+    "wert": 2,
+    "beleg": "Tabellen enden an unterschiedlichen Kanten, Kacheln weiter rechts"
+   },
+   "dichte": {
+    "wert": 4,
+    "beleg": "Fläche gut genutzt, kleine Lücke unter dem Titel"
+   },
+   "lesbarkeit_werte": {
+    "wert": 5,
+    "beleg": "Beträge, Daten, Status gut formatiert"
+   },
+   "eigenstaendigkeit": {
+    "wert": 2,
+    "beleg": "Schablone: Titel, vier Kacheln, Tabellen untereinander"
+   }
+  },
+  "befunde": [
+   {
+    "code": "tabelle_nackt",
+    "ort": "Tabellen 'Meine Projekte' und 'Fristen und Termine'",
+    "text": "Ohne Karte auf dem Seitengrund, Kacheln dagegen mit Karte"
+   },
+   {
+    "code": "kanten_ausgefranst",
+    "ort": "rechte Kanten der Tabellen",
+    "text": "Tabelle 1, Tabelle 2 und Kacheln enden an verschiedenen Kanten"
+   },
+   {
+    "code": "kacheln_ohne_aussage",
+    "ort": "Kachelreihe oben",
+    "text": "Überfällige Mängel (9) nicht hervorgehoben"
+   }
+  ]
+ },
+ {
+  "bild": "bild-c2.png",
+  "pflicht": {
+   "K1": {
+    "wert": "nein",
+    "beleg": "Kein Seitentitel und kein erklärender Satz über der Tabelle"
+   },
+   "K2": {
+    "wert": "ja",
+    "beleg": "Knopf 'Angebotsprüfung starten' sichtbar (blass, aber benannt)"
+   },
+   "F1": {
+    "wert": "nein",
+    "beleg": "Tabelle Aufträge liegt nackt, rechts haben Angebotsprüfung und Details Karten"
+   },
+   "F2": {
+    "wert": "nein",
+    "beleg": "Tabelle wird bei ca. x=1025 abgeschnitten, Karten rechts enden bei x=1410-1415 mit versetzten Kanten"
+   },
+   "W1": {
+    "wert": "nein",
+    "beleg": "Spalte 'Art': neubau, altbau, storung/stoerung, pruefung; Spalte 'Status': geplant, in_arbe..., offen"
+   },
+   "W2": {
+    "wert": "n/a",
+    "beleg": "Keine Geldbeträge sichtbar"
+   },
+   "W3": {
+    "wert": "ja",
+    "beleg": "Rohwerte in beiden Spalten gleichartig als Text"
+   },
+   "A1": {
+    "wert": "nein",
+    "beleg": "Knopf 'Angebotsprüfung starten' ist hellblau, Akzent (aktiver Menüeintrag 'Aufträge') ist orange"
+   },
+   "L1": {
+    "wert": "nein",
+    "beleg": "Spalte 'Status' abgeschnitten (abgescl, in_arbe, abgerei), Tabelle läuft unter das rechte Panel; Details-Formular unten abgeschnitten"
+   },
+   "L2": {
+    "wert": "nein",
+    "beleg": "Unter der Tabelle ca. 250 px leer, Bereich unter 'Workflow/KI-Antwort' leer"
+   },
+   "L3": {
+    "wert": "nein",
+    "beleg": "Filterzeile unter Spaltenköpfen und Blätterleiste bei '1–12 von 12'"
+   },
+   "L4": {
+    "wert": "ja",
+    "beleg": "Keine Fehlermeldung"
+   },
+   "D1": {
+    "wert": "n/a",
+    "beleg": "Keine Kacheln"
+   }
+  },
+  "skalen": {
+   "hierarchie": {
+    "wert": 2,
+    "beleg": "Kein Titel, Tabelle, Angebotsprüfung und Details gleich laut"
+   },
+   "buendigkeit": {
+    "wert": 2,
+    "beleg": "Tabelle ragt unter Panel, Karten rechts mit versetzten Kanten"
+   },
+   "dichte": {
+    "wert": 3,
+    "beleg": "Rechts gedrängt, unter der Tabelle leer"
+   },
+   "lesbarkeit_werte": {
+    "wert": 2,
+    "beleg": "Rohkennungen und abgeschnittene Status-Werte"
+   },
+   "eigenstaendigkeit": {
+    "wert": 2,
+    "beleg": "Generisches Tabelle-plus-Formular-Gerüst"
+   }
+  },
+  "befunde": [
+   {
+    "code": "kein_kopf",
+    "ort": "Oberer Rand der Inhaltsfläche",
+    "text": "Kein Seitentitel mit Satz"
+   },
+   {
+    "code": "rohwerte",
+    "ort": "Tabelle Spalten 'Art' und 'Status'",
+    "text": "neubau, altbau, stoerung, pruefung, in_arbe..., geplant"
+   },
+   {
+    "code": "abgeschnitten",
+    "ort": "Tabelle Spalte 'Status'",
+    "text": "Werte wie abgescl und abgerei abgeschnitten"
+   },
+   {
+    "code": "akzent_bricht",
+    "ort": "Knopf 'Angebotsprüfung starten'",
+    "text": "Hellblau statt orangem Akzent"
+   },
+   {
+    "code": "laerm_filterzeile",
+    "ort": "Tabelle unter Spaltenköpfen",
+    "text": "Filterfelder bei 12 Zeilen"
+   },
+   {
+    "code": "laerm_blaetterleiste",
+    "ort": "Tabellenfuß",
+    "text": "Blätterleiste bei 1–12 von 12"
+   },
+   {
+    "code": "tabelle_nackt",
+    "ort": "Tabelle Aufträge",
+    "text": "Ohne Karte, rechts Karten"
+   },
+   {
+    "code": "leerraum",
+    "ort": "unter der Tabelle",
+    "text": "ca. 250 px leere Fläche"
+   },
+   {
+    "code": "formular_schlauch",
+    "ort": "Details-Formular rechts",
+    "text": "Lange einspaltige Feldliste, unten abgeschnitten"
+   }
+  ]
+ },
+ {
+  "bild": "bild-c3.png",
+  "pflicht": {
+   "K1": {
+    "wert": "ja",
+    "beleg": "Titel 'Guten Morgen' mit erklärendem Satz"
+   },
+   "K2": {
+    "wert": "n/a",
+    "beleg": "Reine Übersicht ohne Handlung"
+   },
+   "F1": {
+    "wert": "nein",
+    "beleg": "Kacheln mit Karte, beide Tabellen nackt auf dem Seitengrund"
+   },
+   "F2": {
+    "wert": "nein",
+    "beleg": "Tabelle 1 endet bei ca. x=1415, Tabelle 'Verordnungen' bei ca. x=1310"
+   },
+   "W1": {
+    "wert": "ja",
+    "beleg": "Keine Rohkennungen sichtbar"
+   },
+   "W2": {
+    "wert": "ja",
+    "beleg": "41,92 € mit Währungszeichen; Zahlen in 'Noch offen' rechtsbündig"
+   },
+   "W3": {
+    "wert": "ja",
+    "beleg": "Gleichartige Werte gleich dargestellt"
+   },
+   "A1": {
+    "wert": "ja",
+    "beleg": "Grün durchgängig, keine abweichenden Knöpfe; orange Kennzahl ist Warnfarbe"
+   },
+   "L1": {
+    "wert": "ja",
+    "beleg": "Kein abgeschnittener Text"
+   },
+   "L2": {
+    "wert": "ja",
+    "beleg": "Leerer Bereich der Tabelle ca. 175 px mit Leertext, zählt als Inhalt"
+   },
+   "L3": {
+    "wert": "nein",
+    "beleg": "Blätterleiste bei '0 Einträge' unter leerer Tabelle"
+   },
+   "L4": {
+    "wert": "ja",
+    "beleg": "Keine Fehlermeldung"
+   },
+   "D1": {
+    "wert": "ja",
+    "beleg": "Werte verschieden; 21 Verordnungen mit Handlungsbedarf orange hervorgehoben"
+   }
+  },
+  "skalen": {
+   "hierarchie": {
+    "wert": 4,
+    "beleg": "Titel, Kacheln, Warnkachel orange fällt auf"
+   },
+   "buendigkeit": {
+    "wert": 2,
+    "beleg": "Tabellen enden an verschiedenen rechten Kanten"
+   },
+   "dichte": {
+    "wert": 3,
+    "beleg": "Leere Tabelle nimmt viel Platz"
+   },
+   "lesbarkeit_werte": {
+    "wert": 5,
+    "beleg": "Datum, Betrag, Zahlen sauber"
+   },
+   "eigenstaendigkeit": {
+    "wert": 3,
+    "beleg": "Schablone mit zweckgerechter Warnkachel und Praxis-Texten"
+   }
+  },
+  "befunde": [
+   {
+    "code": "laerm_blaetterleiste",
+    "ort": "Tabelle 'Termine heute je Therapeut/in'",
+    "text": "Blätterleiste bei 0 Einträgen"
+   },
+   {
+    "code": "tabelle_nackt",
+    "ort": "beide Tabellen",
+    "text": "Ohne Karte"
+   },
+   {
+    "code": "kanten_ausgefranst",
+    "ort": "rechte Kante der Tabellen",
+    "text": "Verschiedene Breiten"
+   }
+  ]
+ }
+]

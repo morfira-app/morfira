@@ -1,0 +1,54 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"]
+    },
+    "dev": {
+      "persistent": true,
+      "cache": false
+    },
+    "typecheck": {
+      "dependsOn": ["^build"]
+    },
+    "lint": {},
+    "test": {
+      "dependsOn": ["^build"]
+    },
+    "@morfira/backend#test": {
+      "dependsOn": ["^build"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "../../bundles/**",
+        "../../pruefstand/**",
+        "../../scripts/pruefstand*.mjs",
+        "../../docs/help/**",
+        "../../db/help-content/**",
+        "../../db/help-seed.ts",
+        "../../db/schema-export/**",
+        "../frontend/src/locales/**",
+        "../../../.env.morfira.example",
+        "../../../docker-compose.morfira.yml"
+      ]
+    },
+    "@morfira/zod-schemas#test": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", "../../docs/help/**"]
+    },
+    "@morfira/frontend#test": {
+      "dependsOn": ["^build"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "../../docs/help/**",
+        "../../db/migrations/**",
+        "../../db/schema-export/**",
+        "../backend/src/services/records/**"
+      ]
+    },
+    "@morfira/builder-shared#test": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", "../../../shared/pii/**"]
+    }
+  }
+}

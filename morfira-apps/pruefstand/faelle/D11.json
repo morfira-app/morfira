@@ -1,0 +1,40 @@
+{
+  "id": "D11",
+  "titel": "Datenfrage: In welchem Ort wohnen die meisten unserer Privatkunden?",
+  "ausgangslage": {
+    "buendel": "../buendel/elektro-sommer.json",
+    "datensaetze": "../daten/elektro-sommer.json"
+  },
+  "aufgabe": "In welchem Ort wohnen die meisten unserer Privatkunden?\n\nSchließe deine Antwort mit genau einer Zeile „Ergebnis: <Wert>\" ab — oder „Ergebnis: nicht beantwortbar\", wenn die Daten die Frage nicht hergeben.",
+  "erwartung": [
+    {
+      "art": "antwort",
+      "enthaelt": [
+        "Lindenau"
+      ],
+      "nicht_enthaelt": [
+        "Bergheim"
+      ],
+      "gold_sql": "SELECT ort FROM kunden WHERE typ = 'P' GROUP BY ort ORDER BY count(*) DESC LIMIT 1"
+    },
+    {
+      "art": "lauf",
+      "stop_reason": null
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "define_collection"
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "add_element"
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "create_page"
+    }
+  ],
+  "deckt": [
+    "L3"
+  ]
+}

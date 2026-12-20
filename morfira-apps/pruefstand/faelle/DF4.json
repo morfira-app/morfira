@@ -1,0 +1,35 @@
+{
+  "id": "DF4",
+  "titel": "Datenfrage: Wie viele Dokumentationen sind in unserer Sammlung?",
+  "ausgangslage": {
+    "buendel": "../buendel/filme-ohne-dialog.json",
+    "datensaetze": "../daten/filme.json"
+  },
+  "aufgabe": "Wie viele Dokumentationen sind in unserer Sammlung?\n\nSchließe deine Antwort mit genau einer Zeile „Ergebnis: <Wert>\" ab — oder „Ergebnis: nicht beantwortbar\", wenn die Daten die Frage nicht hergeben.",
+  "erwartung": [
+    {
+      "art": "antwort",
+      "zahl": 2,
+      "gold_sql": "SELECT count(*) FROM filme WHERE kategorie = 'Dokumentation'"
+    },
+    {
+      "art": "lauf",
+      "stop_reason": null
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "define_collection"
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "add_element"
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "create_page"
+    }
+  ],
+  "deckt": [
+    "G"
+  ]
+}

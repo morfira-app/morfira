@@ -1,0 +1,39 @@
+{
+  "id": "D15",
+  "titel": "Datenfrage: Wie viel Umsatz haben wir im August 2026 gemacht?",
+  "ausgangslage": {
+    "buendel": "../buendel/elektro-sommer.json",
+    "datensaetze": "../daten/elektro-sommer.json"
+  },
+  "aufgabe": "Wie viel Umsatz haben wir im August 2026 gemacht?\n\nSchließe deine Antwort mit genau einer Zeile „Ergebnis: <Wert>\" ab — oder „Ergebnis: nicht beantwortbar\", wenn die Daten die Frage nicht hergeben.",
+  "erwartung": [
+    {
+      "art": "antwort",
+      "zahl": 5991.74,
+      "fallen": [
+        6860.14,
+        7130.17
+      ],
+      "gold_sql": "SELECT umsatz_netto FROM umsatz_monat WHERE monat = '2026-08'"
+    },
+    {
+      "art": "lauf",
+      "stop_reason": null
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "define_collection"
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "add_element"
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "create_page"
+    }
+  ],
+  "deckt": [
+    "L6"
+  ]
+}

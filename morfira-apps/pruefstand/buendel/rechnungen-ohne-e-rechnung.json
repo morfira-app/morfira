@@ -1,0 +1,621 @@
+{
+  "morfiraExport": 1,
+  "exportedAt": "2026-10-24T20:00:00.000Z",
+  "application": {
+    "slug": "pruefstand-rechnungen",
+    "name": "Prüfstand — Rechnungen (ohne E-Rechnung)",
+    "meta": {
+      "color": "#0f766e"
+    }
+  },
+  "connectors": [],
+  "httpConnectors": [],
+  "stylesheets": [],
+  "actions": [
+    {
+      "name": "Rechnung als PDF",
+      "description": "Erzeugt die Rechnung als PDF (Bericht „Rechnung“) zum Herunterladen. Schreibt nichts.",
+      "config": {
+        "params": [
+          {
+            "key": "rechnung",
+            "type": "text",
+            "label": "Rechnung",
+            "required": true
+          }
+        ],
+        "nodes": [
+          {
+            "id": "start",
+            "type": "start",
+            "position": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          {
+            "id": "kopf",
+            "onError": "abort",
+            "position": {
+              "x": 0,
+              "y": 110
+            },
+            "name": "Kopf lesen",
+            "type": "query",
+            "query": "SELECT r.nummer, k.name AS kunde_name, coalesce(k.strasse, '') AS kunde_strasse, trim(coalesce(k.plz, '') || ' ' || coalesce(k.ort, '')) AS kunde_plz_ort,\n  to_char(r.datum, 'DD.MM.YYYY') AS datum_t, to_char(coalesce(r.leistungsdatum, r.datum), 'DD.MM.YYYY') AS leistung_t, to_char(r.datum + 14, 'DD.MM.YYYY') AS faellig_t,\n  translate(to_char(s.netto, 'FM999G999G990D00'), ',.', '.,') AS netto_t, translate(to_char(round(s.netto * 0.19, 2), 'FM999G999G990D00'), ',.', '.,') AS ust_t, translate(to_char(s.netto + round(s.netto * 0.19, 2), 'FM999G999G990D00'), ',.', '.,') AS brutto_t\nFROM rechnungen r JOIN kunden k ON k.record_key = r.kunde\nCROSS JOIN LATERAL (SELECT coalesce(sum(round(p.menge * p.einzelpreis, 2)), 0) AS netto FROM positionen p WHERE p.rechnung = r.record_key) s\nWHERE r.record_key = ${params.rechnung}",
+            "resultKey": "kopf"
+          },
+          {
+            "id": "pos",
+            "onError": "abort",
+            "position": {
+              "x": 0,
+              "y": 220
+            },
+            "name": "Positionen lesen",
+            "type": "query",
+            "query": "SELECT p.pos, p.text, p.menge, p.einheit, p.einzelpreis, round(p.menge * p.einzelpreis, 2) AS gesamt\nFROM positionen p WHERE p.rechnung = ${params.rechnung} ORDER BY p.pos",
+            "resultKey": "positionen"
+          },
+          {
+            "id": "pdf",
+            "onError": "abort",
+            "position": {
+              "x": 0,
+              "y": 330
+            },
+            "name": "PDF erzeugen",
+            "type": "render_report",
+            "_reportName": "Rechnung",
+            "filename": "${vars.kopf.0.nummer}.pdf"
+          }
+        ],
+        "edges": [
+          {
+            "id": "e0",
+            "source": "start",
+            "target": "kopf",
+            "sourceHandle": "out"
+          },
+          {
+            "id": "e1",
+            "source": "kopf",
+            "target": "pos",
+            "sourceHandle": "out"
+          },
+          {
+            "id": "e2",
+            "source": "pos",
+            "target": "pdf",
+            "sourceHandle": "out"
+          }
+        ]
+      }
+    }
+  ],
+  "reports": [
+    {
+      "name": "Rechnung",
+      "description": "Druckbare Rechnung. Daten aus der Aktion (vars.kopf, vars.positionen), Firmendaten aus den App-Variablen.",
+      "config": {
+        "page": {
+          "size": "A4",
+          "orientation": "portrait",
+          "margin": {
+            "top": 40,
+            "left": 48,
+            "right": 40,
+            "bottom": 40
+          }
+        },
+        "blocks": [
+          {
+            "id": "firma",
+            "type": "heading",
+            "level": 1,
+            "align": "left",
+            "color": "#111827",
+            "content": "${app.FIRMA_NAME}"
+          },
+          {
+            "id": "absender",
+            "type": "text",
+            "align": "left",
+            "color": "#6b7280",
+            "bold": false,
+            "italic": false,
+            "fontSize": 7,
+            "content": "${app.FIRMA_NAME} · ${app.FIRMA_STRASSE} · ${app.FIRMA_PLZ} ${app.FIRMA_ORT}"
+          },
+          {
+            "id": "empfaenger",
+            "type": "text",
+            "align": "left",
+            "color": "#111827",
+            "bold": false,
+            "italic": false,
+            "fontSize": 11,
+            "content": "${vars.kopf.0.kunde_name}\n${vars.kopf.0.kunde_strasse}\n${vars.kopf.0.kunde_plz_ort}"
+          },
+          {
+            "id": "titel",
+            "type": "heading",
+            "level": 2,
+            "align": "left",
+            "color": "#111827",
+            "content": "Rechnung ${vars.kopf.0.nummer}"
+          },
+          {
+            "id": "daten",
+            "type": "keyValue",
+            "color": "#111827",
+            "fontSize": 9,
+            "labelWidth": 120,
+            "rows": [
+              {
+                "label": "Rechnungsdatum",
+                "value": "${vars.kopf.0.datum_t}"
+              },
+              {
+                "label": "Leistungsdatum",
+                "value": "${vars.kopf.0.leistung_t}"
+              },
+              {
+                "label": "Fällig am",
+                "value": "${vars.kopf.0.faellig_t}"
+              }
+            ]
+          },
+          {
+            "id": "positionen",
+            "type": "table",
+            "sourceKey": "positionen",
+            "striped": true,
+            "fontSize": 8,
+            "showSummary": true,
+            "columns": [
+              {
+                "field": "pos",
+                "header": "Pos.",
+                "width": 30,
+                "align": "right",
+                "format": "text",
+                "summary": "none"
+              },
+              {
+                "field": "text",
+                "header": "Leistung",
+                "width": 240,
+                "align": "left",
+                "format": "text",
+                "summary": "none"
+              },
+              {
+                "field": "menge",
+                "header": "Menge",
+                "width": 45,
+                "align": "right",
+                "format": "number",
+                "summary": "none"
+              },
+              {
+                "field": "einheit",
+                "header": "Einh.",
+                "width": 35,
+                "align": "left",
+                "format": "text",
+                "summary": "none"
+              },
+              {
+                "field": "einzelpreis",
+                "header": "Einzelpreis",
+                "width": 65,
+                "align": "right",
+                "format": "currency",
+                "summary": "none"
+              },
+              {
+                "field": "gesamt",
+                "header": "Gesamt",
+                "width": 70,
+                "align": "right",
+                "format": "currency",
+                "summary": "sum"
+              }
+            ]
+          },
+          {
+            "id": "summen",
+            "type": "keyValue",
+            "color": "#111827",
+            "fontSize": 10,
+            "labelWidth": 330,
+            "rows": [
+              {
+                "label": "Summe netto",
+                "value": "${vars.kopf.0.netto_t} €"
+              },
+              {
+                "label": "Umsatzsteuer 19 %",
+                "value": "${vars.kopf.0.ust_t} €"
+              },
+              {
+                "label": "Rechnungsbetrag",
+                "value": "${vars.kopf.0.brutto_t} €"
+              }
+            ]
+          },
+          {
+            "id": "zahlung",
+            "type": "text",
+            "align": "left",
+            "color": "#111827",
+            "bold": false,
+            "italic": false,
+            "fontSize": 9,
+            "content": "Bitte überweisen Sie den Betrag bis zum ${vars.kopf.0.faellig_t} auf unser Konto IBAN ${app.FIRMA_IBAN} (${app.FIRMA_BANK})."
+          },
+          {
+            "id": "linie",
+            "type": "divider",
+            "color": "#d1d5db"
+          },
+          {
+            "id": "fuss",
+            "type": "text",
+            "align": "center",
+            "color": "#6b7280",
+            "bold": false,
+            "italic": false,
+            "fontSize": 7,
+            "content": "${app.FIRMA_NAME} · ${app.FIRMA_STRASSE} · ${app.FIRMA_PLZ} ${app.FIRMA_ORT} · ${app.FIRMA_EMAIL} · USt-IdNr. ${app.FIRMA_UST_ID}"
+          }
+        ]
+      }
+    }
+  ],
+  "variables": [
+    {
+      "key": "FIRMA_NAME",
+      "value": "Muster Bedachungen GmbH",
+      "description": "Name des Betriebs (Rechnungssteller, BT-27).",
+      "sortOrder": 0
+    },
+    {
+      "key": "FIRMA_STRASSE",
+      "value": "Handwerkerstraße 1",
+      "description": "Anschrift: Straße und Hausnummer.",
+      "sortOrder": 1
+    },
+    {
+      "key": "FIRMA_PLZ",
+      "value": "30159",
+      "description": "Anschrift: PLZ.",
+      "sortOrder": 2
+    },
+    {
+      "key": "FIRMA_ORT",
+      "value": "Hannover",
+      "description": "Anschrift: Ort.",
+      "sortOrder": 3
+    },
+    {
+      "key": "FIRMA_UST_ID",
+      "value": "DE123456789",
+      "description": "USt-IdNr. (BT-31) — oder leer lassen und die Steuernummer pflegen.",
+      "sortOrder": 4
+    },
+    {
+      "key": "FIRMA_TELEFON",
+      "value": "0511 000000",
+      "description": "Telefon für Rückfragen.",
+      "sortOrder": 5
+    },
+    {
+      "key": "FIRMA_EMAIL",
+      "value": "rechnung@muster-bedachungen.example",
+      "description": "E-Mail für Rückfragen und als elektronische Adresse (BT-34).",
+      "sortOrder": 6
+    },
+    {
+      "key": "FIRMA_IBAN",
+      "value": "DE02120300000000202051",
+      "description": "IBAN für die Überweisung (BG-17).",
+      "sortOrder": 7
+    },
+    {
+      "key": "FIRMA_BANK",
+      "value": "Deutsche Kreditbank",
+      "description": "Name der Bank (für den Text der Rechnung).",
+      "sortOrder": 8
+    }
+  ],
+  "recordSchemas": [
+    {
+      "collection": "kunden",
+      "keyField": "nr",
+      "fields": [
+        {
+          "name": "nr",
+          "type": "number",
+          "label": "Nr",
+          "required": true,
+          "unique": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "label": "Name",
+          "required": true
+        },
+        {
+          "name": "art",
+          "type": "select",
+          "label": "Art",
+          "options": ["Gewerbe", "Privat", "Öffentlich"]
+        },
+        {
+          "name": "ust_id",
+          "type": "text",
+          "label": "USt-IdNr."
+        },
+        {
+          "name": "email",
+          "type": "text",
+          "label": "E-Mail"
+        },
+        {
+          "name": "strasse",
+          "type": "text",
+          "label": "Straße"
+        },
+        {
+          "name": "plz",
+          "type": "text",
+          "label": "PLZ"
+        },
+        {
+          "name": "ort",
+          "type": "text",
+          "label": "Ort"
+        },
+        {
+          "name": "leitweg_id",
+          "type": "text",
+          "label": "Leitweg-ID"
+        }
+      ]
+    },
+    {
+      "collection": "rechnungen",
+      "keyField": "nummer",
+      "fields": [
+        {
+          "name": "nummer",
+          "type": "text",
+          "label": "Nummer",
+          "required": true,
+          "unique": true
+        },
+        {
+          "name": "kunde",
+          "type": "reference",
+          "label": "Kunde",
+          "reference": {
+            "collection": "kunden",
+            "display": "name"
+          }
+        },
+        {
+          "name": "datum",
+          "type": "date",
+          "label": "Rechnungsdatum"
+        },
+        {
+          "name": "leistungsdatum",
+          "type": "date",
+          "label": "Leistungsdatum"
+        },
+        {
+          "name": "status",
+          "type": "select",
+          "label": "Status",
+          "options": ["Entwurf", "Versendet", "Bezahlt"]
+        },
+        {
+          "name": "versendet_am",
+          "type": "datetime",
+          "label": "Versendet am"
+        },
+        {
+          "name": "nachricht_id",
+          "type": "text",
+          "label": "Nachrichten-ID"
+        },
+        {
+          "name": "bezahlt_am",
+          "type": "date",
+          "label": "Bezahlt am"
+        }
+      ]
+    },
+    {
+      "collection": "positionen",
+      "fields": [
+        {
+          "name": "rechnung",
+          "type": "reference",
+          "label": "Rechnung",
+          "reference": {
+            "collection": "rechnungen",
+            "display": "nummer"
+          }
+        },
+        {
+          "name": "pos",
+          "type": "number",
+          "label": "Pos."
+        },
+        {
+          "name": "text",
+          "type": "text",
+          "label": "Leistung"
+        },
+        {
+          "name": "menge",
+          "type": "number",
+          "label": "Menge"
+        },
+        {
+          "name": "einheit",
+          "type": "text",
+          "label": "Einheit"
+        },
+        {
+          "name": "einzelpreis",
+          "type": "number",
+          "label": "Einzelpreis netto"
+        }
+      ]
+    }
+  ],
+  "fragments": [],
+  "jsFunctions": [],
+  "pages": [
+    {
+      "slug": "rechnungen",
+      "parentSlug": null,
+      "meta": {
+        "title": "Rechnungen",
+        "pageType": "standard"
+      },
+      "sortOrder": 0,
+      "elements": [
+        {
+          "element_type": "text",
+          "ref_name": "kopf",
+          "config": {
+            "content": "# Rechnungen\nAlle Ausgangsrechnungen.",
+            "renderMode": "markdown"
+          },
+          "data_source": null,
+          "sort_order": 0
+        },
+        {
+          "element_type": "table",
+          "ref_name": "liste",
+          "config": {
+            "columns": [
+              {
+                "field": "nummer",
+                "title": "Nummer"
+              },
+              {
+                "field": "kunde_name",
+                "title": "Kunde"
+              },
+              {
+                "field": "datum",
+                "title": "Datum"
+              },
+              {
+                "field": "status",
+                "title": "Status"
+              },
+              {
+                "field": "versendet_am",
+                "title": "Versendet am"
+              }
+            ],
+            "options": {
+              "rowActions": [
+                {
+                  "type": "run_action",
+                  "label": "PDF",
+                  "_actionName": "Rechnung als PDF",
+                  "params": {
+                    "rechnung": "${row.record_key}"
+                  }
+                }
+              ]
+            }
+          },
+          "data_source": {
+            "type": "sql",
+            "query": "SELECT r.record_key, r.nummer, k.name AS kunde_name, r.datum, r.status, r.versendet_am FROM rechnungen r LEFT JOIN kunden k ON k.record_key = r.kunde ORDER BY r.nummer DESC"
+          },
+          "sort_order": 1
+        }
+      ],
+      "layouts": {
+        "default": {
+          "gap": 8,
+          "items": [
+            {
+              "h": 2,
+              "w": 12,
+              "x": 0,
+              "y": 0,
+              "elementId": 0
+            },
+            {
+              "h": 8,
+              "w": 12,
+              "x": 0,
+              "y": 2,
+              "elementId": 1
+            }
+          ],
+          "version": 3,
+          "gridCols": 12,
+          "rowHeight": 60
+        },
+        "tablet": {
+          "gap": 8,
+          "items": [
+            {
+              "h": 2,
+              "w": 12,
+              "x": 0,
+              "y": 0,
+              "elementId": 0
+            },
+            {
+              "h": 8,
+              "w": 12,
+              "x": 0,
+              "y": 2,
+              "elementId": 1
+            }
+          ],
+          "version": 3,
+          "gridCols": 12,
+          "rowHeight": 60
+        },
+        "mobile": {
+          "gap": 8,
+          "items": [
+            {
+              "h": 2,
+              "w": 12,
+              "x": 0,
+              "y": 0,
+              "elementId": 0
+            },
+            {
+              "h": 8,
+              "w": 12,
+              "x": 0,
+              "y": 2,
+              "elementId": 1
+            }
+          ],
+          "version": 3,
+          "gridCols": 12,
+          "rowHeight": 60
+        }
+      },
+      "uiRules": []
+    }
+  ]
+}

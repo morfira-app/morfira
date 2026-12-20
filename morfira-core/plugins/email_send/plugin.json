@@ -1,0 +1,9 @@
+{
+  "name": "email_send",
+  "version": "0.1.0",
+  "type": "tool",
+  "module_path": "email_send",
+  "entrypoint": "EmailSendTool",
+  "config": {},
+  "description": "E-Mail-Versand (external_write → Genehmigungs-Workflow; Domain-Whitelist, Rate-Limit)."
+}

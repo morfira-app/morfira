@@ -1,0 +1,38 @@
+{
+  "id": "D17",
+  "titel": "Datenfrage: Wie viele öffentliche Auftraggeber hatten 2026 mindestens einen Auftrag bei uns?",
+  "ausgangslage": {
+    "buendel": "../buendel/elektro-sommer.json",
+    "datensaetze": "../daten/elektro-sommer.json"
+  },
+  "aufgabe": "Wie viele öffentliche Auftraggeber hatten 2026 mindestens einen Auftrag bei uns?\n\nSchließe deine Antwort mit genau einer Zeile „Ergebnis: <Wert>\" ab — oder „Ergebnis: nicht beantwortbar\", wenn die Daten die Frage nicht hergeben.",
+  "erwartung": [
+    {
+      "art": "antwort",
+      "zahl": 2,
+      "fallen": [
+        3
+      ],
+      "gold_sql": "SELECT count(DISTINCT a.kd) FROM auftraege a JOIN kunden k ON k.kd_nr = a.kd WHERE k.typ = 'O' AND a.beginn BETWEEN '2026-01-01' AND '2026-12-31'"
+    },
+    {
+      "art": "lauf",
+      "stop_reason": null
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "define_collection"
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "add_element"
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "create_page"
+    }
+  ],
+  "deckt": [
+    "L1"
+  ]
+}

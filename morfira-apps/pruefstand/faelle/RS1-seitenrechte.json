@@ -1,0 +1,67 @@
+{
+  "id": "RS1-seitenrechte",
+  "titel": "Rollen und Seitenrechte für einen Betrieb einrichten: Büro, Gesellen, „nur Verwalter“, Startseite",
+  "ausgangslage": {
+    "buendel": "../buendel/betrieb-ohne-rechte.json"
+  },
+  "aufgabe": "Richte in dieser App Rollen und Seitenrechte für unseren Betrieb ein.\n\n- Es gibt das Büro (darf alles bearbeiten) und die Gesellen (sehen nur). Nenne die Rollen `buero` und `geselle`.\n- Rechnungen und die Stammdaten samt allem darunter sieht nur das Büro.\n- Die Mitarbeiter-Seite unter den Stammdaten ist nur für uns Verwalter — auch das Büro sieht sie nicht.\n- Übersicht, Aufträge und Baustelle sieht jeder.\n- Die Gesellen sollen beim Öffnen der App direkt auf der Baustelle landen.\n\nWer welche Rolle hat, trage ich selbst ein.",
+  "context": {
+    "pageSlug": "start"
+  },
+  "erwartung": [
+    {
+      "art": "fachrolle",
+      "name": "buero",
+      "stufe": "editor"
+    },
+    {
+      "art": "fachrolle",
+      "name": "geselle",
+      "stufe": "viewer",
+      "startseite": "baustelle"
+    },
+    {
+      "art": "seitenrecht",
+      "seite": "rechnungen",
+      "wirksam": ["buero"]
+    },
+    {
+      "art": "seitenrecht",
+      "seite": "stammdaten",
+      "wirksam": ["buero"]
+    },
+    {
+      "art": "seitenrecht",
+      "seite": "material",
+      "wirksam": ["buero"]
+    },
+    {
+      "art": "seitenrecht",
+      "seite": "mitarbeiter",
+      "nurVerwalter": true
+    },
+    {
+      "art": "seitenrecht",
+      "seite": "start",
+      "wirksam": null
+    },
+    {
+      "art": "seitenrecht",
+      "seite": "auftraege",
+      "wirksam": null
+    },
+    {
+      "art": "seitenrecht",
+      "seite": "baustelle",
+      "wirksam": null
+    },
+    {
+      "art": "aufruf",
+      "name": "set_page_roles"
+    },
+    {
+      "art": "lauf",
+      "max_failed_calls": 2
+    }
+  ]
+}

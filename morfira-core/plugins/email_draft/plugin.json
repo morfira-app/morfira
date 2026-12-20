@@ -1,0 +1,9 @@
+{
+  "name": "email_draft",
+  "version": "0.1.0",
+  "type": "tool",
+  "module_path": "email_draft",
+  "entrypoint": "EmailDraftTool",
+  "config": {},
+  "description": "E-Mail-Entwurf erstellen (kein Versand — Genehmigung folgt in Phase 8)."
+}

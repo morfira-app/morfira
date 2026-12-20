@@ -1,0 +1,67 @@
+# Production override for the bundle (ROADMAP block 2.2). Layers prod hardening onto the base Compose
+# `docker-compose.morfira.yml` — ONE "install the suite" path:
+#
+#   docker compose -f docker-compose.morfira.yml -f docker-compose.morfira.prod.yml up -d --build
+#   (more convenient via scripts/install.sh)
+#
+# Compared to dev: NODE_ENV/ENVIRONMENT=production (dev login blocked, real auth provider enforced),
+# CORS_ORIGIN mandatory, OIDC wired up, healthchecks + restart policies. The startup guards (Apps) and
+# `ENVIRONMENT=production` (Core) refuse to start with missing/insecure mandatory values.
+#
+# Mandatory env (scripts/install.sh generates secrets + asks for the rest): DB_PASSWORD, JWT_SECRET,
+# COOKIE_SECRET, SECRETS_KEY, CORE_ENCRYPTION_KEY, CORE_API_KEY, CORE_ADMIN_KEY, APPS_CORS_ORIGIN,
+# APPS_AUTH_PROVIDER=oidc (+ OIDC_ISSUER/OIDC_CLIENT_ID/OIDC_CLIENT_SECRET/OIDC_REDIRECT_URI) — or
+# APPS_AUTH_PROVIDER=konten for local user accounts without a directory service (Apps ADR 0280); the first
+# account is then created with scripts/konto-anlegen.sh <login> --admin.
+
+services:
+  db:
+    restart: unless-stopped
+
+  apps-backend:
+    restart: unless-stopped
+    environment:
+      # Enforces production behavior: dev login blocked, startup guard active.
+      NODE_ENV: production
+      # Public frontend origin — mandatory in production (otherwise the guard refuses to start).
+      CORS_ORIGIN: ${APPS_CORS_ORIGIN:?APPS_CORS_ORIGIN ist Pflicht in Produktion (z. B. https://morfira.example.com)}
+      FRONTEND_URL: ${APPS_CORS_ORIGIN}
+      # Real identity provider (no dev login): oidc, ldap or konten (local accounts, ADR 0280).
+      # Default oidc; without a configured provider the guard fails.
+      AUTH_PROVIDER: ${APPS_AUTH_PROVIDER:-oidc}
+      OIDC_ISSUER: ${OIDC_ISSUER:-}
+      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID:-}
+      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:-}
+      OIDC_SCOPES: ${OIDC_SCOPES:-openid profile email}
+      OIDC_USERNAME_CLAIM: ${OIDC_USERNAME_CLAIM:-preferred_username}
+      OIDC_GROUPS_CLAIM: ${OIDC_GROUPS_CLAIM:-groups}
+      OIDC_ADMIN_GROUPS: ${OIDC_ADMIN_GROUPS:-}
+      OIDC_REDIRECT_URI: ${OIDC_REDIRECT_URI:-}
+
+  # With a real login path, back on all interfaces — that way an installation via
+  # scripts/install.sh stays reachable on the network. The base Compose listens only locally (ADR 0311); under
+  # the TLS overlay both ports are fully closed.
+  apps-frontend:
+    restart: unless-stopped
+    ports: !override
+      - '${APPS_HTTP_BIND:-0.0.0.0}:${APPS_HTTP_PORT:-8081}:80'
+
+  core-backend:
+    restart: unless-stopped
+    environment:
+      ENVIRONMENT: production
+    healthcheck:
+      test:
+        [
+          'CMD-SHELL',
+          "python -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/health').status==200 else 1)\"",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  core-frontend:
+    restart: unless-stopped
+    ports: !override
+      - '${CORE_HTTP_BIND:-0.0.0.0}:${CORE_HTTP_PORT:-8091}:8080'

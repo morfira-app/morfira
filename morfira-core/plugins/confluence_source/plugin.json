@@ -1,0 +1,9 @@
+{
+  "name": "confluence_source",
+  "version": "0.1.0",
+  "type": "data_source",
+  "module_path": "confluence_source",
+  "entrypoint": "ConfluenceSource",
+  "config": {},
+  "description": "Confluence-Seiten als Wissensquelle (Cloud/Server; Storage→Text; API-Token über verschlüsseltes Source-Secret)."
+}

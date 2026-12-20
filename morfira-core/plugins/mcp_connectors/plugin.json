@@ -1,0 +1,9 @@
+{
+  "name": "mcp_stdio / mcp_http",
+  "version": "0.1.0",
+  "type": "mcp_connector",
+  "module_path": "mcp_connectors",
+  "entrypoint": "McpStdioConnector | McpHttpConnector (zwei Registry-Einträge, ein Modul)",
+  "config": {},
+  "description": "MCP-Konnektoren für stdio- und Streamable-HTTP-Server (offizielles mcp-SDK)."
+}

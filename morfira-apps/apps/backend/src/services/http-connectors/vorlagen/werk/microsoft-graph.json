@@ -1,0 +1,960 @@
+{
+  "format": "morfira-connector-template",
+  "formatVersion": 1,
+  "key": "microsoft-graph",
+  "title": "Microsoft Graph — Mail und Kalender",
+  "summary": "Mails eines Postfachs lesen, Mail senden (auch mit einem Anhang unter 3 MB), Anhänge lesen, Termine lesen, anlegen, ändern und löschen; Delta-Abrufe für den Abruf im Takt. Anmeldung als Anwendung oder mit verbundenem Konto.",
+  "description": "Microsoft Graph v1.0 für Microsoft 365 (Exchange Online). Zwei Anmeldearten: als Anwendung (Client Credentials — Betriebspostfächer, ohne angemeldeten Menschen) oder mit einem verbundenen Konto (Authorization Code — das Konto eines Menschen). Geschrieben nach Microsoft Learn und der öffentlichen OpenAPI-Beschreibung; nie gegen einen echten Mandanten gelaufen. Graph ersetzt hier nicht den Mail-Versand der Plattform (Schritt „E-Mail senden“ über SMTP) und nicht den Dokument-Eingang (IMAP).",
+  "provider": "Microsoft",
+  "tags": ["microsoft", "graph", "outlook", "exchange", "m365", "mail", "kalender", "termine"],
+  "stand": "2026-11-13",
+  "verification": {
+    "status": "unverified",
+    "note": "Ungeprüft gegen den Dienst: nach Microsoft Learn (Seiten vom 2024-06 bis 2026-11, Daten je Operation) und der OpenAPI-Beschreibung msgraph-metadata (Stand 2026-11-03) geschrieben und gegen einen Test-Server in Graph-Form geprüft. Kein Aufruf gegen Microsoft."
+  },
+  "sources": [
+    {
+      "title": "Microsoft Learn: Get access without a user (Client Credentials)",
+      "url": "https://learn.microsoft.com/en-us/graph/auth-v2-service",
+      "note": "ms.date 2025-08-29"
+    },
+    {
+      "title": "Microsoft identity platform: OAuth 2.0 client credentials flow",
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-client-creds-grant-flow",
+      "note": "aktualisiert 2026-06-15 — Token-Adresse /{tenant}/oauth2/v2.0/token, Mandant als GUID oder Domäne, Scope https://graph.microsoft.com/.default"
+    },
+    {
+      "title": "Microsoft identity platform: OAuth 2.0 authorization code flow",
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+      "note": "aktualisiert 2026-06-15 — offline_access für den Erneuerungstoken, PKCE S256"
+    },
+    {
+      "title": "Exchange Online: Role Based Access Control for Applications",
+      "url": "https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac",
+      "note": "aktualisiert 2026-10-27 — Postfach-Zugriff einer Anwendung begrenzen"
+    },
+    {
+      "title": "Microsoft Learn: Microsoft Graph error responses",
+      "url": "https://learn.microsoft.com/en-us/graph/errors",
+      "note": "aktualisiert 2025-08-06 — { error: { code, message, innerError } }"
+    },
+    {
+      "title": "Microsoft Learn: Delta query overview",
+      "url": "https://learn.microsoft.com/en-us/graph/delta-query-overview",
+      "note": "aktualisiert 2026-05-14 — abgelaufene Marke: 40x mit syncStateNotFound oder 410 Gone"
+    },
+    {
+      "title": "Microsoft: Graph v1.0 OpenAPI-Beschreibung (msgraph-metadata)",
+      "url": "https://raw.githubusercontent.com/microsoftgraph/msgraph-metadata/master/openapi/v1.0/openapi.yaml",
+      "note": "letzter Commit an der Datei ab170ed19a, 2026-11-03; weicht an mehreren Stellen von der Dokumentation ab (siehe sendMail)"
+    }
+  ],
+  "setup": [
+    "Microsoft Entra Admin Center › App-Registrierungen › Neue Registrierung. Notieren: Anwendungs-(Client-)ID und Verzeichnis-(Mandanten-)ID.",
+    "Zertifikate & Geheimnisse › Neuer geheimer Clientschlüssel; den Wert (nicht die ID) in Morfira unter Verbindungen › Geheimnisse ablegen (Vorschlag: GRAPH_CLIENT_SECRET). Ablaufdatum notieren.",
+    "Anmeldung als Anwendung (empfohlen für Betriebspostfächer): Den Zugriff auf genau die Postfächer begrenzen, die Morfira braucht — mit „RBAC for Applications“ in Exchange Online: New-ServicePrincipal, New-ManagementScope (z. B. nur das Postfach info@…), New-ManagementRoleAssignment mit den Rollen „Application Mail.Read“, „Application Mail.Send“, „Application Calendars.ReadWrite“, prüfen mit Test-ServicePrincipalAuthorization. Diese Berechtigungen dann NICHT zusätzlich in Entra erteilen — sonst gilt der unbegrenzte Zugriff (Microsoft: „results in no effective resource scoping“). Änderungen wirken nach 30 Minuten bis 2 Stunden.",
+    "Nur wenn bewusst alle Postfächer des Mandanten gemeint sind: API-Berechtigungen › Microsoft Graph › Anwendungsberechtigungen Mail.Read, Mail.Send, Calendars.ReadWrite hinzufügen und die Administratorzustimmung erteilen. Dann kann Morfira in jedem Postfach lesen und als jedes Postfach senden.",
+    "Anmeldung mit verbundenem Konto: Unter Authentifizierung › Plattform „Web“ die Rückruf-Adresse eintragen, die Morfira am Connector anzeigt; delegierte Berechtigungen offline_access, Mail.Read, Mail.Send, Calendars.ReadWrite. Danach am Connector „Konto verbinden“.",
+    "Vorlage anlegen, Verbindung testen (liest den Posteingang des Test-Postfachs), dann einschalten."
+  ],
+  "limits": [
+    "Ungeprüft gegen Microsoft: Pfade, Kodierung, Körper und Fehlerformen stammen aus Microsoft Learn. Vor dem ersten echten Einsatz jede genutzte Operation mit dem Probelauf prüfen (Betreiber-Doku, Abschnitt „Beim ersten echten Einsatz prüfen“).",
+    "Kein Ersatz für „E-Mail senden“: Graph antwortet auf sendMail mit 202 ohne Kennung — „angenommen“ heißt nicht „zugestellt“. Es gibt keinen Versandnachweis; Unzustellbarkeit kommt als Nachricht in das Absender-Postfach.",
+    "Anhänge nur unter 3 MB und nur einer je Mail, als Base64-Text. Größere Anhänge brauchen eine Upload-Sitzung auf einem anderen Host — das geht nicht über eine Operation. Morfira prüft die Größe nicht; zu große Anhänge lehnt Graph ab.",
+    "Mit Anwendungsberechtigungen aus Entra allein liest und sendet Morfira in jedem Postfach des Mandanten. Die Begrenzung auf einzelne Postfächer macht der Mandant (RBAC for Applications), nicht Morfira.",
+    "Der Delta-Abruf für Mails gilt je Ordner (Vorgabe: Posteingang). Gelöschte oder verschobene Mails kommen als Element mit „@removed“; ein Ablauf muss sie erkennen. Delta für Termine gilt nur im Zeitraum des ersten Abrufs.",
+    "Läuft eine Delta-Marke ab, antwortet Graph mit einem Fehler (syncStateNotFound oder 410); der Abruf im Takt bleibt dann im Fehler, bis ein Mensch den Stand zurücksetzt.",
+    "Zeitzonen: Termine werden in „W. Europe Standard Time“ geschrieben und gelesen; ob IANA-Namen (Europe/Berlin) gingen, ist ungeprüft.",
+    "Kein lokaler Exchange-Server: Graph gibt es nur für Microsoft 365."
+  ],
+  "docs": "anleitung/konnektor-vorlagen",
+  "language": "de",
+  "placeholders": [
+    {
+      "key": "tenant",
+      "label": "Mandant (Verzeichnis-ID oder Domäne)",
+      "description": "Die Verzeichnis-(Mandanten-)ID aus der App-Registrierung oder die Domäne, z. B. firma.onmicrosoft.com.",
+      "kind": "text",
+      "format": "tenant",
+      "example": "firma.onmicrosoft.com"
+    },
+    {
+      "key": "client_id",
+      "label": "Anwendungs-(Client-)ID",
+      "kind": "text",
+      "format": "guid",
+      "example": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "key": "client_secret",
+      "label": "Geheimnis mit dem geheimen Clientschlüssel",
+      "description": "Der Name des Geheimnisses aus Verbindungen › Geheimnisse — nicht der Schlüssel selbst.",
+      "kind": "secret",
+      "example": "GRAPH_CLIENT_SECRET"
+    },
+    {
+      "key": "test_postfach",
+      "label": "Postfach für „Verbindung testen“",
+      "description": "Ein Postfach, auf das die Anwendung lesen darf; der Test liest dessen Posteingang.",
+      "kind": "text",
+      "format": "email",
+      "example": "info@firma.de"
+    }
+  ],
+  "authVariants": [
+    {
+      "key": "anwendung",
+      "label": "Als Anwendung (Client Credentials)",
+      "description": "Morfira meldet sich als App-Registrierung an — ohne angemeldeten Menschen, für Betriebspostfächer. Zugriff auf Postfächer per RBAC for Applications begrenzen.",
+      "auth": {
+        "kind": "oauth2_client",
+        "tokenUrl": "https://login.microsoftonline.com/{{tenant}}/oauth2/v2.0/token",
+        "clientIdRef": "{{client_id}}",
+        "clientSecretRef": "{{client_secret}}",
+        "scope": "https://graph.microsoft.com/.default"
+      }
+    },
+    {
+      "key": "konto",
+      "label": "Mit verbundenem Konto (Authorization Code)",
+      "description": "Ein Mensch verbindet einmal sein Microsoft-Konto; alle Aufrufe laufen mit dessen Rechten (eigenes Postfach und freigegebene).",
+      "auth": {
+        "kind": "oauth2_user",
+        "authorizeUrl": "https://login.microsoftonline.com/{{tenant}}/oauth2/v2.0/authorize",
+        "tokenUrl": "https://login.microsoftonline.com/{{tenant}}/oauth2/v2.0/token",
+        "clientIdRef": "{{client_id}}",
+        "clientSecretRef": "{{client_secret}}",
+        "scope": "offline_access https://graph.microsoft.com/Mail.Read https://graph.microsoft.com/Mail.Send https://graph.microsoft.com/Calendars.ReadWrite"
+      }
+    }
+  ],
+  "connector": {
+    "name": "Microsoft Graph",
+    "config": {
+      "baseUrl": "https://graph.microsoft.com/v1.0",
+      "test": {
+        "path": "/users/{{test_postfach}}/mailFolders/inbox",
+        "method": "GET"
+      },
+      "operations": [
+        {
+          "key": "mails_lesen",
+          "label": "Mails lesen",
+          "description": "Mails eines Postfachs (alle Ordner). Optional ein OData-Filter und eine Sortierung. Werte von Anwendern gehören nicht in den Filter — dafür „Mails eines Absenders“.",
+          "effect": "read",
+          "method": "GET",
+          "path": "/users/{postfach}/messages",
+          "params": [
+            {
+              "key": "postfach",
+              "label": "Postfach (Adresse oder ID)",
+              "in": "path",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "filter",
+              "label": "Filter (OData)",
+              "description": "z. B. isRead eq false. Mit Sortierung muss die sortierte Eigenschaft zuerst im Filter stehen.",
+              "in": "query",
+              "name": "$filter",
+              "type": "text"
+            },
+            {
+              "key": "sortierung",
+              "label": "Sortierung (OData)",
+              "description": "z. B. receivedDateTime desc",
+              "in": "query",
+              "name": "$orderby",
+              "type": "text"
+            },
+            {
+              "key": "auswahl",
+              "label": "Felder",
+              "in": "query",
+              "name": "$select",
+              "type": "text",
+              "default": "id,subject,from,receivedDateTime,hasAttachments,bodyPreview,isRead,webLink"
+            },
+            {
+              "key": "anzahl",
+              "label": "Mails je Seite (1–1000)",
+              "in": "query",
+              "name": "$top",
+              "type": "number",
+              "default": 50
+            }
+          ],
+          "resultPath": "value",
+          "paginate": {
+            "mode": "nextUrl",
+            "nextPath": "@odata.nextLink",
+            "maxPages": 10
+          },
+          "errorPaths": ["error.message"],
+          "fields": [
+            "id",
+            "subject",
+            "from.emailAddress.address",
+            "from.emailAddress.name",
+            "receivedDateTime",
+            "hasAttachments",
+            "bodyPreview",
+            "isRead",
+            "webLink"
+          ]
+        },
+        {
+          "key": "mails_von_absender",
+          "label": "Mails eines Absenders",
+          "description": "Mails eines Postfachs von einer Absender-Adresse. Die Adresse wird als OData-Zeichenkette maskiert.",
+          "effect": "read",
+          "method": "GET",
+          "path": "/users/{postfach}/messages",
+          "params": [
+            {
+              "key": "postfach",
+              "label": "Postfach (Adresse oder ID)",
+              "in": "path",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "absender",
+              "label": "Absender-Adresse",
+              "in": "query",
+              "type": "text",
+              "required": true,
+              "encode": "odata-string"
+            },
+            {
+              "key": "auswahl",
+              "label": "Felder",
+              "in": "query",
+              "name": "$select",
+              "type": "text",
+              "default": "id,subject,from,receivedDateTime,hasAttachments,bodyPreview,isRead"
+            },
+            {
+              "key": "anzahl",
+              "label": "Mails je Seite (1–1000)",
+              "in": "query",
+              "name": "$top",
+              "type": "number",
+              "default": 50
+            }
+          ],
+          "query": {
+            "$filter": "from/emailAddress/address eq ${param.absender}"
+          },
+          "resultPath": "value",
+          "paginate": {
+            "mode": "nextUrl",
+            "nextPath": "@odata.nextLink",
+            "maxPages": 10
+          },
+          "errorPaths": ["error.message"],
+          "fields": [
+            "id",
+            "subject",
+            "from.emailAddress.address",
+            "receivedDateTime",
+            "hasAttachments",
+            "bodyPreview",
+            "isRead"
+          ]
+        },
+        {
+          "key": "mail_lesen",
+          "label": "Mail lesen",
+          "description": "Eine Mail mit Text (als reiner Text angefordert).",
+          "effect": "read",
+          "method": "GET",
+          "path": "/users/{postfach}/messages/{nachricht}",
+          "headers": {
+            "Prefer": "outlook.body-content-type=\"text\""
+          },
+          "params": [
+            {
+              "key": "postfach",
+              "label": "Postfach (Adresse oder ID)",
+              "in": "path",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "nachricht",
+              "label": "Mail-ID",
+              "in": "path",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "auswahl",
+              "label": "Felder",
+              "in": "query",
+              "name": "$select",
+              "type": "text",
+              "default": "id,subject,from,toRecipients,ccRecipients,receivedDateTime,body,hasAttachments,webLink"
+            }
+          ],
+          "errorPaths": ["error.message"],
+          "fields": [
+            "id",
+            "subject",
+            "from.emailAddress.address",
+            "receivedDateTime",
+            "body.content",
+            "body.contentType",
+            "hasAttachments",
+            "webLink"
+          ]
+        },
+        {
+          "key": "mail_senden",
+          "label": "Mail senden",
+          "description": "Sendet eine Mail als das Postfach im Pfad. Graph antwortet mit 202 ohne Inhalt: angenommen, nicht zugestellt — kein Versandnachweis.",
+          "effect": "write",
+          "method": "POST",
+          "path": "/users/{postfach}/sendMail",
+          "params": [
+            {
+              "key": "postfach",
+              "label": "Absender-Postfach",
+              "in": "path",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "an",
+              "label": "An (Adressen, durch Komma getrennt)",
+              "in": "body",
+              "type": "list",
+              "required": true,
+              "itemTemplate": {
+                "emailAddress": {
+                  "address": "${item}"
+                }
+              }
+            },
+            {
+              "key": "cc",
+              "label": "Kopie an",
+              "in": "body",
+              "type": "list",
+              "itemTemplate": {
+                "emailAddress": {
+                  "address": "${item}"
+                }
+              }
+            },
+            {
+              "key": "betreff",
+              "label": "Betreff",
+              "in": "body",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "text",
+              "label": "Text",
+              "in": "body",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "format",
+              "label": "Format",
+              "in": "body",
+              "type": "select",
+              "options": ["Text", "HTML"],
+              "default": "Text"
+            },
+            {
+              "key": "gesendet_speichern",
+              "label": "In „Gesendete Elemente“ ablegen (leer = ja)",
+              "in": "body",
+              "type": "boolean",
+              "description": "Nur „nein“ angeben, wenn nicht abgelegt werden soll — Graph legt ohne Angabe ab. Die Doku sagt, den Parameter nur zu senden, wenn er false ist; ein ausdrückliches „ja“ würde ebenfalls gesendet."
+            }
+          ],
+          "body": {
+            "message": {
+              "subject": "${param.betreff}",
+              "body": {
+                "contentType": "${param.format}",
+                "content": "${param.text}"
+              },
+              "toRecipients": "${param.an}",
+              "ccRecipients": "${param.cc}"
+            },
+            "saveToSentItems": "${param.gesendet_speichern}"
+          },
+          "errorPaths": ["error.message"]
+        },
+        {
+          "key": "mail_mit_anhang_senden",
+          "label": "Mail mit Anhang senden (unter 3 MB)",
+          "description": "Wie „Mail senden“, mit genau einem Anhang als Base64-Text. Der Anhang muss unter 3 MB liegen; Morfira prüft das nicht. Im Schritt kommen Dateiname, Typ und Inhalt aus der Datei-Hülle (Variablen datei.filename, datei.mimeType, datei.base64).",
+          "effect": "write",
+          "method": "POST",
+          "path": "/users/{postfach}/sendMail",
+          "params": [
+            {
+              "key": "postfach",
+              "label": "Absender-Postfach",
+              "in": "path",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "an",
+              "label": "An (Adressen, durch Komma getrennt)",
+              "in": "body",
+              "type": "list",
+              "required": true,
+              "itemTemplate": {
+                "emailAddress": {
+                  "address": "${item}"
+                }
+              }
+            },
+            {
+              "key": "betreff",
+              "label": "Betreff",
+              "in": "body",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "text",
+              "label": "Text",
+              "in": "body",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "dateiname",
+              "label": "Dateiname des Anhangs",
+              "in": "body",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "dateityp",
+              "label": "Dateityp des Anhangs",
+              "in": "body",
+              "type": "text",
+              "default": "application/octet-stream"
+            },
+            {
+              "key": "inhalt_base64",
+              "label": "Inhalt des Anhangs (Base64, unter 3 MB)",
+              "in": "body",
+              "type": "text",
+              "required": true
+            }
+          ],
+          "body": {
+            "message": {
+              "subject": "${param.betreff}",
+              "body": {
+                "contentType": "Text",
+                "content": "${param.text}"
+              },
+              "toRecipients": "${param.an}",
+              "attachments": [
+                {
+                  "@odata.type": "#microsoft.graph.fileAttachment",
+                  "name": "${param.dateiname}",
+                  "contentType": "${param.dateityp}",
+                  "contentBytes": "${param.inhalt_base64}"
+                }
+              ]
+            },
+            "saveToSentItems": true
+          },
+          "errorPaths": ["error.message"]
+        },
+        {
+          "key": "anhaenge_lesen",
+          "label": "Anhänge einer Mail",
+          "description": "Die Anhänge einer Mail; Dateianhänge mit contentBytes (Base64). Große Anhänge machen die Antwort groß — Morfira nimmt höchstens 25 MB je Antwort.",
+          "effect": "read",
+          "method": "GET",
+          "path": "/users/{postfach}/messages/{nachricht}/attachments",
+          "params": [
+            {
+              "key": "postfach",
+              "label": "Postfach (Adresse oder ID)",
+              "in": "path",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "nachricht",
+              "label": "Mail-ID",
+              "in": "path",
+              "type": "text",
+              "required": true
+            }
+          ],
+          "resultPath": "value",
+          "paginate": {
+            "mode": "nextUrl",
+            "nextPath": "@odata.nextLink",
+            "maxPages": 5
+          },
+          "errorPaths": ["error.message"],
+          "fields": ["id", "name", "contentType", "size", "isInline", "contentBytes"]
+        },
+        {
+          "key": "anhang_lesen",
+          "label": "Anhang lesen",
+          "effect": "read",
+          "method": "GET",
+          "path": "/users/{postfach}/messages/{nachricht}/attachments/{anhang}",
+          "params": [
+            {
+              "key": "postfach",
+              "label": "Postfach (Adresse oder ID)",
+              "in": "path",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "nachricht",
+              "label": "Mail-ID",
+              "in": "path",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "anhang",
+              "label": "Anhang-ID",
+              "in": "path",
+              "type": "text",
+              "required": true
+            }
+          ],
+          "errorPaths": ["error.message"],
+          "fields": ["id", "name", "contentType", "size", "contentBytes"]
+        },
+        {
+          "key": "termine_lesen",
+          "label": "Termine eines Zeitraums",
+          "description": "Termine eines Kalenders zwischen Von und Bis (Serien als einzelne Vorkommen). Zeiten der Antwort in „W. Europe Standard Time“.",
+          "effect": "read",
+          "method": "GET",
+          "path": "/users/{postfach}/calendarView",
+          "headers": {
+            "Prefer": "outlook.timezone=\"W. Europe Standard Time\""
+          },
+          "params": [
+            {
+              "key": "postfach",
+              "label": "Postfach (Adresse oder ID)",
+              "in": "path",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "von",
+              "label": "Von",
+              "in": "query",
+              "name": "startDateTime",
+              "type": "datetime",
+              "format": "iso-offset",
+              "required": true
+            },
+            {
+              "key": "bis",
+              "label": "Bis",
+              "in": "query",
+              "name": "endDateTime",
+              "type": "datetime",
+              "format": "iso-offset",
+              "required": true
+            },
+            {
+              "key": "auswahl",
+              "label": "Felder",
+              "in": "query",
+              "name": "$select",
+              "type": "text",
+              "default": "id,subject,start,end,location,organizer,isAllDay,webLink"
+            }
+          ],
+          "resultPath": "value",
+          "paginate": {
+            "mode": "nextUrl",
+            "nextPath": "@odata.nextLink",
+            "maxPages": 20
+          },
+          "errorPaths": ["error.message"],
+          "fields": [
+            "id",
+            "subject",
+            "start.dateTime",
+            "end.dateTime",
+            "location.displayName",
+            "organizer.emailAddress.name",
+            "isAllDay",
+            "webLink"
+          ]
+        },
+        {
+          "key": "termin_anlegen",
+          "label": "Termin anlegen",
+          "description": "Legt einen Termin an. Mit Teilnehmern verschickt Graph Einladungen — das lässt sich nicht abschalten. Eine Transaktions-ID verhindert eine doppelte Anlage bei Wiederholung.",
+          "effect": "write",
+          "method": "POST",
+          "path": "/users/{postfach}/events",
+          "params": [
+            {
+              "key": "postfach",
+              "label": "Postfach (Adresse oder ID)",
+              "in": "path",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "titel",
+              "label": "Betreff",
+              "in": "body",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "beginn",
+              "label": "Beginn",
+              "in": "body",
+              "type": "datetime",
+              "format": "local",
+              "required": true
+            },
+            {
+              "key": "ende",
+              "label": "Ende",
+              "in": "body",
+              "type": "datetime",
+              "format": "local",
+              "required": true
+            },
+            {
+              "key": "ort",
+              "label": "Ort",
+              "in": "body",
+              "type": "text"
+            },
+            {
+              "key": "text",
+              "label": "Beschreibung",
+              "in": "body",
+              "type": "text"
+            },
+            {
+              "key": "teilnehmer",
+              "label": "Teilnehmer (Adressen)",
+              "in": "body",
+              "type": "list",
+              "itemTemplate": {
+                "emailAddress": {
+                  "address": "${item}"
+                },
+                "type": "required"
+              }
+            },
+            {
+              "key": "transaktion",
+              "label": "Transaktions-ID (gegen doppelte Anlage)",
+              "in": "body",
+              "type": "text"
+            }
+          ],
+          "body": {
+            "subject": "${param.titel}",
+            "body": {
+              "contentType": "Text",
+              "content": "${param.text}"
+            },
+            "start": {
+              "dateTime": "${param.beginn}",
+              "timeZone": "W. Europe Standard Time"
+            },
+            "end": {
+              "dateTime": "${param.ende}",
+              "timeZone": "W. Europe Standard Time"
+            },
+            "location": {
+              "displayName": "${param.ort}"
+            },
+            "attendees": "${param.teilnehmer}",
+            "transactionId": "${param.transaktion}"
+          },
+          "errorPaths": ["error.message"],
+          "fields": ["id", "webLink", "subject", "start.dateTime", "end.dateTime"]
+        },
+        {
+          "key": "termin_aendern",
+          "label": "Termin ändern",
+          "description": "Ändert nur die angegebenen Felder. Bei einer Besprechung erfahren die Teilnehmer davon. Ohne ein gesetztes Feld sendet die Operation nichts.",
+          "effect": "write",
+          "method": "PATCH",
+          "path": "/users/{postfach}/events/{termin}",
+          "params": [
+            {
+              "key": "postfach",
+              "label": "Postfach (Adresse oder ID)",
+              "in": "path",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "termin",
+              "label": "Termin-ID",
+              "in": "path",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "titel",
+              "label": "Betreff",
+              "in": "body",
+              "type": "text"
+            },
+            {
+              "key": "beginn",
+              "label": "Beginn",
+              "in": "body",
+              "type": "datetime",
+              "format": "local"
+            },
+            {
+              "key": "ende",
+              "label": "Ende",
+              "in": "body",
+              "type": "datetime",
+              "format": "local"
+            },
+            {
+              "key": "ort",
+              "label": "Ort",
+              "in": "body",
+              "type": "text"
+            }
+          ],
+          "body": {
+            "subject": "${param.titel}",
+            "start": {
+              "dateTime": "${param.beginn}",
+              "timeZone": "W. Europe Standard Time"
+            },
+            "end": {
+              "dateTime": "${param.ende}",
+              "timeZone": "W. Europe Standard Time"
+            },
+            "location": {
+              "displayName": "${param.ort}"
+            }
+          },
+          "errorPaths": ["error.message"],
+          "fields": ["id", "subject", "start.dateTime", "end.dateTime"],
+          "requireBody": true
+        },
+        {
+          "key": "termin_loeschen",
+          "label": "Termin löschen",
+          "description": "Löscht einen Termin. Ist es eine Besprechung im Kalender des Organisators, erhalten die Teilnehmer eine Absage.",
+          "effect": "delete",
+          "method": "DELETE",
+          "path": "/users/{postfach}/events/{termin}",
+          "params": [
+            {
+              "key": "postfach",
+              "label": "Postfach (Adresse oder ID)",
+              "in": "path",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "termin",
+              "label": "Termin-ID",
+              "in": "path",
+              "type": "text",
+              "required": true
+            }
+          ],
+          "errorPaths": ["error.message"]
+        },
+        {
+          "key": "mails_delta",
+          "label": "Neue und geänderte Mails eines Ordners (Delta)",
+          "description": "Für den Abruf im Takt: Stand-Art Folgeadresse, Delta-Pfad @odata.deltaLink. Liefert beim ersten Abruf alle Mails des Ordners, danach nur Änderungen; gelöschte oder verschobene kommen mit @removed.",
+          "effect": "read",
+          "method": "GET",
+          "path": "/users/{postfach}/mailFolders/{ordner}/messages/delta",
+          "headers": {
+            "Prefer": "odata.maxpagesize=50"
+          },
+          "params": [
+            {
+              "key": "postfach",
+              "label": "Postfach (Adresse oder ID)",
+              "in": "path",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "ordner",
+              "label": "Ordner (ID oder „inbox“)",
+              "in": "path",
+              "type": "text",
+              "default": "inbox"
+            },
+            {
+              "key": "auswahl",
+              "label": "Felder",
+              "in": "query",
+              "name": "$select",
+              "type": "text",
+              "default": "id,subject,from,receivedDateTime,hasAttachments,bodyPreview,isRead"
+            }
+          ],
+          "resultPath": "value",
+          "paginate": {
+            "mode": "nextUrl",
+            "nextPath": "@odata.nextLink",
+            "maxPages": 10
+          },
+          "errorPaths": ["error.message"],
+          "fields": [
+            "id",
+            "subject",
+            "from.emailAddress.address",
+            "receivedDateTime",
+            "hasAttachments",
+            "bodyPreview",
+            "isRead",
+            "@removed.reason"
+          ],
+          "pollHint": {
+            "kind": "delta",
+            "deltaPath": "@odata.deltaLink"
+          }
+        },
+        {
+          "key": "termine_delta",
+          "label": "Neue und geänderte Termine eines Zeitraums (Delta)",
+          "description": "Für den Abruf im Takt: Stand-Art Folgeadresse, Delta-Pfad @odata.deltaLink. Der Zeitraum gilt ab dem ersten Abruf fest; gelöschte Termine kommen mit @removed. Graph erlaubt hier keine Feldauswahl.",
+          "effect": "read",
+          "method": "GET",
+          "path": "/users/{postfach}/calendarView/delta",
+          "headers": {
+            "Prefer": "odata.maxpagesize=50"
+          },
+          "params": [
+            {
+              "key": "postfach",
+              "label": "Postfach (Adresse oder ID)",
+              "in": "path",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "von",
+              "label": "Von",
+              "in": "query",
+              "name": "startDateTime",
+              "type": "datetime",
+              "format": "utc",
+              "required": true
+            },
+            {
+              "key": "bis",
+              "label": "Bis",
+              "in": "query",
+              "name": "endDateTime",
+              "type": "datetime",
+              "format": "utc",
+              "required": true
+            }
+          ],
+          "resultPath": "value",
+          "paginate": {
+            "mode": "nextUrl",
+            "nextPath": "@odata.nextLink",
+            "maxPages": 10
+          },
+          "errorPaths": ["error.message"],
+          "fields": [
+            "id",
+            "subject",
+            "start.dateTime",
+            "end.dateTime",
+            "location.displayName",
+            "@removed.reason"
+          ],
+          "pollHint": {
+            "kind": "delta",
+            "deltaPath": "@odata.deltaLink"
+          }
+        }
+      ]
+    }
+  },
+  "operationNotes": {
+    "mails_lesen": {
+      "source": "https://learn.microsoft.com/en-us/graph/api/user-list-messages?view=graph-rest-1.0",
+      "note": "aktualisiert 2026-06-19. Seitengröße Vorgabe 10, $top 1–1000; Folgeseite = ganze @odata.nextLink-Adresse. $orderby-Eigenschaften müssen zuerst und in derselben Reihenfolge im $filter stehen, sonst InefficientFilter. Berechtigung (Anwendung): Mail.Read — die Vorgabe-Felder enthalten bodyPreview, das Mail.ReadBasic.All laut Permissions Reference nicht abdeckt."
+    },
+    "mails_von_absender": {
+      "source": "https://learn.microsoft.com/en-us/graph/api/user-list-messages?view=graph-rest-1.0",
+      "note": "Filter from/emailAddress/address eq '…' (OData-Literal, Hochkomma verdoppelt). Morfira kodiert Leerzeichen in der Query als „+“; Microsoft zeigt „+“ als korrekt kodiert (query-parameters) — gegen Graph ungeprüft."
+    },
+    "mail_lesen": {
+      "source": "https://learn.microsoft.com/en-us/graph/api/message-get?view=graph-rest-1.0",
+      "note": "aktualisiert 2026-05-19. Prefer: outlook.body-content-type=\"text\". Berechtigung (Anwendung) Mail.Read."
+    },
+    "mail_senden": {
+      "source": "https://learn.microsoft.com/en-us/graph/api/user-sendmail?view=graph-rest-1.0",
+      "note": "aktualisiert 2026-06-19. Dokumentation und OpenAPI-Beschreibung widersprechen sich: Doku message/saveToSentItems (klein), Vorgabe true, Erfolg 202 Accepted; Beschreibung Message/SaveToSentItems, Vorgabe false, Erfolg 204, @odata.type als Pflicht. Die Vorlage folgt der Dokumentation. Berechtigung Mail.Send. saveToSentItems wird nur gesendet, wenn es gesetzt ist („Specify it only if the parameter is false; default is true“)."
+    },
+    "mail_mit_anhang_senden": {
+      "source": "https://learn.microsoft.com/en-us/graph/api/user-sendmail?view=graph-rest-1.0",
+      "note": "Anhang als fileAttachment mit contentBytes (Beispiel der Doku). Eine Größengrenze für Anhänge im sendMail-Körper nennt die Seite nicht; „unter 3 MB“ stammt aus https://learn.microsoft.com/en-us/graph/outlook-large-attachments und gilt dort für den einzelnen Anhang-POST — hier vorsichtig übernommen."
+    },
+    "anhaenge_lesen": {
+      "source": "https://learn.microsoft.com/en-us/graph/api/message-list-attachments?view=graph-rest-1.0",
+      "note": "aktualisiert 2026-05-19. Ob die Liste contentBytes enthält, sagt die Seite nicht ausdrücklich (Beispiel mit Platzhalter); sonst „Anhang lesen“ je Anhang. Berechtigung Mail.Read."
+    },
+    "anhang_lesen": {
+      "source": "https://learn.microsoft.com/en-us/graph/api/attachment-get?view=graph-rest-1.0",
+      "note": "aktualisiert 2026-05-19. Dateianhang mit contentBytes (Beispiel 1). Berechtigung Mail.Read."
+    },
+    "termine_lesen": {
+      "source": "https://learn.microsoft.com/en-us/graph/api/user-list-calendarview?view=graph-rest-1.0",
+      "note": "aktualisiert 2026-06-19. startDateTime/endDateTime nach ihrem Versatz gelesen, ohne Versatz als UTC; Prefer outlook.timezone nur für die Antwort. Berechtigung Calendars.ReadBasic (mit Text Calendars.Read)."
+    },
+    "termin_anlegen": {
+      "source": "https://learn.microsoft.com/en-us/graph/api/user-post-events?view=graph-rest-1.0",
+      "note": "aktualisiert 2026-08-03. Antwort 201; Einladungen an Teilnehmer „can't be configured“; transactionId gegen Wiederholungen. Berechtigung Calendars.ReadWrite."
+    },
+    "termin_aendern": {
+      "source": "https://learn.microsoft.com/en-us/graph/api/event-update?view=graph-rest-1.0",
+      "note": "aktualisiert 2026-05-19. PATCH mit nur den geänderten Eigenschaften, Antwort 200 mit dem Termin. Berechtigung Calendars.ReadWrite."
+    },
+    "termin_loeschen": {
+      "source": "https://learn.microsoft.com/en-us/graph/api/event-delete?view=graph-rest-1.0",
+      "note": "aktualisiert 2026-05-14. Antwort 204. Berechtigung Calendars.ReadWrite."
+    },
+    "mails_delta": {
+      "source": "https://learn.microsoft.com/en-us/graph/api/message-delta?view=graph-rest-1.0",
+      "note": "aktualisiert 2026-11-13. In v1.0 nur je Ordner (/users/{id}/mailFolders/{id}/messages/delta); /users/{id}/messages/delta gibt es nicht. Ob der bekannte Name „inbox“ hier als Ordner-ID geht, sagt die Delta-Seite nicht (die Beispiele nutzen IDs) — ungeprüft. $select unterstützt; Prefer odata.maxpagesize; @odata.nextLink und @odata.deltaLink nie auf derselben Seite. Berechtigung Mail.Read (bodyPreview in den Vorgabe-Feldern; Mail.ReadBasic.All deckt es nicht ab)."
+    },
+    "termine_delta": {
+      "source": "https://learn.microsoft.com/en-us/graph/api/event-delta?view=graph-rest-1.0",
+      "note": "aktualisiert 2026-05-14. In v1.0 nur calendarView/delta mit startDateTime und endDateTime; events/delta ohne Zeitraum nur in beta. Kein $select. @removed auch für geänderte Termine außerhalb des Zeitraums — der Ablauf filtert. Berechtigung Calendars.Read."
+    }
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "version": 2,
+  "titel": "Prüfliste Sicht-Kanal",
+  "stand": "2026-11-19",
+  "herkunft": "Aus Version 1 (Spike V3) mit den Auflagen aus Spike §5a: Pflichtpunkte für die Bausteine des Zielbilds, Leerraum nicht mehr im Bild-Urteil (misst die Geometrie des Blicks), Antwort „teilweise“, Gewichte. Ein Wert ist nur innerhalb derselben Version vergleichbar.",
+  "einleitung": "Du bewertest das Aussehen einer Geschäftsanwendung anhand eines einzigen Bildschirmfotos. Beurteile nur, was im Bild zu sehen ist. Die Kopfzeile ganz oben gehört zur Plattform und wird **nicht** bewertet; die dunkle Leiste links (App-Menü) nur im Punkt `M1` — sonst bewertest du die Inhaltsfläche rechts davon. Leere Flächen bewertest du nicht, die misst die Plattform selbst. Was du nicht sicher erkennst, beantwortest du mit `\"n/a\"` und nicht mit einer Vermutung. Jede Antwort „nein“ oder „teilweise“ und jede Skala ≤ 3 braucht einen Beleg: was genau im Bild, wo (z. B. „Tabelle 2, Spalte ‚Status‘“). Antworte ausschließlich mit einem JSON-Objekt nach dem Schema unten, ohne Text davor oder danach.",
+  "werte": ["ja", "teilweise", "nein", "n/a"],
+  "werte_erklaerung": "`\"ja\"` = ganz erfüllt, `\"teilweise\"` = erfüllt mit einer sichtbaren Ausnahme oder nur zum Teil, `\"nein\"` = nicht erfüllt, `\"n/a\"` = kommt im Bild nicht vor / nicht erkennbar",
+  "pflicht": [
+    {
+      "id": "K1",
+      "gewicht": 2,
+      "baustein": "Seitentitel (AP 1.5) / Seitenkopf (AP 2.1)",
+      "text": "Am Anfang der Inhaltsfläche steht **genau eine** Überschrift, der Seitentitel, als größte Schrift der Seite. „nein“: kein Titel, oder zwei Überschriften übereinander (etwa ein Titel und direkt darunter ein zweiter Textkopf)."
+    },
+    {
+      "id": "K2",
+      "gewicht": 3,
+      "gestaltung": true,
+      "baustein": "Seitenkopf mit Hauptaktion (AP 2.1)",
+      "text": "Die wichtigste Handlung der Seite steht als gefüllter, benannter Knopf **rechts im Seitenkopf**, auf Höhe des Titels. „teilweise“: Der Knopf ist zu sehen, steht aber anderswo (in einer Tabellenleiste, unter dem Inhalt) oder ist nicht gefüllt. `n/a` nur, wenn die Seite erkennbar eine reine Übersicht ohne eigene Handlung ist."
+    },
+    {
+      "id": "K3",
+      "gewicht": 1,
+      "baustein": "Seitenkopf (AP 2.1)",
+      "text": "Unter dem Titel steht ein Satz, wozu die Seite dient."
+    },
+    {
+      "id": "F1",
+      "gewicht": 3,
+      "gestaltung": true,
+      "baustein": "Abschnittskarte (AP 1.3)",
+      "text": "**Ein Flächen-Kanon:** Jede Datenfläche — Tabelle, Liste, Diagramm, Formular, Kachel — liegt auf derselben Art Karte: gleiche Rundung, gleicher Rand bzw. Schatten, gleicher Innenabstand. „nein“: mindestens eine liegt nackt auf dem Seitengrund, während andere eine Karte haben. „teilweise“: alle auf Karten, aber in sichtbar verschiedener Art."
+    },
+    {
+      "id": "F2",
+      "gewicht": 2,
+      "gestaltung": true,
+      "baustein": "Abschnittskarte (AP 1.3)",
+      "text": "Jede Karte trägt ihren Titel **im Kartenkopf**, in derselben Größe und Stellung wie die anderen Karten; Handlungen einer Karte (Filter, Neu, Herunterladen) stehen rechts in diesem Kopf. „nein“: Titel als lose Zeile über der Karte oder Karten ohne Titel."
+    },
+    {
+      "id": "F3",
+      "gewicht": 1,
+      "baustein": "Tabellen-Vorgaben (AP 1.2)",
+      "text": "Blöcke untereinander enden an derselben rechten Kante; Blöcke nebeneinander beginnen auf derselben oberen Linie."
+    },
+    {
+      "id": "D1",
+      "gewicht": 2,
+      "gestaltung": true,
+      "baustein": "Kachel, zweite Fassung (AP 2.2)",
+      "text": "Jede Kennzahl-Kachel trägt unter der Zahl eine **Unterzeile**, die die Zahl einordnet (Zeitraum, Vergleich, Anteil, „davon …“, nächster Termin). Keine Kacheln → `n/a`."
+    },
+    {
+      "id": "D2",
+      "gewicht": 2,
+      "gestaltung": true,
+      "baustein": "Kachel, zweite Fassung (AP 2.2)",
+      "text": "Kacheln mit Warnung oder Überfälligem tragen einen **Ton als Fläche** — getönter Hintergrund, getöntes Symbol oder farbige Kante —; unauffällige Kacheln bleiben neutral. „teilweise“: nur die Ziffer ist farbig. Keine Kacheln oder keine auffällige Kachel → `n/a`."
+    },
+    {
+      "id": "D3",
+      "gewicht": 1,
+      "gestaltung": true,
+      "baustein": "Kachel, zweite Fassung (AP 2.2)",
+      "text": "Jede Kachel zeigt ein **Zeichen, dass sie weiterführt** (Pfeil, Winkel „›“, Verweistext wie „anzeigen“). Keine Kacheln → `n/a`."
+    },
+    {
+      "id": "D4",
+      "gewicht": 1,
+      "baustein": "Kachel, zweite Fassung (AP 2.2)",
+      "text": "Kein Wert steht doppelt — weder in zwei Kacheln noch als Zahl und noch einmal in der Unterzeile derselben Kachel. Keine Kacheln → `n/a`."
+    },
+    {
+      "id": "W1",
+      "gewicht": 2,
+      "baustein": "Lesbare Auswahlwerte (AP 1.7, 3.2, 3.4)",
+      "text": "Status- und Kategorie-Werte erscheinen als **lesbare Beschriftung** (Plakette oder Wort, mit Großschreibung und Umlauten), nicht als Kennung (kleingeschrieben ohne Umlaut, mit Unterstrich oder als Kürzel wie `in_arbeit`, `stoerung`, `pruefung`, `stk`)."
+    },
+    {
+      "id": "W2",
+      "gewicht": 2,
+      "baustein": "Format aus dem Datenmodell (AP 1.4)",
+      "text": "**Werte sind formatiert:** Geldbeträge mit Währungszeichen und Tausenderpunkt, Datumsangaben als Datum (z. B. 19.11.2026), Prozente mit %; Zahlenspalten stehen rechtsbündig untereinander."
+    },
+    {
+      "id": "W3",
+      "gewicht": 1,
+      "baustein": "Format aus dem Datenmodell (AP 1.4)",
+      "text": "Gleichartige Werte sind gleich dargestellt (z. B. Status nicht in einer Tabelle als Plakette, in der nächsten als Text)."
+    },
+    {
+      "id": "W4",
+      "gewicht": 1,
+      "gestaltung": true,
+      "baustein": "Ton-Tokens (AP 2.2)",
+      "text": "Status-Plaketten unterscheiden sich in der Farbe **nach Bedeutung** (etwa rot für überfällig, grün für erledigt), nicht alle im selben Grau. Kein Status im Bild → `n/a`."
+    },
+    {
+      "id": "A1",
+      "gewicht": 2,
+      "gestaltung": true,
+      "baustein": "Akzent überall (AP 1.1)",
+      "text": "**Akzent an jedem Knopf:** Jeder gefüllte Knopf, jeder aktive Reiter, jeder Verweis und die erste Datenreihe jedes Diagramms tragen die Akzentfarbe der App (= Farbe des aktiven Menüeintrags links); kein Bedienelement in einem fremden Blau. Rot, Gelb und Grün für Warnungen zählen nicht als Abweichung."
+    },
+    {
+      "id": "A2",
+      "gewicht": 1,
+      "gestaltung": true,
+      "baustein": "Seitenkopf / Abschnittskarte (AP 2.1, 1.3)",
+      "text": "Je Seitenkopf und je Karte höchstens **ein** gefüllter Knopf; weitere Handlungen als Umriss-, Text- oder Symbolknopf."
+    },
+    {
+      "id": "M1",
+      "gewicht": 1,
+      "baustein": "Menü-Icon (AP 1.6)",
+      "text": "Im App-Menü links trägt **entweder jeder Eintrag ein Symbol oder keiner**. „nein“: einige Einträge mit, andere ohne Symbol (die Titel stehen versetzt)."
+    },
+    {
+      "id": "L1",
+      "gewicht": 2,
+      "text": "Kein Text ist abgeschnitten (Titel, Spaltenköpfe, Zellen, Kachelbeschriftungen), keine Datumsangabe ist mitten im Wert umgebrochen, und keine Tabelle verlangt waagerechtes Scrollen."
+    },
+    {
+      "id": "L2",
+      "gewicht": 1,
+      "baustein": "Tabellen-Vorgaben (AP 1.2)",
+      "text": "Bedienelemente erscheinen nur, wo sie etwas bewirken: keine Blätterleiste bei „1–6 von 6“ oder „0 Einträge“, keine Filterzeile unter jeder Spalte einer kurzen Liste, Löschen nicht als einzige, rote Textaktion in jeder Zeile."
+    },
+    {
+      "id": "L3",
+      "gewicht": 2,
+      "text": "Keine Fehlermeldung, kein Fehlerband und kein Ladehinweis („Laden…“, „Too many requests“, „konnten nicht geladen werden“) im Bild."
+    }
+  ],
+  "skalen_erklaerung": "ganze Zahlen; Anker beachten, nicht nach Gefühl mitteln",
+  "skalen": [
+    {
+      "id": "hierarchie",
+      "text": "Sieht man in drei Sekunden, was zuerst zählt? 1 = alles gleich laut, kein Einstieg · 3 = Titel und Hauptliste erkennbar, Rest gleichrangig · 5 = klare Reihenfolge Titel → Wichtigstes → Details, Warnungen fallen zuerst auf."
+    },
+    {
+      "id": "buendigkeit",
+      "text": "Kanten und Ausrichtung. 1 = Blöcke enden an verschiedenen Kanten, Ausrichtung schwankt sichtbar · 3 = Raster erkennbar, einzelne Ausreißer · 5 = alle Blöcke auf gemeinsamen Linien."
+    },
+    {
+      "id": "lesbarkeit_werte",
+      "text": "Kann man Werte ohne Nachdenken lesen? 1 = Rohkennungen, unformatierte Zahlen, abgeschnittene Werte · 3 = überwiegend formatiert, einzelne Rohwerte · 5 = jeder Wert in seiner Form (Betrag, Datum, Plakette), Zahlen bündig."
+    },
+    {
+      "id": "eigenstaendigkeit",
+      "text": "Wirkt die Seite für ihren Zweck gestaltet oder wie eine Schablone? 1 = generisches Gerüst (Titel, vier gleiche Kacheln, Tabellen untereinander), nichts verrät die Branche außer den Daten · 3 = Schablone mit einzelnen zweckgerechten Entscheidungen · 5 = Aufbau und Darstellung folgen erkennbar der Aufgabe (z. B. Karten für eine Theke, Zeitleiste für Termine)."
+    }
+  ],
+  "befunde_erklaerung": "Liste jeden Mangel, den du siehst, mit genau einem Code aus dieser Liste (andere Codes sind nicht erlaubt; passt keiner, nimm `sonstiges` und beschreibe ihn)",
+  "befund_codes": [
+    "zwei_ueberschriften",
+    "kein_kopf",
+    "keine_hauptaktion",
+    "hauptaktion_nicht_im_kopf",
+    "tabelle_nackt",
+    "kartenkopf_fehlt",
+    "kanten_ausgefranst",
+    "kacheln_ohne_aussage",
+    "kachel_ohne_unterzeile",
+    "kachel_ohne_ton",
+    "kachel_ohne_ziel",
+    "wert_doppelt",
+    "rohwerte",
+    "geld_ohne_format",
+    "status_ohne_farbe",
+    "akzent_bricht",
+    "mehrere_hauptknoepfe",
+    "menue_gemischt",
+    "laerm_filterzeile",
+    "laerm_loeschen",
+    "laerm_blaetterleiste",
+    "formular_schlauch",
+    "abgeschnitten",
+    "quer_scrollen",
+    "fehlerband",
+    "sonstiges"
+  ],
+  "paarvergleich": {
+    "einleitung": "Du siehst zwei Bildschirmfotos **derselben Seite** einer Geschäftsanwendung: zuerst Bild A, dann Bild B. Welches wirkt gestalteter und ist leichter zu benutzen? Miss beide an den Punkten unten. Beurteile nur, was zu sehen ist; die Kopfzeile ganz oben gehört zur Plattform, leere Flächen bewertest du nicht. Unterscheiden sich die Bilder nur in Kleinigkeiten oder sind sie gleich gut, antworte „gleich“ — wähle nicht nach Gefühl. Antworte ausschließlich mit einem JSON-Objekt nach dem Schema unten, ohne Text davor oder danach.",
+    "schema": "{ \"besser\": \"A|B|gleich\", \"kurz\": \"ein Satz — der wichtigste Unterschied, der das Urteil trägt\", \"gruende\": [\"string — je Grund ein Punkt-Code (z. B. F1) und was im Bild ihn trägt\"] }"
+  }
+}

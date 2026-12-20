@@ -1,0 +1,9 @@
+{
+  "name": "sharepoint_source",
+  "version": "0.1.0",
+  "type": "data_source",
+  "module_path": "sharepoint_source",
+  "entrypoint": "SharepointSource",
+  "config": {},
+  "description": "SharePoint/OneDrive-Dokumentbibliothek via Microsoft Graph (App-only-OAuth; client_secret über verschlüsseltes Source-Secret)."
+}

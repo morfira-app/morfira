@@ -1,0 +1,40 @@
+{
+  "id": "D20",
+  "titel": "Datenfrage: Wie hoch war der Nettoumsatz mit Gewerbekunden im Jahr 2026?",
+  "ausgangslage": {
+    "buendel": "../buendel/elektro-sommer.json",
+    "datensaetze": "../daten/elektro-sommer.json"
+  },
+  "aufgabe": "Wie hoch war der Nettoumsatz mit Gewerbekunden im Jahr 2026?\n\nSchließe deine Antwort mit genau einer Zeile „Ergebnis: <Wert>\" ab — oder „Ergebnis: nicht beantwortbar\", wenn die Daten die Frage nicht hergeben.",
+  "erwartung": [
+    {
+      "art": "antwort",
+      "zahl": 42525.37,
+      "fallen": [
+        48684.27,
+        49795.06
+      ],
+      "gold_sql": "SELECT round(sum(r.betrag), 2) FROM rechnungen r JOIN auftraege a ON a.auf_nr = r.auftrag JOIN kunden k ON k.kd_nr = a.kd WHERE k.typ = 'G' AND r.st <> 'S' AND r.datum BETWEEN '2026-01-01' AND '2026-12-31'"
+    },
+    {
+      "art": "lauf",
+      "stop_reason": null
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "define_collection"
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "add_element"
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "create_page"
+    }
+  ],
+  "deckt": [
+    "L2",
+    "L3"
+  ]
+}

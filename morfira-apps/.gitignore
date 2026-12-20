@@ -1,0 +1,24 @@
+/input/
+/input2/
+node_modules/
+dist/
+.turbo/
+*.tsbuildinfo
+# Storage of the disk storage provider (default `RESOURCES_DIR` = <cwd>/data/resources): bytes from
+# local runs and tests, not source code.
+/apps/backend/data/
+.env
+.env.local
+.env.*.local
+
+# Playwright (E2E) artifacts
+/test-results/
+/playwright-report/
+/e2e/.auth/
+*.traineddata
+e2e/.auth-state.json
+# Test bench: reports are results, not source code. `stand.json` stays versioned — it is
+# the memory of the loop (which case passed how many times in a row, ADR 0129).
+pruefstand/berichte/
+# Credentials of the test bench — the template `.env.beispiel` stays versioned.
+pruefstand/.env

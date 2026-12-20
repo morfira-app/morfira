@@ -1,0 +1,9 @@
+{
+  "name": "kb_explore",
+  "version": "0.1.0",
+  "type": "tool",
+  "module_path": "kb_explore",
+  "entrypoint": "KbExploreTool",
+  "config": {},
+  "description": "Wissensbasis wie eine Shell erkunden: Collections/Dokumente auflisten + in einer Collection suchen."
+}

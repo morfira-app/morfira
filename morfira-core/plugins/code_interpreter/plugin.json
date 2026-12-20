@@ -1,0 +1,9 @@
+{
+  "name": "code_interpreter",
+  "version": "0.1.0",
+  "type": "tool",
+  "module_path": "code_interpreter",
+  "entrypoint": "CodeInterpreterTool",
+  "config": {},
+  "description": "Restricted Python in einer sandboxed Subprozess-Umgebung (Compute only; opt-in via code_interpreter_enabled)."
+}

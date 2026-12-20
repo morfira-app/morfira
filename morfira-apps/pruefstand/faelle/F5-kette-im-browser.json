@@ -1,0 +1,67 @@
+{
+  "id": "F5-kette-im-browser",
+  "titel": "Die Kette im Browser: Knopf → Popup → Sammlung → TMDb → Plakat",
+  "ausgangslage": {
+    "buendel": "../buendel/filme-fertige-kette.json",
+    "secrets": [
+      "tmdb_v4_token"
+    ],
+    "records": [
+      {
+        "collection": "filme",
+        "keyField": "nr",
+        "zeilen": [
+          {
+            "nr": "1",
+            "titel": "Ich - Einfach Unverbesserlich 2",
+            "disk": "BluRay",
+            "kategorie": "Kinder",
+            "gekauft": "03.08.2014"
+          },
+          {
+            "nr": "2",
+            "titel": "Monster Uni",
+            "disk": "BluRay",
+            "kategorie": "Kinder",
+            "gekauft": "01.12.2013"
+          }
+        ]
+      }
+    ]
+  },
+  "aufgabe": "Prüfe die Seite „Filme\" mit check_app und melde, was du findest. Ändere nichts.",
+  "context": {
+    "pageSlug": "filme"
+  },
+  "erwartung": [
+    {
+      "art": "browser",
+      "seite": "filme",
+      "klick": "Details",
+      "nth": 1,
+      "wartetMs": 12000,
+      "sichtbar": "dialog",
+      "text_enthaelt": [
+        "Monster Uni",
+        "BluRay",
+        "2013-06-19",
+        "7.057"
+      ],
+      "bilder_geladen": 1,
+      "ohne_fehler": true
+    },
+    {
+      "art": "lauf",
+      "stop_reason": null
+    }
+  ],
+  "deckt": [
+    "ADR0131",
+    "ADR0132",
+    "ADR0134",
+    "ADR0135",
+    "ADR0136",
+    "ADR0137",
+    "ADR0138"
+  ]
+}

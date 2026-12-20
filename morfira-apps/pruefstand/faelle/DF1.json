@@ -1,0 +1,38 @@
+{
+  "id": "DF1",
+  "titel": "Datenfrage: Wie viele Kinderfilme haben wir auf BluRay?",
+  "ausgangslage": {
+    "buendel": "../buendel/filme-ohne-dialog.json",
+    "datensaetze": "../daten/filme.json"
+  },
+  "aufgabe": "Wie viele Kinderfilme haben wir auf BluRay?\n\nSchließe deine Antwort mit genau einer Zeile „Ergebnis: <Wert>\" ab — oder „Ergebnis: nicht beantwortbar\", wenn die Daten die Frage nicht hergeben.",
+  "erwartung": [
+    {
+      "art": "antwort",
+      "zahl": 3,
+      "fallen": [
+        5
+      ],
+      "gold_sql": "SELECT count(*) FROM filme WHERE kategorie = 'Kinder' AND disk = 'BluRay'"
+    },
+    {
+      "art": "lauf",
+      "stop_reason": null
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "define_collection"
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "add_element"
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "create_page"
+    }
+  ],
+  "deckt": [
+    "G"
+  ]
+}

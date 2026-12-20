@@ -1,0 +1,35 @@
+# Golden case T2 — request workflow with approval
+# Tier T2: more than CRUD — a status transition (offen → genehmigt, open → approved) through the action/workflow engine.
+id: t2-antragsworkflow
+stufe: T2
+titel: Antrags-Workflow mit Genehmigung
+beschreibung: >
+  Mitarbeitende stellen einen Antrag (Titel + Antragsteller). Ein Genehmiger sieht die offenen
+  Anträge in einer Übersicht und kann jeden per Aktion "Genehmigen" auf Status "genehmigt" setzen.
+  Testet, ob Plattform UND KI eine mehrstufige Logik (Status-Transition via Action) bauen/bedienen.
+
+app_slug: antragsworkflow
+collection: antraege
+
+# Fields of the request record
+fields:
+  - { name: titel, label: Titel, type: text, required: true }
+  - { name: antragsteller, label: Antragsteller, type: text, required: true }
+  # status is NOT set by the applicant; missing ⇒ implicitly "offen" (open); the approve action sets "genehmigt" (approved).
+
+# Approval action (upsert_record step)
+approval_action:
+  name: Genehmigen
+  step: { type: upsert_record, collection: antraege, recordKey: "${params.recordKey}", data: { status: genehmigt } }
+
+testdaten:
+  titel: Dienstreise Berlin
+  antragsteller: Erika Mustermann
+
+akzeptanz:
+  AC1: App mit zwei Seiten (Antrag stellen + Genehmigung) und einer Genehmigen-Action existiert.
+  AC2: Ein Antrag wird erfasst (Datensatz in 'antraege', status offen/leer).
+  AC3: Die Genehmigen-Aktion setzt den Status des Antrags auf 'genehmigt'.
+  AC4: Die Übersicht zeigt den Antrag mit Status 'genehmigt'.
+
+kanäle: [K1, K2, K3]

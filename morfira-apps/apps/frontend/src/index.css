@@ -1,0 +1,446 @@
+@import 'tailwindcss';
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Semantic color tokens (dark mode structural instead of hand mapping, coding rule 19b).
+ *
+ * Instead of repeating `bg-white dark:bg-gray-800` etc. on every element (and getting the
+ * mapping right from memory), these tokens provide light/dark-aware utilities that
+ * switch internally via the `.dark` class. `@theme inline` ensures that the generated
+ * utility references the CSS variable (not its build-time value), so that the switch
+ * takes effect at runtime.
+ *
+ * Mapping (identical to rule 19b — the tokens are the canonical definition):
+ *   bg-surface         cards/panels/modals/header    white   → gray-800
+ *   bg-surface-sunken  page/sunken                   gray-50 → gray-900
+ *   bg-surface-muted   slightly set off / chips      gray-100→ gray-700
+ *   text-content       text primary                  gray-900→ gray-100
+ *   text-content-strong text strong                   gray-700→ gray-200
+ *   text-content-muted text secondary                gray-600→ gray-300
+ *   text-content-subtle text tertiary                gray-500→ gray-400
+ *   text-content-faint text subtle                   gray-400→ gray-500
+ *   border-edge        border                        gray-200→ gray-700
+ *   border-edge-strong border strong                 gray-300→ gray-600
+ *   bg-instance-accent instance level of the Administration  blue-700→ blue-400 (ADR 0432)
+ *   text-instance-accent-contrast  text on it        white   → gray-900
+ *
+ * New code preferably uses these tokens; existing explicit `dark:` pairs remain
+ * valid (the tokens resolve pixel-identically) and are migrated step by step.
+ */
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-surface-muted: var(--surface-muted);
+  --color-content: var(--content);
+  --color-content-strong: var(--content-strong);
+  --color-content-muted: var(--content-muted);
+  --color-content-subtle: var(--content-subtle);
+  --color-content-faint: var(--content-faint);
+  --color-edge: var(--edge);
+  --color-edge-strong: var(--edge-strong);
+  --color-instance-accent: var(--instance-accent);
+  --color-instance-accent-contrast: var(--instance-accent-contrast);
+  /*
+   * Accent of the app as a color (ADR 0526): `bg-accent`, `text-accent`, `ring-accent` … read the
+   * appearance (`--app-accent`/`--accent-contrast`, ADR 0007/0091), without one the same blue
+   * that `var(--app-accent,#2563eb)` carries everywhere else. Before, the token was missing: the classes
+   * produced no color, primary buttons with `bg-accent text-white` were white on white.
+   */
+  --color-accent: var(--app-accent, #2563eb);
+  --color-accent-contrast: var(--accent-contrast, #fff);
+  /* Shell: menu column, app bar, header (ADR 0537) — assignment in the `Shell` block below. */
+  --color-shell-spalte: var(--shell-spalte);
+  --color-shell-leiste: var(--shell-leiste);
+  --color-shell-mulde: var(--shell-mulde);
+  --color-shell-linie: var(--shell-linie);
+  --color-shell-kante: var(--shell-kante);
+  --color-shell-titel: var(--shell-titel);
+  --color-shell-text: var(--shell-text);
+  --color-shell-text-stark: var(--shell-text-stark);
+  --color-shell-leise: var(--shell-leise);
+  --color-shell-symbol: var(--shell-symbol);
+  --color-shell-hinweis: var(--shell-hinweis);
+  --color-shell-gesperrt: var(--shell-gesperrt);
+  --color-shell-hover: var(--shell-hover);
+  --color-shell-ueber: var(--shell-ueber);
+  --color-shell-ueber-stark: var(--shell-ueber-stark);
+  --color-shell-ring: var(--shell-ring);
+  --color-shell-app-text: var(--shell-app-text);
+  --color-shell-app-name: var(--shell-app-name);
+  --color-shell-zurueck: var(--shell-zurueck);
+  --color-kopf-flaeche: var(--kopf-flaeche);
+  --color-kopf-linie: var(--kopf-linie);
+  --color-kopf-feld: var(--kopf-feld);
+  --color-kopf-feld-kante: var(--kopf-feld-kante);
+  --color-kopf-titel: var(--kopf-titel);
+  --color-kopf-text: var(--kopf-text);
+  --color-kopf-text-stark: var(--kopf-text-stark);
+  --color-kopf-text-aktiv: var(--kopf-text-aktiv);
+  --color-kopf-symbol: var(--kopf-symbol);
+  --color-kopf-symbol-leise: var(--kopf-symbol-leise);
+  --color-kopf-hover: var(--kopf-hover);
+  /* Frame and active entry (ADR 0538). */
+  --color-shell-rahmen: var(--shell-rahmen);
+  --color-shell-oben: var(--shell-oben);
+  --color-shell-marke: var(--shell-marke);
+  --color-shell-aktiv: var(--shell-aktiv);
+  --color-shell-flaeche-kante: var(--shell-flaeche-kante);
+  --color-kopf-grenze: var(--kopf-grenze);
+}
+
+/*
+ * Delayed fade-in of loading areas (ADR 0097): a skeleton appears only after ~350 ms —
+ * fast responses are below the perception threshold and need no indicator; a placeholder
+ * flashing up immediately made the page feel slower. `both` keeps the area invisible
+ * during the delay (fill-mode backwards for the delay phase).
+ */
+@theme {
+  --animate-skeleton-appear: skeleton-appear 200ms ease 350ms both;
+  @keyframes skeleton-appear {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+@layer base {
+  :root {
+    --surface: var(--color-white);
+    --surface-sunken: var(--color-gray-50);
+    --surface-muted: var(--color-gray-100);
+    --content: var(--color-gray-900);
+    --content-strong: var(--color-gray-700);
+    --content-muted: var(--color-gray-600);
+    --content-subtle: var(--color-gray-500);
+    --content-faint: var(--color-gray-400);
+    --edge: var(--color-gray-200);
+    --edge-strong: var(--color-gray-300);
+  }
+
+  /* Class-based dark mode: render native UI controls (number spinners, scrollbars,
+     date pickers, select dropdowns) in the dark scheme instead of light/white. */
+  .dark {
+    color-scheme: dark;
+    --surface: var(--color-gray-800);
+    --surface-sunken: var(--color-gray-900);
+    --surface-muted: var(--color-gray-700);
+    --content: var(--color-gray-100);
+    --content-strong: var(--color-gray-200);
+    --content-muted: var(--color-gray-300);
+    --content-subtle: var(--color-gray-400);
+    --content-faint: var(--color-gray-500);
+    --edge: var(--color-gray-700);
+    --edge-strong: var(--color-gray-600);
+  }
+
+  /*
+   * The color of the instance level of the Administration (ADR 0432). A block of its own and not in the canon above:
+   * it is not a tone of the neutral series, and the appearance (resolver, ADR 0091) never sets it —
+   * it belongs to the platform, not to the app.
+   */
+  :root {
+    --instance-accent: var(--color-blue-700);
+    --instance-accent-contrast: var(--color-white);
+  }
+  .dark {
+    --instance-accent: var(--color-blue-400);
+    --instance-accent-contrast: var(--color-gray-900);
+  }
+
+  /*
+   * The instance level of the Administration carries its own color instead of the app accent color (ADR 0432) —
+   * the pages there belong to no app. Only what the accent color carries anyway is set
+   * (`--app-accent`/`--accent-contrast`, ADR 0007/0091): menu, switch and tab bar recolor
+   * themselves without a line of logic of their own. The attribute sits on the columns **below** the
+   * shell wrapper — its inline values (the appearance of the app) would otherwise beat every rule.
+   * Light blue-700 (white on it 6.8:1), dark blue-400 with dark text (gray-900 on it 6.7:1,
+   * blue-400 as text on `--surface` gray-800 5.6:1) — computed with `contrastRatio` from
+   * `@morfira/builder-shared` over the oklch values of Tailwind 4.
+   * Since ADR 0542/0543 also `--accent-text` and `--accent-linie`: the Administration sets the accent as text only
+   * via this token; blue-700 holds 6.8:1 on white, blue-400 on gray-800 5.6:1.
+   */
+  [data-verwaltung-ebene='instanz'] {
+    --app-accent: var(--instance-accent);
+    --accent-contrast: var(--instance-accent-contrast);
+    --accent-text: var(--instance-accent);
+    /* Line and edge (ADR 0543): the blue of the level holds 3:1 as a line anyway. */
+    --accent-linie: var(--instance-accent);
+    --accent-kante: transparent;
+  }
+
+  /*
+   * Shell (ADR 0537): menu column, app bar and header read their
+   * colors only here now. The assignment is the style “Klassisch” (classic) and **literally** the state before —
+   * the same Tailwind steps that previously stood as classes in the building blocks (mapping in the ADR,
+   * guard `shell-tokens.test.ts`). A block of its own and no part of the canon above: the shell belongs to the
+   * instance, not to the app — the appearance of an app (resolver, ADR 0091) sets none of them.
+   * Roles instead of steps, even where two roles carry the same value today: later styles assign them
+   * differently (a light frame needs a dark overlay for `ueber`).
+   *
+   * `[data-shell-schema]` (ADR 0540): the preview in the appearance editor shows the shell light and
+   * dark side by side, independent of the scheme of the surrounding administration page — the box sets the
+   * roles of its scheme itself instead of inheriting them from `<html>`.
+   */
+  :root,
+  [data-shell-schema] {
+    --shell-spalte: var(--color-gray-800);
+    --shell-leiste: var(--color-gray-900);
+    --shell-mulde: var(--color-gray-900);
+    --shell-linie: var(--color-gray-700);
+    --shell-kante: var(--color-gray-600);
+    --shell-titel: var(--color-white);
+    --shell-text: var(--color-gray-300);
+    --shell-text-stark: var(--color-white);
+    --shell-leise: var(--color-gray-400);
+    --shell-symbol: var(--color-gray-400);
+    --shell-hinweis: var(--color-gray-500);
+    --shell-gesperrt: var(--color-gray-500);
+    --shell-hover: var(--color-gray-700);
+    --shell-ueber: color-mix(in oklab, var(--color-white) 10%, transparent);
+    --shell-ueber-stark: color-mix(in oklab, var(--color-white) 15%, transparent);
+    --shell-ring: var(--color-white);
+    --shell-app-text: var(--color-gray-300);
+    --shell-app-name: var(--color-gray-200);
+    --shell-zurueck: var(--color-gray-100);
+    --kopf-flaeche: var(--color-white);
+    --kopf-linie: var(--color-gray-200);
+    --kopf-feld: var(--color-gray-50);
+    --kopf-feld-kante: var(--color-gray-300);
+    --kopf-titel: var(--color-gray-700);
+    --kopf-text: var(--color-gray-600);
+    --kopf-text-stark: var(--color-gray-900);
+    --kopf-text-aktiv: var(--color-gray-900);
+    --kopf-symbol: var(--color-gray-500);
+    --kopf-symbol-leise: var(--color-gray-400);
+    --kopf-hover: var(--color-gray-100);
+    /*
+     * Frame and active entry (ADR 0538). The frame has the color of the column; line under the
+     * instance name and under the header are dropped in the frame (see below). Stroke and ground of the
+     * active entry are set by the shell from the accent of the instance (`shellStyle`); without it neutral.
+     */
+    --shell-rahmen: var(--shell-spalte);
+    --shell-oben: var(--shell-linie);
+    --shell-marke: var(--color-gray-200);
+    --shell-aktiv: color-mix(in oklab, var(--color-white) 10%, transparent);
+    --shell-flaeche-kante: color-mix(in oklab, var(--color-white) 6%, transparent);
+    --shell-flaeche-schatten: 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 40px -16px rgb(0 0 0 / 0.55);
+    /* Style “Verlauf” (gradient; ADR 0539): image across column, bar and frame, fixed to the window — hence seamless. */
+    --shell-verlauf: none;
+    /* Pattern colors of the textures (ADR 0541) — set by `shellStyle`, invisible without a texture. */
+    --shell-textur-tinte: transparent;
+    --shell-koernung-tinte: transparent;
+    --kopf-grenze: var(--kopf-linie);
+  }
+  .dark,
+  [data-shell-schema='dark'] {
+    /* One step below the page ground (gray-900), otherwise the content area disappears in the frame (ADR 0538). */
+    --shell-spalte: var(--color-gray-950);
+    --shell-leiste: var(--color-black);
+    --shell-mulde: color-mix(in oklab, var(--color-black) 40%, transparent);
+    --shell-linie: var(--color-gray-800);
+    --shell-kante: var(--color-gray-700);
+    --shell-text: var(--color-gray-400);
+    /* Headings: gray-500 held only 4.2 : 1 on gray-950 — the midpoint toward gray-400 holds 5.6 : 1 (ADR 0540). */
+    --shell-leise: color-mix(in srgb, var(--color-gray-400) 50%, var(--color-gray-500));
+    --shell-gesperrt: var(--color-gray-600);
+    --shell-hover: var(--color-gray-800);
+    --kopf-flaeche: var(--color-gray-800);
+    --kopf-linie: var(--color-gray-700);
+    --kopf-feld: color-mix(in oklab, var(--color-gray-900) 40%, transparent);
+    --kopf-feld-kante: var(--color-gray-600);
+    --kopf-titel: var(--color-gray-200);
+    --kopf-text: var(--color-gray-300);
+    --kopf-text-stark: var(--color-white);
+    --kopf-text-aktiv: var(--color-gray-100);
+    --kopf-symbol: var(--color-gray-400);
+    --kopf-symbol-leise: var(--color-gray-500);
+    --kopf-hover: var(--color-gray-700);
+  }
+
+  /*
+   * The instance level of the Administration keeps its blue (ADR 0432) also in the tinted active entry:
+   * blue-400 as a stroke on the dark column, a hint of it underneath. Beats `shellStyle` on the
+   * wrapper, because the attribute sits on the columns below.
+   */
+  [data-verwaltung-ebene='instanz'] {
+    --shell-marke: var(--color-blue-400);
+    --shell-aktiv: color-mix(in oklab, var(--color-blue-400) 20%, transparent);
+  }
+
+  /*
+   * Frame layout (ADR 0538): from the width at which the menu column
+   * is fixed (`MenueAb`), the header sits on the frame. Its roles then point to those of the
+   * column — one place instead of `lg:` variants in every button of the header. Popovers and dialogs
+   * from the header read no `--kopf-*` role and stay light or dark like the content.
+   */
+  @media (min-width: 48rem) {
+    [data-shell-rahmen='md'] {
+      --shell-oben: transparent;
+    }
+    [data-shell-rahmen='md'] [data-shell-kopf] {
+      --kopf-flaeche: transparent;
+      --kopf-grenze: transparent;
+      --kopf-linie: var(--shell-ueber);
+      --kopf-feld: var(--shell-ueber);
+      --kopf-feld-kante: var(--shell-kante);
+      --kopf-titel: var(--shell-titel);
+      --kopf-text: var(--shell-text);
+      --kopf-text-stark: var(--shell-text-stark);
+      --kopf-text-aktiv: var(--shell-text-stark);
+      --kopf-symbol: var(--shell-text);
+      --kopf-symbol-leise: var(--shell-symbol);
+      --kopf-hover: var(--shell-ueber);
+    }
+  }
+  @media (min-width: 64rem) {
+    [data-shell-rahmen='lg'] {
+      --shell-oben: transparent;
+    }
+    [data-shell-rahmen='lg'] [data-shell-kopf] {
+      --kopf-flaeche: transparent;
+      --kopf-grenze: transparent;
+      --kopf-linie: var(--shell-ueber);
+      --kopf-feld: var(--shell-ueber);
+      --kopf-feld-kante: var(--shell-kante);
+      --kopf-titel: var(--shell-titel);
+      --kopf-text: var(--shell-text);
+      --kopf-text-stark: var(--shell-text-stark);
+      --kopf-text-aktiv: var(--shell-text-stark);
+      --kopf-symbol: var(--shell-text);
+      --kopf-symbol-leise: var(--shell-symbol);
+      --kopf-hover: var(--shell-ueber);
+    }
+  }
+
+  /*
+   * Textures of the menu column (ADR 0541). The layer `[data-shell-textur-flaeche]`
+   * lies behind the content of the column; `data-shell-textur` on the wrapper chooses the pattern. The patterns are
+   * masks, colored with the color from `resolveShell` — so they follow style and color setting, and the
+   * contrast guard includes them. Dot grid and contour lines only in the lower part of the column, where entries
+   * are rare; the grain over the whole column. The SVGs live in `public/shell/`.
+   */
+  [data-shell-textur-flaeche] {
+    display: none;
+  }
+  [data-shell-textur='koernung'] [data-shell-textur-flaeche] {
+    display: block;
+    background-color: var(--shell-koernung-tinte);
+    mask-image: url('/shell/koernung.svg');
+    mask-size: 160px 160px;
+  }
+  [data-shell-textur='punkte'] [data-shell-textur-flaeche] {
+    display: block;
+    background-image: radial-gradient(circle, var(--shell-textur-tinte) 1.1px, transparent 1.7px);
+    background-size: 12px 12px;
+    background-position: left bottom;
+    mask-image: linear-gradient(to top, #000 0, rgb(0 0 0 / 0.55) 16%, transparent 40%);
+  }
+  [data-shell-textur='linien'] [data-shell-textur-flaeche] {
+    display: block;
+    background-color: var(--shell-textur-tinte);
+    /* One mask layer, the transition toward the top is in the file: two layers with
+       `mask-composite` cost 13 % more compute time when resizing the window (spike V6). */
+    mask-image: url('/shell/hoehenlinien.svg');
+    mask-size: 560px 700px;
+    mask-position: left bottom;
+    mask-repeat: no-repeat;
+  }
+
+  /*
+   * Accent as text (ADR 0475). Links and tabs of the elements
+   * read it in look generation 2 (`features/elements/akzent.ts`); the appearance sets
+   * it on the wrapper, computed to 4.5:1 against card and page ground (`akzentAlsSchrift`). Without an
+   * accent of the app the same blue applies here that the links carry fixed in generation 1 — an app
+   * without an appearance looks the same in both generations.
+   */
+  :root {
+    --accent-text: var(--color-blue-600);
+    /* Links with an underline where their color against the body text is below 3:1 (ADR 0544, WCAG 1.4.1) —
+       without an app accent: blue-600 holds 3:1 on gray-900, blue-400 on gray-100 does not. */
+    --verweis-unterstrich: none;
+  }
+  .dark {
+    --accent-text: var(--color-blue-400);
+    --verweis-unterstrich: underline;
+  }
+
+  /*
+   * Tones (ADR 0484): base color (edge, tint, area of the symbol) and
+   * text color for critical, warning, good and info — read by tile, key-figure group, badge,
+   * row format and tab counter, **only in look generation 2** (`features/elements/ton.ts`). Fixed
+   * steps, no references to app tokens: the mixing with the card surface happens at the consumer
+   * (`color-mix`), because the app's surface sits inline on the wrapper. The same steps are in
+   * `TON_FARBEN` (`@morfira/builder-shared`), guard `ton-tokens.test.ts`. “neutral” has no token of its
+   * own — it reads the neutral series of the app (`--surface-muted`, `--content-muted`).
+   * Warning is yellow in light, orange in dark: amber collided with the accent `warm-amber`.
+   */
+  :root {
+    --ton-kritisch: var(--color-red-600);
+    --ton-kritisch-schrift: var(--color-red-700);
+    --ton-warnung: var(--color-yellow-500);
+    --ton-warnung-schrift: var(--color-yellow-800);
+    --ton-gut: var(--color-green-600);
+    --ton-gut-schrift: var(--color-green-800);
+    --ton-info: var(--color-blue-600);
+    --ton-info-schrift: var(--color-blue-700);
+  }
+  .dark {
+    --ton-kritisch: var(--color-red-500);
+    --ton-kritisch-schrift: var(--color-red-300);
+    --ton-warnung: var(--color-orange-500);
+    --ton-warnung-schrift: var(--color-orange-300);
+    --ton-gut: var(--color-green-500);
+    --ton-gut-schrift: var(--color-green-300);
+    --ton-info: var(--color-blue-500);
+    --ton-info-schrift: var(--color-blue-300);
+  }
+
+  /*
+   * Table tokens (ADR 0092).
+   *
+   * They stand here and not in the canonical set because they cannot be expressed there:
+   * the row divider is lighter than `--edge`, the zebra is semi-transparent and differs in strength in the
+   * two schemes, and the hover surface pairs light `gray-50` with dark
+   * `gray-700`. Measured in spike V5: 14 of 67 class pairs of `DataTable` had no place
+   * in the canon — and it was exactly these three.
+   *
+   * The values here are **exactly** those that `DataTable` had hard-wired so far. Without a
+   * configured appearance, not a pixel changes.
+   *
+   * `--table-zebra-on` always carries the zebra color, `--table-zebra` only switches. That way a
+   * single element can turn the zebra on without having to know the color.
+   */
+  :root {
+    --table-row-py: 0.5rem;
+    --table-row-line: var(--color-gray-100);
+    --table-col-shadow: none;
+    --table-zebra-on: color-mix(in oklab, var(--color-gray-50) 60%, transparent);
+    --table-zebra: transparent;
+    --table-hover: var(--color-gray-50);
+    --table-header-bg: var(--color-gray-50);
+    --table-num-font: normal;
+  }
+  .dark {
+    --table-row-line: var(--color-gray-700);
+    --table-zebra-on: color-mix(in oklab, var(--color-gray-900) 40%, transparent);
+    --table-hover: var(--color-gray-700);
+    --table-header-bg: var(--color-gray-900);
+  }
+
+  /* Readable defaults for form controls without a color class of their own in dark mode
+     (Tailwind sets `color: inherit` on form elements → otherwise dark text on
+     dark ground). Lives in @layer base so that concrete `dark:text-*`/
+     `placeholder:*` utilities on the element still take precedence. */
+  .dark input,
+  .dark textarea,
+  .dark select {
+    color: var(--color-gray-100);
+  }
+  .dark input::placeholder,
+  .dark textarea::placeholder {
+    color: var(--color-gray-500);
+  }
+}

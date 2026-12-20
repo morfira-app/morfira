@@ -1,0 +1,18 @@
+{
+  "id": "F1-zeilen-knopf",
+  "titel": "Ein Zeilen-Knopf in der Tabelle, der den Datensatz übergibt",
+  "ausgangslage": { "buendel": "../buendel/filme-ohne-knopf.json" },
+  "aufgabe": "Gib der Tabelle `table_1` auf der Seite „Filme\" je Zeile einen Knopf mit der Beschriftung „Details\".\n\nEr soll den Dialog `dialog_2` öffnen und dabei den Datensatz der Zeile übergeben — der Dialog öffnet sich, sobald der Seitenparameter `film` gesetzt ist.\n\nSonst nichts.",
+  "context": { "pageSlug": "filme" },
+  "erwartung": [
+    { "art": "element", "wo": { "ref_name": "table_1" }, "element_type": "table" },
+    {
+      "art": "config",
+      "wo": { "ref_name": "table_1" },
+      "enthaelt": ["rowActions", "Details", "${row.record_key}", "film"]
+    },
+    { "art": "lauf", "stop_reason": null, "max_failed_calls": 0 },
+    { "art": "kein-aufruf", "name": "scaffold_from_template" }
+  ],
+  "deckt": ["B5", "B7", "B22"]
+}

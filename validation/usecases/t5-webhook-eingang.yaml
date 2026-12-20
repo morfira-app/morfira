@@ -1,0 +1,36 @@
+# Golden case T5 — automatic request inbound via webhook (event-driven)
+# Tier T5: NO manual trigger — an external HTTP POST (inbound webhook, without auth) triggers
+# the processing automatically: create record + branch + notify.
+id: t5-webhook-eingang
+stufe: T5
+titel: Automatischer Antrags-Eingang per Webhook
+beschreibung: >
+  Ein externes System (oder ein Formular eines Drittanbieters) schickt einen Antrag per HTTP-POST an
+  eine Token-URL. Die App legt den Antrag automatisch an, verzweigt nach Betrag (≤1000 → auto-genehmigt,
+  sonst manuelle-pruefung) und benachrichtigt — ohne Klick, ohne Login. Testet die ereignisgesteuerte
+  Automatisierung (Inbound-Webhook-Trigger) durch Plattform UND KI.
+
+app_slug: webhook-eingang
+collection: antraege
+
+# Webhook-triggered action: reads the POST body as ${vars.*}, creates + branches + notify
+webhook_action:
+  name: Auto-Eingang
+  webhook: true
+  body_fields: [titel, betrag]
+  condition: "${vars.betrag} <= 1000"
+  then: { status: auto-genehmigt, notify: success }
+  else: { status: manuelle-pruefung, notify: warning }
+
+testdaten:
+  - { titel: Büromaterial, betrag: 500, erwartet_status: auto-genehmigt }
+  - { titel: Dienstwagen, betrag: 5000, erwartet_status: manuelle-pruefung }
+
+akzeptanz:
+  AC1: App + Übersicht + webhook-getriggerte Action (mit Token) existieren.
+  AC2: Zwei externe POSTs an /api/hooks/<token> (ohne Auth) werden angenommen.
+  AC3a: POST mit Betrag 500 → automatisch angelegt, Status auto-genehmigt, success-Notify.
+  AC3b: POST mit Betrag 5000 → automatisch angelegt, Status manuelle-pruefung, warning-Notify.
+  AC4: Die Übersicht zeigt beide automatisch verarbeiteten Anträge.
+
+kanäle: [K1, K2, K3]

@@ -1,0 +1,121 @@
+{
+  "F3-sammlungs-karte@anthropic/claude-sonnet-5": {
+    "serie": 4,
+    "bestandenJe": true,
+    "laeufe": 9,
+    "zuletzt": "2026-09-03 11:02",
+    "zuletztBestanden": true
+  },
+  "F1-zeilen-knopf@anthropic/claude-sonnet-5": {
+    "serie": 3,
+    "bestandenJe": true,
+    "laeufe": 3,
+    "zuletzt": "2026-09-06 12:43",
+    "zuletztBestanden": true
+  },
+  "F2-dialog@anthropic/claude-sonnet-5": {
+    "serie": 3,
+    "bestandenJe": true,
+    "laeufe": 3,
+    "zuletzt": "2026-09-06 11:21",
+    "zuletztBestanden": true
+  },
+  "F4-tmdb-karte@anthropic/claude-sonnet-5": {
+    "serie": 3,
+    "bestandenJe": true,
+    "laeufe": 3,
+    "zuletzt": "2026-09-06 12:44",
+    "zuletztBestanden": true
+  },
+  "F5-kette-im-browser@anthropic/claude-sonnet-5": {
+    "serie": 1,
+    "bestandenJe": true,
+    "laeufe": 2,
+    "zuletzt": "2026-09-06 17:51",
+    "zuletztBestanden": true
+  },
+  "P1-einsatzplanung@anthropic/claude-sonnet-5": {
+    "serie": 3,
+    "bestandenJe": true,
+    "laeufe": 3,
+    "zuletzt": "2026-10-20 08:40",
+    "zuletztBestanden": true
+  },
+  "R1-e-rechnung-versenden@anthropic/claude-sonnet-5": {
+    "serie": 1,
+    "bestandenJe": true,
+    "laeufe": 1,
+    "zuletzt": "2026-10-25 09:40",
+    "zuletztBestanden": true
+  },
+  "RS1-seitenrechte@anthropic/claude-sonnet-5": {
+    "serie": 1,
+    "bestandenJe": true,
+    "laeufe": 1,
+    "zuletzt": "2026-10-26 16:43",
+    "zuletztBestanden": true
+  },
+  "FR1-kuehlmessung-unveraenderlich@anthropic/claude-sonnet-5": {
+    "serie": 2,
+    "bestandenJe": true,
+    "laeufe": 2,
+    "zuletzt": "2026-11-06 07:07",
+    "zuletztBestanden": true
+  },
+  "FR2-eine-messung-je-schicht@anthropic/claude-sonnet-5": {
+    "serie": 2,
+    "bestandenJe": true,
+    "laeufe": 2,
+    "zuletzt": "2026-11-06 07:07",
+    "zuletztBestanden": true
+  },
+  "FR3-massnahme-bei-ueberschreitung@anthropic/claude-sonnet-5": {
+    "serie": 2,
+    "bestandenJe": true,
+    "laeufe": 2,
+    "zuletzt": "2026-11-06 07:08",
+    "zuletztBestanden": true
+  },
+  "FR4-vorbestellung-statuskette@anthropic/claude-sonnet-5": {
+    "serie": 2,
+    "bestandenJe": true,
+    "laeufe": 2,
+    "zuletzt": "2026-11-06 07:08",
+    "zuletztBestanden": true
+  },
+  "FR5-planindex@anthropic/claude-sonnet-5": {
+    "serie": 0,
+    "bestandenJe": true,
+    "laeufe": 3,
+    "zuletzt": "2026-11-06 09:12",
+    "zuletztBestanden": false
+  },
+  "FR6-zeiteintrag-plausibel@anthropic/claude-sonnet-5": {
+    "serie": 2,
+    "bestandenJe": true,
+    "laeufe": 2,
+    "zuletzt": "2026-11-06 07:09",
+    "zuletztBestanden": true
+  },
+  "FR7-maengel-statuskette@anthropic/claude-sonnet-5": {
+    "serie": 2,
+    "bestandenJe": true,
+    "laeufe": 2,
+    "zuletzt": "2026-11-06 07:09",
+    "zuletztBestanden": true
+  },
+  "FR8-rechnung-festgeschrieben@anthropic/claude-sonnet-5": {
+    "serie": 1,
+    "bestandenJe": true,
+    "laeufe": 3,
+    "zuletzt": "2026-11-06 09:12",
+    "zuletztBestanden": true
+  },
+  "WF1-angebotsfreigabe@claude-sonnet-5-5": {
+    "serie": 1,
+    "bestandenJe": true,
+    "laeufe": 1,
+    "zuletzt": "2026-11-07 19:13",
+    "zuletztBestanden": true
+  }
+}

@@ -1,0 +1,2250 @@
+{
+  "/pages/0/meta/title": {
+    "de": "Tagesübersicht",
+    "en": "Daily overview"
+  },
+  "/pages/0/meta/help": {
+    "de": "Die Startseite für den Morgen. Die vier Kacheln zeigen, was zuerst Aufmerksamkeit braucht — ein Klick führt jeweils dorthin, wo es erledigt wird: Kühlwerte ohne Maßnahme und heute fehlende Messungen ins Kühlprotokoll, abgelaufene Chargen in den Reiter „MHD: jetzt handeln“, Artikel unter Mindestbestand in den Bestellvorschlag. Rot heißt sofort handeln, gelb heißt heute. Darunter stehen die Abholungen von heute und überfällige sowie die Chargen, die in höchstens drei Tagen ablaufen. Oben rechts: Kühlwerte erfassen und Wareneingang buchen.",
+    "en": "The start page for the morning. The four tiles show what needs attention first — a click takes you to where it gets done: cooling readings without corrective action and readings missing today go to the cooling log, expired batches to the \"Best-before: act now\" tab, items below minimum stock to the reorder suggestion. Red means act immediately, yellow means today. Below are today's pickups and overdue ones, plus the batches that expire within three days at most. Top right: Record cooling readings and Book goods receipt."
+  },
+  "/pages/0/elements/0/config/label": {
+    "de": "Kühlwert ohne Maßnahme",
+    "en": "Cooling reading without corrective action"
+  },
+  "/pages/0/elements/1/config/label": {
+    "de": "Heute noch zu messen",
+    "en": "Still to measure today"
+  },
+  "/pages/0/elements/2/config/label": {
+    "de": "Abgelaufene Chargen",
+    "en": "Expired batches"
+  },
+  "/pages/0/elements/2/config/subtitle": {
+    "de": "dazu ${row.bald} in den nächsten 3 Tagen",
+    "en": "plus ${row.bald} in the next 3 days"
+  },
+  "/pages/0/elements/3/config/label": {
+    "de": "Unter Mindestbestand",
+    "en": "Below minimum stock"
+  },
+  "/pages/0/elements/3/config/subtitle": {
+    "de": "Artikel bei ${row.lieferanten} Lieferanten",
+    "en": "Items from ${row.lieferanten} suppliers"
+  },
+  "/pages/0/elements/4/config/columns/0/title": {
+    "de": "Fällig",
+    "en": "Due"
+  },
+  "/pages/0/elements/4/config/columns/1/title": {
+    "de": "Termin",
+    "en": "Appointment"
+  },
+  "/pages/0/elements/4/config/columns/2/title": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/pages/0/elements/4/config/columns/3/title": {
+    "de": "Bestellung",
+    "en": "Order"
+  },
+  "/pages/0/elements/4/config/columns/4/title": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/0/elements/4/config/columns/4/formatter/params/labels/neu": {
+    "de": "Neu",
+    "en": "New"
+  },
+  "/pages/0/elements/4/config/columns/4/formatter/params/labels/bestätigt": {
+    "de": "Bestätigt",
+    "en": "Confirmed"
+  },
+  "/pages/0/elements/4/config/columns/4/formatter/params/labels/abholbereit": {
+    "de": "Abholbereit",
+    "en": "Ready for pickup"
+  },
+  "/pages/0/elements/4/config/columns/4/formatter/params/labels/in Vorbereitung": {
+    "de": "In Vorbereitung",
+    "en": "In preparation"
+  },
+  "/pages/0/elements/4/config/options/emptyText": {
+    "de": "Heute ist nichts mehr abzuholen — auch nichts Überfälliges.",
+    "en": "Nothing left to pick up today — and nothing overdue."
+  },
+  "/pages/0/elements/5/config/title": {
+    "de": "Tagesübersicht",
+    "en": "Daily overview"
+  },
+  "/pages/0/elements/5/config/description": {
+    "de": "Was heute zuerst dran ist: Kühlwerte, ablaufende Ware, Abholungen und Nachbestellungen.",
+    "en": "What comes first today: cooling readings, expiring goods, pickups and reorders."
+  },
+  "/pages/0/elements/5/config/primaryAction/label": {
+    "de": "Kühlwerte erfassen",
+    "en": "Record cooling readings"
+  },
+  "/pages/0/elements/5/config/secondaryAction/label": {
+    "de": "Wareneingang buchen",
+    "en": "Book goods receipt"
+  },
+  "/pages/0/elements/6/config/columns/0/title": {
+    "de": "Zustand",
+    "en": "Condition"
+  },
+  "/pages/0/elements/6/config/columns/1/title": {
+    "de": "Artikel",
+    "en": "Item"
+  },
+  "/pages/0/elements/6/config/columns/2/title": {
+    "de": "MHD",
+    "en": "Best-before date"
+  },
+  "/pages/0/elements/6/config/columns/3/title": {
+    "de": "Frist",
+    "en": "Deadline"
+  },
+  "/pages/0/elements/6/config/columns/4/title": {
+    "de": "Restmenge",
+    "en": "Remaining quantity"
+  },
+  "/pages/0/elements/6/config/columns/5/title": {
+    "de": "Einheit",
+    "en": "Unit"
+  },
+  "/pages/0/elements/6/config/columns/6/title": {
+    "de": "Reduziert",
+    "en": "Reduced"
+  },
+  "/pages/0/elements/6/config/columns/6/formatter/params/labels/30": {
+    "de": "30 % reduziert",
+    "en": "30 % off"
+  },
+  "/pages/0/elements/6/config/columns/6/formatter/params/labels/50": {
+    "de": "50 % reduziert",
+    "en": "50 % off"
+  },
+  "/pages/0/elements/6/config/options/emptyText": {
+    "de": "Keine Charge läuft in den nächsten 3 Tagen ab.",
+    "en": "No batch expires in the next 3 days."
+  },
+  "/pages/0/elements/7/config/tabs/0/label": {
+    "de": "Abholungen heute und überfällig",
+    "en": "Pickups today and overdue"
+  },
+  "/pages/0/elements/7/config/tabs/1/label": {
+    "de": "MHD: jetzt handeln",
+    "en": "Best-before: act now"
+  },
+  "/pages/1/meta/title": {
+    "de": "Abholung (Theke)",
+    "en": "Pickup (counter)"
+  },
+  "/pages/1/meta/help": {
+    "de": "Für das Tablet an der Theke. Im Feld „Kunde suchen“ Namen oder Telefonnummer eintippen, die Karten zeigen dann nur passende Bestellungen. Zum Abholen auf der Karte „Abgeholt“ tippen — die Bestellung verschwindet aus der Liste. „Tag“ zeigt, ob die Abholung heute fällig oder überfällig ist, „Status“, ob sie schon abholbereit ist. Bestellt jemand an der Theke vor, nimmt „Vorbestellung aufnehmen“ oben rechts sie auf.",
+    "en": "For the tablet at the counter. Type a name or phone number into the \"Find customer\" field, and the cards then show only matching orders. To hand over an order, tap \"Picked up\" on the card — the order disappears from the list. \"Day\" shows whether the pickup is due today or overdue, \"Status\" whether it is already ready for pickup. If someone pre-orders at the counter, \"Take pre-order\" at the top right records it."
+  },
+  "/pages/1/elements/0/config/title": {
+    "de": "Abholung an der Theke",
+    "en": "Pickup at the counter"
+  },
+  "/pages/1/elements/0/config/description": {
+    "de": "Name oder Telefonnummer eintippen, Bestellung finden und mit „Abgeholt“ abhaken.",
+    "en": "Type a name or phone number, find the order and tick it off with \"Picked up\"."
+  },
+  "/pages/1/elements/0/config/primaryAction/label": {
+    "de": "Vorbestellung aufnehmen",
+    "en": "Take pre-order"
+  },
+  "/pages/1/elements/1/config/label": {
+    "de": "Kunde suchen",
+    "en": "Find customer"
+  },
+  "/pages/1/elements/1/config/placeholder": {
+    "de": "Name oder Telefonnummer …",
+    "en": "Name or phone number …"
+  },
+  "/pages/1/elements/2/config/groups/0/title": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/pages/1/elements/2/config/groups/1/title": {
+    "de": "Bestellung",
+    "en": "Order"
+  },
+  "/pages/1/elements/2/config/groups/2/title": {
+    "de": "Bezahlung und Stand",
+    "en": "Payment and progress"
+  },
+  "/pages/1/elements/2/config/submitLabel": {
+    "de": "Vorbestellung speichern",
+    "en": "Save pre-order"
+  },
+  "/pages/1/elements/2/config/successMessage": {
+    "de": "Vorbestellung gespeichert.",
+    "en": "Pre-order saved."
+  },
+  "/pages/1/elements/3/config/columns/0/title": {
+    "de": "Schlüssel",
+    "en": "Key"
+  },
+  "/pages/1/elements/3/config/columns/1/title": {
+    "de": "Tag",
+    "en": "Day"
+  },
+  "/pages/1/elements/3/config/columns/1/formatter/params/labels/heute": {
+    "de": "Heute",
+    "en": "Today"
+  },
+  "/pages/1/elements/3/config/columns/1/formatter/params/labels/morgen": {
+    "de": "Morgen",
+    "en": "Tomorrow"
+  },
+  "/pages/1/elements/3/config/columns/1/formatter/params/labels/spaeter": {
+    "de": "Später",
+    "en": "Later"
+  },
+  "/pages/1/elements/3/config/columns/1/formatter/params/labels/ueberfaellig": {
+    "de": "Überfällig",
+    "en": "Overdue"
+  },
+  "/pages/1/elements/3/config/columns/2/title": {
+    "de": "Termin",
+    "en": "Appointment"
+  },
+  "/pages/1/elements/3/config/columns/3/title": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/pages/1/elements/3/config/columns/4/title": {
+    "de": "Bestellung",
+    "en": "Order"
+  },
+  "/pages/1/elements/3/config/columns/5/title": {
+    "de": "Preis",
+    "en": "Price"
+  },
+  "/pages/1/elements/3/config/columns/6/title": {
+    "de": "Anzahlung",
+    "en": "Deposit"
+  },
+  "/pages/1/elements/3/config/columns/6/formatter/params/labels/ja": {
+    "de": "Angezahlt",
+    "en": "Deposit paid"
+  },
+  "/pages/1/elements/3/config/columns/6/formatter/params/labels/nein": {
+    "de": "Nicht angezahlt",
+    "en": "No deposit paid"
+  },
+  "/pages/1/elements/3/config/columns/7/title": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/1/elements/3/config/columns/7/formatter/params/labels/neu": {
+    "de": "Neu",
+    "en": "New"
+  },
+  "/pages/1/elements/3/config/columns/7/formatter/params/labels/bestätigt": {
+    "de": "Bestätigt",
+    "en": "Confirmed"
+  },
+  "/pages/1/elements/3/config/columns/7/formatter/params/labels/abholbereit": {
+    "de": "Abholbereit",
+    "en": "Ready for pickup"
+  },
+  "/pages/1/elements/3/config/columns/7/formatter/params/labels/in Vorbereitung": {
+    "de": "In Vorbereitung",
+    "en": "In preparation"
+  },
+  "/pages/1/elements/3/config/options/emptyText": {
+    "de": "Keine offene Vorbestellung zu diesem Namen — Schreibweise prüfen oder „Vorbestellung aufnehmen“.",
+    "en": "No open pre-order for this name — check the spelling or use \"Take pre-order\"."
+  },
+  "/pages/1/elements/3/config/options/rowActions/0/label": {
+    "de": "Abgeholt",
+    "en": "Picked up"
+  },
+  "/pages/1/elements/4/config/title": {
+    "de": "Neue Vorbestellung",
+    "en": "New pre-order"
+  },
+  "/pages/2/meta/title": {
+    "de": "Vorbestellungen",
+    "en": "Pre-orders"
+  },
+  "/pages/2/meta/help": {
+    "de": "Vorbestellungen von Kunden (Torten, Braten, Präsentkörbe) mit Abholtag und Status, der nächste Abholtag zuerst. „Neue Zeile“ nimmt eine Bestellung auf; Zellen per Doppelklick ändern, den Status ebenso (neu → bestätigt → in Vorbereitung → abholbereit → abgeholt). „Abgeholt“ in der Zeile schließt eine Bestellung ab. Auf schmalen Bildschirmen klappt der Pfeil links Telefon, Kategorie und Anzahlung auf.",
+    "en": "Customer pre-orders (cakes, roasts, gift baskets) with pickup day and status, the nearest pickup day first. \"New row\" records an order; change cells by double-click, the status too (new → confirmed → in preparation → ready for pickup → picked up). \"Picked up\" in the row completes an order. On narrow screens the arrow on the left expands phone, category and deposit."
+  },
+  "/pages/2/elements/0/config/columns/0/title": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/pages/2/elements/0/config/columns/1/title": {
+    "de": "Telefon",
+    "en": "Phone"
+  },
+  "/pages/2/elements/0/config/columns/2/title": {
+    "de": "Kategorie",
+    "en": "Category"
+  },
+  "/pages/2/elements/0/config/columns/3/title": {
+    "de": "Bestellung",
+    "en": "Order"
+  },
+  "/pages/2/elements/0/config/columns/4/title": {
+    "de": "Abholtag",
+    "en": "Pickup day"
+  },
+  "/pages/2/elements/0/config/columns/5/title": {
+    "de": "Uhrzeit",
+    "en": "Time"
+  },
+  "/pages/2/elements/0/config/columns/6/title": {
+    "de": "Preis",
+    "en": "Price"
+  },
+  "/pages/2/elements/0/config/columns/7/title": {
+    "de": "Angezahlt",
+    "en": "Deposit paid"
+  },
+  "/pages/2/elements/0/config/columns/8/title": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/2/elements/0/config/columns/8/formatter/params/labels/neu": {
+    "de": "Neu",
+    "en": "New"
+  },
+  "/pages/2/elements/0/config/columns/8/formatter/params/labels/abgeholt": {
+    "de": "Abgeholt",
+    "en": "Picked up"
+  },
+  "/pages/2/elements/0/config/columns/8/formatter/params/labels/storniert": {
+    "de": "Storniert",
+    "en": "Canceled"
+  },
+  "/pages/2/elements/0/config/columns/8/formatter/params/labels/bestätigt": {
+    "de": "Bestätigt",
+    "en": "Confirmed"
+  },
+  "/pages/2/elements/0/config/columns/8/formatter/params/labels/abholbereit": {
+    "de": "Abholbereit",
+    "en": "Ready for pickup"
+  },
+  "/pages/2/elements/0/config/columns/8/formatter/params/labels/in Vorbereitung": {
+    "de": "In Vorbereitung",
+    "en": "In preparation"
+  },
+  "/pages/2/elements/0/config/columns/9/title": {
+    "de": "Notiz",
+    "en": "Note"
+  },
+  "/pages/2/elements/0/config/options/emptyText": {
+    "de": "Noch keine Vorbestellung — „Neue Zeile“ nimmt die erste auf.",
+    "en": "No pre-order yet — \"New row\" records the first one."
+  },
+  "/pages/2/elements/0/config/options/rowActions/0/label": {
+    "de": "Abgeholt",
+    "en": "Picked up"
+  },
+  "/pages/3/meta/title": {
+    "de": "Kühlprotokoll",
+    "en": "Cooling log"
+  },
+  "/pages/3/meta/help": {
+    "de": "Das Kühlprotokoll (HACCP). Der Reiter „Heute noch zu messen“ listet jedes Gerät, dessen Morgen- oder Abendmessung fehlt — „Messen“ öffnet das Formular mit Gerät und Tageszeit. „Messung erfassen“ oben rechts öffnet es leer. Liegt die Temperatur über dem Grenzwert des Geräts, wird nur mit einer Maßnahme gespeichert; pro Gerät gibt es eine Messung je Datum und Tageszeit. Der Reiter „Maßnahme fehlt“ zeigt Überschreitungen ohne Maßnahme, „Alle Messungen“ das ganze Protokoll.",
+    "en": "The cooling log (HACCP). The \"Still to measure today\" tab lists every device whose morning or evening reading is missing — \"Measure\" opens the form with the device and time of day. \"Record reading\" at the top right opens it empty. If the temperature is above the device's limit, it can only be saved with a corrective action; there is one reading per device, date and time of day. The \"Action missing\" tab shows exceedances without corrective action, \"All readings\" the whole log."
+  },
+  "/pages/3/elements/0/config/fields/0/label": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/pages/3/elements/0/config/fields/1/label": {
+    "de": "Messung",
+    "en": "Reading"
+  },
+  "/pages/3/elements/0/config/fields/2/label": {
+    "de": "Kühlgerät",
+    "en": "Cooling unit"
+  },
+  "/pages/3/elements/0/config/fields/3/label": {
+    "de": "Temperatur",
+    "en": "Temperature"
+  },
+  "/pages/3/elements/0/config/fields/4/label": {
+    "de": "Maßnahme bei Überschreitung",
+    "en": "Corrective action when limit exceeded"
+  },
+  "/pages/3/elements/0/config/fields/4/helpText": {
+    "de": "Pflicht, sobald die Temperatur über dem Grenzwert des Geräts liegt. Der Benutzer wird automatisch als Erfasser gespeichert.",
+    "en": "Required as soon as the temperature is above the device's limit. The user is saved automatically as the recorder."
+  },
+  "/pages/3/elements/0/config/submitLabel": {
+    "de": "Messung speichern",
+    "en": "Save reading"
+  },
+  "/pages/3/elements/0/config/successMessage": {
+    "de": "Messung gespeichert.",
+    "en": "Reading saved."
+  },
+  "/pages/3/elements/1/config/columns/0/title": {
+    "de": "Schlüssel",
+    "en": "Key"
+  },
+  "/pages/3/elements/1/config/columns/1/title": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/pages/3/elements/1/config/columns/2/title": {
+    "de": "Messung",
+    "en": "Reading"
+  },
+  "/pages/3/elements/1/config/columns/3/title": {
+    "de": "Kühlgerät",
+    "en": "Cooling unit"
+  },
+  "/pages/3/elements/1/config/columns/4/title": {
+    "de": "Temperatur",
+    "en": "Temperature"
+  },
+  "/pages/3/elements/1/config/columns/5/title": {
+    "de": "Grenzwert",
+    "en": "Limit"
+  },
+  "/pages/3/elements/1/config/columns/6/title": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/3/elements/1/config/columns/6/formatter/params/labels/ok": {
+    "de": "In Ordnung",
+    "en": "OK"
+  },
+  "/pages/3/elements/1/config/columns/6/formatter/params/labels/offen": {
+    "de": "Maßnahme fehlt",
+    "en": "Action missing"
+  },
+  "/pages/3/elements/1/config/columns/6/formatter/params/labels/ueber": {
+    "de": "Über Grenzwert",
+    "en": "Above limit"
+  },
+  "/pages/3/elements/1/config/columns/7/title": {
+    "de": "Maßnahme",
+    "en": "Corrective action"
+  },
+  "/pages/3/elements/1/config/columns/8/title": {
+    "de": "Erfasst von",
+    "en": "Recorded by"
+  },
+  "/pages/3/elements/1/config/options/emptyText": {
+    "de": "Noch keine Messung erfasst — rechts die erste eintragen.",
+    "en": "No reading recorded yet — enter the first one on the right."
+  },
+  "/pages/3/elements/2/config/label": {
+    "de": "Kühlwert ohne Maßnahme",
+    "en": "Cooling reading without corrective action"
+  },
+  "/pages/3/elements/3/config/title": {
+    "de": "Kühlprotokoll",
+    "en": "Cooling log"
+  },
+  "/pages/3/elements/3/config/description": {
+    "de": "Kühl- und Tiefkühlgeräte morgens und abends messen (HACCP). Liegt ein Wert über dem Grenzwert, gehört eine Maßnahme dazu.",
+    "en": "Measure refrigerators and freezers morning and evening (HACCP). If a value is above the limit, a corrective action must be recorded."
+  },
+  "/pages/3/elements/3/config/primaryAction/label": {
+    "de": "Messung erfassen",
+    "en": "Record reading"
+  },
+  "/pages/3/elements/4/config/label": {
+    "de": "Heute noch zu messen",
+    "en": "Still to measure today"
+  },
+  "/pages/3/elements/5/config/columns/0/title": {
+    "de": "Gerät",
+    "en": "Device"
+  },
+  "/pages/3/elements/5/config/columns/1/title": {
+    "de": "Zeit",
+    "en": "Time"
+  },
+  "/pages/3/elements/5/config/columns/2/title": {
+    "de": "Kühlgerät",
+    "en": "Cooling unit"
+  },
+  "/pages/3/elements/5/config/columns/3/title": {
+    "de": "Standort",
+    "en": "Location"
+  },
+  "/pages/3/elements/5/config/columns/4/title": {
+    "de": "Messung",
+    "en": "Reading"
+  },
+  "/pages/3/elements/5/config/columns/5/title": {
+    "de": "Grenzwert",
+    "en": "Limit"
+  },
+  "/pages/3/elements/5/config/options/emptyText": {
+    "de": "Alle Geräte sind für heute gemessen.",
+    "en": "All devices have been measured for today."
+  },
+  "/pages/3/elements/5/config/options/rowActions/0/label": {
+    "de": "Messen",
+    "en": "Measure"
+  },
+  "/pages/3/elements/6/config/columns/0/title": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/pages/3/elements/6/config/columns/1/title": {
+    "de": "Messung",
+    "en": "Reading"
+  },
+  "/pages/3/elements/6/config/columns/2/title": {
+    "de": "Kühlgerät",
+    "en": "Cooling unit"
+  },
+  "/pages/3/elements/6/config/columns/3/title": {
+    "de": "Temperatur",
+    "en": "Temperature"
+  },
+  "/pages/3/elements/6/config/columns/4/title": {
+    "de": "Grenzwert",
+    "en": "Limit"
+  },
+  "/pages/3/elements/6/config/columns/5/title": {
+    "de": "Erfasst von",
+    "en": "Recorded by"
+  },
+  "/pages/3/elements/6/config/options/emptyText": {
+    "de": "Jede Überschreitung hat eine Maßnahme — nichts nachzutragen.",
+    "en": "Every exceedance has a corrective action — nothing to add."
+  },
+  "/pages/3/elements/7/config/title": {
+    "de": "Messung erfassen",
+    "en": "Record reading"
+  },
+  "/pages/3/elements/8/config/tabs/0/label": {
+    "de": "Heute noch zu messen",
+    "en": "Still to measure today"
+  },
+  "/pages/3/elements/8/config/tabs/1/label": {
+    "de": "Maßnahme fehlt",
+    "en": "Action missing"
+  },
+  "/pages/3/elements/8/config/tabs/2/label": {
+    "de": "Alle Messungen",
+    "en": "All readings"
+  },
+  "/pages/4/meta/title": {
+    "de": "MHD-Kontrolle",
+    "en": "Best-before check"
+  },
+  "/pages/4/meta/help": {
+    "de": "Jede Charge mit Restmenge, das kürzeste MHD zuerst. „Zustand“: abgelaufen, bis 3 Tage, bis 7 Tage, in Ordnung.\n\n**Reduzieren:** „−30 %“ oder „−50 %“ in der Zeile vermerkt das Reduziert-Etikett mit Datum, „Aufheben“ nimmt es zurück.\n\n**Abschreiben:** „Abschreiben“ bucht die ganze Restmenge als MHD-Abschrift und senkt den Bestand. Für Teilmengen oder Bruch und Verderb führt „Teilmenge abschreiben“ oben rechts zur Seite Abschriften.",
+    "en": "Every batch with remaining quantity, shortest best-before date first. \"Condition\": expired, up to 3 days, up to 7 days, OK.\n\n**Reduce:** \"−30 %\" or \"−50 %\" in the row records the reduced-price label with the date, \"Cancel reduction\" takes it back.\n\n**Write off:** \"Write off\" books the entire remaining quantity as a best-before write-off and lowers the stock. For partial quantities or breakage and spoilage, \"Write off partial quantity\" at the top right leads to the Write-offs page."
+  },
+  "/pages/4/elements/0/config/columns/0/title": {
+    "de": "Schlüssel",
+    "en": "Key"
+  },
+  "/pages/4/elements/0/config/columns/1/title": {
+    "de": "Zustand",
+    "en": "Condition"
+  },
+  "/pages/4/elements/0/config/columns/1/formatter/params/labels/ok": {
+    "de": "In Ordnung",
+    "en": "OK"
+  },
+  "/pages/4/elements/0/config/columns/1/formatter/params/labels/bald": {
+    "de": "Bis 7 Tage",
+    "en": "Up to 7 days"
+  },
+  "/pages/4/elements/0/config/columns/1/formatter/params/labels/kritisch": {
+    "de": "Bis 3 Tage",
+    "en": "Up to 3 days"
+  },
+  "/pages/4/elements/0/config/columns/1/formatter/params/labels/abgelaufen": {
+    "de": "Abgelaufen",
+    "en": "Expired"
+  },
+  "/pages/4/elements/0/config/columns/2/title": {
+    "de": "Artikel",
+    "en": "Item"
+  },
+  "/pages/4/elements/0/config/columns/3/title": {
+    "de": "MHD",
+    "en": "Best-before date"
+  },
+  "/pages/4/elements/0/config/columns/4/title": {
+    "de": "Tage bis MHD",
+    "en": "Days to best-before date"
+  },
+  "/pages/4/elements/0/config/columns/5/title": {
+    "de": "Restmenge",
+    "en": "Remaining quantity"
+  },
+  "/pages/4/elements/0/config/columns/6/title": {
+    "de": "Einheit",
+    "en": "Unit"
+  },
+  "/pages/4/elements/0/config/columns/7/title": {
+    "de": "Reduziert",
+    "en": "Reduced"
+  },
+  "/pages/4/elements/0/config/columns/7/formatter/params/labels/30": {
+    "de": "30 % reduziert",
+    "en": "30 % off"
+  },
+  "/pages/4/elements/0/config/columns/7/formatter/params/labels/50": {
+    "de": "50 % reduziert",
+    "en": "50 % off"
+  },
+  "/pages/4/elements/0/config/columns/8/title": {
+    "de": "Reduziert seit",
+    "en": "Reduced since"
+  },
+  "/pages/4/elements/0/config/columns/9/title": {
+    "de": "Lieferschein",
+    "en": "Delivery note"
+  },
+  "/pages/4/elements/0/config/options/emptyText": {
+    "de": "Keine Charge mit Restmenge — alles verkauft oder abgeschrieben.",
+    "en": "No batch with remaining quantity — everything sold or written off."
+  },
+  "/pages/4/elements/0/config/options/rowActions/0/hint": {
+    "de": "Um 30 % reduzieren",
+    "en": "Reduce by 30 %"
+  },
+  "/pages/4/elements/0/config/options/rowActions/1/hint": {
+    "de": "Um 50 % reduzieren",
+    "en": "Reduce by 50 %"
+  },
+  "/pages/4/elements/0/config/options/rowActions/2/hint": {
+    "de": "Reduzierung aufheben",
+    "en": "Cancel reduction"
+  },
+  "/pages/4/elements/0/config/options/rowActions/2/label": {
+    "de": "Aufheben",
+    "en": "Cancel reduction"
+  },
+  "/pages/4/elements/0/config/options/rowActions/3/hint": {
+    "de": "Ganze Restmenge abschreiben",
+    "en": "Write off entire remaining quantity"
+  },
+  "/pages/4/elements/0/config/options/rowActions/3/label": {
+    "de": "Abschreiben",
+    "en": "Write off"
+  },
+  "/pages/4/elements/0/config/options/rowActions/3/confirm/text": {
+    "de": "Die gesamte Restmenge von ${row.artikel} (${row.restmenge} ${row.einheit}) wird als MHD-Abschrift gebucht und vom Bestand abgezogen.",
+    "en": "The entire remaining quantity of ${row.artikel} (${row.restmenge} ${row.einheit}) will be booked as a best-before write-off and deducted from stock."
+  },
+  "/pages/4/elements/0/config/options/rowActions/3/confirm/title": {
+    "de": "Charge abschreiben?",
+    "en": "Write off batch?"
+  },
+  "/pages/4/elements/1/config/title": {
+    "de": "MHD-Kontrolle",
+    "en": "Best-before check"
+  },
+  "/pages/4/elements/1/config/description": {
+    "de": "Alle Chargen mit Restmenge, das kürzeste MHD zuerst: rechtzeitig reduzieren, Abgelaufenes abschreiben.",
+    "en": "All batches with remaining quantity, shortest best-before date first: reduce in time, write off what has expired."
+  },
+  "/pages/4/elements/1/config/primaryAction/label": {
+    "de": "Teilmenge abschreiben",
+    "en": "Write off partial quantity"
+  },
+  "/pages/5/meta/title": {
+    "de": "Wareneingang",
+    "en": "Goods receipt"
+  },
+  "/pages/5/meta/help": {
+    "de": "Lieferungen buchen: „Lieferung buchen“ oben rechts öffnet das Formular — Lieferdatum, Artikel, Menge und MHD eintragen, optional die Lieferschein-Nr. Dabei entsteht eine Charge (Restmenge = Menge), und der Artikelbestand steigt um die Liefermenge. Aus dem Artikelstamm öffnet „Lieferung buchen“ in der Zeile das Formular mit dem Artikel. Die Tabelle zeigt die letzten Lieferungen.",
+    "en": "Book deliveries: \"Book delivery\" at the top right opens the form — enter delivery date, item, quantity and best-before date, optionally the delivery note no. This creates a batch (remaining quantity = quantity), and the item's stock rises by the delivered quantity. From the item master, \"Book delivery\" in the row opens the form with the item. The table shows the latest deliveries."
+  },
+  "/pages/5/elements/0/config/fields/0/label": {
+    "de": "Lieferdatum",
+    "en": "Delivery date"
+  },
+  "/pages/5/elements/0/config/fields/1/label": {
+    "de": "Artikel",
+    "en": "Item"
+  },
+  "/pages/5/elements/0/config/fields/2/label": {
+    "de": "Menge",
+    "en": "Quantity"
+  },
+  "/pages/5/elements/0/config/fields/3/label": {
+    "de": "MHD",
+    "en": "Best-before date"
+  },
+  "/pages/5/elements/0/config/fields/4/label": {
+    "de": "Lieferschein-Nr.",
+    "en": "Delivery note no."
+  },
+  "/pages/5/elements/0/config/submitLabel": {
+    "de": "Wareneingang buchen",
+    "en": "Book goods receipt"
+  },
+  "/pages/5/elements/0/config/successMessage": {
+    "de": "Wareneingang gebucht, Bestand erhöht.",
+    "en": "Goods receipt booked, stock increased."
+  },
+  "/pages/5/elements/1/config/title": {
+    "de": "Letzte Lieferungen",
+    "en": "Latest deliveries"
+  },
+  "/pages/5/elements/1/config/columns/0/title": {
+    "de": "Geliefert am",
+    "en": "Delivered on"
+  },
+  "/pages/5/elements/1/config/columns/1/title": {
+    "de": "Artikel",
+    "en": "Item"
+  },
+  "/pages/5/elements/1/config/columns/2/title": {
+    "de": "Menge",
+    "en": "Quantity"
+  },
+  "/pages/5/elements/1/config/columns/3/title": {
+    "de": "Restmenge",
+    "en": "Remaining quantity"
+  },
+  "/pages/5/elements/1/config/columns/4/title": {
+    "de": "MHD",
+    "en": "Best-before date"
+  },
+  "/pages/5/elements/1/config/columns/5/title": {
+    "de": "Lieferschein",
+    "en": "Delivery note"
+  },
+  "/pages/5/elements/1/config/columns/6/title": {
+    "de": "Einheit",
+    "en": "Unit"
+  },
+  "/pages/5/elements/1/config/options/emptyText": {
+    "de": "Noch keine Lieferung gebucht — rechts die erste erfassen.",
+    "en": "No delivery booked yet — record the first one on the right."
+  },
+  "/pages/5/elements/2/config/title": {
+    "de": "Wareneingang",
+    "en": "Goods receipt"
+  },
+  "/pages/5/elements/2/config/description": {
+    "de": "Gelieferte Ware als Charge buchen — der Bestand steigt um die Liefermenge, das MHD wird je Charge überwacht.",
+    "en": "Book delivered goods as a batch — stock rises by the delivered quantity, the best-before date is monitored per batch."
+  },
+  "/pages/5/elements/2/config/primaryAction/label": {
+    "de": "Lieferung buchen",
+    "en": "Book delivery"
+  },
+  "/pages/5/elements/3/config/title": {
+    "de": "Lieferung buchen",
+    "en": "Book delivery"
+  },
+  "/pages/6/meta/title": {
+    "de": "Abschriften",
+    "en": "Write-offs"
+  },
+  "/pages/6/meta/help": {
+    "de": "Abschriften buchen — ganz oder in Teilmengen. Im Reiter „Chargen mit Restmenge“ bei der Charge „Abschreiben“ tippen, Menge und Grund (Bruch, Verderb oder MHD) eintragen, optional eine Bemerkung, dann „Abschrift buchen“. Restmenge der Charge und Artikelbestand sinken um die Menge; mehr als die Restmenge lässt sich nicht abschreiben. Der Reiter „Letzte Abschriften“ zeigt, was zuletzt gebucht wurde.",
+    "en": "Book write-offs — in full or in partial quantities. In the \"Batches with remaining quantity\" tab, tap \"Write off\" on the batch, enter quantity and reason (breakage, spoilage or best-before date), optionally a remark, then \"Book write-off\". The batch's remaining quantity and the item's stock decrease by the quantity; you cannot write off more than the remaining quantity. The \"Latest write-offs\" tab shows what was booked last."
+  },
+  "/pages/6/elements/0/config/columns/0/title": {
+    "de": "Schlüssel",
+    "en": "Key"
+  },
+  "/pages/6/elements/0/config/columns/1/title": {
+    "de": "Auswahltext",
+    "en": "Selection text"
+  },
+  "/pages/6/elements/0/config/columns/2/title": {
+    "de": "Artikel",
+    "en": "Item"
+  },
+  "/pages/6/elements/0/config/columns/3/title": {
+    "de": "MHD",
+    "en": "Best-before date"
+  },
+  "/pages/6/elements/0/config/columns/4/title": {
+    "de": "Restmenge",
+    "en": "Remaining quantity"
+  },
+  "/pages/6/elements/0/config/columns/5/title": {
+    "de": "Einheit",
+    "en": "Unit"
+  },
+  "/pages/6/elements/0/config/options/emptyText": {
+    "de": "Keine Charge mit Restmenge — es gibt nichts abzuschreiben.",
+    "en": "No batch with remaining quantity — there is nothing to write off."
+  },
+  "/pages/6/elements/0/config/options/rowActions/0/label": {
+    "de": "Abschreiben",
+    "en": "Write off"
+  },
+  "/pages/6/elements/1/config/fields/0/label": {
+    "de": "Charge",
+    "en": "Batch"
+  },
+  "/pages/6/elements/1/config/fields/1/label": {
+    "de": "Menge",
+    "en": "Quantity"
+  },
+  "/pages/6/elements/1/config/fields/2/label": {
+    "de": "Grund",
+    "en": "Reason"
+  },
+  "/pages/6/elements/1/config/fields/3/label": {
+    "de": "Bemerkung",
+    "en": "Remarks"
+  },
+  "/pages/6/elements/1/config/submitLabel": {
+    "de": "Abschrift buchen",
+    "en": "Book write-off"
+  },
+  "/pages/6/elements/1/config/successMessage": {
+    "de": "Abschrift gebucht.",
+    "en": "Write-off booked."
+  },
+  "/pages/6/elements/2/config/columns/0/title": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/pages/6/elements/2/config/columns/1/title": {
+    "de": "Artikel",
+    "en": "Item"
+  },
+  "/pages/6/elements/2/config/columns/2/title": {
+    "de": "Menge",
+    "en": "Quantity"
+  },
+  "/pages/6/elements/2/config/columns/3/title": {
+    "de": "Grund",
+    "en": "Reason"
+  },
+  "/pages/6/elements/2/config/columns/4/title": {
+    "de": "Bemerkung",
+    "en": "Remarks"
+  },
+  "/pages/6/elements/2/config/columns/5/title": {
+    "de": "Einheit",
+    "en": "Unit"
+  },
+  "/pages/6/elements/2/config/options/emptyText": {
+    "de": "Noch keine Abschrift gebucht.",
+    "en": "No write-off booked yet."
+  },
+  "/pages/6/elements/3/config/title": {
+    "de": "Abschrift buchen",
+    "en": "Book write-off"
+  },
+  "/pages/6/elements/4/config/tabs/0/label": {
+    "de": "Chargen mit Restmenge",
+    "en": "Batches with remaining quantity"
+  },
+  "/pages/6/elements/4/config/tabs/1/label": {
+    "de": "Letzte Abschriften",
+    "en": "Latest write-offs"
+  },
+  "/pages/7/meta/title": {
+    "de": "Bestellvorschlag",
+    "en": "Order suggestion"
+  },
+  "/pages/7/meta/help": {
+    "de": "Was nachbestellt werden sollte: alle Artikel, deren Bestand unter dem Mindestbestand liegt, nach Lieferant gruppiert, mit den Bestelltagen des Lieferanten. Die vorgeschlagene Menge füllt den Bestand bis zum doppelten Mindestbestand auf. Aus der Lieferanten-Liste öffnet „Bestellvorschlag“ die Liste nur für diesen Lieferanten. Über „CSV“ unter der Tabelle lässt sie sich exportieren.",
+    "en": "What should be reordered: all items whose stock is below the minimum stock, grouped by supplier, with the supplier's order days. The suggested quantity tops stock up to twice the minimum stock. From the suppliers list, “Order suggestion” opens the list for that supplier only. Use “CSV” below the table to export it."
+  },
+  "/pages/7/elements/0/config/title": {
+    "de": "Artikel unter Mindestbestand",
+    "en": "Items below minimum stock"
+  },
+  "/pages/7/elements/0/config/columns/0/title": {
+    "de": "Lieferant",
+    "en": "Supplier"
+  },
+  "/pages/7/elements/0/config/columns/1/title": {
+    "de": "Bestelltage",
+    "en": "Order days"
+  },
+  "/pages/7/elements/0/config/columns/2/title": {
+    "de": "Artikel",
+    "en": "Item"
+  },
+  "/pages/7/elements/0/config/columns/3/title": {
+    "de": "Bestand",
+    "en": "Stock"
+  },
+  "/pages/7/elements/0/config/columns/4/title": {
+    "de": "Mindestbestand",
+    "en": "Minimum stock"
+  },
+  "/pages/7/elements/0/config/columns/5/title": {
+    "de": "Vorschlag",
+    "en": "Suggestion"
+  },
+  "/pages/7/elements/0/config/columns/6/title": {
+    "de": "Einheit",
+    "en": "Unit"
+  },
+  "/pages/7/elements/0/config/columns/7/title": {
+    "de": "Warenwert (EK)",
+    "en": "Goods value (purchase)"
+  },
+  "/pages/7/elements/0/config/options/emptyText": {
+    "de": "Alles im grünen Bereich: Kein Artikel liegt unter dem Mindestbestand.",
+    "en": "All good: no item is below the minimum stock."
+  },
+  "/pages/8/meta/title": {
+    "de": "Artikel",
+    "en": "Item"
+  },
+  "/pages/8/meta/help": {
+    "de": "Der Artikelstamm mit Warengruppe, Lieferant, Preisen, Bestand und Mindestbestand; auf schmalen Bildschirmen klappt der Pfeil links EAN, Einheit, MwSt, Kühlware und Allergene auf. Zellen per Doppelklick ändern, „Neue Zeile“ legt einen Artikel an. „Lieferung buchen“ in der Zeile öffnet den Wareneingang mit diesem Artikel. Der Bestand wird über Wareneingang und Abschriften fortgeschrieben.",
+    "en": "The item master with product group, supplier, prices, stock and minimum stock; on narrow screens the arrow on the left expands EAN, unit, VAT, refrigerated goods and allergens. Double-click cells to edit them, “New row” creates an item. “Book delivery” in the row opens the goods receipt with this item. Stock is updated through goods receipts and write-offs."
+  },
+  "/pages/8/elements/0/config/columns/0/title": {
+    "de": "EAN",
+    "en": "EAN"
+  },
+  "/pages/8/elements/0/config/columns/1/title": {
+    "de": "Bezeichnung",
+    "en": "Name"
+  },
+  "/pages/8/elements/0/config/columns/2/title": {
+    "de": "Warengruppe",
+    "en": "Product group"
+  },
+  "/pages/8/elements/0/config/columns/3/title": {
+    "de": "Lieferant",
+    "en": "Supplier"
+  },
+  "/pages/8/elements/0/config/columns/4/title": {
+    "de": "Einheit",
+    "en": "Unit"
+  },
+  "/pages/8/elements/0/config/columns/5/title": {
+    "de": "Einkauf",
+    "en": "Purchasing"
+  },
+  "/pages/8/elements/0/config/columns/6/title": {
+    "de": "Verkauf",
+    "en": "Sale"
+  },
+  "/pages/8/elements/0/config/columns/7/title": {
+    "de": "MwSt",
+    "en": "VAT"
+  },
+  "/pages/8/elements/0/config/columns/8/title": {
+    "de": "Bestand",
+    "en": "Stock"
+  },
+  "/pages/8/elements/0/config/columns/9/title": {
+    "de": "Mindestbestand",
+    "en": "Minimum stock"
+  },
+  "/pages/8/elements/0/config/columns/10/title": {
+    "de": "Kühlware",
+    "en": "Refrigerated goods"
+  },
+  "/pages/8/elements/0/config/columns/11/title": {
+    "de": "Allergene",
+    "en": "Allergens"
+  },
+  "/pages/8/elements/0/config/options/emptyText": {
+    "de": "Noch keine Artikel — „Neue Zeile“ legt den ersten an.",
+    "en": "No items yet — “New row” creates the first one."
+  },
+  "/pages/8/elements/0/config/options/rowActions/0/label": {
+    "de": "Lieferung buchen",
+    "en": "Book delivery"
+  },
+  "/pages/9/meta/title": {
+    "de": "Lieferanten",
+    "en": "Suppliers"
+  },
+  "/pages/9/meta/help": {
+    "de": "Die Lieferanten mit Ansprechpartner, Telefon, Bestelltagen und Mindestbestellwert. Zellen per Doppelklick ändern, „Neue Zeile“ legt einen Lieferanten an. „Bestellvorschlag“ in der Zeile zeigt, was bei diesem Lieferanten nachzubestellen ist.",
+    "en": "The suppliers with contact person, phone, order days and minimum order value. Double-click cells to edit them, “New row” creates a supplier. “Order suggestion” in the row shows what needs to be reordered from this supplier."
+  },
+  "/pages/9/elements/0/config/columns/0/title": {
+    "de": "Kürzel",
+    "en": "Initials"
+  },
+  "/pages/9/elements/0/config/columns/1/title": {
+    "de": "Lieferant",
+    "en": "Supplier"
+  },
+  "/pages/9/elements/0/config/columns/2/title": {
+    "de": "Ansprechpartner",
+    "en": "Contact person"
+  },
+  "/pages/9/elements/0/config/columns/3/title": {
+    "de": "Telefon",
+    "en": "Phone"
+  },
+  "/pages/9/elements/0/config/columns/4/title": {
+    "de": "Bestelltage",
+    "en": "Order days"
+  },
+  "/pages/9/elements/0/config/columns/5/title": {
+    "de": "Mindestbestellwert",
+    "en": "Minimum order value"
+  },
+  "/pages/9/elements/0/config/columns/6/title": {
+    "de": "Notiz",
+    "en": "Note"
+  },
+  "/pages/9/elements/0/config/options/emptyText": {
+    "de": "Noch keine Lieferanten — „Neue Zeile“ legt den ersten an.",
+    "en": "No suppliers yet — “New row” creates the first one."
+  },
+  "/pages/9/elements/0/config/options/rowActions/0/label": {
+    "de": "Bestellvorschlag",
+    "en": "Order suggestion"
+  },
+  "/recordSchemas/0/fields/0/label": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/recordSchemas/0/fields/1/label": {
+    "de": "Artikel",
+    "en": "Item"
+  },
+  "/recordSchemas/0/fields/2/label": {
+    "de": "Charge (Wareneingang)",
+    "en": "Batch (goods receipt)"
+  },
+  "/recordSchemas/0/fields/3/label": {
+    "de": "Menge",
+    "en": "Quantity"
+  },
+  "/recordSchemas/0/fields/4/label": {
+    "de": "Grund",
+    "en": "Reason"
+  },
+  "/recordSchemas/0/fields/5/label": {
+    "de": "Bemerkung",
+    "en": "Remarks"
+  },
+  "/recordSchemas/1/fields/0/label": {
+    "de": "EAN",
+    "en": "EAN"
+  },
+  "/recordSchemas/1/fields/1/label": {
+    "de": "Bezeichnung",
+    "en": "Name"
+  },
+  "/recordSchemas/1/fields/2/label": {
+    "de": "Warengruppe",
+    "en": "Product group"
+  },
+  "/recordSchemas/1/fields/3/label": {
+    "de": "Lieferant",
+    "en": "Supplier"
+  },
+  "/recordSchemas/1/fields/4/label": {
+    "de": "Einheit",
+    "en": "Unit"
+  },
+  "/recordSchemas/1/fields/5/label": {
+    "de": "Einkaufspreis (€)",
+    "en": "Purchase price (€)"
+  },
+  "/recordSchemas/1/fields/6/label": {
+    "de": "Verkaufspreis (€)",
+    "en": "Selling price (€)"
+  },
+  "/recordSchemas/1/fields/7/label": {
+    "de": "MwSt (%)",
+    "en": "VAT (%)"
+  },
+  "/recordSchemas/1/fields/8/label": {
+    "de": "Bestand",
+    "en": "Stock"
+  },
+  "/recordSchemas/1/fields/9/label": {
+    "de": "Mindestbestand",
+    "en": "Minimum stock"
+  },
+  "/recordSchemas/1/fields/10/label": {
+    "de": "Kühlware",
+    "en": "Refrigerated goods"
+  },
+  "/recordSchemas/1/fields/11/label": {
+    "de": "Allergene",
+    "en": "Allergens"
+  },
+  "/recordSchemas/2/fields/0/label": {
+    "de": "Gerät-Nr.",
+    "en": "Device no."
+  },
+  "/recordSchemas/2/fields/1/label": {
+    "de": "Bezeichnung",
+    "en": "Name"
+  },
+  "/recordSchemas/2/fields/2/label": {
+    "de": "Standort",
+    "en": "Location"
+  },
+  "/recordSchemas/2/fields/3/label": {
+    "de": "Typ",
+    "en": "Type"
+  },
+  "/recordSchemas/2/fields/4/label": {
+    "de": "Grenzwert max. (°C)",
+    "en": "Max. limit (°C)"
+  },
+  "/recordSchemas/3/fields/0/label": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/recordSchemas/3/fields/1/label": {
+    "de": "Messung",
+    "en": "Reading"
+  },
+  "/recordSchemas/3/fields/2/label": {
+    "de": "Kühlgerät",
+    "en": "Cooling unit"
+  },
+  "/recordSchemas/3/fields/3/label": {
+    "de": "Temperatur (°C)",
+    "en": "Temperature (°C)"
+  },
+  "/recordSchemas/3/fields/4/label": {
+    "de": "Maßnahme bei Überschreitung",
+    "en": "Corrective action when limit exceeded"
+  },
+  "/recordSchemas/3/fields/5/label": {
+    "de": "Erfasst von",
+    "en": "Recorded by"
+  },
+  "/recordSchemas/4/fields/0/label": {
+    "de": "Kürzel",
+    "en": "Initials"
+  },
+  "/recordSchemas/4/fields/1/label": {
+    "de": "Lieferant",
+    "en": "Supplier"
+  },
+  "/recordSchemas/4/fields/2/label": {
+    "de": "Ansprechpartner",
+    "en": "Contact person"
+  },
+  "/recordSchemas/4/fields/3/label": {
+    "de": "Telefon",
+    "en": "Phone"
+  },
+  "/recordSchemas/4/fields/4/label": {
+    "de": "Bestelltage",
+    "en": "Order days"
+  },
+  "/recordSchemas/4/fields/5/label": {
+    "de": "Mindestbestellwert (€)",
+    "en": "Minimum order value (€)"
+  },
+  "/recordSchemas/4/fields/6/label": {
+    "de": "Notiz",
+    "en": "Note"
+  },
+  "/recordSchemas/5/fields/0/label": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/recordSchemas/5/fields/1/label": {
+    "de": "Telefon",
+    "en": "Phone"
+  },
+  "/recordSchemas/5/fields/2/label": {
+    "de": "Kategorie",
+    "en": "Category"
+  },
+  "/recordSchemas/5/fields/3/label": {
+    "de": "Bestellung",
+    "en": "Order"
+  },
+  "/recordSchemas/5/fields/4/label": {
+    "de": "Abholtag",
+    "en": "Pickup day"
+  },
+  "/recordSchemas/5/fields/5/label": {
+    "de": "Uhrzeit",
+    "en": "Time"
+  },
+  "/recordSchemas/5/fields/6/label": {
+    "de": "Preis (€)",
+    "en": "Price (€)"
+  },
+  "/recordSchemas/5/fields/7/label": {
+    "de": "Angezahlt",
+    "en": "Deposit paid"
+  },
+  "/recordSchemas/5/fields/8/label": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/recordSchemas/5/fields/9/label": {
+    "de": "Notiz",
+    "en": "Note"
+  },
+  "/recordSchemas/6/fields/0/label": {
+    "de": "Lieferdatum",
+    "en": "Delivery date"
+  },
+  "/recordSchemas/6/fields/1/label": {
+    "de": "Artikel",
+    "en": "Item"
+  },
+  "/recordSchemas/6/fields/2/label": {
+    "de": "Menge",
+    "en": "Quantity"
+  },
+  "/recordSchemas/6/fields/3/label": {
+    "de": "Restmenge (Charge)",
+    "en": "Remaining quantity (batch)"
+  },
+  "/recordSchemas/6/fields/4/label": {
+    "de": "MHD",
+    "en": "Best-before date"
+  },
+  "/recordSchemas/6/fields/5/label": {
+    "de": "Lieferschein-Nr.",
+    "en": "Delivery note no."
+  },
+  "/recordSchemas/6/fields/6/label": {
+    "de": "Reduziert (%)",
+    "en": "Discounted (%)"
+  },
+  "/recordSchemas/6/fields/7/label": {
+    "de": "Reduziert am",
+    "en": "Discounted on"
+  },
+  "/sampleRecords/0/rows/0/name": {
+    "de": "Bäckerei Hofmann",
+    "en": "Bäckerei Hofmann"
+  },
+  "/sampleRecords/0/rows/0/kontakt": {
+    "de": "Frau Hofmann",
+    "en": "Ms. Hofmann"
+  },
+  "/sampleRecords/0/rows/0/bestelltage": {
+    "de": "täglich bis 17 Uhr (für morgen)",
+    "en": "daily until 17:00 (for tomorrow)"
+  },
+  "/sampleRecords/0/rows/0/notiz": {
+    "de": "Brot und Brötchen, Lieferung ab 6 Uhr",
+    "en": "Bread and rolls, delivery from 6:00"
+  },
+  "/sampleRecords/0/rows/1/name": {
+    "de": "Metzgerei Brandner",
+    "en": "Metzgerei Brandner"
+  },
+  "/sampleRecords/0/rows/1/kontakt": {
+    "de": "Herr Brandner",
+    "en": "Mr. Brandner"
+  },
+  "/sampleRecords/0/rows/1/bestelltage": {
+    "de": "Mo, Mi, Fr",
+    "en": "Mon, Wed, Fri"
+  },
+  "/sampleRecords/0/rows/1/notiz": {
+    "de": "Frischetheke Wurst und Fleisch",
+    "en": "Fresh counter, cold cuts and meat"
+  },
+  "/sampleRecords/0/rows/2/name": {
+    "de": "Großhandel Frisch & Fein",
+    "en": "Großhandel Frisch & Fein"
+  },
+  "/sampleRecords/0/rows/2/kontakt": {
+    "de": "Kundenservice",
+    "en": "Customer service"
+  },
+  "/sampleRecords/0/rows/2/bestelltage": {
+    "de": "Mo, Do",
+    "en": "Mon, Thu"
+  },
+  "/sampleRecords/0/rows/2/notiz": {
+    "de": "Trockensortiment, Getränke, Tiefkühl, Drogerie",
+    "en": "Dry goods, beverages, frozen food, drugstore items"
+  },
+  "/sampleRecords/0/rows/3/name": {
+    "de": "Hofgemeinschaft Lindenhof",
+    "en": "Hofgemeinschaft Lindenhof"
+  },
+  "/sampleRecords/0/rows/3/kontakt": {
+    "de": "Herr Lindner",
+    "en": "Mr. Lindner"
+  },
+  "/sampleRecords/0/rows/3/bestelltage": {
+    "de": "Di, Fr",
+    "en": "Tue, Fri"
+  },
+  "/sampleRecords/0/rows/3/notiz": {
+    "de": "Obst, Gemüse und Eier aus der Region",
+    "en": "Regional fruit, vegetables and eggs"
+  },
+  "/sampleRecords/0/rows/4/name": {
+    "de": "Käserei Bergblick",
+    "en": "Käserei Bergblick"
+  },
+  "/sampleRecords/0/rows/4/kontakt": {
+    "de": "Frau Steiner",
+    "en": "Ms. Steiner"
+  },
+  "/sampleRecords/0/rows/4/bestelltage": {
+    "de": "Di",
+    "en": "Tue"
+  },
+  "/sampleRecords/0/rows/4/notiz": {
+    "de": "Schnittkäse, Weichkäse, Bergkäse",
+    "en": "Semi-hard cheese, soft cheese, mountain cheese"
+  },
+  "/sampleRecords/0/rows/5/name": {
+    "de": "Molkerei Allgäuer Land",
+    "en": "Molkerei Allgäuer Land"
+  },
+  "/sampleRecords/0/rows/5/kontakt": {
+    "de": "Frau Reiter",
+    "en": "Ms. Reiter"
+  },
+  "/sampleRecords/0/rows/5/bestelltage": {
+    "de": "Mo, Do",
+    "en": "Mon, Thu"
+  },
+  "/sampleRecords/0/rows/5/notiz": {
+    "de": "Kühlware, Lieferung am Folgetag",
+    "en": "Refrigerated goods, delivery the next day"
+  },
+  "/sampleRecords/1/rows/0/bezeichnung": {
+    "de": "Bauernbrot 1 kg",
+    "en": "Farmhouse bread 1 kg"
+  },
+  "/sampleRecords/1/rows/0/allergene": {
+    "de": "Gluten (Weizen, Roggen)",
+    "en": "Gluten (wheat, rye)"
+  },
+  "/sampleRecords/1/rows/1/bezeichnung": {
+    "de": "Roggenmischbrot 750 g",
+    "en": "Rye-wheat bread 750 g"
+  },
+  "/sampleRecords/1/rows/1/allergene": {
+    "de": "Gluten (Roggen, Weizen)",
+    "en": "Gluten (rye, wheat)"
+  },
+  "/sampleRecords/1/rows/2/bezeichnung": {
+    "de": "Laugenbrezel",
+    "en": "Lye pretzel"
+  },
+  "/sampleRecords/1/rows/2/allergene": {
+    "de": "Gluten (Weizen)",
+    "en": "Gluten (wheat)"
+  },
+  "/sampleRecords/1/rows/3/bezeichnung": {
+    "de": "Weizenbrötchen",
+    "en": "Wheat roll"
+  },
+  "/sampleRecords/1/rows/3/allergene": {
+    "de": "Gluten (Weizen)",
+    "en": "Gluten (wheat)"
+  },
+  "/sampleRecords/1/rows/4/bezeichnung": {
+    "de": "Dinkelvollkornbrot 500 g",
+    "en": "Whole-grain spelt bread 500 g"
+  },
+  "/sampleRecords/1/rows/4/allergene": {
+    "de": "Gluten (Dinkel)",
+    "en": "Gluten (spelt)"
+  },
+  "/sampleRecords/1/rows/5/bezeichnung": {
+    "de": "Äpfel Elstar",
+    "en": "Elstar apples"
+  },
+  "/sampleRecords/1/rows/6/bezeichnung": {
+    "de": "Birnen Conference",
+    "en": "Conference pears"
+  },
+  "/sampleRecords/1/rows/7/bezeichnung": {
+    "de": "Kartoffeln festkochend 2,5 kg",
+    "en": "Waxy potatoes 2.5 kg"
+  },
+  "/sampleRecords/1/rows/8/bezeichnung": {
+    "de": "Möhren",
+    "en": "Carrots"
+  },
+  "/sampleRecords/1/rows/9/bezeichnung": {
+    "de": "Zwiebeln",
+    "en": "Onions"
+  },
+  "/sampleRecords/1/rows/10/bezeichnung": {
+    "de": "Kopfsalat",
+    "en": "Head lettuce"
+  },
+  "/sampleRecords/1/rows/11/bezeichnung": {
+    "de": "Strauchtomaten",
+    "en": "Vine tomatoes"
+  },
+  "/sampleRecords/1/rows/12/bezeichnung": {
+    "de": "Salatgurke",
+    "en": "Cucumber"
+  },
+  "/sampleRecords/1/rows/13/bezeichnung": {
+    "de": "Freilandeier 10er",
+    "en": "Free-range eggs, 10 pack"
+  },
+  "/sampleRecords/1/rows/13/allergene": {
+    "de": "Ei",
+    "en": "Egg"
+  },
+  "/sampleRecords/1/rows/14/bezeichnung": {
+    "de": "Vollmilch 3,8 % 1 l",
+    "en": "Whole milk 3.8 % 1 l"
+  },
+  "/sampleRecords/1/rows/14/allergene": {
+    "de": "Milch",
+    "en": "Milk"
+  },
+  "/sampleRecords/1/rows/15/bezeichnung": {
+    "de": "Joghurt Natur 500 g",
+    "en": "Plain yogurt 500 g"
+  },
+  "/sampleRecords/1/rows/15/allergene": {
+    "de": "Milch",
+    "en": "Milk"
+  },
+  "/sampleRecords/1/rows/16/bezeichnung": {
+    "de": "Butter 250 g",
+    "en": "Butter 250 g"
+  },
+  "/sampleRecords/1/rows/16/allergene": {
+    "de": "Milch",
+    "en": "Milk"
+  },
+  "/sampleRecords/1/rows/17/bezeichnung": {
+    "de": "Schlagsahne 200 g",
+    "en": "Whipping cream 200 g"
+  },
+  "/sampleRecords/1/rows/17/allergene": {
+    "de": "Milch",
+    "en": "Milk"
+  },
+  "/sampleRecords/1/rows/18/bezeichnung": {
+    "de": "Speisequark 40 % 250 g",
+    "en": "Quark 40 % 250 g"
+  },
+  "/sampleRecords/1/rows/18/allergene": {
+    "de": "Milch",
+    "en": "Milk"
+  },
+  "/sampleRecords/1/rows/19/bezeichnung": {
+    "de": "Fruchtjoghurt Erdbeer 150 g",
+    "en": "Strawberry fruit yogurt 150 g"
+  },
+  "/sampleRecords/1/rows/19/allergene": {
+    "de": "Milch",
+    "en": "Milk"
+  },
+  "/sampleRecords/1/rows/20/bezeichnung": {
+    "de": "Leberkäse frisch",
+    "en": "Fresh Leberkäse"
+  },
+  "/sampleRecords/1/rows/21/bezeichnung": {
+    "de": "Schwarzwälder Schinken",
+    "en": "Black Forest ham"
+  },
+  "/sampleRecords/1/rows/22/bezeichnung": {
+    "de": "Bierschinken",
+    "en": "Beer ham"
+  },
+  "/sampleRecords/1/rows/22/allergene": {
+    "de": "Senf",
+    "en": "Mustard"
+  },
+  "/sampleRecords/1/rows/23/bezeichnung": {
+    "de": "Landjäger",
+    "en": "Landjäger"
+  },
+  "/sampleRecords/1/rows/24/bezeichnung": {
+    "de": "Bratwurst fein",
+    "en": "Fine bratwurst"
+  },
+  "/sampleRecords/1/rows/24/allergene": {
+    "de": "Senf",
+    "en": "Mustard"
+  },
+  "/sampleRecords/1/rows/25/bezeichnung": {
+    "de": "Schweinebraten Schulter",
+    "en": "Pork shoulder roast"
+  },
+  "/sampleRecords/1/rows/26/bezeichnung": {
+    "de": "Bergkäse",
+    "en": "Mountain cheese"
+  },
+  "/sampleRecords/1/rows/26/allergene": {
+    "de": "Milch",
+    "en": "Milk"
+  },
+  "/sampleRecords/1/rows/27/bezeichnung": {
+    "de": "Emmentaler",
+    "en": "Emmental"
+  },
+  "/sampleRecords/1/rows/27/allergene": {
+    "de": "Milch",
+    "en": "Milk"
+  },
+  "/sampleRecords/1/rows/28/bezeichnung": {
+    "de": "Camembert",
+    "en": "Camembert"
+  },
+  "/sampleRecords/1/rows/28/allergene": {
+    "de": "Milch",
+    "en": "Milk"
+  },
+  "/sampleRecords/1/rows/29/bezeichnung": {
+    "de": "Frischkäse Kräuter 200 g",
+    "en": "Herb cream cheese 200 g"
+  },
+  "/sampleRecords/1/rows/29/allergene": {
+    "de": "Milch",
+    "en": "Milk"
+  },
+  "/sampleRecords/1/rows/30/bezeichnung": {
+    "de": "Spaghetti 500 g",
+    "en": "Spaghetti 500 g"
+  },
+  "/sampleRecords/1/rows/30/allergene": {
+    "de": "Gluten (Weizen)",
+    "en": "Gluten (wheat)"
+  },
+  "/sampleRecords/1/rows/31/bezeichnung": {
+    "de": "Basmatireis 1 kg",
+    "en": "Basmati rice 1 kg"
+  },
+  "/sampleRecords/1/rows/32/bezeichnung": {
+    "de": "Weizenmehl Type 405, 1 kg",
+    "en": "Wheat flour type 405, 1 kg"
+  },
+  "/sampleRecords/1/rows/32/allergene": {
+    "de": "Gluten (Weizen)",
+    "en": "Gluten (wheat)"
+  },
+  "/sampleRecords/1/rows/33/bezeichnung": {
+    "de": "Zucker 1 kg",
+    "en": "Sugar 1 kg"
+  },
+  "/sampleRecords/1/rows/34/bezeichnung": {
+    "de": "Rapsöl 1 l",
+    "en": "Rapeseed oil 1 l"
+  },
+  "/sampleRecords/1/rows/35/bezeichnung": {
+    "de": "Filterkaffee gemahlen 500 g",
+    "en": "Ground filter coffee 500 g"
+  },
+  "/sampleRecords/1/rows/36/bezeichnung": {
+    "de": "Apfelsaft naturtrüb 1 l",
+    "en": "Cloudy apple juice 1 l"
+  },
+  "/sampleRecords/1/rows/37/bezeichnung": {
+    "de": "Mineralwasser medium 12 x 0,7 l",
+    "en": "Mineral water medium 12 x 0.7 l"
+  },
+  "/sampleRecords/1/rows/38/bezeichnung": {
+    "de": "Spinat TK 450 g",
+    "en": "Frozen spinach 450 g"
+  },
+  "/sampleRecords/1/rows/39/bezeichnung": {
+    "de": "Pizza Salami TK",
+    "en": "Frozen salami pizza"
+  },
+  "/sampleRecords/1/rows/39/allergene": {
+    "de": "Gluten (Weizen), Milch",
+    "en": "Gluten (wheat), milk"
+  },
+  "/sampleRecords/1/rows/40/bezeichnung": {
+    "de": "Spülmittel 500 ml",
+    "en": "Dish soap 500 ml"
+  },
+  "/sampleRecords/3/rows/0/bemerkung": {
+    "de": "Brötchen vom Vortag",
+    "en": "Rolls from the previous day"
+  },
+  "/sampleRecords/3/rows/1/bemerkung": {
+    "de": "Karton beim Einräumen heruntergefallen",
+    "en": "Box dropped while stocking shelves"
+  },
+  "/sampleRecords/3/rows/2/bemerkung": {
+    "de": "Druckstellen, nicht mehr verkäuflich",
+    "en": "Bruises, no longer sellable"
+  },
+  "/sampleRecords/3/rows/3/bemerkung": {
+    "de": "Karton heruntergefallen",
+    "en": "Box dropped"
+  },
+  "/sampleRecords/3/rows/4/bemerkung": {
+    "de": "Abgelaufene Becher aus Vorcharge",
+    "en": "Expired cups from previous batch"
+  },
+  "/sampleRecords/4/rows/0/bezeichnung": {
+    "de": "Frischetheke",
+    "en": "Fresh counter"
+  },
+  "/sampleRecords/4/rows/1/bezeichnung": {
+    "de": "Milchkühlregal",
+    "en": "Dairy cooler shelf"
+  },
+  "/sampleRecords/4/rows/1/standort": {
+    "de": "Verkaufsraum",
+    "en": "Sales room"
+  },
+  "/sampleRecords/4/rows/2/bezeichnung": {
+    "de": "Käsekühlung",
+    "en": "Cheese cooler"
+  },
+  "/sampleRecords/4/rows/3/bezeichnung": {
+    "de": "Kühlzelle Lager",
+    "en": "Warehouse cold room"
+  },
+  "/sampleRecords/4/rows/3/standort": {
+    "de": "Lager",
+    "en": "Warehouse"
+  },
+  "/sampleRecords/4/rows/4/bezeichnung": {
+    "de": "Tiefkühltruhe",
+    "en": "Chest freezer"
+  },
+  "/sampleRecords/4/rows/4/standort": {
+    "de": "Verkaufsraum",
+    "en": "Sales room"
+  },
+  "/sampleRecords/5/rows/0/erfasst_von": {
+    "de": "Christa",
+    "en": "Christa"
+  },
+  "/sampleRecords/5/rows/1/erfasst_von": {
+    "de": "Birgit",
+    "en": "Birgit"
+  },
+  "/sampleRecords/5/rows/2/erfasst_von": {
+    "de": "Anna",
+    "en": "Anna"
+  },
+  "/sampleRecords/5/rows/3/erfasst_von": {
+    "de": "Birgit",
+    "en": "Birgit"
+  },
+  "/sampleRecords/5/rows/4/erfasst_von": {
+    "de": "Doris",
+    "en": "Doris"
+  },
+  "/sampleRecords/5/rows/5/erfasst_von": {
+    "de": "Birgit",
+    "en": "Birgit"
+  },
+  "/sampleRecords/5/rows/6/erfasst_von": {
+    "de": "Birgit",
+    "en": "Birgit"
+  },
+  "/sampleRecords/5/rows/7/erfasst_von": {
+    "de": "Doris",
+    "en": "Doris"
+  },
+  "/sampleRecords/5/rows/8/erfasst_von": {
+    "de": "Doris",
+    "en": "Doris"
+  },
+  "/sampleRecords/5/rows/9/erfasst_von": {
+    "de": "Christa",
+    "en": "Christa"
+  },
+  "/sampleRecords/5/rows/10/erfasst_von": {
+    "de": "Doris",
+    "en": "Doris"
+  },
+  "/sampleRecords/5/rows/11/erfasst_von": {
+    "de": "Birgit",
+    "en": "Birgit"
+  },
+  "/sampleRecords/5/rows/12/erfasst_von": {
+    "de": "Christa",
+    "en": "Christa"
+  },
+  "/sampleRecords/5/rows/13/erfasst_von": {
+    "de": "Doris",
+    "en": "Doris"
+  },
+  "/sampleRecords/5/rows/14/erfasst_von": {
+    "de": "Christa",
+    "en": "Christa"
+  },
+  "/sampleRecords/5/rows/15/erfasst_von": {
+    "de": "Anna",
+    "en": "Anna"
+  },
+  "/sampleRecords/5/rows/16/erfasst_von": {
+    "de": "Birgit",
+    "en": "Birgit"
+  },
+  "/sampleRecords/5/rows/17/erfasst_von": {
+    "de": "Christa",
+    "en": "Christa"
+  },
+  "/sampleRecords/5/rows/18/erfasst_von": {
+    "de": "Doris",
+    "en": "Doris"
+  },
+  "/sampleRecords/5/rows/19/erfasst_von": {
+    "de": "Doris",
+    "en": "Doris"
+  },
+  "/sampleRecords/5/rows/20/erfasst_von": {
+    "de": "Christa",
+    "en": "Christa"
+  },
+  "/sampleRecords/5/rows/21/erfasst_von": {
+    "de": "Christa",
+    "en": "Christa"
+  },
+  "/sampleRecords/5/rows/22/erfasst_von": {
+    "de": "Anna",
+    "en": "Anna"
+  },
+  "/sampleRecords/5/rows/23/erfasst_von": {
+    "de": "Anna",
+    "en": "Anna"
+  },
+  "/sampleRecords/5/rows/24/erfasst_von": {
+    "de": "Anna",
+    "en": "Anna"
+  },
+  "/sampleRecords/5/rows/25/erfasst_von": {
+    "de": "Christa",
+    "en": "Christa"
+  },
+  "/sampleRecords/5/rows/26/erfasst_von": {
+    "de": "Christa",
+    "en": "Christa"
+  },
+  "/sampleRecords/5/rows/27/erfasst_von": {
+    "de": "Anna",
+    "en": "Anna"
+  },
+  "/sampleRecords/5/rows/28/erfasst_von": {
+    "de": "Doris",
+    "en": "Doris"
+  },
+  "/sampleRecords/5/rows/29/erfasst_von": {
+    "de": "Doris",
+    "en": "Doris"
+  },
+  "/sampleRecords/5/rows/30/massnahme": {
+    "de": "Kühlungstür über Nacht nicht ganz geschlossen. Ware geprüft, Tür repariert, nach 1 h wieder 6,4 °C.",
+    "en": "Cooler door not fully closed overnight. Goods checked, door repaired, back to 6.4 °C after 1 h."
+  },
+  "/sampleRecords/5/rows/30/erfasst_von": {
+    "de": "Anna",
+    "en": "Anna"
+  },
+  "/sampleRecords/5/rows/31/erfasst_von": {
+    "de": "Christa",
+    "en": "Christa"
+  },
+  "/sampleRecords/5/rows/32/erfasst_von": {
+    "de": "Doris",
+    "en": "Doris"
+  },
+  "/sampleRecords/5/rows/33/erfasst_von": {
+    "de": "Anna",
+    "en": "Anna"
+  },
+  "/sampleRecords/5/rows/34/erfasst_von": {
+    "de": "Anna",
+    "en": "Anna"
+  },
+  "/sampleRecords/5/rows/35/erfasst_von": {
+    "de": "Birgit",
+    "en": "Birgit"
+  },
+  "/sampleRecords/5/rows/36/erfasst_von": {
+    "de": "Birgit",
+    "en": "Birgit"
+  },
+  "/sampleRecords/5/rows/37/erfasst_von": {
+    "de": "Christa",
+    "en": "Christa"
+  },
+  "/sampleRecords/5/rows/38/erfasst_von": {
+    "de": "Birgit",
+    "en": "Birgit"
+  },
+  "/sampleRecords/5/rows/39/erfasst_von": {
+    "de": "Anna",
+    "en": "Anna"
+  },
+  "/sampleRecords/5/rows/40/erfasst_von": {
+    "de": "Christa",
+    "en": "Christa"
+  },
+  "/sampleRecords/5/rows/41/erfasst_von": {
+    "de": "Christa",
+    "en": "Christa"
+  },
+  "/sampleRecords/5/rows/42/erfasst_von": {
+    "de": "Birgit",
+    "en": "Birgit"
+  },
+  "/sampleRecords/5/rows/43/erfasst_von": {
+    "de": "Birgit",
+    "en": "Birgit"
+  },
+  "/sampleRecords/5/rows/44/erfasst_von": {
+    "de": "Doris",
+    "en": "Doris"
+  },
+  "/sampleRecords/5/rows/45/erfasst_von": {
+    "de": "Christa",
+    "en": "Christa"
+  },
+  "/sampleRecords/5/rows/46/erfasst_von": {
+    "de": "Anna",
+    "en": "Anna"
+  },
+  "/sampleRecords/5/rows/47/erfasst_von": {
+    "de": "Christa",
+    "en": "Christa"
+  },
+  "/sampleRecords/5/rows/48/erfasst_von": {
+    "de": "Doris",
+    "en": "Doris"
+  },
+  "/sampleRecords/5/rows/49/erfasst_von": {
+    "de": "Doris",
+    "en": "Doris"
+  },
+  "/sampleRecords/5/rows/50/erfasst_von": {
+    "de": "Anna",
+    "en": "Anna"
+  },
+  "/sampleRecords/5/rows/51/erfasst_von": {
+    "de": "Christa",
+    "en": "Christa"
+  },
+  "/sampleRecords/5/rows/52/erfasst_von": {
+    "de": "Birgit",
+    "en": "Birgit"
+  },
+  "/sampleRecords/5/rows/53/erfasst_von": {
+    "de": "Doris",
+    "en": "Doris"
+  },
+  "/sampleRecords/5/rows/54/erfasst_von": {
+    "de": "Doris",
+    "en": "Doris"
+  },
+  "/sampleRecords/5/rows/55/erfasst_von": {
+    "de": "Anna",
+    "en": "Anna"
+  },
+  "/sampleRecords/5/rows/56/massnahme": {
+    "de": "Truhe war überfüllt und Deckel nicht dicht. Ware umgeschichtet, Dichtung gereinigt; abends wieder unter -18 °C.",
+    "en": "Freezer was overfilled and lid not sealed. Goods rearranged, gasket cleaned; back below -18 °C in the evening."
+  },
+  "/sampleRecords/5/rows/56/erfasst_von": {
+    "de": "Christa",
+    "en": "Christa"
+  },
+  "/sampleRecords/5/rows/57/massnahme": {
+    "de": "Abtauautomatik hing. Manuell abgetaut, Thermostat nachgestellt, Ware stichprobenartig geprüft (alles ok).",
+    "en": "Auto-defrost stuck. Defrosted manually, thermostat readjusted, goods spot-checked (all OK)."
+  },
+  "/sampleRecords/5/rows/57/erfasst_von": {
+    "de": "Doris",
+    "en": "Doris"
+  },
+  "/sampleRecords/5/rows/58/erfasst_von": {
+    "de": "Anna",
+    "en": "Anna"
+  },
+  "/sampleRecords/5/rows/59/erfasst_von": {
+    "de": "Anna",
+    "en": "Anna"
+  },
+  "/sampleRecords/5/rows/60/erfasst_von": {
+    "de": "Anna",
+    "en": "Anna"
+  },
+  "/sampleRecords/5/rows/61/erfasst_von": {
+    "de": "Birgit",
+    "en": "Birgit"
+  },
+  "/sampleRecords/5/rows/62/erfasst_von": {
+    "de": "Doris",
+    "en": "Doris"
+  },
+  "/sampleRecords/5/rows/63/erfasst_von": {
+    "de": "Christa",
+    "en": "Christa"
+  },
+  "/sampleRecords/5/rows/64/erfasst_von": {
+    "de": "Birgit",
+    "en": "Birgit"
+  },
+  "/sampleRecords/5/rows/65/erfasst_von": {
+    "de": "Birgit",
+    "en": "Birgit"
+  },
+  "/sampleRecords/5/rows/66/erfasst_von": {
+    "de": "Birgit",
+    "en": "Birgit"
+  },
+  "/sampleRecords/5/rows/67/erfasst_von": {
+    "de": "Birgit",
+    "en": "Birgit"
+  },
+  "/sampleRecords/5/rows/68/erfasst_von": {
+    "de": "Anna",
+    "en": "Anna"
+  },
+  "/sampleRecords/5/rows/69/erfasst_von": {
+    "de": "Christa",
+    "en": "Christa"
+  },
+  "/sampleRecords/5/rows/70/erfasst_von": {
+    "de": "Birgit",
+    "en": "Birgit"
+  },
+  "/sampleRecords/5/rows/71/erfasst_von": {
+    "de": "Birgit",
+    "en": "Birgit"
+  },
+  "/sampleRecords/5/rows/72/erfasst_von": {
+    "de": "Birgit",
+    "en": "Birgit"
+  },
+  "/sampleRecords/5/rows/73/erfasst_von": {
+    "de": "Christa",
+    "en": "Christa"
+  },
+  "/sampleRecords/5/rows/74/massnahme": {
+    "de": "Tür stand offen, geschlossen; Ware geprüft, Nachmessung in 1 Std.",
+    "en": "Door was open, closed it; goods checked, re-measure in 1 h."
+  },
+  "/sampleRecords/5/rows/75/erfasst_von": {
+    "de": "Anna",
+    "en": "Anna"
+  },
+  "/sampleRecords/5/rows/76/erfasst_von": {
+    "de": "Christa",
+    "en": "Christa"
+  },
+  "/sampleRecords/5/rows/77/erfasst_von": {
+    "de": "Doris",
+    "en": "Doris"
+  },
+  "/sampleRecords/5/rows/78/erfasst_von": {
+    "de": "Anna",
+    "en": "Anna"
+  },
+  "/sampleRecords/5/rows/79/erfasst_von": {
+    "de": "Anna",
+    "en": "Anna"
+  },
+  "/sampleRecords/5/rows/80/erfasst_von": {
+    "de": "Christa",
+    "en": "Christa"
+  },
+  "/sampleRecords/5/rows/81/erfasst_von": {
+    "de": "Birgit",
+    "en": "Birgit"
+  },
+  "/sampleRecords/5/rows/82/erfasst_von": {
+    "de": "Anna",
+    "en": "Anna"
+  },
+  "/sampleRecords/5/rows/83/erfasst_von": {
+    "de": "Christa",
+    "en": "Christa"
+  },
+  "/sampleRecords/5/rows/84/erfasst_von": {
+    "de": "Doris",
+    "en": "Doris"
+  },
+  "/sampleRecords/5/rows/85/erfasst_von": {
+    "de": "Anna",
+    "en": "Anna"
+  },
+  "/sampleRecords/5/rows/86/erfasst_von": {
+    "de": "Anna",
+    "en": "Anna"
+  },
+  "/sampleRecords/5/rows/87/erfasst_von": {
+    "de": "Anna",
+    "en": "Anna"
+  },
+  "/sampleRecords/5/rows/88/erfasst_von": {
+    "de": "Anna",
+    "en": "Anna"
+  },
+  "/sampleRecords/5/rows/89/erfasst_von": {
+    "de": "Christa",
+    "en": "Christa"
+  },
+  "/sampleRecords/5/rows/90/erfasst_von": {
+    "de": "Doris",
+    "en": "Doris"
+  },
+  "/sampleRecords/5/rows/91/erfasst_von": {
+    "de": "Doris",
+    "en": "Doris"
+  },
+  "/sampleRecords/5/rows/92/erfasst_von": {
+    "de": "Birgit",
+    "en": "Birgit"
+  },
+  "/sampleRecords/5/rows/93/erfasst_von": {
+    "de": "Birgit",
+    "en": "Birgit"
+  },
+  "/sampleRecords/5/rows/94/erfasst_von": {
+    "de": "Anna",
+    "en": "Anna"
+  },
+  "/sampleRecords/5/rows/95/erfasst_von": {
+    "de": "Doris",
+    "en": "Doris"
+  },
+  "/sampleRecords/5/rows/96/erfasst_von": {
+    "de": "Birgit",
+    "en": "Birgit"
+  },
+  "/sampleRecords/5/rows/97/erfasst_von": {
+    "de": "Birgit",
+    "en": "Birgit"
+  },
+  "/sampleRecords/5/rows/98/erfasst_von": {
+    "de": "Birgit",
+    "en": "Birgit"
+  },
+  "/sampleRecords/5/rows/99/erfasst_von": {
+    "de": "Birgit",
+    "en": "Birgit"
+  },
+  "/sampleRecords/5/rows/100/erfasst_von": {
+    "de": "Anna",
+    "en": "Anna"
+  },
+  "/sampleRecords/5/rows/101/erfasst_von": {
+    "de": "Anna",
+    "en": "Anna"
+  },
+  "/sampleRecords/5/rows/102/erfasst_von": {
+    "de": "Doris",
+    "en": "Doris"
+  },
+  "/sampleRecords/5/rows/103/erfasst_von": {
+    "de": "Anna",
+    "en": "Anna"
+  },
+  "/sampleRecords/5/rows/104/erfasst_von": {
+    "de": "Birgit",
+    "en": "Birgit"
+  },
+  "/sampleRecords/5/rows/105/erfasst_von": {
+    "de": "Doris",
+    "en": "Doris"
+  },
+  "/sampleRecords/5/rows/106/erfasst_von": {
+    "de": "Christa",
+    "en": "Christa"
+  },
+  "/sampleRecords/5/rows/107/erfasst_von": {
+    "de": "Doris",
+    "en": "Doris"
+  },
+  "/sampleRecords/5/rows/108/erfasst_von": {
+    "de": "Birgit",
+    "en": "Birgit"
+  },
+  "/sampleRecords/5/rows/109/erfasst_von": {
+    "de": "Anna",
+    "en": "Anna"
+  },
+  "/sampleRecords/5/rows/110/erfasst_von": {
+    "de": "Birgit",
+    "en": "Birgit"
+  },
+  "/sampleRecords/5/rows/111/erfasst_von": {
+    "de": "Birgit",
+    "en": "Birgit"
+  },
+  "/sampleRecords/5/rows/112/erfasst_von": {
+    "de": "Anna",
+    "en": "Anna"
+  },
+  "/sampleRecords/5/rows/113/erfasst_von": {
+    "de": "Christa",
+    "en": "Christa"
+  },
+  "/sampleRecords/5/rows/114/erfasst_von": {
+    "de": "Anna",
+    "en": "Anna"
+  },
+  "/sampleRecords/5/rows/115/erfasst_von": {
+    "de": "Doris",
+    "en": "Doris"
+  },
+  "/sampleRecords/5/rows/116/erfasst_von": {
+    "de": "Anna",
+    "en": "Anna"
+  },
+  "/sampleRecords/5/rows/117/erfasst_von": {
+    "de": "Birgit",
+    "en": "Birgit"
+  },
+  "/sampleRecords/5/rows/118/erfasst_von": {
+    "de": "Birgit",
+    "en": "Birgit"
+  },
+  "/sampleRecords/5/rows/119/erfasst_von": {
+    "de": "Anna",
+    "en": "Anna"
+  },
+  "/sampleRecords/5/rows/120/erfasst_von": {
+    "de": "Anna",
+    "en": "Anna"
+  },
+  "/sampleRecords/5/rows/121/erfasst_von": {
+    "de": "Doris",
+    "en": "Doris"
+  },
+  "/sampleRecords/5/rows/122/erfasst_von": {
+    "de": "Birgit",
+    "en": "Birgit"
+  },
+  "/sampleRecords/5/rows/123/erfasst_von": {
+    "de": "Christa",
+    "en": "Christa"
+  },
+  "/sampleRecords/5/rows/124/erfasst_von": {
+    "de": "Doris",
+    "en": "Doris"
+  },
+  "/sampleRecords/5/rows/125/erfasst_von": {
+    "de": "Anna",
+    "en": "Anna"
+  },
+  "/sampleRecords/5/rows/126/erfasst_von": {
+    "de": "Christa",
+    "en": "Christa"
+  },
+  "/sampleRecords/5/rows/127/erfasst_von": {
+    "de": "Anna",
+    "en": "Anna"
+  },
+  "/sampleRecords/5/rows/128/erfasst_von": {
+    "de": "Christa",
+    "en": "Christa"
+  },
+  "/sampleRecords/5/rows/129/erfasst_von": {
+    "de": "Birgit",
+    "en": "Birgit"
+  },
+  "/sampleRecords/5/rows/130/erfasst_von": {
+    "de": "Christa",
+    "en": "Christa"
+  },
+  "/sampleRecords/5/rows/131/erfasst_von": {
+    "de": "Doris",
+    "en": "Doris"
+  },
+  "/sampleRecords/5/rows/132/erfasst_von": {
+    "de": "Anna",
+    "en": "Anna"
+  },
+  "/sampleRecords/5/rows/133/erfasst_von": {
+    "de": "Doris",
+    "en": "Doris"
+  },
+  "/sampleRecords/6/rows/0/kunde": {
+    "de": "Frau Hartmann",
+    "en": "Ms. Hartmann"
+  },
+  "/sampleRecords/6/rows/0/beschreibung": {
+    "de": "Partyplatte Wurst und Käse für 12 Personen",
+    "en": "Party platter of cold cuts and cheese for 12 people"
+  },
+  "/sampleRecords/6/rows/1/kunde": {
+    "de": "Familie Öztürk",
+    "en": "Öztürk family"
+  },
+  "/sampleRecords/6/rows/1/beschreibung": {
+    "de": "Erdbeertorte, 12 Stück",
+    "en": "Strawberry cake, 12 slices"
+  },
+  "/sampleRecords/6/rows/2/kunde": {
+    "de": "Frau Maier",
+    "en": "Ms. Maier"
+  },
+  "/sampleRecords/6/rows/2/beschreibung": {
+    "de": "Schweinebraten Schulter 2 kg, vom Metzger vorbereitet",
+    "en": "Pork shoulder roast 2 kg, prepared by the butcher"
+  },
+  "/sampleRecords/6/rows/3/kunde": {
+    "de": "Frau Schuster",
+    "en": "Ms. Schuster"
+  },
+  "/sampleRecords/6/rows/3/beschreibung": {
+    "de": "Präsentkorb klein mit regionalen Produkten",
+    "en": "Small gift basket with regional products"
+  },
+  "/sampleRecords/6/rows/4/kunde": {
+    "de": "Frau Weber",
+    "en": "Ms. Weber"
+  },
+  "/sampleRecords/6/rows/4/beschreibung": {
+    "de": "Käsesahnetorte, 16 Stück",
+    "en": "Cheese cream cake, 16 slices"
+  },
+  "/sampleRecords/6/rows/5/kunde": {
+    "de": "Herr Kunz",
+    "en": "Mr. Kunz"
+  },
+  "/sampleRecords/6/rows/5/beschreibung": {
+    "de": "Präsentkorb groß: Käse, Wurst, Wein, Marmelade",
+    "en": "Large gift basket: cheese, cold cuts, wine, jam"
+  },
+  "/sampleRecords/6/rows/6/kunde": {
+    "de": "Herr Aigner",
+    "en": "Mr. Aigner"
+  },
+  "/sampleRecords/6/rows/6/beschreibung": {
+    "de": "Rinderbraten 1,5 kg",
+    "en": "Beef roast 1.5 kg"
+  },
+  "/sampleRecords/6/rows/7/kunde": {
+    "de": "Familie Lang",
+    "en": "Lang family"
+  },
+  "/sampleRecords/6/rows/7/beschreibung": {
+    "de": "Nusstorte, 12 Stück",
+    "en": "Nut cake, 12 slices"
+  },
+  "/sampleRecords/6/rows/8/kunde": {
+    "de": "Dorfverein Wiesental",
+    "en": "Dorfverein Wiesental"
+  },
+  "/sampleRecords/6/rows/8/beschreibung": {
+    "de": "Krustenbraten 5 kg für Vereinsfest",
+    "en": "Crackling roast 5 kg for club festival"
+  },
+  "/sampleRecords/6/rows/8/notiz": {
+    "de": "Beim Metzger bis Mi bestellen",
+    "en": "Order from the butcher by Wed"
+  },
+  "/sampleRecords/6/rows/9/kunde": {
+    "de": "Familie Berger",
+    "en": "Berger family"
+  },
+  "/sampleRecords/6/rows/9/beschreibung": {
+    "de": "Schwarzwälder Kirschtorte, 12 Stück, Aufschrift „Alles Gute, Oma“",
+    "en": "Black Forest cake, 12 slices, inscription “All the best, Grandma”"
+  }
+}

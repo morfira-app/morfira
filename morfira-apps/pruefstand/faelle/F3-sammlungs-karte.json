@@ -1,0 +1,82 @@
+{
+  "id": "F3-sammlungs-karte",
+  "titel": "Detailkarte über eine Collection, gefiltert auf die Zeile, als Dialog-Kind",
+  "ausgangslage": {
+    "buendel": "../buendel/filme-nur-dialog.json"
+  },
+  "aufgabe": "Füge der Seite „Filme\" eine Detailkarte mit dem Ref-Namen `sammlung` hinzu.\n\nDatenquelle: Typ `record` über die Collection `filme`, gefiltert auf `record_key = ${params.film}`.\n\nFelder: `nr`, `titel`, `disk`, `kategorie`, `gekauft`.\n\nTrage sie als erstes Kind in `dialog_2` ein. Sonst nichts.",
+  "context": {
+    "pageSlug": "filme"
+  },
+  "erwartung": [
+    {
+      "art": "element",
+      "wo": {
+        "ref_name": "sammlung"
+      },
+      "element_type": "detail-card"
+    },
+    {
+      "art": "quelle",
+      "wo": {
+        "ref_name": "sammlung"
+      },
+      "type": "record",
+      "felder": {
+        "collection": "filme",
+        "filters.record_key": "${params.film}"
+      }
+    },
+    {
+      "art": "config",
+      "wo": {
+        "ref_name": "sammlung"
+      },
+      "spalten": [
+        "nr",
+        "titel",
+        "disk",
+        "kategorie",
+        "gekauft"
+      ]
+    },
+    {
+      "art": "kind-von",
+      "container": {
+        "ref_name": "dialog_2"
+      },
+      "kind": {
+        "ref_name": "sammlung"
+      },
+      "position": 1
+    },
+    {
+      "art": "nicht-im-layout",
+      "wo": {
+        "ref_name": "sammlung"
+      }
+    },
+    {
+      "art": "lauf",
+      "stop_reason": null,
+      "max_failed_calls": 0
+    },
+    {
+      "art": "lauf",
+      "max_iterations": 10,
+      "bekannterMangel": "B25 — der Agent durchsucht die Hilfe bis zu viermal je Lauf; F4 gelingt in 10 Schritten, F3 braucht 13"
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "scaffold_from_template"
+    }
+  ],
+  "deckt": [
+    "B5",
+    "B6",
+    "B10",
+    "B11",
+    "B15",
+    "B22"
+  ]
+}

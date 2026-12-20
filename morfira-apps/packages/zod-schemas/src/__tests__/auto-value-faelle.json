@@ -1,0 +1,23 @@
+{
+  "_zweck": "Gemeinsame Fälle für Auto-Werte (ADR 0259): formatAutoValue (TS, Vorschau) und app.collection_auto_format / app.collection_auto_parse (SQL, maßgeblich) müssen dieselben Ergebnisse liefern. Gelesen von auto-value.test.ts (zod-schemas) und auto-werte-pg.test.ts (backend, echte Postgres).",
+  "format": [
+    { "auto": { "kind": "sequence" }, "n": 7, "ts": "2026-06-01T10:00:00Z", "erwartet": "7" },
+    { "auto": { "kind": "sequence", "format": "R-{YYYY}-{0000}" }, "n": 42, "ts": "2026-06-01T10:00:00Z", "erwartet": "R-2026-0042" },
+    { "auto": { "kind": "sequence", "format": "R-{YYYY}-{0000}" }, "n": 123456, "ts": "2026-06-01T10:00:00Z", "erwartet": "R-2026-123456" },
+    { "auto": { "kind": "sequence", "format": "R-{YYYY}-{0000}" }, "n": 1, "ts": "2026-12-31T23:30:00Z", "erwartet": "R-2027-0001" },
+    { "auto": { "kind": "sequence", "format": "A{YY}/{MM}-{00}" }, "n": 7, "ts": "2026-03-05T08:00:00Z", "erwartet": "A26/03-07" },
+    { "auto": { "kind": "sequence", "format": "{YYYY}.{MM}.{000}" }, "n": 3, "ts": "2026-01-31T23:15:00Z", "erwartet": "2026.02.003" },
+    { "auto": { "kind": "sequence", "format": "Kd {0}" }, "n": 12, "ts": "2026-06-01T10:00:00Z", "erwartet": "Kd 12" }
+  ],
+  "lesen": [
+    { "auto": { "kind": "sequence" }, "wert": "42", "zeitraum": "", "n": 42 },
+    { "auto": { "kind": "sequence" }, "wert": "42.0", "zeitraum": "", "n": 42 },
+    { "auto": { "kind": "sequence" }, "wert": "4.5", "zeitraum": "", "n": null },
+    { "auto": { "kind": "sequence", "format": "R-{YYYY}-{0000}", "reset": "yearly" }, "wert": "R-2026-0042", "zeitraum": "2026", "n": 42 },
+    { "auto": { "kind": "sequence", "format": "R-{YYYY}-{0000}", "reset": "yearly" }, "wert": "R-2026-12345", "zeitraum": "2026", "n": 12345 },
+    { "auto": { "kind": "sequence", "format": "R-{YYYY}-{0000}", "reset": "yearly" }, "wert": "X-2026-0042", "zeitraum": "", "n": null },
+    { "auto": { "kind": "sequence", "format": "R-{YYYY}-{0000}" }, "wert": "R-2026-0042", "zeitraum": "", "n": 42 },
+    { "auto": { "kind": "sequence", "format": "A.{YY}/{MM}-{00}", "reset": "monthly" }, "wert": "A.26/03-07", "zeitraum": "2026-03", "n": 7 },
+    { "auto": { "kind": "sequence", "format": "A.{YY}/{MM}-{00}", "reset": "monthly" }, "wert": "AX26/03-07", "zeitraum": "", "n": null }
+  ]
+}

@@ -1,0 +1,394 @@
+{
+  "morfiraExport": 1,
+  "exportedAt": "2026-10-06T00:00:00.000Z",
+  "application": {
+    "slug": "pruefstand-elektro-sommer-gepflegt",
+    "name": "Prüfstand — Elektro Sommer",
+    "meta": {
+      "color": "#f59e0b",
+      "description": "Elektro Sommer — Auftrags- und Rechnungsverwaltung eines Elektro-Handwerksbetriebs.\nAlle Beträge in rechnungen.betrag sind Nettobeträge in Euro; der Steuersatz steht in rechnungen.ust (Prozent).\nKundentyp (kunden.typ): P = Privatkunde, G = Gewerbekunde, O = öffentlicher Auftraggeber.\nRechnungsstatus (rechnungen.st): O = offen, B = bezahlt, M = gemahnt, S = storniert.\nUmsatz = Summe der Rechnungsbeträge nach Rechnungsdatum, ohne stornierte Rechnungen.\nOffene Posten = Summe der Bruttobeträge aller Rechnungen mit Status O oder M."
+    }
+  },
+  "connectors": [],
+  "httpConnectors": [],
+  "stylesheets": [],
+  "actions": [
+    {
+      "name": "Rechnung stornieren",
+      "description": "Setzt eine Rechnung auf storniert und benachrichtigt die Buchhaltung.",
+      "config": {
+        "nodes": [
+          {
+            "type": "start",
+            "id": "start",
+            "position": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          {
+            "type": "upsert_record",
+            "id": "n0",
+            "position": {
+              "x": 0,
+              "y": 110
+            },
+            "collection": "rechnungen",
+            "recordKey": "${params.re_nr}",
+            "data": {
+              "st": "S"
+            },
+            "onError": "abort"
+          },
+          {
+            "type": "notify",
+            "id": "n1",
+            "position": {
+              "x": 0,
+              "y": 220
+            },
+            "level": "info",
+            "title": "Rechnung ${params.re_nr} storniert",
+            "body": "Grund: ${params.grund}",
+            "onError": "abort"
+          }
+        ],
+        "edges": [
+          {
+            "id": "start->n0",
+            "source": "start",
+            "target": "n0",
+            "sourceHandle": "out"
+          },
+          {
+            "id": "n0->n1",
+            "source": "n0",
+            "target": "n1",
+            "sourceHandle": "out"
+          }
+        ],
+        "params": [
+          {
+            "key": "re_nr",
+            "label": "Rechnungsnummer",
+            "type": "text",
+            "required": true
+          },
+          {
+            "key": "grund",
+            "label": "Grund",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  ],
+  "reports": [],
+  "variables": [],
+  "recordSchemas": [
+    {
+      "collection": "kunden",
+      "keyField": "kd_nr",
+      "fields": [
+        {
+          "name": "kd_nr",
+          "label": "Kundennummer",
+          "type": "text",
+          "required": true,
+          "unique": true,
+          "description": "Kundennummer, z. B. K07."
+        },
+        {
+          "name": "name",
+          "label": "Name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "ort",
+          "label": "Ort",
+          "type": "text"
+        },
+        {
+          "name": "typ",
+          "label": "Kundentyp",
+          "type": "select",
+          "options": ["P", "G", "O"],
+          "description": "Art des Kunden.",
+          "valueMeanings": {
+            "P": "Privatkunde",
+            "G": "Gewerbekunde",
+            "O": "öffentlicher Auftraggeber"
+          }
+        },
+        {
+          "name": "seit",
+          "label": "Kunde seit",
+          "type": "date",
+          "description": "Datum der ersten Beauftragung."
+        }
+      ],
+      "description": "Kunden des Betriebs: Privat-, Gewerbe- und öffentliche Auftraggeber.",
+      "synonyms": ["Auftraggeber", "Kundschaft"]
+    },
+    {
+      "collection": "mitarbeiter",
+      "keyField": "pnr",
+      "fields": [
+        {
+          "name": "pnr",
+          "label": "Personalnummer",
+          "type": "text",
+          "required": true,
+          "unique": true
+        },
+        {
+          "name": "name",
+          "label": "Name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "rolle",
+          "label": "Rolle",
+          "type": "select",
+          "options": ["Meister", "Geselle", "Azubi"]
+        },
+        {
+          "name": "stundensatz",
+          "label": "Verrechnungssatz",
+          "type": "number",
+          "unit": "EUR je Stunde",
+          "description": "Verrechnungssatz netto."
+        }
+      ],
+      "description": "Mitarbeiter, die Aufträge ausführen."
+    },
+    {
+      "collection": "auftraege",
+      "keyField": "auf_nr",
+      "fields": [
+        {
+          "name": "auf_nr",
+          "label": "Auftragsnummer",
+          "type": "text",
+          "required": true,
+          "unique": true
+        },
+        {
+          "name": "kd",
+          "label": "Kunde",
+          "type": "reference",
+          "reference": {
+            "collection": "kunden",
+            "display": "name",
+            "enforce": true
+          },
+          "description": "Kunde, für den der Auftrag ausgeführt wird."
+        },
+        {
+          "name": "ma",
+          "label": "Mitarbeiter",
+          "type": "reference",
+          "reference": {
+            "collection": "mitarbeiter",
+            "display": "name",
+            "enforce": true
+          },
+          "description": "Verantwortlicher Mitarbeiter."
+        },
+        {
+          "name": "art",
+          "label": "Auftragsart",
+          "type": "select",
+          "options": ["Neubau", "Sanierung", "Wartung", "Störung"]
+        },
+        {
+          "name": "beginn",
+          "label": "Beginn",
+          "type": "date",
+          "description": "Tag, an dem der Auftrag begann."
+        },
+        {
+          "name": "ende",
+          "label": "Ende",
+          "type": "date"
+        },
+        {
+          "name": "std",
+          "label": "Arbeitsstunden",
+          "type": "number",
+          "unit": "Stunden",
+          "description": "Geleistete Arbeitsstunden; bei Angeboten und stornierten Aufträgen 0."
+        },
+        {
+          "name": "status",
+          "label": "Status",
+          "type": "select",
+          "options": ["A", "L", "E", "X"],
+          "description": "Bearbeitungsstand des Auftrags.",
+          "valueMeanings": {
+            "A": "Angebot — noch nicht beauftragt",
+            "L": "laufend",
+            "E": "erledigt",
+            "X": "storniert"
+          }
+        }
+      ],
+      "description": "Ein Auftrag (Einsatz) bei einem Kunden.",
+      "synonyms": ["Einsätze", "Jobs"]
+    },
+    {
+      "collection": "rechnungen",
+      "keyField": "re_nr",
+      "fields": [
+        {
+          "name": "re_nr",
+          "label": "Rechnungsnummer",
+          "type": "text",
+          "required": true,
+          "unique": true
+        },
+        {
+          "name": "auftrag",
+          "label": "Auftrag",
+          "type": "reference",
+          "reference": {
+            "collection": "auftraege",
+            "display": "auf_nr",
+            "enforce": true
+          }
+        },
+        {
+          "name": "datum",
+          "label": "Rechnungsdatum",
+          "type": "date",
+          "description": "Rechnungsdatum — maßgeblich für den Umsatz eines Zeitraums."
+        },
+        {
+          "name": "betrag",
+          "label": "Betrag",
+          "type": "number",
+          "unit": "EUR netto",
+          "description": "Nettobetrag der Rechnung."
+        },
+        {
+          "name": "ust",
+          "label": "USt-Satz",
+          "type": "number",
+          "unit": "%",
+          "description": "Umsatzsteuersatz."
+        },
+        {
+          "name": "bezahlt_am",
+          "label": "Bezahlt am",
+          "type": "date",
+          "description": "Zahlungseingang; leer, solange nicht bezahlt."
+        },
+        {
+          "name": "st",
+          "label": "Status",
+          "type": "select",
+          "options": ["O", "B", "M", "S"],
+          "description": "Zahlungsstand der Rechnung.",
+          "valueMeanings": {
+            "O": "offen",
+            "B": "bezahlt",
+            "M": "gemahnt (offen und überfällig)",
+            "S": "storniert — zählt nicht zum Umsatz"
+          }
+        }
+      ],
+      "description": "Rechnungen (auch Abschlagsrechnungen) zu Aufträgen.",
+      "synonyms": ["Belege"]
+    }
+  ],
+  "savedQueries": [
+    {
+      "name": "umsatz_monat",
+      "sql": "SELECT to_char(datum, 'YYYY-MM') AS monat, sum(betrag) AS umsatz_netto FROM rechnungen WHERE st <> 'S' GROUP BY 1 ORDER BY 1",
+      "beschreibung": "Nettoumsatz je Monat nach Rechnungsdatum, ohne stornierte Rechnungen."
+    }
+  ],
+  "fragments": [],
+  "jsFunctions": [],
+  "pages": [
+    {
+      "slug": "rechnungen",
+      "parentSlug": null,
+      "meta": {
+        "title": "Rechnungen",
+        "pageType": "standard",
+        "help": "Alle Rechnungen von Elektro Sommer. Beträge sind netto in Euro, der Steuersatz steht in „USt-Satz\". Status: O = offen, B = bezahlt, M = gemahnt, S = storniert."
+      },
+      "sortOrder": 0,
+      "elements": [
+        {
+          "element_type": "table",
+          "ref_name": "rechnungen_tabelle",
+          "config": {
+            "columns": [
+              {
+                "field": "re_nr",
+                "title": "Rechnungsnummer"
+              },
+              {
+                "field": "auftrag",
+                "title": "Auftrag"
+              },
+              {
+                "field": "datum",
+                "title": "Datum"
+              },
+              {
+                "field": "betrag",
+                "title": "Betrag"
+              },
+              {
+                "field": "ust",
+                "title": "USt-Satz"
+              },
+              {
+                "field": "st",
+                "title": "Status"
+              },
+              {
+                "field": "bezahlt_am",
+                "title": "Bezahlt am"
+              }
+            ],
+            "options": {}
+          },
+          "data_source": {
+            "type": "record",
+            "collection": "rechnungen",
+            "assistant": {
+              "enabled": true,
+              "purpose": "Alle Rechnungen mit Datum, Netto-Betrag, Steuersatz und Status (O/B/M/S).",
+              "fields": ["re_nr", "auftrag", "datum", "betrag", "ust", "st", "bezahlt_am"]
+            }
+          },
+          "sort_order": 0
+        }
+      ],
+      "layouts": {
+        "default": {
+          "gap": 8,
+          "items": [
+            {
+              "h": 8,
+              "w": 12,
+              "x": 0,
+              "y": 0,
+              "elementId": 0
+            }
+          ],
+          "version": 3,
+          "gridCols": 12,
+          "rowHeight": 60
+        }
+      },
+      "uiRules": []
+    }
+  ]
+}

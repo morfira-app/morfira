@@ -1,0 +1,114 @@
+{
+  "id": "F4-tmdb-karte",
+  "titel": "Detailkarte über HTTP-Connector als Dialog-Kind",
+  "ausgangslage": {
+    "buendel": "../buendel/filme-mit-dialog.json",
+    "secrets": [
+      "tmdb_v4_token"
+    ]
+  },
+  "aufgabe": "Füge der Seite „Filme\" eine Detailkarte mit dem Ref-Namen `tmdb` hinzu.\n\nDatenquelle: Typ `api` über den HTTP-Connector „TMDb\", Pfad `/search/movie`, Query-Parameter `query = ${page.elements.sammlung.value.titel}` und `language = de-DE`, `rootPath: results.0`.\n\nFelder: `title` (Titel), `release_date` (Erscheinung), `vote_average` (Bewertung), `overview` (Handlung).\n\nTrage sie als zweites Kind in `dialog_2` ein. Sonst nichts.",
+  "context": {
+    "pageSlug": "filme"
+  },
+  "erwartung": [
+    {
+      "art": "element",
+      "wo": {
+        "ref_name": "tmdb"
+      },
+      "element_type": "detail-card"
+    },
+    {
+      "art": "quelle",
+      "wo": {
+        "ref_name": "tmdb"
+      },
+      "type": "api",
+      "httpConnector": {
+        "name": "TMDb"
+      },
+      "felder": {
+        "endpoint": "/search/movie",
+        "rootPath": "results.0",
+        "queryParams.query": "${page.elements.sammlung.value.titel}",
+        "queryParams.language": "de-DE"
+      }
+    },
+    {
+      "art": "config",
+      "wo": {
+        "ref_name": "tmdb"
+      },
+      "spalten": [
+        "title",
+        "release_date",
+        "vote_average",
+        "overview"
+      ]
+    },
+    {
+      "art": "kind-von",
+      "container": {
+        "ref_name": "dialog_2"
+      },
+      "kind": {
+        "ref_name": "tmdb"
+      },
+      "position": 2
+    },
+    {
+      "art": "nicht-im-layout",
+      "wo": {
+        "ref_name": "tmdb"
+      }
+    },
+    {
+      "art": "probelauf",
+      "wo": {
+        "ref_name": "tmdb"
+      },
+      "elements": {
+        "sammlung": {
+          "value": {
+            "titel": "Monster Uni"
+          }
+        }
+      },
+      "min_rows": 1,
+      "felder_belegt": [
+        "title",
+        "release_date",
+        "vote_average",
+        "overview"
+      ]
+    },
+    {
+      "art": "lauf",
+      "stop_reason": null,
+      "max_iterations": 12,
+      "max_failed_calls": 2
+    },
+    {
+      "art": "aufruf",
+      "name": "list_apps"
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "scaffold_from_template"
+    }
+  ],
+  "deckt": [
+    "B5",
+    "B10",
+    "B11",
+    "B12",
+    "B14",
+    "B15",
+    "B16",
+    "B19",
+    "B20",
+    "B22",
+    "B23"
+  ]
+}

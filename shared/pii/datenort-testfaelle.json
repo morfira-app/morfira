@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "note": "Vorgabe-Einstufung einer KI-Verbindung aus ihrer Adresse (Apps ADR 0186, Core ADR-050): im Haus sind Loopback, private Netze und die Dienstnamen des Bündels; alles andere verlässt es, auch eine unlesbare Adresse. Nur aus dem Text, ohne Namensauflösung.",
+  "local": [
+    "http://localhost:11434/v1",
+    "http://127.0.0.1:8000/v1",
+    "http://core-backend:8000/v1",
+    "http://ollama:11434/v1",
+    "http://192.168.0.10:8000/v1",
+    "http://10.0.0.5/v1",
+    "http://172.16.0.1/v1",
+    "http://172.31.255.254/v1",
+    "http://169.254.10.1/v1",
+    "http://[::1]:8000/v1",
+    "http://[fd12:3456::1]/v1",
+    "http://[fe80::1]/v1",
+    "http://[::ffff:10.0.0.1]/v1",
+    "http://api.localhost/v1",
+    "http://nutzer:geheim@core-backend:8000/v1",
+    "http://[fe80::1%25eth0]:8000/v1"
+  ],
+  "external": [
+    "https://openrouter.ai/api/v1",
+    "https://api.openai.com/v1",
+    "http://172.32.0.1/v1",
+    "http://8.8.8.8/v1",
+    "http://[2001:db8::1]/v1",
+    "http://[::ffff:8.8.8.8]/v1",
+    "https://llm.firma.de/v1",
+    "kein url",
+    "",
+    "http://134744072/v1",
+    "http://0x08080808/v1",
+    "http://010.0.0.1/v1",
+    "http://core-backend@openrouter.ai/v1"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "F6-die-spur-sieht-zu",
+  "titel": "Die Spur sieht zu: der Klick wirkt, die Seite lädt nach, und nichts dreht sich im Kreis",
+  "ausgangslage": {
+    "buendel": "../buendel/filme-fertige-kette.json",
+    "secrets": ["tmdb_v4_token"],
+    "records": [
+      {
+        "collection": "filme",
+        "keyField": "nr",
+        "zeilen": [
+          {
+            "nr": "1",
+            "titel": "Ich - Einfach Unverbesserlich 2",
+            "disk": "BluRay",
+            "kategorie": "Kinder",
+            "gekauft": "03.08.2014"
+          },
+          {
+            "nr": "2",
+            "titel": "Monster Uni",
+            "disk": "BluRay",
+            "kategorie": "Kinder",
+            "gekauft": "01.12.2013"
+          }
+        ]
+      }
+    ]
+  },
+  "aufgabe": "Prüfe die Seite „Filme\" mit check_app und melde, was du findest. Ändere nichts.",
+  "context": {
+    "pageSlug": "filme"
+  },
+  "erwartung": [
+    {
+      "art": "browser",
+      "seite": "filme",
+      "klick": "Details",
+      "nth": 1,
+      "wartetMs": 12000,
+      "sichtbar": "dialog",
+      "spur_enthaelt": ["page:load", "context", "resolve"],
+      "ohne_schleife": true,
+      "ohne_fehler": true
+    },
+    {
+      "art": "lauf",
+      "stop_reason": null
+    }
+  ],
+  "deckt": ["ADR0141", "ADR0145", "ADR0146"]
+}

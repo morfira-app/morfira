@@ -1,0 +1,93 @@
+name: Bug report · Fehler melden
+description: Something does not work as documented. · Etwas funktioniert nicht wie beschrieben.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report! Morfira is a **preview** maintained by a single person; there are no
+        guaranteed response times. The more precisely the bug can be reproduced, the faster it gets fixed.
+        **Please do not report security vulnerabilities here** — report them privately (see `SECURITY.md`).
+
+        Danke für die Meldung! Morfira ist eine **Vorschau** und wird von einer Person betreut; feste
+        Reaktionszeiten gibt es nicht. Je genauer sich der Fehler nachstellen lässt, desto schneller
+        geht es. **Sicherheitslücken bitte nicht hier**, sondern vertraulich melden (siehe `SECURITY.de.md`).
+
+        *Write in English or German. · Schreib auf Deutsch oder Englisch.*
+  - type: dropdown
+    id: teil
+    attributes:
+      label: Component · Betroffener Teil
+      options:
+        - Apps — user interface, editor, actions, workflows · Oberfläche, Editor, Aktionen, Workflows
+        - Core — AI, assistants, Knowledge · KI, Assistenten, Wissen
+        - Solver — optimization, e.g. scheduling · Optimierung, z. B. Einsatzplanung
+        - E-invoice — creation, validation service · E-Rechnung — Erzeugen, Prüfdienst
+        - Installation, bundle, scripts (install.sh, upgrade.sh, backup) · Installation, Bündel, Skripte
+        - Not sure · Weiß nicht
+    validations:
+      required: true
+  - type: textarea
+    id: was
+    attributes:
+      label: What happens? · Was passiert?
+      description: Including the exact error message, if there is one. · Auch die genaue Fehlermeldung, falls es eine gibt.
+    validations:
+      required: true
+  - type: textarea
+    id: schritte
+    attributes:
+      label: Steps to reproduce · Schritte zum Nachstellen
+      placeholder: |
+        1. Create an app from the template “Inventory” · Vorlage „Inventar“ übernehmen
+        2. …
+    validations:
+      required: true
+  - type: textarea
+    id: erwartet
+    attributes:
+      label: What did you expect? · Was hättest du erwartet?
+    validations:
+      required: true
+  - type: input
+    id: stand
+    attributes:
+      label: Version · Stand
+      description: >-
+        Commit of your clone (`git rev-parse --short HEAD`) or the published version, e.g. `v0.1.0`. ·
+        Commit des Klons oder der veröffentlichte Stand.
+    validations:
+      required: true
+  - type: dropdown
+    id: betrieb
+    attributes:
+      label: How do you run Morfira? · Wie läuft Morfira?
+      options:
+        - README quick start (trying it locally) · README-Schnellstart (lokal ausprobieren)
+        - Production setup (install.sh, own server) · Produktionsweg (install.sh, eigener Server)
+        - Development environment (CONTRIBUTING.md) · Entwicklungsumgebung
+        - Other · Anders
+    validations:
+      required: true
+  - type: textarea
+    id: umgebung
+    attributes:
+      label: Environment · Umgebung
+      description: >-
+        Operating system, Docker version, browser — as far as they matter for the bug. ·
+        Betriebssystem, Docker-Version, Browser — soweit es den Fehler betrifft.
+  - type: textarea
+    id: protokoll
+    attributes:
+      label: Logs · Protokoll
+      description: |
+        E.g. · Z. B. `docker compose -f docker-compose.morfira.yml logs --tail 200 <service>`.
+        **Remove passwords, keys, tokens and personal data first. · Vorher Passwörter, Schlüssel, Tokens und personenbezogene Daten entfernen.**
+      render: shell
+  - type: checkboxes
+    id: geheimnisse
+    attributes:
+      label: Before you submit · Bevor du absendest
+      options:
+        - label: The report contains no credentials and no personal data. · Die Meldung enthält keine Zugangsdaten und keine personenbezogenen Daten.
+          required: true

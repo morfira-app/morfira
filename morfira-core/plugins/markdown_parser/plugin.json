@@ -1,0 +1,9 @@
+{
+  "name": "markdown_parser",
+  "version": "0.1.0",
+  "type": "parser",
+  "module_path": "markdown_parser",
+  "entrypoint": "MarkdownParser",
+  "config": {},
+  "description": "Parser für Markdown-Dateien (.md/.markdown, text/markdown)."
+}

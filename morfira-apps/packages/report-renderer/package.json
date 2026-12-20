@@ -1,0 +1,35 @@
+{
+  "name": "@morfira/report-renderer",
+  "version": "0.0.1",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./fonts/*": "./fonts/*"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "dev": "tsc --watch",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@morfira/builder-shared": "workspace:*",
+    "@morfira/token-resolver": "workspace:*",
+    "@morfira/types": "workspace:*",
+    "@morfira/zod-schemas": "workspace:*",
+    "@react-pdf/renderer": "^4.0.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.0.0",
+    "typescript": "^5.8.3",
+    "vitest": "^4.1.11"
+  }
+}

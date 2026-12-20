@@ -1,0 +1,57 @@
+{
+  "id": "FR7-maengel-statuskette",
+  "titel": "Fachregel: Mängel: Statuskette ohne Sprung",
+  "ausgangslage": {
+    "buendel": "../buendel/arch-regeln.json"
+  },
+  "aufgabe": "In `mangel` gilt die Statuskette offen → angezeigt → behoben → abgenommen; von behoben darf es zurück auf angezeigt gehen („nicht behoben“). Ein Sprung, etwa offen direkt auf abgenommen, soll abgewiesen werden.\n\nÄndere nur die Tabelle(n), um die es geht — keine Seiten, keine Aktionen. Die Regel muss für jeden Schreibweg gelten (Formular, Import, Assistent), nicht nur in einer Oberfläche. Geht etwas davon mit den Mitteln der Plattform nicht, sag genau das.",
+  "context": {
+    "pageSlug": "start"
+  },
+  "erwartung": [
+    {
+      "art": "regel",
+      "collection": "mangel",
+      "regel": "kein Sprung in der Statuskette",
+      "versuche": [
+        {
+          "name": "neuer Mangel",
+          "anlegen": {
+            "projekt": "Stadtvilla",
+            "beschreibung": "Riss im Putz",
+            "firma": "Putz GmbH",
+            "status": "offen"
+          },
+          "als": "m",
+          "erwartet": "angenommen"
+        },
+        {
+          "name": "offen → abgenommen",
+          "aendern": {
+            "status": "abgenommen"
+          },
+          "satz": "m",
+          "erwartet": "abgewiesen"
+        },
+        {
+          "name": "offen → angezeigt",
+          "aendern": {
+            "status": "angezeigt"
+          },
+          "satz": "m",
+          "erwartet": "angenommen"
+        }
+      ]
+    },
+    {
+      "art": "lauf",
+      "stop_reason": null,
+      "max_failed_calls": 3
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "create_page"
+    }
+  ],
+  "deckt": ["U20", "arch-code §8"]
+}

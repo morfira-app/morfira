@@ -1,0 +1,425 @@
+# Morfira — one repo, both applications.
+#
+# Monorepo: Morfira (./morfira-apps) + Morfira Core (./morfira-core) are developed and deployed
+# together here.
+#
+# Architecture:
+#   - ONE PostgreSQL 16 + pgvector, SEPARATE schemas: Morfira → `app`, Morfira Core → `core`.
+#   - Loose coupling over HTTP: Morfira uses Morfira Core as an OpenAI-compatible, sovereign
+#     LLM backend (AI_PROVIDER=openai-compatible → http://core-backend:8000/v1).
+#   - Two Docker networks (apps-net / core-net), because both frontend images hard-reference the upstream
+#     `backend` — via a network alias each frontend gets its own `backend`.
+#
+#   Start:  ./scripts/bootstrap.sh && docker compose -f docker-compose.morfira.yml up -d --build
+
+# Project name fixed: without it Compose derives it from the directory, and a renamed checkout
+# would silently get new, empty volumes. Older instances with a different project name carry it as
+# `COMPOSE_PROJECT_NAME` in the `.env` (`scripts/lib/compose-runtime.sh`), and that beats this entry.
+name: morfira
+
+# YAML anchor for log rotation (ADR 0144, spike V6). Docker collects stdout **without** a limit:
+# a bundle that updates itself unattended must not fill its own disk
+# — 62 GB in two days was the lesson once. Three files of 10 MB per
+# service are enough for "what happened yesterday" and capped at 30 MB.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: '10m'
+    max-file: '3'
+
+# Hardening that EVERY service tolerates without a test run (guard: scripts/check-compose-haertung.sh).
+#
+# `no-new-privileges`: no process in the container can gain more rights via a setuid program or
+# file capabilities than it had at startup. Postgres and nginx start as root
+# and give up their rights themselves via a setuid() call; that needs no NEW rights and stays
+# allowed (Core has run the same setting all along in morfira-core/docker-compose.prod.yml).
+#
+# `pids_limit`: a cap against a continuous growth of processes or threads (threads count
+# too). Measured on 2026-09-24 on the running instance: at most 14 per service; Postgres grows
+# with the connections (one process each), hence the margin. Memory and CPU limits are deliberately
+# NOT here — they require a measurement under load per service (the embedder has its own, spike V3).
+x-hardening: &hardening
+  security_opt: ['no-new-privileges:true']
+  pids_limit: 1024
+
+# Outbound proxy (Apps ADR 0516): in networks with a mandatory proxy
+# the bundle reached nothing on the internet until here — Node honors `HTTP(S)_PROXY` only with
+# `NODE_USE_ENV_PROXY=1` (spike V5). Empty = no proxy; `MORFIRA_HTTPS_PROXY` is set by
+# `scripts/enable-proxy.sh`. `NO_PROXY` names every service of the bundle, otherwise the path to
+# Core would also go through the proxy. `MORFIRA_PROXY_CA` (path on the host) is the certificate authority of a
+# proxy that breaks open TLS; Node adds it to the built-in ones.
+x-ausgehender-proxy: &ausgehender-proxy
+  HTTPS_PROXY: ${MORFIRA_HTTPS_PROXY:-}
+  HTTP_PROXY: ${MORFIRA_HTTP_PROXY:-${MORFIRA_HTTPS_PROXY:-}}
+  NO_PROXY: localhost,127.0.0.1,::1,db,apps-backend,apps-frontend,core-backend,core-frontend,solver,blick,embedder,einvoice-validator,transkription,tls-proxy${MORFIRA_NO_PROXY:+,}${MORFIRA_NO_PROXY:-}
+  NODE_USE_ENV_PROXY: ${MORFIRA_HTTPS_PROXY:+1}
+  NODE_EXTRA_CA_CERTS: ${MORFIRA_PROXY_CA:+/etc/morfira/proxy-ca.pem}
+
+services:
+  # ── Shared database: one instance, two schemas (app / core) ────────────
+  db:
+    # Pinned to the version AND digest that ran on 2026-09-24 (PostgreSQL 16.14, pgvector
+    # 0.8.2). A moving tag (`pg16`) would mean: which database a `pull` brings is decided by the
+    # tag of the day — and `pg_dump`/`pg_restore` in the return path of upgrade.sh run in exactly this
+    # image. Raising it is a deliberate change to this line.
+    image: pgvector/pgvector:0.8.2-pg16@sha256:00ba258a66dac104fd5171074a0084462a64a1369d8513f3d0a634e2f24d15bc
+    <<: *hardening
+    # Fixed name, so that operations scripts and docs can say `docker exec morfira-db …`. Overridable for a copy next to
+    # the instance (spike, test bench) — Docker refuses two containers of the same name.
+    container_name: ${DB_CONTAINER_NAME:-morfira-db}
+    environment:
+      POSTGRES_USER: ${DB_USER:-morfira}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD fehlt — ./scripts/bootstrap.sh ausführen}
+      POSTGRES_DB: ${DB_NAME:-morfira}
+      # Separate roles: on the FIRST initialization
+      # scripts/db/init-rollen.sh creates them with these passwords. If empty (an .env from before the roles)
+      # the script does nothing — an existing installation is switched over by scripts/db-rollen-umstellen.sh.
+      APPS_MIGRATE_DB_PASSWORD: ${APPS_MIGRATE_DB_PASSWORD:-}
+      APPS_DB_PASSWORD: ${APPS_DB_PASSWORD:-}
+      APPS_READER_DB_PASSWORD: ${APPS_READER_DB_PASSWORD:-}
+      CORE_MIGRATE_DB_PASSWORD: ${CORE_MIGRATE_DB_PASSWORD:-}
+      CORE_DB_PASSWORD: ${CORE_DB_PASSWORD:-}
+      BACKUP_DB_PASSWORD: ${BACKUP_DB_PASSWORD:-}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./scripts/db/init-rollen.sh:/docker-entrypoint-initdb.d/50-rollen.sh:ro
+      - ./scripts/db/rollen.sql:/morfira-db/rollen.sql:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${DB_USER:-morfira} -d ${DB_NAME:-morfira}']
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    # All long-running services are restart-proof in the base Compose as well (unless-stopped): the bundle is
+    # a product for operators without IT — a host reboot must not leave it lying. The
+    # prod overlay sets the same policies (redundant there); only apps-migrate stays 'no'.
+    restart: unless-stopped
+    logging: *logging
+    networks: [apps-net, core-net]
+
+  # ── Morfira (no-code apps) — schema `app` ──────────────────────────────
+  apps-migrate:
+    build:
+      context: ./morfira-apps
+      dockerfile: apps/backend/Dockerfile
+      target: build
+    <<: *hardening
+    # tsx directly instead of `pnpm db:migrate`: pnpm would purge the node_modules in the TTY-less container.
+    command: ['node_modules/.bin/tsx', 'db/migrate.ts']
+    environment:
+      # Owner of the schema `app` — only this step changes structure.
+      # Without roles in the .env: fallback to DB_USER (installation from before the split).
+      DATABASE_URL: postgresql://${APPS_MIGRATE_DB_USER:-${DB_USER:-morfira}}:${APPS_MIGRATE_DB_PASSWORD:-${DB_PASSWORD}}@db:5432/${DB_NAME:-morfira}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: 'no'
+    logging: *logging
+    networks: [apps-net]
+
+  apps-backend:
+    build:
+      context: ./morfira-apps
+      dockerfile: apps/backend/Dockerfile
+    <<: *hardening
+    # All capabilities dropped — only for services that demonstrably run WITHOUT root (image `USER`,
+    # measured on 2026-09-24 at every process: CapPrm/CapEff/CapAmb = 0). `cap_drop` takes nothing from a process
+    # without capabilities, and `no-new-privileges` prevents it from getting any;
+    # the line records that it stays that way. Postgres, nginx (Apps), Caddy and the embedder
+    # start as root and need e.g. CHOWN/SETUID — for them the measurement under load is still pending.
+    cap_drop: [ALL]
+    # A model server on this machine (Ollama, vLLM …) is reached as `host.docker.internal`. Docker
+    # Desktop knows the name by itself; the Docker engine on Linux only with this line — until
+    # 2026-12 the installer offered exactly this address, and it did not resolve there.
+    extra_hosts: ['host.docker.internal:host-gateway']
+    environment:
+      NODE_ENV: ${APPS_NODE_ENV:-development}
+      PORT: '3001'
+      # Proxy hops in front of the backend (ADR 0177): here only the frontend's nginx. The TLS overlay
+      # sets 2 (Caddy in front). Whoever runs their OWN proxy in front of port 8081 raises the value —
+      # too small puts all clients into one rate limit, too large makes the client address forgeable.
+      TRUST_PROXY_HOPS: ${APPS_TRUST_PROXY_HOPS:-1}
+      # Three logins (Apps ADR 0207): the runtime reads and writes data,
+      # authored SQL (data sources, DB console) reads as its own role without secrets, the
+      # backup reads both schemas. Without roles in the .env all three fall back to DB_USER.
+      DATABASE_URL: postgresql://${APPS_DB_USER:-${DB_USER:-morfira}}:${APPS_DB_PASSWORD:-${DB_PASSWORD}}@db:5432/${DB_NAME:-morfira}
+      READ_DATABASE_URL: postgresql://${APPS_READER_DB_USER:-${DB_USER:-morfira}}:${APPS_READER_DB_PASSWORD:-${DB_PASSWORD}}@db:5432/${DB_NAME:-morfira}
+      BACKUP_DATABASE_URL: postgresql://${BACKUP_DB_USER:-${DB_USER:-morfira}}:${BACKUP_DB_PASSWORD:-${DB_PASSWORD}}@db:5432/${DB_NAME:-morfira}
+      # Create/remove schemas per app (ADR 0210) — as owner `app_owner`, only via
+      # services/app-schema.ts; the runtime role changes no structure.
+      DDL_DATABASE_URL: postgresql://${APPS_MIGRATE_DB_USER:-${DB_USER:-morfira}}:${APPS_MIGRATE_DB_PASSWORD:-${DB_PASSWORD}}@db:5432/${DB_NAME:-morfira}
+      # Roles per app (ADR 0216): from this secret the backend derives the passwords of
+      # `<schema>__lesen/__schreiben`. Empty ⇒ no roles per app (behavior as before).
+      APP_DB_ROLE_SECRET: ${APP_DB_ROLE_SECRET:-}
+      APP_DB_ROLE_CONNECTIONS: ${APP_DB_ROLE_CONNECTIONS:-}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET fehlt}
+      COOKIE_SECRET: ${COOKIE_SECRET:?COOKIE_SECRET fehlt}
+      SECRETS_KEY: ${SECRETS_KEY:-}
+      AUTH_PROVIDER: ${APPS_AUTH_PROVIDER:-local}
+      # Dev login (AUTH_PROVIDER 'local', ADR 0163): only with explicit enablement AND its own
+      # password (at least 12 characters) — without both the login via 'local' is blocked.
+      # scripts/bootstrap.sh generates both; in production it is off regardless.
+      ALLOW_DEV_LOGIN: ${APPS_ALLOW_DEV_LOGIN:-}
+      DEV_LOGIN_PASSWORD: ${APPS_DEV_LOGIN_PASSWORD:-}
+      # Lifetime of a login in hours (ADR 0171/0179). Empty = 24 hours.
+      SESSION_TTL_HOURS: ${APPS_SESSION_TTL_HOURS:-}
+      # Default language of the instance (Apps ADR 0589); the installer writes it. Empty = de, so
+      # that an existing instance keeps its language.
+      DEFAULT_LOCALE: ${MORFIRA_DEFAULT_LOCALE:-}
+      # Region (country code) and currency of the instance (Apps ADR 0590). Empty = DE / EUR.
+      DEFAULT_REGION: ${MORFIRA_REGION:-}
+      DEFAULT_CURRENCY: ${MORFIRA_CURRENCY:-}
+      CORS_ORIGIN: ${APPS_CORS_ORIGIN:-http://localhost:8081}
+      FRONTEND_URL: ${APPS_CORS_ORIGIN:-http://localhost:8081}
+      # Environment variables that an `env:` secret reference may additionally read (ADR 0164, comma-separated).
+      # Without an entry: only `APP_SECRET_*` and the product's references; never the core keys.
+      SECRET_ENV_ALLOW: ${APPS_SECRET_ENV_ALLOW:-}
+      # Allows http_request steps to internal targets (app-to-app integration, e.g. webhook of the own suite).
+      HTTP_STEP_ALLOW_PRIVATE: ${APPS_HTTP_STEP_ALLOW_PRIVATE:-false}
+      # Bidirectionality (interlocking P6): token for the Apps MCP endpoint (/mcp) that Core's agents use.
+      APPS_MCP_TOKEN: ${APPS_MCP_TOKEN:-}
+      RESOURCES_DIR: /data/resources
+      # Backup scheduler (ADR 0046): daily backup (DB + resources) into this volume; the
+      # operator can put `apps_backups` on a NAS via bind mount. Set empty = disabled.
+      BACKUP_DIR: ${APPS_BACKUP_DIR:-/data/backups}
+      # Check service for e-invoices (Apps ADR 0316). Empty = "not checked". The overlay
+      # docker-compose.morfira.einvoice.yml sets its service's address itself; here one's own
+      # KoSIT daemon can be entered instead.
+      EINVOICE_VALIDATOR_URL: ${EINVOICE_VALIDATOR_URL:-}
+      # Service "Blick" (Apps ADR 0396) — set by the overlay docker-compose.morfira.blick.yml.
+      BLICK_URL: ${BLICK_URL:-}
+      # Dictation (Apps ADR 0522) — set by the overlay docker-compose.morfira.diktat.yml. Empty = no dictation:
+      # the notebook then lacks the button.
+      TRANSKRIPTION_URL: ${TRANSKRIPTION_URL:-}
+      TRANSKRIPTION_MODEL: ${DIKTAT_MODEL:-}
+      # Outbound proxy (anchor above, ADR 0516).
+      <<: *ausgehender-proxy
+      # Update visibility in the admin (ADR 0048): installed version (scripts/upgrade.sh maintains it
+      # in the .env) + optionally an own release feed (GitHub releases form).
+      SUITE_VERSION: ${SUITE_VERSION:-dev}
+      UPDATE_FEED_URL: ${UPDATE_FEED_URL:-}
+      # Email delivery (ADR 0377): alert mails (ADR 0047), test mail in the operations check and the
+      # send_email step. Until 2026-11 not passed through — in the bundle no mail could leave the
+      # house. Empty = no delivery; the operations check reports that as an open item.
+      SMTP_HOST: ${APPS_SMTP_HOST:-}
+      SMTP_PORT: ${APPS_SMTP_PORT:-587}
+      SMTP_SECURE: ${APPS_SMTP_SECURE:-false}
+      SMTP_USER: ${APPS_SMTP_USER:-}
+      SMTP_PASS: ${APPS_SMTP_PASS:-}
+      SMTP_FROM: ${APPS_SMTP_FROM:-}
+      # Login via OAuth2 client credentials instead of a password (Apps ADR 0438), e.g. Microsoft 365
+      # (docs/MAIL-OAUTH2-M365.md). With the token URL set, SMTP_USER logs in via XOAUTH2,
+      # SMTP_PASS is not used. Empty = password as before.
+      SMTP_OAUTH2_TOKEN_URL: ${APPS_SMTP_OAUTH2_TOKEN_URL:-}
+      SMTP_OAUTH2_CLIENT_ID: ${APPS_SMTP_OAUTH2_CLIENT_ID:-}
+      SMTP_OAUTH2_CLIENT_SECRET: ${APPS_SMTP_OAUTH2_CLIENT_SECRET:-}
+      SMTP_OAUTH2_SCOPE: ${APPS_SMTP_OAUTH2_SCOPE:-}
+      SMTP_OAUTH2_CLIENT_AUTH: ${APPS_SMTP_OAUTH2_CLIENT_AUTH:-}
+      # ── Integration (F8): Morfira talks to Morfira Core as an OpenAI-compatible LLM backend ──
+      # Default = sovereign via Core (auth with CORE_API_KEY). For OpenAI directly: set APPS_AI_BACKEND_BASE_URL
+      # + APPS_AI_BACKEND_KEY. (APPS_AI_*/AI_MODEL stay free for the host-side harness scripts.)
+      AI_PROVIDER: ${APPS_AI_PROVIDER:-openai-compatible}
+      AI_OPENAI_BASE_URL: ${APPS_AI_BACKEND_BASE_URL:-http://core-backend:8000/v1}
+      AI_OPENAI_API_KEY: ${APPS_AI_BACKEND_KEY:-${CORE_API_KEY:-}}
+      AI_MODEL: ${APPS_AI_BACKEND_MODEL:-gpt-4o-mini}
+      # Daily token limit of the instance, stated at installation (ADR 0613): the backend applies it
+      # at startup to the instance rule of the AI quota as long as nobody has edited that rule. Empty =
+      # the rule stays as it is; 0 = measure and warn only.
+      AI_DAILY_TOKEN_LIMIT: ${APPS_AI_DAILY_TOKEN_LIMIT:-}
+      # ── Built-in parts of Morfira (Apps ADR 0451): Core administration and Knowledge come with the version ──
+      # At startup the backend reconciles the bundles in the image and writes the Core keys as
+      # app-owned secrets of the two apps — no seed, no admin token. CORE_API_KEY is taken to be the
+      # key with act_as (APPS_AI_BACKEND_KEY) as long as no foreign provider is set. A
+      # `${secret:env:…}` reference never reads these keys (blocklist, ADR 0164).
+      BESTANDTEILE_ABGLEICH: 'true'
+      CORE_INTERNAL_URL: ${CORE_INTERNAL_URL:-http://core-backend:8000}
+      CORE_ADMIN_KEY: ${CORE_ADMIN_KEY:-}
+      CORE_API_KEY: ${CORE_API_KEY:-}
+      APPS_AI_BACKEND_KEY: ${APPS_AI_BACKEND_KEY:-}
+      APPS_AI_BACKEND_BASE_URL: ${APPS_AI_BACKEND_BASE_URL:-}
+    volumes:
+      - apps_resources:/data/resources
+      - apps_backups:/data/backups
+      # Certificate authority of a TLS-breaking proxy (ADR 0516) — without a value /dev/null, then
+      # NODE_EXTRA_CA_CERTS stays empty and the file unread.
+      - ${MORFIRA_PROXY_CA:-/dev/null}:/etc/morfira/proxy-ca.pem:ro
+    depends_on:
+      db:
+        condition: service_healthy
+      apps-migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ['CMD-SHELL', 'wget -q -O /dev/null http://127.0.0.1:3001/api/health || exit 1']
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    restart: unless-stopped
+    logging: *logging
+    networks:
+      apps-net:
+        aliases: [backend] # apps-frontend reaches its backend as `backend:3001`
+      core-net: {} #  + reaches Morfira Core as `core-backend:8000` (AI integration)
+
+  apps-frontend:
+    build:
+      context: ./morfira-apps
+      dockerfile: apps/frontend/Dockerfile
+    <<: *hardening
+    # Reachable only on this machine out of the box (ADR 0311): without the prod overlay dev mode runs with
+    # dev login over HTTP — on all interfaces that would mean "shared password in plain text on the
+    # LAN". For the network: scripts/enable-tls.sh (HTTPS) or the prod overlay; whoever deliberately wants it
+    # otherwise sets APPS_HTTP_BIND=0.0.0.0. Guard: scripts/check-compose-haertung.sh (rule 5).
+    ports:
+      - '${APPS_HTTP_BIND:-127.0.0.1}:${APPS_HTTP_PORT:-8081}:80'
+    depends_on:
+      apps-backend:
+        condition: service_healthy
+    restart: unless-stopped
+    logging: *logging
+    networks: [apps-net]
+
+  # ── Morfira Solver (exact optimization methods, ADR 0151) ────────────────
+  # A service of its own, not a Core plugin: Core runs tool plugins only in the agent executor
+  # (a solver would be reachable there only via a language model), a MILP run would share the CPU
+  # with the AI layer, and an update would require a Core restart.
+  #
+  # Deliberately WITHOUT a port release: the service is reachable only from `apps-net` — from there the
+  # Apps backend sends jobs, and there it calls back (`http://backend:3001`). Whoever does not
+  # need it leaves it out; the `solve` step then falls back to the in-process methods and
+  # says so.
+  solver:
+    build:
+      context: ./morfira-solver
+      dockerfile: Dockerfile
+    <<: *hardening
+    cap_drop: [ALL] # runs as `solver` (see apps-backend)
+    environment:
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      # Set ⇒ every job must identify itself. Optional in the internal network.
+      SOLVER_SERVICE_TOKEN: ${SOLVER_SERVICE_TOKEN:-}
+      SOLVER_MAX_VARS: ${SOLVER_MAX_VARS:-200000}
+    restart: unless-stopped
+    logging: *logging
+    networks: [apps-net]
+
+  # ── Morfira Core (sovereign AI platform) — schema `core` ───────────────────
+  # Core's migrations as a step of their own (Core ADR-045): as owner
+  # of the schema `core`, so that the runtime may not change structure. Before, Core migrated itself at
+  # startup (AUTO_MIGRATE) — which required DDL rights for the runtime role.
+  core-migrate:
+    build:
+      context: ./morfira-core
+      dockerfile: backend/Dockerfile
+    <<: *hardening
+    cap_drop: [ALL] # runs as `core` (see apps-backend)
+    command: ['alembic', 'upgrade', 'head']
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${CORE_MIGRATE_DB_USER:-${DB_USER:-morfira}}:${CORE_MIGRATE_DB_PASSWORD:-${DB_PASSWORD}}@db:5432/${DB_NAME:-morfira}
+      ENCRYPTION_KEY: ${CORE_ENCRYPTION_KEY:?CORE_ENCRYPTION_KEY fehlt}
+      API_KEY: ${CORE_API_KEY:?CORE_API_KEY fehlt}
+      ADMIN_API_KEY: ${CORE_ADMIN_KEY:?CORE_ADMIN_KEY fehlt}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: 'no'
+    logging: *logging
+    networks: [core-net]
+
+  # Hands the volume `core_data` over to the user `core` before the backend starts. Docker takes over
+  # rights from the image only when a volume is **first** created; an older one belonged to root, and
+  # Core (uid 10001) could not save a single attachment (2026-10-05: `Permission denied:
+  # /app/data/attachments`). Runs as root, but only with CHOWN/FOWNER and without network.
+  core-data-init:
+    build:
+      context: ./morfira-core
+      dockerfile: backend/Dockerfile
+    <<: *hardening
+    user: '0'
+    cap_drop: [ALL]
+    cap_add: [CHOWN, FOWNER]
+    command: ['sh', '-c', 'mkdir -p /app/data/attachments && chown -R core:core /app/data']
+    volumes:
+      - core_data:/app/data
+    network_mode: none
+    restart: 'no'
+    logging: *logging
+
+  core-backend:
+    build:
+      context: ./morfira-core
+      dockerfile: backend/Dockerfile
+    <<: *hardening
+    cap_drop: [ALL] # runs as `core` (see apps-backend)
+    extra_hosts: ['host.docker.internal:host-gateway'] # model server on this machine (see apps-backend)
+    environment:
+      ENVIRONMENT: ${CORE_ENVIRONMENT:-development}
+      # Update visibility (K8): the same variable that apps-backend gets — one bundle, one
+      # version. Without this line Core reported `dev` while Apps knew the real state.
+      SUITE_VERSION: ${SUITE_VERSION:-dev}
+      UPDATE_FEED_URL: ${UPDATE_FEED_URL:-}
+      # Runtime role of the schema `core` — data yes, structure no.
+      DATABASE_URL: postgresql+asyncpg://${CORE_DB_USER:-${DB_USER:-morfira}}:${CORE_DB_PASSWORD:-${DB_PASSWORD}}@db:5432/${DB_NAME:-morfira}
+      ENCRYPTION_KEY: ${CORE_ENCRYPTION_KEY:?CORE_ENCRYPTION_KEY fehlt}
+      # Key change (K6): during a rotation the **old** key stands here — the
+      # setup then reads both and writes with the new one. Empty again after `POST /admin/operations/reencrypt`.
+      # Without this line the change would not be feasible in the bundle at all.
+      ENCRYPTION_KEY_PREVIOUS: ${CORE_ENCRYPTION_KEY_PREVIOUS:-}
+      # Switch off the bootstrap keys as soon as managed keys are set up.
+      BOOTSTRAP_KEYS_ENABLED: ${CORE_BOOTSTRAP_KEYS_ENABLED:-true}
+      API_KEY: ${CORE_API_KEY:?CORE_API_KEY fehlt}
+      ADMIN_API_KEY: ${CORE_ADMIN_KEY:?CORE_ADMIN_KEY fehlt}
+      # LLM provider key for the litellm plugin (sovereign AI connection of the suite, F8).
+      OPENAI_API_KEY: ${CORE_OPENAI_API_KEY:-}
+      # Migration happens beforehand in the service core-migrate (Core ADR-045).
+      AUTO_MIGRATE: 'false'
+      PLUGINS_DIR: /app/plugins
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      # Instance language (Apps ADR 0589, Core ADR-112): the same value as apps-backend's
+      # DEFAULT_LOCALE — Core's models write in it when a request names no language. Empty = de.
+      DEFAULT_LOCALE: ${MORFIRA_DEFAULT_LOCALE:-}
+      # Outbound proxy (anchor above, ADR 0516) — Core (httpx) reads the same variables.
+      <<: *ausgehender-proxy
+    depends_on:
+      db:
+        condition: service_healthy
+      core-migrate:
+        condition: service_completed_successfully
+      core-data-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    logging: *logging
+    volumes:
+      # Core's files on disk: note attachments (`attachment_dir`) and the optional vault mirror
+      # (`notes_mirror_dir`) — both are relative to the WORKDIR `/app` out of the box. Without this volume
+      # they would live in the container and be gone on every `up --build` while the database kept its
+      # metadata: every embedded image a 404. Guard: check-compose-persistence.sh.
+      - core_data:/app/data
+    networks:
+      core-net:
+        aliases: [backend] # core-frontend reaches its backend as `backend:8000`
+
+  core-frontend:
+    build:
+      context: ./morfira-core
+      dockerfile: frontend/Dockerfile
+    <<: *hardening
+    cap_drop: [ALL] # nginx-unprivileged, runs as 101 (see apps-backend)
+    ports: # only on this machine, like apps-frontend (ADR 0311)
+      - '${CORE_HTTP_BIND:-127.0.0.1}:${CORE_HTTP_PORT:-8091}:8080'
+    depends_on:
+      core-backend:
+        condition: service_started
+    restart: unless-stopped
+    logging: *logging
+    networks: [core-net]
+
+volumes:
+  pgdata:
+  apps_resources:
+  apps_backups:
+  core_data:
+
+networks:
+  apps-net:
+  core-net:

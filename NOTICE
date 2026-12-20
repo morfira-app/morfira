@@ -1,0 +1,43 @@
+Morfira
+Copyright 2026 Nico Hilgert
+
+This product includes software developed by Nico Hilgert and contributors.
+
+The Apache License, Version 2.0 in LICENSE covers this entire repository:
+all sub-projects (morfira-apps, morfira-core, morfira-solver,
+morfira-einvoice-validator), scripts, configuration and documentation,
+unless a file or this NOTICE states otherwise. Each sub-project carries an
+identical copy of LICENSE and its own NOTICE, so that it can be distributed
+on its own.
+
+The Morfira logo is an exception: it is not licensed under the Apache
+License. It may be used unmodified to refer to Morfira and in unmodified
+builds of this repository; all other rights are reserved. The logo files:
+  - morfira-apps/apps/frontend/public/favicon.svg, icon-192.png,
+    icon-512.png, icon-maskable-512.png, apple-touch-icon.png
+  - morfira-core/frontend/public/favicon.svg
+
+Third-party material contained in this repository:
+  - Liberation Sans 2.1.5, morfira-apps/packages/report-renderer/fonts/,
+    SIL Open Font License 1.1 (LICENSE-LiberationSans.txt in that folder).
+  - E-invoice test files from the KoSIT test suite and the Mustang project,
+    morfira-apps/apps/backend/src/__tests__/helpers/eingang/, Apache-2.0
+    (origin in HERKUNFT.md in that folder).
+  - Outlook message samples from msgreader,
+    morfira-core/backend/tests/fixtures/mail/, Apache-2.0
+    (origin in HERKUNFT.md in that folder).
+
+The licenses of third-party dependencies are recorded in
+morfira-apps/docs/LICENSES.md.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.

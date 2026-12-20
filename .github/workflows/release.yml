@@ -1,0 +1,163 @@
+# Release: the images of a version, built once and signed (Apps ADR 0614).
+#
+# A version tag (`v1.2.3`, a pre-release `v1.2.3-rc.1`) starts this workflow:
+#
+#   1. `images`  builds one image per service the bundle builds itself, pushes it to the registry of
+#                this repository's owner (`ghcr.io/<owner>/morfira:<service>-<version>`, one package) and signs it
+#                by digest with cosign, keyless — the certificate names this workflow file and the tag.
+#   2. `install` proves that the release installs: a fresh checkout of the tag runs
+#                `scripts/install.sh` with `MORFIRA_IMAGES=pull` — fetch, signature check, start,
+#                health check, self-test. It also reads the documentation layer of every released
+#                image (third-party sources, license texts, package list — Apps ADR 0631) and fails
+#                without it. Only then does a full version (no `-suffix`) become a GitHub release,
+#                which is what the update check of every instance reads; its assets are the package
+#                lists `packages-<service>.tsv`.
+#
+# Nothing here runs on a pull request: a release is cut from a state the CI has already passed.
+#
+# Supply chain: `actions/checkout` and the cosign installer are pinned to commit SHAs like every
+# action in ci.yml; the build itself is `docker build` from scripts/release-images.sh, readable there.
+
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+# One release per tag; a second push of the same tag waits instead of racing the first.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  IMAGE_REPO: ghcr.io/${{ github.repository_owner }}
+
+jobs:
+  images:
+    name: Abbilder bauen, schieben, signieren
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      packages: write # push to ghcr.io
+      id-token: write # the keyless signature: cosign asks for an OIDC token of this run
+    outputs:
+      digests: ${{ steps.build.outputs.digests }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # The same pattern scripts/lib/images.sh accepts — a tag it would not fetch is not released.
+      - name: Versions-Tag prüfen
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]] \
+            || { echo "::error::Tag '$TAG' is not a version (v1.2.3 or v1.2.3-rc.1)"; exit 1; }
+
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+        with:
+          cosign-release: v3.1.6 # the version scripts/lib/images.sh verifies with
+
+      - name: An der Registry anmelden
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ACTOR: ${{ github.actor }}
+        run: printf '%s' "$TOKEN" | docker login ghcr.io -u "$ACTOR" --password-stdin
+
+      - name: Bauen, schieben, signieren
+        id: build
+        env:
+          TAG: ${{ github.ref_name }}
+          RELEASE_SOURCE: https://github.com/${{ github.repository }}
+        run: |
+          RELEASE_DIGESTS="$RUNNER_TEMP/digests.txt" scripts/release-images.sh "${IMAGE_REPO,,}" "$TAG"
+          {
+            echo 'digests<<DIGESTS_END'
+            cat "$RUNNER_TEMP/digests.txt"
+            echo 'DIGESTS_END'
+          } >> "$GITHUB_OUTPUT"
+
+  install:
+    name: Installation aus den Abbildern prüfen
+    needs: images
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write # the GitHub release at the end
+      packages: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: An der Registry anmelden
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ACTOR: ${{ github.actor }}
+        run: printf '%s' "$TOKEN" | docker login ghcr.io -u "$ACTOR" --password-stdin
+
+      # `pull`, not `auto`: a release whose images do not arrive or do not verify must fail here,
+      # not fall back to a build that would hide it.
+      - name: Installieren — nur holen, nicht bauen
+        env:
+          MORFIRA_IMAGES: pull
+          MORFIRA_IMAGE_SIGNER: https://github.com/${{ github.repository }}
+          INSTALL_NONINTERACTIVE: '1'
+          APPS_CORS_ORIGIN: http://localhost:8081
+          LLM_CHOICE: later
+          CORE_EMBEDDER: later
+        run: MORFIRA_IMAGE_REPO="${IMAGE_REPO,,}" scripts/install.sh --lang en
+
+      - name: Selbsttest beider Hälften
+        run: scripts/post-upgrade-smoke.sh
+
+      # The GPL and LGPL programs in the images are passed on with every release (Apps ADR 0631): each
+      # image must carry where their source code is, the license texts and its package list. Read from
+      # the images as released, by digest — not from the build folder.
+      - name: Lizenzangaben der Abbilder prüfen
+        env:
+          DIGESTS: ${{ needs.images.outputs.digests }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/packages"
+          while read -r service digest; do
+            [[ -z "$service" ]] && continue
+            cid="$(docker create "$digest")"
+            for f in THIRD-PARTY-SOURCES.md THIRD-PARTY-SOURCES.de.md licenses/GPL-2.0.txt packages.tsv; do
+              docker cp "$cid:/usr/share/doc/morfira/$f" "$RUNNER_TEMP/check" > /dev/null \
+                || { echo "::error::$service: /usr/share/doc/morfira/$f is missing"; exit 1; }
+            done
+            docker cp "$cid:/usr/share/doc/morfira/packages.tsv" "$RUNNER_TEMP/packages/packages-$service.tsv"
+            docker rm "$cid" > /dev/null
+            echo "$service: $(( $(wc -l < "$RUNNER_TEMP/packages/packages-$service.tsv") - 1 )) packages"
+          done <<< "$DIGESTS"
+      - name: Protokolle bei Fehlschlag
+        if: failure()
+        run: |
+          docker compose -f docker-compose.morfira.yml -f docker-compose.morfira.prod.yml --env-file .env ps || true
+          docker compose -f docker-compose.morfira.yml -f docker-compose.morfira.prod.yml --env-file .env logs --tail 80 || true
+
+      # Only a full version becomes a release: the update check of the instances reads the
+      # releases, and a pre-release is not an update to offer.
+      - name: GitHub-Release anlegen
+        if: ${{ !contains(github.ref_name, '-') }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+          DIGESTS: ${{ needs.images.outputs.digests }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          {
+            echo "Images of this version (signed by this repository's release workflow):"
+            echo
+            echo '```'
+            echo "$DIGESTS"
+            echo '```'
+            echo
+            echo "Third-party components, their source code and the written offer for GPL and LGPL parts:"
+            echo "[THIRD-PARTY-SOURCES.md]($REPO_URL/blob/$TAG/THIRD-PARTY-SOURCES.md). The package list of every"
+            echo "image is attached below as \`packages-<service>.tsv\`."
+          } > "$RUNNER_TEMP/notes.md"
+          gh release create "$TAG" --verify-tag --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md" \
+            "$RUNNER_TEMP"/packages/packages-*.tsv

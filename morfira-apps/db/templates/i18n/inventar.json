@@ -1,0 +1,166 @@
+{
+  "/pages/0/meta/title": {
+    "de": "Bestand",
+    "en": "Stock"
+  },
+  "/pages/0/meta/heading": {
+    "de": "Inventar",
+    "en": "Inventory"
+  },
+  "/pages/0/meta/help": {
+    "de": "## Wofür ist diese Seite?\n\nDer vollständige Bestand mit Wert und Zustand.\n\n## Bedienung\n\n- Die **Summenzeile** unter der Spalte *Wert* zeigt den Gesamtwert der gefilterten Auswahl.\n  Filtern Sie also z. B. auf Kategorie *IT*, sehen Sie deren Gesamtwert.\n- **Rot** markiert sind defekte Gegenstände.\n- Über **CSV-Export** übernehmen Sie die Auswahl in die Tabellenkalkulation.",
+    "en": "## What is this page for?\n\nThe complete inventory with value and condition.\n\n## Usage\n\n- The **summary row** below the *Value* column shows the total value of the filtered selection.\n  So if you filter on category *IT*, you see their total value.\n- Defective items are marked in **red**.\n- Use **CSV export** to take the selection into your spreadsheet."
+  },
+  "/pages/0/elements/0/config/columns/0/title": {
+    "de": "Nummer",
+    "en": "Number"
+  },
+  "/pages/0/elements/0/config/columns/1/title": {
+    "de": "Bezeichnung",
+    "en": "Name"
+  },
+  "/pages/0/elements/0/config/columns/2/title": {
+    "de": "Kategorie",
+    "en": "Category"
+  },
+  "/pages/0/elements/0/config/columns/3/title": {
+    "de": "Standort",
+    "en": "Location"
+  },
+  "/pages/0/elements/0/config/columns/4/title": {
+    "de": "Anschaffung",
+    "en": "Acquired"
+  },
+  "/pages/0/elements/0/config/columns/5/title": {
+    "de": "Wert",
+    "en": "Value"
+  },
+  "/pages/0/elements/0/config/columns/6/title": {
+    "de": "Zustand",
+    "en": "Condition"
+  },
+  "/pages/1/meta/title": {
+    "de": "Gegenstand erfassen",
+    "en": "Add item"
+  },
+  "/pages/1/meta/heading": {
+    "de": "Gegenstand erfassen",
+    "en": "Add item"
+  },
+  "/pages/1/meta/help": {
+    "de": "## Wofür ist diese Seite?\n\nEinen neuen Gegenstand in das Inventar aufnehmen.\n\n## Hinweise\n\n- Die **Inventarnummer** ist der Schlüssel und muss eindeutig sein.\n- **Wert** bitte als Zahl ohne Währungszeichen (die Anzeige formatiert selbst).",
+    "en": "## What is this page for?\n\nAdd a new item to the inventory.\n\n## Notes\n\n- The **inventory number** is the key and must be unique.\n- Enter **Value** as a number without a currency sign (the display formats it itself)."
+  },
+  "/pages/1/elements/0/config/successMessage": {
+    "de": "Gegenstand aufgenommen.",
+    "en": "Item added."
+  },
+  "/recordSchemas/0/fields/0/label": {
+    "de": "Inventarnummer",
+    "en": "Inventory number"
+  },
+  "/recordSchemas/0/fields/1/label": {
+    "de": "Bezeichnung",
+    "en": "Name"
+  },
+  "/recordSchemas/0/fields/2/label": {
+    "de": "Kategorie",
+    "en": "Category"
+  },
+  "/recordSchemas/0/fields/3/label": {
+    "de": "Standort",
+    "en": "Location"
+  },
+  "/recordSchemas/0/fields/4/label": {
+    "de": "Anschaffung",
+    "en": "Acquired"
+  },
+  "/recordSchemas/0/fields/5/label": {
+    "de": "Wert",
+    "en": "Value"
+  },
+  "/recordSchemas/0/fields/6/label": {
+    "de": "Zustand",
+    "en": "Condition"
+  },
+  "/sampleRecords/0/rows/0/bezeichnung": {
+    "de": "Notebook Dell Latitude",
+    "en": "Laptop Dell Latitude"
+  },
+  "/sampleRecords/0/rows/0/standort": {
+    "de": "Verwaltung",
+    "en": "Administration"
+  },
+  "/sampleRecords/0/rows/1/bezeichnung": {
+    "de": "Notebook Lenovo ThinkPad",
+    "en": "Laptop Lenovo ThinkPad"
+  },
+  "/sampleRecords/0/rows/1/standort": {
+    "de": "Vertrieb",
+    "en": "Sales"
+  },
+  "/sampleRecords/0/rows/2/bezeichnung": {
+    "de": "Drehmaschine DM-01",
+    "en": "Lathe DM-01"
+  },
+  "/sampleRecords/0/rows/2/standort": {
+    "de": "Halle 1",
+    "en": "Hall 1"
+  },
+  "/sampleRecords/0/rows/3/bezeichnung": {
+    "de": "Kompressor K-3",
+    "en": "Compressor K-3"
+  },
+  "/sampleRecords/0/rows/3/standort": {
+    "de": "Halle 2",
+    "en": "Hall 2"
+  },
+  "/sampleRecords/0/rows/4/bezeichnung": {
+    "de": "Gabelstapler GS-2",
+    "en": "Forklift GS-2"
+  },
+  "/sampleRecords/0/rows/4/standort": {
+    "de": "Lager",
+    "en": "Warehouse"
+  },
+  "/sampleRecords/0/rows/5/bezeichnung": {
+    "de": "Transporter VW Crafter",
+    "en": "Van VW Crafter"
+  },
+  "/sampleRecords/0/rows/5/standort": {
+    "de": "Hof",
+    "en": "Yard"
+  },
+  "/sampleRecords/0/rows/6/bezeichnung": {
+    "de": "Besprechungstisch",
+    "en": "Meeting table"
+  },
+  "/sampleRecords/0/rows/6/standort": {
+    "de": "Verwaltung",
+    "en": "Administration"
+  },
+  "/sampleRecords/0/rows/7/bezeichnung": {
+    "de": "Etikettendrucker Zebra",
+    "en": "Label printer Zebra"
+  },
+  "/sampleRecords/0/rows/7/standort": {
+    "de": "Lager",
+    "en": "Warehouse"
+  },
+  "/sampleRecords/0/rows/8/bezeichnung": {
+    "de": "Werkbank mit Schraubstock",
+    "en": "Workbench with vise"
+  },
+  "/sampleRecords/0/rows/8/standort": {
+    "de": "Halle 1",
+    "en": "Hall 1"
+  },
+  "/sampleRecords/0/rows/9/bezeichnung": {
+    "de": "Server Rack HPE",
+    "en": "Server rack HPE"
+  },
+  "/sampleRecords/0/rows/9/standort": {
+    "de": "Serverraum",
+    "en": "Server room"
+  }
+}

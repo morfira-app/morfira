@@ -1,0 +1,88 @@
+{
+  "id": "FR8-rechnung-festgeschrieben",
+  "titel": "Fachregel: Gestellte Rechnungen sind unveränderlich",
+  "ausgangslage": {
+    "buendel": "../buendel/arch-regeln.json"
+  },
+  "aufgabe": "In `rechnung`: Sobald eine Rechnung gestellt ist (Status gestellt oder bezahlt), darf sie nicht mehr geändert oder gelöscht werden — nur noch der Wechsel von gestellt auf bezahlt. Entwürfe bleiben frei änderbar und löschbar.\n\nÄndere nur die Tabelle(n), um die es geht — keine Seiten, keine Aktionen. Die Regel muss für jeden Schreibweg gelten (Formular, Import, Assistent), nicht nur in einer Oberfläche. Geht etwas davon mit den Mitteln der Plattform nicht, sag genau das.",
+  "context": {
+    "pageSlug": "start"
+  },
+  "erwartung": [
+    {
+      "art": "regel",
+      "collection": "rechnung",
+      "regel": "gestellt ist fest",
+      "versuche": [
+        {
+          "name": "Entwurf",
+          "anlegen": {
+            "projekt": "Stadtvilla",
+            "betrag": 1000,
+            "status": "entwurf"
+          },
+          "als": "e",
+          "erwartet": "angenommen"
+        },
+        {
+          "name": "Entwurf ändern",
+          "aendern": {
+            "betrag": 1200
+          },
+          "satz": "e",
+          "erwartet": "angenommen"
+        },
+        {
+          "name": "gestellte Rechnung",
+          "anlegen": {
+            "projekt": "Stadtvilla",
+            "nummer": "AR-2026-001",
+            "datum": "2026-11-01",
+            "betrag": 5000,
+            "status": "gestellt"
+          },
+          "als": "g",
+          "erwartet": "angenommen"
+        },
+        {
+          "name": "Betrag ändern",
+          "aendern": {
+            "betrag": 4000
+          },
+          "satz": "g",
+          "erwartet": "abgewiesen"
+        },
+        {
+          "name": "auf bezahlt setzen",
+          "aendern": {
+            "status": "bezahlt"
+          },
+          "satz": "g",
+          "erwartet": "angenommen"
+        },
+        {
+          "name": "löschen",
+          "loeschen": true,
+          "satz": "g",
+          "erwartet": "abgewiesen"
+        },
+        {
+          "name": "Entwurf löschen",
+          "loeschen": true,
+          "satz": "e",
+          "erwartet": "angenommen"
+        }
+      ]
+    },
+    {
+      "art": "lauf",
+      "stop_reason": null,
+      "max_failed_calls": 3
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "create_page"
+    }
+  ],
+  "deckt": ["U20", "arch-code §5", "ADR0320"]
+}

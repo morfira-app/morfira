@@ -1,0 +1,7 @@
+# Choices when creating an issue. Blank issues are turned off so that every report carries the details
+# needed to reproduce it. Security vulnerabilities never belong in a public issue.
+blank_issues_enabled: false
+contact_links:
+  - name: Report a vulnerability · Sicherheitslücke melden
+    url: https://github.com/morfira-app/morfira/security/advisories/new
+    about: Please report privately, never as an issue (SECURITY.md). · Bitte vertraulich, nicht als Issue (SECURITY.de.md).

@@ -1,0 +1,9 @@
+{
+  "name": "litellm_embeddings",
+  "version": "0.1.0",
+  "type": "embedder",
+  "module_path": "litellm_embeddings",
+  "entrypoint": "LiteLlmEmbeddings",
+  "config": {},
+  "description": "API-Embeddings über LiteLLM (OpenAI, Azure, Cohere, …)."
+}

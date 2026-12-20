@@ -1,0 +1,86 @@
+# Morfira — embedder overlay (local embedding service for the knowledge base).
+#
+# WHY: the choice "local (souverän)" (sovereign) in the installer used to require a service that the bundle
+# did not bring along — whoever chose it and ran nothing alongside got an error message at seed time
+# instead of a knowledge base. This overlay brings it along.
+#
+# WHY AN OVERLAY and not a service in the base Compose: an instance that gets its embeddings via an
+# API (`CORE_EMBEDDER=openai`) or only demonstrates (`test`) does not need it — and a
+# service that holds 1.7 GB of memory unused is no gain. The runtime detection
+# (scripts/lib/compose-runtime.sh) reads the active composition from the container labels and
+# then carries this overlay along by itself, just like the TLS overlay.
+#
+# WHICH SERVICE: `text-embeddings-inference` instead of Ollama. Measured (spike V3, §7.8): the same
+# `bge-m3` needs 894.9 s per 100 sections via Ollama, 128.2 here — Ollama works through batches
+# sequentially. In addition a 938 MB image against 9.18 GB, of which 4.7 GB are GPU runtimes that a
+# machine without a graphics card never touches.
+#
+# USAGE (the installer does it for you: scripts/enable-embedder.sh):
+#   docker compose -f docker-compose.morfira.yml \
+#                  -f docker-compose.morfira.embedder.yml up -d
+#
+# As in the base Compose: capped logs (ADR 0144). Guard: scripts/check-compose-restart.sh.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: '10m'
+    max-file: '3'
+
+services:
+  embedder:
+    # Pinned firmly: a service that produces the vectors of a filled knowledge base must not change its
+    # version at the next `pull` — a different embedder is a different vector space
+    # (Core ADR-022), and a silent change makes the search blind.
+    # Since 2026-09-24 additionally with a digest: the tag `cpu-1.8` moves along with the 1.8.x releases;
+    # the digest is exactly the image that has embedded the knowledge base so far.
+    image: ghcr.io/huggingface/text-embeddings-inference:cpu-1.8@sha256:8de25e75ce39617f17f2f6c77d60a4f75b65e779ed5005420eb1400072a15c1c
+    # Hardening as in the base Compose (x-hardening there). The service runs as root; `cap_drop` is therefore
+    # off until it has been measured.
+    security_opt: ['no-new-privileges:true']
+    pids_limit: 1024
+    # The model comes from the same variable that Core gets as the embedder option — otherwise
+    # the service embeds with a different model than the collection expects.
+    #
+    # The limits are not cosmetic (spike V3, §7.8): without a memory limit the service took 13.8 GB during
+    # the warm-up and brought the whole host to the OOM killer; with a queue for only four
+    # requests it crashed after three batches with a panic that it itself calls an error.
+    command:
+      - --model-id
+      - ${CORE_EMBED_MODEL:-intfloat/multilingual-e5-small}
+      - --max-batch-tokens
+      - '2048'
+      # Must cover Core's batch size: `BATCH_SIZE = 64` in
+      # morfira-core/backend/app/knowledge/migration.py sends 64 texts per request — with a
+      # smaller value the service rejects them with HTTP 413 and the migration fails before it
+      # begins (seen on 2026-09-13: "batch size 64 > maximum allowed batch size 16"). The
+      # value here has headroom; the size of the INFERENCE batches is limited by --max-batch-tokens,
+      # not by this value. Guard: scripts/__tests__/embedder-overlay.test.sh.
+      - --max-client-batch-size
+      - '128'
+      - --max-concurrent-requests
+      - '64'
+      # A single overlong section should not abort the run.
+      - --auto-truncate
+    mem_limit: ${CORE_EMBED_MEM:-4g}
+    restart: unless-stopped
+    logging: *logging
+    healthcheck:
+      test: ['CMD', 'curl', '-fsS', 'http://127.0.0.1:80/health']
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      # The first start loads the model weights (471 MB with the default) — that may take a while
+      # without the service counting as sick.
+      start_period: 300s
+    volumes:
+      # Named volume: without it EVERY `up --build` reloads the weights — and an upgrade without a
+      # network would afterwards have no embedder anymore. The same rule as for `core_data`.
+      - embedder_models:/data
+    networks:
+      core-net:
+        # Core reaches the service as `http://embedder:80/v1` — that is the value
+        # scripts/install.sh enters as CORE_EMBED_BASE.
+        aliases: [embedder]
+
+volumes:
+  embedder_models:

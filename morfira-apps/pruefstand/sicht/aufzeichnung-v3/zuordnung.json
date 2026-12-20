@@ -1,0 +1,19 @@
+{
+  "_herkunft": "Spike V3, 2026-11-19: zwölf Bilder 1440 × 900, je drei unabhängige Läufe mit Sonnet 5.5 nach der Prüfliste Version 1. Je Datei ergebnis-<gruppe>-<lauf>.json ein Lauf über die drei Bilder der Gruppe. Die Bilder selbst liegen nicht im Repo.",
+  "pruefliste": 1,
+  "modell": "anthropic/claude-sonnet-5.5",
+  "bilder": {
+    "bild-a1.png": { "app": "dach", "seite": "cockpit", "ansicht": "desktop", "quelle": "live" },
+    "bild-a2.png": { "app": "arch", "seite": "start", "ansicht": "desktop", "quelle": "test", "rolle": "v1-vorher" },
+    "bild-a3.png": { "app": "elektro", "seite": "materialstamm", "ansicht": "desktop", "quelle": "test", "rolle": "v1-nachher" },
+    "bild-b1.png": { "app": "laden", "seite": "tagesuebersicht", "ansicht": "desktop", "quelle": "live" },
+    "bild-b2.png": { "app": "arch", "seite": "start", "ansicht": "desktop", "quelle": "test", "rolle": "v1-nachher" },
+    "bild-b3.png": { "app": "elektro", "seite": "materialstamm", "ansicht": "desktop", "quelle": "test", "rolle": "v1-vorher" },
+    "bild-c1.png": { "app": "arch", "seite": "start", "ansicht": "desktop", "quelle": "live" },
+    "bild-c2.png": { "app": "elektro", "seite": "auftraege", "ansicht": "desktop", "quelle": "test" },
+    "bild-c3.png": { "app": "physio", "seite": "start", "ansicht": "desktop", "quelle": "live" },
+    "bild-d1.png": { "app": "mockup", "seite": "start-sachlich", "ansicht": "desktop", "quelle": "mockup" },
+    "bild-d2.png": { "app": "mockup", "seite": "materialstamm-weich", "ansicht": "desktop", "quelle": "mockup" },
+    "bild-d3.png": { "app": "mockup", "seite": "start-kontrastreich", "ansicht": "desktop", "quelle": "mockup" }
+  }
+}

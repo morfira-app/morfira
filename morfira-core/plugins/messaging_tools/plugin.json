@@ -1,0 +1,9 @@
+{
+  "name": "send_message / create_task / list_tasks",
+  "version": "0.1.0",
+  "type": "tool",
+  "module_path": "messaging_tools",
+  "entrypoint": "SendMessageTool | CreateTaskTool | ListTasksTool (drei Registry-Einträge, ein Modul)",
+  "config": {},
+  "description": "Nachrichten- und Aufgaben-Tools über das AutonomyGateway."
+}

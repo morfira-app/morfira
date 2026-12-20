@@ -1,0 +1,49 @@
+# Dependency audit — **informational**, deliberately NOT part of the PR gate.
+#
+# The job used to live in `ci.yml` and so ran on every PR and every push to master,
+# although by construction it blocks nothing (`continue-on-error`). That was a fifth of every run
+# for a finding that practically never changes between two commits — CVE reports arrive in
+# days, not minutes. So it runs weekly (early Monday) and can be triggered manually at any time.
+#
+# One scanner over all lockfiles (osv-scanner, pinned to a digest), evaluated by
+# scripts/audit/osv-bewerten.py: the run turns red only for a runtime finding without a valid exception
+# in scripts/audit/ausnahmen.toml or for an expired exception. Findings only in development and
+# test appear in the report but do not turn the run red — nobody reads an audit that is red every
+# week. Until 2026-12 this run checked only Core (`pip-audit`, `npm audit || true` — which could never
+# turn red), and not the lockfiles of Apps and Solver at all. It holds up no PR.
+
+name: Dependency-Audit
+
+on:
+  schedule:
+    # Mondays 05:00 UTC — before work starts, outside GitHub's peak hours.
+    - cron: '0 5 * * 1'
+  workflow_dispatch:
+
+# The run's token may only read. No job writes to the repo, issues, PRs or packages;
+# artifacts go through their own runtime token. Without this block the repo setting's defaults
+# would apply — and depending on the repo's age those may allow writing.
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Dependency-Audit (alle Lockfiles)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
+      # Every checked-in lockfile, not a fixed list: otherwise a new subproject drops out of the
+      # audit without anyone noticing.
+      - name: Alle Lockfiles scannen (osv-scanner)
+        run: |
+          args=()
+          while IFS= read -r f; do args+=(-L "/src/$f"); done \
+            < <(git ls-files | grep -E '(^|/)(pnpm-lock\.yaml|package-lock\.json|uv\.lock)$')
+          echo "Lockfiles: ${#args[@]} Angaben"
+          # Exit 1 only means “something found” — the evaluation happens in the next step.
+          docker run --rm -v "$PWD:/src:ro" \
+            ghcr.io/google/osv-scanner:v2.3.5@sha256:4d3d1a42ba435ac706286fec518c044f049c9753d21260b5bae60bab8740ed97 \
+            scan source "${args[@]}" --format json > osv.json || [ $? -eq 1 ]
+      - name: Funde bewerten (Laufzeit, Ausnahmen)
+        run: uv run --no-project --with pyyaml==6.0.2 python scripts/audit/osv-bewerten.py osv.json scripts/audit/ausnahmen.toml .

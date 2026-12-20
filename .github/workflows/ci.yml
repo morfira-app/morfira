@@ -1,0 +1,623 @@
+# Suite-wide quality gate (ROADMAP block 4.6). Wires the three deterministic gate suites
+# of the consolidated monorepo in ONE place — the suite repo root (GitHub Actions reads only the
+# root `.github/`; the old `morfira-apps/.github` / `morfira-core/.github` had no effect in the monorepo).
+#
+# Hermetic (no running DB/LLM needed): the Apps backend mocks the pool, frontends run in jsdom,
+# Core tests are self-contained. The heavier end-to-end harnesses (K1/K2/K3, live stack) run in
+# `validation.yml` (manual / before release), not here.
+#
+# ── Frugal with runs ─────────────────────────────────────────────────────────────────────────────
+# Created when the repo was private and had a monthly minutes quota: in July 2026
+# the gate used 203 runs × ~10 min, after which every job died after seconds without a runner. The
+# first two rules stay because they are right even without a quota — a run that repeats the same
+# code or checks parts the PR does not touch costs waiting time and says nothing new.
+# The third is about price: the working repo stays private and pays every minute above the 2,000
+# free ones (December 2026: ~330 min a day, three quarters of it the tests in the job `apps`):
+#
+# 1. **Every PR ran twice** — once as `pull_request`, once more after the merge as a push to
+#    `master`, for the same code. For a PR GitHub checks the **merge commit**
+#    (`refs/pull/N/merge`) anyway, not the branch head; the push run was thus a repetition.
+#    Residual risk, knowingly accepted: if a *different* commit lands on `master` between the PR run
+#    and the merge, that combination is checked only by the next PR. With parallel worktree work
+#    this is possible — the remedy is to update the PR before merging (then the gate runs
+#    against the new state). `workflow_dispatch` additionally allows a manual run at any time.
+# 2. **Every PR ran all parts** — including those it does not touch. The `changes` job below
+#    determines the affected subprojects from the diff; the heavy jobs hang off its
+#    result. A pure Apps PR thereby costs ~5 instead of ~10 minutes.
+#
+# 3. **Arm runners** (`ubuntu-24.04-arm`): the minute costs $0.005 there instead of $0.006 (since 2026
+#    for private repos too). Every image a job starts must exist for arm64 — Postgres,
+#    gitleaks and Caddy have it, veraPDF does not; the job `zugferd` therefore stays on x64, as do
+#    `bundle` (Compose evaluation) and `core-backend` (slower on Arm, so more expensive) — see there.
+#    Whoever introduces a new image: `docker manifest inspect <image>` lists the platforms.
+#
+# This file itself is exempt from the filter: whoever changes the gate gets all gates.
+
+name: CI
+
+on:
+  pull_request:
+  workflow_dispatch: # Emergency exit: run the full gate by hand on a branch.
+
+# Cancel running jobs for the same branch/PR when new commits are pushed.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# The run's token may only read. No job writes to the repo, issues, PRs or packages;
+# artifacts go through their own runtime token. Without this block the repo setting's defaults
+# would apply — and depending on the repo's age those may allow writing.
+permissions:
+  contents: read
+
+jobs:
+  # Which parts does this PR touch? A job of its own, because job-level `if:` expressions know no
+  # path filters (`on.<event>.paths` applies only to the whole workflow — then nothing would run
+  # at all, and a PR without a hit would be left without a gate result).
+  # Deliberately without a third-party action: `git diff` is as readable here as the guards in `scripts/`
+  # and spares the gate another supply-chain surface.
+  changes:
+    name: Betroffene Teile ermitteln
+    runs-on: ubuntu-24.04-arm
+    outputs:
+      apps: ${{ steps.filter.outputs.apps }}
+      core_backend: ${{ steps.filter.outputs.core_backend }}
+      core_frontend: ${{ steps.filter.outputs.core_frontend }}
+      bundle: ${{ steps.filter.outputs.bundle }}
+      solver: ${{ steps.filter.outputs.solver }}
+      zugferd: ${{ steps.filter.outputs.zugferd }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the comparison needs the base (~51 MB, a few seconds)
+
+      - name: Geänderte Pfade auswerten
+        id: filter
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          set -euo pipefail
+
+          emit() {
+            {
+              echo "apps=$1"
+              echo "core_backend=$2"
+              echo "core_frontend=$3"
+              echo "bundle=$4"
+              echo "solver=$5"
+              echo "zugferd=$6"
+            } >> "$GITHUB_OUTPUT"
+            echo "→ apps=$1 core_backend=$2 core_frontend=$3 bundle=$4 solver=$5 zugferd=$6"
+          }
+
+          # Manual run: no diff reference, so the full gate.
+          if [ "$EVENT" != 'pull_request' ]; then
+            echo "Manueller Lauf ($EVENT) — alle Gates."
+            emit true true true true true true
+            exit 0
+          fi
+
+          # When in doubt, check, do not skip: if the base cannot be resolved (shallow clone,
+          # renamed branch), the full gate runs. A silent "nothing affected" outcome would be
+          # a gate that switches itself off.
+          base="origin/${BASE_REF}"
+          if ! git rev-parse --verify --quiet "$base" >/dev/null; then
+            echo "Basis '$base' nicht auflösbar — alle Gates."
+            emit true true true true true true
+            exit 0
+          fi
+
+          changed=$(git diff --name-only "${base}...HEAD")
+          echo "Geänderte Dateien:"
+          printf '%s\n' "$changed" | sed 's/^/  /'
+
+          # Changes to the gate are checked only if the gate runs in full.
+          # Check via here-string, not `printf | grep -q`: under `pipefail` `grep -q` closes the pipe after the
+          # first hit, `printf` dies of SIGPIPE, and the check counts as NOT
+          # hit — as soon as the list is larger than the pipe buffer. That is how CI skipped Apps, Core backend
+          # and bundle on 2026-11-01 for PR #497 (≈ 3,500 files), although ci.yml
+          # itself had changed.
+          if grep -qE '^\.github/workflows/ci\.yml$' <<<"$changed"; then
+            echo "ci.yml berührt — alle Gates."
+            emit true true true true true true
+            exit 0
+          fi
+
+          hit() { grep -qE "$1" <<<"$changed" && echo true || echo false; }
+
+          # Apps: the whole subproject (pnpm workspace, Turbo builds the packages too).
+          # Core backend: ruff/mypy run `app` AND `../plugins` (see lint step below).
+          # `scripts/db/`: the database roles (rollen.sql) — its guard
+          # test_db_rollen_postgres.py lives in Core, because only that job has a Postgres. It
+          # also reads the Apps migrations 172/173/178 (per-app roles, queries as views, foreign
+          # dependent views) — a change to those alone must trigger it as well.
+          # `shared/pii/`: the shared test cases of PII detection (Core ADR-040) — Core AND
+          # Apps check their detection against them; without this entry, a change only
+          # to the cases would trigger neither of the two guards.
+          # `.env.morfira.example`: Apps and Core check that their startup guard recognizes every placeholder
+          # of the template (Apps ADR 0311, Core ADR-055) — a change to the template alone
+          # must trigger both guards.
+          # Bundle: the Compose files the guards parse, the guards themselves, every
+          # operations script (backup/restore have had guards of their own since 2026-09 — with the old list
+          # a change to them alone would never have triggered the job) and the Dockerfiles whose
+          # image pinning check-compose-haertung.sh checks. Plus the Node scripts that log in to the
+          # instance (`morfira-apps/scripts/`, `validation/`): dev-login.test.sh checks that
+          # each names the login path — a change to them alone must trigger it.
+          # ZUGFeRD (Apps ADR 0318): everything that shapes the PDF/A-3 of an invoice — generator, report
+          # including font, the samples and their check script, the library (lockfile, package.json).
+          # Bundle additionally: LICENSE, NOTICE, the manifests and CONTRIBUTING(.de).md — lizenz-formalia.test.sh
+          # checks them, and a change to them alone would otherwise trigger no job.
+          emit \
+            "$(hit '^(morfira-apps/|shared/pii/|\.env\.morfira\.example$)')" \
+            "$(hit '^(morfira-core/(backend|plugins)/|shared/pii/|scripts/db/|morfira-apps/db/migrations/(172|173|178)_|\.env\.morfira\.example$)')" \
+            "$(hit '^morfira-core/frontend/')" \
+            "$(hit '^(caddy/|docker-compose\.morfira[^/]*\.yml$|scripts/[^/]+\.sh$|scripts/(lib|lib/texte|__tests__|db|audit)/[^/]+\.(sh|sql|py|toml|txt)$|morfira-core/frontend/(vite\.config\.ts|nginx\.conf)$|morfira-[^/]+/(.+/)?Dockerfile$|morfira-apps/scripts/[^/]+\.mjs$|validation/.+\.(mjs|js|ts)$|(.+/)?(LICENSE|NOTICE|package\.json|pyproject\.toml)$|CONTRIBUTING(\.de)?\.md$)')" \
+            "$(hit '^morfira-solver/')" \
+            "$(hit '^(morfira-apps/(apps/backend/src/services/(e-invoice/|report-fonts\.ts$)|apps/backend/src/__tests__/(zugferd-proben\.test\.ts|helpers/(sichtteil|e-invoice-fixtures)\.ts)$|apps/backend/package\.json$|packages/report-renderer/|pnpm-lock\.yaml$)|scripts/check-zugferd-pdfa\.sh$)')"
+
+  apps:
+    # Without numbers in the name: "(453 + Frontend 228)" stood here when there were long since 852 backend tests
+    # — a figure without a guard goes stale silently (CLAUDE.md, rule maintenance).
+    name: Apps · Build · Typecheck · Lint · Test
+    needs: changes
+    if: needs.changes.outputs.apps == 'true'
+    runs-on: ubuntu-24.04-arm
+    defaults:
+      run:
+        working-directory: morfira-apps
+    # The `*-pg.test.ts` check what test doubles do not see (constraints, triggers, roles, SQL counts).
+    # Without a database they skip themselves silently — until 2026-10-27 they never ran here (B-V2-1).
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: wegwerf
+          POSTGRES_DB: wegwerf
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d wegwerf"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install pnpm
+        uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
+        with:
+          package_json_file: morfira-apps/package.json
+
+      - name: Setup Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: morfira-apps/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Catches referenced but untracked files before the build (otherwise a cryptic TS2307).
+      - name: Check tracked imports
+        run: pnpm check:imports
+
+      # Order as in turbo.json: packages (types → token-resolver/zod-schemas) before apps.
+      - name: Build
+        run: pnpm build
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Test
+        run: pnpm test
+
+      # A step of its own, one after the other: several recreate the schema `app`. The script finds the
+      # files itself and fails if even one test is skipped.
+      - name: Postgres-Tests
+        env:
+          TEST_PG_URL: postgres://postgres:wegwerf@localhost:5432/wegwerf
+        run: pnpm test:pg
+
+  zugferd:
+    # Apps ADR 0318 (spike V1, A6): PDF/A is not checked at runtime but here — the visual part
+    # is produced deterministically from report and font. veraPDF checks the PDF, Mustang the
+    # Factur-X profile rules of the embedded XML (only the partial verdicts count).
+    name: Apps · ZUGFeRD · PDF/A-3 (veraPDF + Mustang)
+    needs: changes
+    if: needs.changes.outputs.zugferd == 'true'
+    # Stays on x64: the veraPDF image exists only for amd64 (rule 3 above).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install pnpm
+        uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
+        with:
+          package_json_file: morfira-apps/package.json
+
+      - name: Setup Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: morfira-apps/pnpm-lock.yaml
+
+      - name: Install dependencies
+        working-directory: morfira-apps
+        run: pnpm install --frozen-lockfile
+
+      - name: Pakete bauen, die das Backend braucht
+        working-directory: morfira-apps
+        run: pnpm turbo run build --filter=@morfira/backend^...
+
+      - name: ZUGFeRD-Proben erzeugen (Weg des Betriebs)
+        working-directory: morfira-apps
+        env:
+          ZUGFERD_PROBEN_DIR: ${{ runner.temp }}/zugferd-proben
+        run: pnpm --filter @morfira/backend exec vitest run src/__tests__/zugferd-proben.test.ts
+
+      - name: veraPDF (PDF/A-3b) und Mustang (Factur-X) prüfen
+        run: scripts/check-zugferd-pdfa.sh "${{ runner.temp }}/zugferd-proben"
+
+  core-backend:
+    name: Core · Backend · Ruff · Mypy · Pytest
+    needs: changes
+    if: needs.changes.outputs.core_backend == 'true'
+    # Stays on x64: pytest needed 18.6 instead of ~12 minutes on Arm (PR #802) — more expensive despite the
+    # cheaper minute price. The job `apps`, by contrast, got faster on Arm.
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: morfira-core/backend
+    # The suite runs on SQLite in memory — full text (`tsvector`), trigram (`pg_trgm`) and
+    # pgvector cannot be tested there in principle. Exactly the code one touches least locally
+    # therefore went through CI unchecked. The image is the same as in the bundle.
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: morfira
+          POSTGRES_PASSWORD: morfira_ci
+          POSTGRES_DB: morfira_search_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U morfira -d morfira_search_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # setup-uv at v7 — the highest sensible version, for two reasons:
+      # (1) From v7 the action runs on Node 24, which is the point of this change.
+      # (2) `setup-uv` maintains **major alias tags only up to v7**; v8/v9 exist only as
+      #     exact versions (v8.3.2, …). An alias gets patches automatically, a pinned
+      #     patch version does not — `@v8` simply failed in CI ("unable to find version v8").
+      # Besides that, v9 expands caching explicitly such that cache usage grows
+      # ("might result in higher costs", astral-sh/setup-uv#967) — a price without a return, because the
+      # cache here holds only `uv.lock`.
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
+        with:
+          enable-cache: true
+          cache-dependency-glob: morfira-core/backend/uv.lock
+      - name: Install dependencies
+        run: uv sync --frozen
+      - name: Lint (ruff)
+        run: |
+          uv run ruff check . ../plugins
+          uv run ruff format --check . ../plugins
+      - name: Typecheck (mypy)
+        run: uv run mypy app
+      # The application does **not** create the extensions itself, and `search_path` is pinned to the
+      # table schema. The split deliberately mirrors that of the grown installation
+      # (`vector` in `core`, `pg_trgm` in `public`) — exactly it brought the `gin_trgm_ops` error
+      # to light, which an "everything in public" would never have shown.
+      - name: PostgreSQL vorbereiten (Schema + Erweiterungen)
+        env:
+          PGPASSWORD: morfira_ci
+        run: |
+          psql -h localhost -U morfira -d morfira_search_test -v ON_ERROR_STOP=1 -c "
+            CREATE SCHEMA IF NOT EXISTS core;
+            CREATE EXTENSION IF NOT EXISTS vector SCHEMA core;
+            CREATE EXTENSION IF NOT EXISTS pg_trgm SCHEMA public;"
+      - name: Tests (pytest)
+        env:
+          # Only the modules explicitly bound to PostgreSQL read this variable; the rest of the
+          # suite stays on SQLite in memory (fast, isolated per test).
+          TEST_POSTGRES_URL: postgresql+asyncpg://morfira:morfira_ci@localhost:5432/morfira_search_test
+        run: uv run pytest -q
+
+  solver:
+    name: Solver · Ruff · Mypy · Pytest
+    needs: changes
+    if: needs.changes.outputs.solver == 'true'
+    runs-on: ubuntu-24.04-arm
+    defaults:
+      run:
+        working-directory: morfira-solver
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
+        with:
+          enable-cache: true
+          cache-dependency-glob: morfira-solver/uv.lock
+      - name: Install dependencies
+        run: uv sync --frozen
+      - name: Lint (ruff)
+        run: |
+          uv run ruff check app tests
+          uv run ruff format --check app tests
+      - name: Typecheck (mypy)
+        run: uv run mypy app
+      # The tests call the runner as a **process of its own** — exactly as the service does.
+      # It could not work otherwise: `ortools` and `highspy` do not get along in the same process
+      # (see app/runner.py), a shared import would inevitably turn half the tests red.
+      - name: Tests (pytest)
+        run: uv run pytest -q
+
+  core-frontend:
+    name: Core · Frontend · Typecheck · Test · Build
+    needs: changes
+    if: needs.changes.outputs.core_frontend == 'true'
+    runs-on: ubuntu-24.04-arm
+    defaults:
+      run:
+        working-directory: morfira-core/frontend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: morfira-core/frontend/package-lock.json
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Typecheck
+        run: npm run lint
+      - name: Tests (vitest)
+        run: npm run test
+      - name: Production build
+        run: npm run build
+
+  # Secret scan over the checked-in tree, on every PR and without a path filter: a key can land in
+  # any file, and the run takes less than half a minute. What is scanned is `git archive HEAD` —
+  # exactly the files of the commit, as an export publishes them, without `.git/`. Known
+  # dummies in tests are listed in scripts/audit/gitleaks-bekannt.txt; the run turns red on every
+  # finding the list does not know, and on an entry that is no longer found
+  # (scripts/audit/gitleaks-bewerten.py, guard in the job `bundle`).
+  geheimnisse:
+    name: Secret-Scan (gitleaks)
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Eingecheckten Baum scannen und bewerten
+        run: |
+          set -euo pipefail
+          baum="$(mktemp -d)"
+          git archive HEAD | tar -x -C "$baum"
+          # --exit-code 0: findings alone say nothing — the evaluation happens in the next command.
+          docker run --rm -v "$baum:/src:ro" \
+            zricethezav/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f \
+            dir /src --no-banner --redact --exit-code 0 --log-level warn \
+            --report-format json --report-path - > gitleaks.json
+          python3 scripts/audit/gitleaks-bewerten.py gitleaks.json scripts/audit/gitleaks-bekannt.txt "$baum"
+      # Ratchet on the language of code comments (all comments become English): no file
+      # may gain German comment lines, and a file that lost some must lower its baseline entry
+      # (scripts/audit/comment-language-baseline.json). Lives in this job because it needs no path
+      # filter either — a comment can land in any file — and takes seconds; a job of its own would
+      # bill another runner minute on every PR. Guard: comment-language.test.sh in the job `bundle`.
+      - name: Comment language (comment-language.py)
+        if: success() || failure()
+        run: python3 scripts/audit/comment-language.py
+      # Public documents come in pairs — X.md English, X.de.md German and the source — with a
+      # fingerprint of the German text in the English file, a language switch in both and links that
+      # stay in their language (scripts/audit/doc-pairs.py). Here for the same reason as the comment
+      # language: a document can change in any PR, also in one that touches nothing else, and the
+      # check takes a second. Guard: doc-pairs.test.sh in the job `bundle`.
+      - name: Documentation in two languages (doc-pairs.py)
+        if: success() || failure()
+        run: python3 scripts/audit/doc-pairs.py
+      # Published files name no internal planning documents (scripts/audit/planning-refs.py): such a
+      # pointer leads a reader of the public repository nowhere; the ADR is the public reference. Here
+      # for the same reason as the two checks above: any PR can add one, and the check takes a second.
+      # Guard: planning-refs.test.sh in the job `bundle`.
+      - name: No references to planning documents (planning-refs.py)
+        if: success() || failure()
+        run: python3 scripts/audit/planning-refs.py
+      # The old product name stays where history cannot change, each file listed with its reason in
+      # scripts/audit/old-name-allowed.txt (old-name.py) — anything new uses the new name. Guard:
+      # old-name.test.sh in the job `bundle`.
+      - name: Old product name only in listed history (old-name.py)
+        if: success() || failure()
+        run: python3 scripts/audit/old-name.py
+
+  bundle:
+    name: Bündel · Compose-Invarianten (Neustart-Festigkeit)
+    needs: changes
+    if: needs.changes.outputs.bundle == 'true'
+    # Stays on x64: on the Arm image (ubuntu-24.04-arm 20261129) `docker compose config` broke
+    # at a nested required value in the TLS overlay (`${A:-${B:?…}}` reported B as missing
+    # although A was set). The nesting is gone since, but the job takes half a minute; the price
+    # difference does not justify a new measurement on Arm.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Guard: every long-running service carries restart:
+      # unless-stopped — in the base Compose AND under the prod overlay (parsing only, no start).
+      - name: Restart-Policies prüfen
+        run: scripts/check-compose-restart.sh
+
+      # Guard: every service with no-new-privileges and a PID limit, non-root services without
+      # capabilities, every third-party image pinned to a digest (Compose and Dockerfiles), and
+      # the Apps backend trusts exactly the proxy hops of its build variant (Apps ADR 0177: 1 without,
+      # 2 with TLS) — with a fixed 1, all clients shared one rate limit under HTTPS.
+      - name: Härtung und Proxy-Vertrauen prüfen
+        run: scripts/check-compose-haertung.sh
+
+      # In HTTPS operation the proxy is the only entrance; a Caddyfile that Caddy does not read
+      # takes the instance off the network, because the TLS overlay closes the frontend ports at the same time.
+      - name: Caddyfile prüfen
+        run: scripts/check-caddyfile.sh
+
+      # Guard: the Core frontend lives under `/core/`, and four places must say the same thing
+      # (vite `base`, nginx, Dockerfile, Caddy). When one fell over, the UI was white — and the
+      # smoke test kept reporting "reachable", because the HTML shell did arrive.
+      - name: Core-Basispfad prüfen
+        run: scripts/__tests__/core-basispfad.test.sh
+
+      # Decides which Compose files an upgrade uses and against which address it declares itself
+      # healthy. Hard-wired, it took the proxy away from an HTTPS instance and then
+      # failed with 0/6 — which triggered the auto rollback including the database restore.
+      - name: Laufzeit-Erkennung prüfen
+        run: scripts/__tests__/compose-runtime.test.sh
+      # Guard: whoever recreates a backend restarts the nginx frontends — otherwise they proxy to
+      # the old IP and answer with 502 although everything reports "healthy" (production instance 2026-10-24
+      # after enable-einvoice.sh).
+      - name: Frontends lösen neu erstellte Backends auf
+        run: scripts/__tests__/frontends-aufloesen.test.sh
+      # Guard: a successful upgrade clears unnamed images of the project and build cache above the
+      # limit, never volumes, never `--all`, never before the gate (disk full on 2026-11-26).
+      - name: Aufräumen nach dem Upgrade (aufraeumen.sh)
+        run: scripts/__tests__/aufraeumen.test.sh
+      - name: Versions-Stempel (suite-version.sh)
+        run: scripts/__tests__/suite-version.test.sh
+      # Guard: outbound proxy (Apps ADR 0516) — without a setting nothing changes, with one the
+      # Apps and Core backends get the same variables and NO_PROXY names every long-running service of the bundle.
+      - name: Ausgehender Proxy (enable-proxy.sh, Compose-Anker)
+        run: scripts/__tests__/proxy.test.sh
+      # Guard: return path to the host (Apps ADR 0519) — heartbeat on every run, only jobs of the fixed
+      # list, a job runs at most once, the content of a job file is never executed.
+      - name: Rückweg zum Host (rueckweg.sh)
+        run: scripts/__tests__/rueckweg.test.sh
+      # Guard: the Synology backup finds the DB container itself (hard-wired it ran into nothing for almost
+      # three months after 2026-08-10) and always keeps the newest dumps.
+      - name: Synology-Backup findet den DB-Container (backup-db-synology.sh)
+        run: scripts/__tests__/backup-db-synology.test.sh
+      # Guard: the host's update status (Apps ADR 0378) arrives as a valid message — with an error per
+      # part instead of silently empty if the fetch fails or the running version is unknown.
+      - name: Update-Meldung des Hosts (meldung-updates.sh)
+        run: scripts/__tests__/meldung-updates.test.sh
+      # Guard: healthy means Apps AND Core. If the gate waited only for Apps, the self-test hit a
+      # Core that started later while it was still booting — auto rollback including restore without a real error
+      # (2026-10-06); and the rollback itself reported "healthy" without asking Core.
+      - name: Health-Gate wartet auf beide Hälften (health-gate.sh)
+        run: scripts/__tests__/health-gate.test.sh
+      # Guard: the operations scripts read the .env as data (suite_load_env) instead of executing it with
+      # `set -a; . ./.env`, and what they write into it is read back literally by scripts and
+      # Compose alike.
+      - name: .env lesen statt ausführen (env-file.sh)
+        run: scripts/__tests__/env-file.test.sh
+      # Guard: the operations scripts speak German and English — every catalog text in both languages
+      # with the same placeholders, every key a script uses exists, no German literal outside the
+      # catalog; language choice and region at install, grandfathering on upgrade.
+      - name: Skripte zweisprachig (texte.sh)
+        run: scripts/__tests__/texte.test.sh
+      # Guard: every script login names the login path (`provider`). With local accounts alongside the
+      # dev login (Apps ADR 0280) the server rejects a body without it — on 2026-10-17 the
+      # seeds and the test bench of that time would have failed on a production instance.
+      - name: Skript-Login nennt den Anmeldeweg (dev-login.sh)
+        run: scripts/__tests__/dev-login.test.sh
+      # Guard: backups readable only by the operator (700/600), retention BACKUP_KEEP without touching
+      # the rollback point of upgrade.sh, optional gpg encryption of the .env.
+      - name: Sicherung (Rechte, Aufbewahrung)
+        run: scripts/__tests__/backup.test.sh
+      # Guard (Apps ADR 0320): aufbewahrung-aufheben.sh refuses before it opens a connection
+      # (reason, abbreviation, table name), and values travel as psql variables, never in the SQL text.
+      - name: Aufbewahrung aufheben (aufbewahrung-aufheben.sh)
+        run: scripts/__tests__/aufbewahrung-aufheben.test.sh
+      # Guard: every script test under scripts/__tests__/ appears here as a step of its own — a test
+      # that no job calls is green without ever running.
+      - name: Jeder Skripttest läuft (ci-vollstaendig)
+        run: scripts/__tests__/ci-vollstaendig.test.sh
+      # Guard: every service gets its own login, an installation from before
+      # the split keeps running unchanged as DB_USER. What the roles may do is checked by
+      # test_db_rollen_postgres.py in the Core job (there is a Postgres there).
+      - name: Datenbank-Rollen (Verdrahtung)
+        run: scripts/__tests__/db-rollen.test.sh
+      # Guard: seed and upgrade create the Apps→Core key with
+      # act_as — never via the key of a foreign provider —, and a filled knowledge base
+      # never changes its embedder without a migration.
+      - name: Apps→Core-Anschluss (core-provision.sh)
+        run: scripts/__tests__/core-provision.test.sh
+      # Guard (Apps ADR 0451): Core administration and Knowledge come with the version — the scripts
+      # only wait for the reconciliation and name it; a failed reconciliation never sends an upgrade
+      # into the return path, and no script needs an admin token for it.
+      - name: Bestandteile mit der Version (bestandteile.sh)
+        run: scripts/__tests__/bestandteile.test.sh
+      # Guard: the embedding service must accept Core's batch size. On 2026-09-13 a
+      # migration failed from zero of 523 sections with HTTP 413 — `BATCH_SIZE = 64` in the core against a
+      # client batch size of 16 in the overlay. The dependency spans two subprojects.
+      - name: Embedder-Overlay (Losgröße, Grenzen, Persistenz)
+        run: scripts/__tests__/embedder-overlay.test.sh
+      # Guard: the connection Apps backend → check service stands in four files (overlay, Dockerfile,
+      # base Compose, config.ts). If one breaks, `e_invoice` reports only "not checked" (ADR 0316).
+      - name: Prüfdienst-Overlay (Adresse, Netz, Härtung, Prüfsummen)
+        run: scripts/__tests__/einvoice-overlay.test.sh
+      # Guard: the service "Blick" (Apps ADR 0396) reaches only the Apps frontend and is called only by the
+      # Apps backend — its network has no outlet. The address stands in three files.
+      - name: Blick-Overlay (Adresse, Netz ohne Ausgang, Härtung)
+        run: scripts/__tests__/blick-overlay.test.sh
+      # Guard: the dictation service (Apps ADR 0522) has no network outlet — a person's audio
+      # does not leave the house. Only the one-off service that fetches the model reaches the network, and only on
+      # request. Address and model stand in three files.
+      - name: Diktat-Overlay (Netz ohne Ausgang, Modell, Härtung)
+        run: scripts/__tests__/diktat-overlay.test.sh
+      # Guard: a fresh installation does not switch off the SSRF protection globally. That was necessary
+      # as long as the write steps of the console carried their core-backend address themselves; since they
+      # run via connectors, their own allowlist suffices (ADR 0039). The counterpart on the
+      # bundle side is bundles-ohne-globalen-optout.test.ts in the job `apps` — two guards, because
+      # a change to the scripts does not trigger the job `apps` at all.
+      - name: Kein globaler SSRF-Opt-out ab Werk
+        run: scripts/__tests__/ssrf-optout.test.sh
+      # Guard: a stranger's first path runs cleanly — bootstrap.sh and install.sh write the
+      # .env without an error message and verbatim (backticks in the unquoted heredoc ran as commands),
+      # install.sh reports success only after a passed health check, the default is local accounts.
+      - name: Erster Weg (bootstrap.sh, install.sh)
+        run: scripts/__tests__/erstweg.test.sh
+      # Guard: a released version is fetched instead of built — only with a valid signature of the
+      # release workflow of exactly this version, all images or none, and under the names the return
+      # path of upgrade.sh knows.
+      - name: Abbilder holen statt bauen (images.sh)
+        run: scripts/__tests__/images.test.sh
+      # Guard: license information complete and uniform — all NOTICE files with the same rights holder,
+      # every subproject with LICENSE/NOTICE, every manifest with `license`, one license rule.
+      - name: Lizenzangaben (NOTICE, LICENSE, Manifeste)
+        run: scripts/__tests__/lizenz-formalia.test.sh
+      # Guard: the evaluation of the weekly audit — runtime separated from development, an
+      # exception covers exactly its identifiers, an expired one turns red (scripts/audit/osv-bewerten.py).
+      - name: Audit-Bewertung (osv-bewerten.py)
+        run: scripts/__tests__/osv-bewerten.test.sh
+      # Guard: the evaluation of the secret scan (job `geheimnisse`) — a known dummy is green, a
+      # new finding and a stale entry are red, a broken report never counts as "no findings".
+      - name: Secret-Scan-Bewertung (gitleaks-bewerten.py)
+        run: scripts/__tests__/gitleaks-bewerten.test.sh
+      # Guard: the comment-language ratchet (job `geheimnisse`) — a new German comment is red, a stale
+      # baseline is red, strings, URLs and regex literals are no comments, the real baseline matches.
+      - name: Comment language (comment-language.py)
+        run: scripts/__tests__/comment-language.test.sh
+      # Guard: the check of the documentation pairs (job `geheimnisse`) — a missing pair, a stale
+      # fingerprint, a link into the other language and a new unpaired document are red.
+      - name: Documentation in two languages (doc-pairs.py)
+        run: scripts/__tests__/doc-pairs.test.sh
+      # Guard: the check for references to planning documents (job `geheimnisse`) — each kind of
+      # reference is red, internal files may keep theirs, bare identifiers and ADR numbers stay allowed.
+      - name: No references to planning documents (planning-refs.py)
+        run: scripts/__tests__/planning-refs.test.sh
+      # Guard: the check for the old product name (job `geheimnisse`) — unlisted mentions in any
+      # spelling, a pattern that does not match and a stale entry are red; internal files may keep it.
+      - name: Old product name only in listed history (old-name.py)
+        run: scripts/__tests__/old-name.test.sh
+      # Guard (docs/BACKUP-UPGRADE.md): what the core writes to disk out of the box (note
+      # attachments, vault mirror) lives on a named volume — otherwise the next
+      # `up --build` eats the bytes while the database keeps its metadata.
+      - name: Persistenz der Dateien prüfen
+        run: scripts/check-compose-persistence.sh
+      # Guard: the built-in return path of upgrade.sh stays reachable. On 2026-08-10 it did not
+      # start — `set -e` ended the script at the failed `up` before the health gate
+      # could trigger the auto rollback, and the bundle stayed half down.
+      - name: Erreichbarkeit des Upgrade-Rollbacks prüfen
+        run: scripts/check-upgrade-rollback.sh

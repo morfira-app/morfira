@@ -1,0 +1,239 @@
+{
+  "morfiraExport": 1,
+  "exportedAt": "2026-11-19T12:00:00.000Z",
+  "application": {
+    "slug": "pruefstand-auftraege",
+    "name": "Prüfstand — Aufträge (Soll)",
+    "meta": {
+      "color": "#0f766e"
+    }
+  },
+  "connectors": [],
+  "httpConnectors": [],
+  "stylesheets": [],
+  "actions": [],
+  "reports": [],
+  "variables": [],
+  "recordSchemas": [
+    {
+      "collection": "auftraege",
+      "keyField": "nr",
+      "fields": [
+        {
+          "name": "nr",
+          "type": "text",
+          "label": "Nr.",
+          "unique": true,
+          "required": true
+        },
+        {
+          "name": "titel",
+          "type": "text",
+          "label": "Titel",
+          "required": true
+        },
+        {
+          "name": "status",
+          "type": "select",
+          "label": "Status",
+          "options": ["offen", "in_arbeit", "erledigt"]
+        },
+        {
+          "name": "betrag",
+          "type": "number",
+          "label": "Betrag netto",
+          "unit": "€"
+        },
+        {
+          "name": "eingang_am",
+          "type": "date",
+          "label": "Eingang am"
+        }
+      ]
+    }
+  ],
+  "fragments": [],
+  "jsFunctions": [],
+  "pages": [
+    {
+      "slug": "auftraege",
+      "parentSlug": null,
+      "meta": {
+        "title": "Aufträge",
+        "pageType": "standard"
+      },
+      "sortOrder": 0,
+      "elements": [
+        {
+          "element_type": "text",
+          "ref_name": "kopf",
+          "config": {
+            "content": "# Aufträge\nAlle Aufträge mit Status und Betrag.",
+            "renderMode": "markdown"
+          },
+          "data_source": null,
+          "sort_order": 0
+        },
+        {
+          "element_type": "kpi",
+          "ref_name": "summe",
+          "config": {
+            "label": "Summe aller Beträge",
+            "valueColumn": "summe",
+            "formatter": {
+              "type": "money",
+              "params": {
+                "currency": "EUR"
+              }
+            }
+          },
+          "data_source": {
+            "type": "sql",
+            "query": "SELECT COALESCE(SUM(betrag), 0) AS summe FROM auftraege"
+          },
+          "sort_order": 1
+        },
+        {
+          "element_type": "table",
+          "ref_name": "liste",
+          "config": {
+            "columns": [
+              {
+                "field": "titel",
+                "title": "Titel"
+              },
+              {
+                "field": "status",
+                "title": "Status",
+                "formatter": {
+                  "type": "badge"
+                }
+              },
+              {
+                "field": "betrag",
+                "title": "Betrag",
+                "align": "right",
+                "formatter": {
+                  "type": "money",
+                  "params": {
+                    "currency": "EUR",
+                    "precision": 2
+                  }
+                }
+              },
+              {
+                "field": "eingang_am",
+                "title": "Eingang am",
+                "formatter": {
+                  "type": "datetime",
+                  "params": {
+                    "dateStyle": "medium"
+                  }
+                }
+              }
+            ],
+            "options": {
+              "emptyText": "Noch keine Aufträge."
+            }
+          },
+          "data_source": {
+            "type": "record",
+            "collection": "auftraege",
+            "limit": 50
+          },
+          "sort_order": 2
+        }
+      ],
+      "layouts": {
+        "default": {
+          "gap": 8,
+          "items": [
+            {
+              "h": 2,
+              "w": 12,
+              "x": 0,
+              "y": 0,
+              "elementId": 0
+            },
+            {
+              "h": 2,
+              "w": 3,
+              "x": 0,
+              "y": 2,
+              "elementId": 1
+            },
+            {
+              "h": 8,
+              "w": 12,
+              "x": 0,
+              "y": 4,
+              "elementId": 2
+            }
+          ],
+          "version": 3,
+          "gridCols": 12,
+          "rowHeight": 60
+        },
+        "tablet": {
+          "gap": 8,
+          "items": [
+            {
+              "h": 2,
+              "w": 12,
+              "x": 0,
+              "y": 0,
+              "elementId": 0
+            },
+            {
+              "h": 2,
+              "w": 3,
+              "x": 0,
+              "y": 2,
+              "elementId": 1
+            },
+            {
+              "h": 8,
+              "w": 12,
+              "x": 0,
+              "y": 4,
+              "elementId": 2
+            }
+          ],
+          "version": 3,
+          "gridCols": 12,
+          "rowHeight": 60
+        },
+        "mobile": {
+          "gap": 8,
+          "items": [
+            {
+              "h": 2,
+              "w": 12,
+              "x": 0,
+              "y": 0,
+              "elementId": 0
+            },
+            {
+              "h": 2,
+              "w": 3,
+              "x": 0,
+              "y": 2,
+              "elementId": 1
+            },
+            {
+              "h": 8,
+              "w": 12,
+              "x": 0,
+              "y": 4,
+              "elementId": 2
+            }
+          ],
+          "version": 3,
+          "gridCols": 12,
+          "rowHeight": 60
+        }
+      },
+      "uiRules": []
+    }
+  ]
+}

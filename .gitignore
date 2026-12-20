@@ -1,0 +1,22 @@
+# Secrets — never commit
+.env
+# Copy of the .env before the role switch (scripts/db-rollen-umstellen.sh) — carries all secrets.
+.env.vor-rollen
+# Copy of the .env from the former move to the “morfira” names — likewise; a checkout may still hold one.
+.env.vor-umzug-*
+.env.local
+
+# OS / Editor
+.DS_Store
+*.log
+
+# Backups (local, never commit — contain secrets/data)
+backups/
+
+# Turborepo cache (local build cache, does not belong in the repo)
+.turbo/
+
+# Python bytecode of the solver service
+__pycache__/
+*.pyc
+.venv/

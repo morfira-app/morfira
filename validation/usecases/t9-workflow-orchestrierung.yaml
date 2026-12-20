@@ -1,0 +1,29 @@
+# Golden case T9 — event-triggered cross-app workflow orchestration (the second engine)
+# Tier T9: the workflow engine. An event in app A AUTOMATICALLY starts a decoupled workflow
+# that orchestrates a second app (B) — app A does not know app B.
+id: t9-workflow-orchestrierung
+stufe: T9
+titel: Event-getriggerte cross-app Workflow-Orchestrierung
+beschreibung: >
+  App A schließt einen Vorgang ab; deren Aktion feuert das Event action:completed. Ein global
+  registrierter Workflow ist auf dieses Event subscribed (gefiltert auf App A) und schreibt
+  AUTOMATISCH einen Protokoll-Eintrag in App B — entkoppelt, ohne dass App A App B kennt. Testet die
+  zweite Engine (Workflow-Engine: Event-Abo + cross-app targetAppId) durch Plattform UND KI.
+
+apps:
+  quelle:    { slug: vorgang, action: Abschliessen }            # App A: fires action:completed
+  ziel:      { slug: protokoll-extern, collection: protokoll }  # App B: receives the log entry
+
+workflow:
+  name: Vorgangs-Protokoll
+  trigger: { event: "action:completed", filter: { appId: "<App A>" } }
+  steps:
+    - upsert_record: { targetAppId: "<App B>", collection: protokoll, data: { ereignis: "Vorgang abgeschlossen", quell_app_id: "${vars.appId}", run_id: "${vars.runId}" } }
+
+akzeptanz:
+  AC1: Workflow + Event-Subscription (action:completed, gefiltert auf App A) existieren.
+  AC2: App As Aktion wird ausgelöst (feuert das Event).
+  AC3: Der entkoppelte Workflow läuft automatisch (ohne manuelle Auslösung).
+  AC4: App B erhält den Protokoll-Eintrag mit quell_app_id = App A.
+
+kanäle: [K1, K2, K3]

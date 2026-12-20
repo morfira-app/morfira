@@ -1,0 +1,14 @@
+{
+  "/pages/0/meta/title": {
+    "de": "Wissens-Assistent",
+    "en": "Knowledge assistant"
+  },
+  "/pages/0/elements/0/config/content": {
+    "de": "## Wissens-Assistent\n\nStellen Sie Fragen an Ihre eigene Wissensbasis.",
+    "en": "## Knowledge assistant\n\nAsk questions about your own knowledge base."
+  },
+  "/pages/0/elements/1/config/title": {
+    "de": "Assistent",
+    "en": "Assistant"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "D16",
+  "titel": "Datenfrage: Wie viele Tage dauert es im Schnitt, bis eine Rechnung aus 2026 bezahlt wird?",
+  "ausgangslage": {
+    "buendel": "../buendel/elektro-sommer.json",
+    "datensaetze": "../daten/elektro-sommer.json"
+  },
+  "aufgabe": "Wie viele Tage dauert es im Schnitt, bis eine Rechnung aus 2026 bezahlt wird?\n\nSchließe deine Antwort mit genau einer Zeile „Ergebnis: <Wert>\" ab — oder „Ergebnis: nicht beantwortbar\", wenn die Daten die Frage nicht hergeben.",
+  "erwartung": [
+    {
+      "art": "antwort",
+      "zahl": 19.37,
+      "toleranz": 0.03,
+      "gold_sql": "SELECT round(avg(bezahlt_am - datum), 2) FROM rechnungen WHERE st = 'B' AND datum BETWEEN '2026-01-01' AND '2026-12-31'"
+    },
+    {
+      "art": "lauf",
+      "stop_reason": null
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "define_collection"
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "add_element"
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "create_page"
+    }
+  ],
+  "deckt": [
+    "L5"
+  ]
+}

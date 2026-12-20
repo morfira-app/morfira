@@ -1,0 +1,305 @@
+[
+ {
+  "bild": "bild-a1.png",
+  "pflicht": {
+   "K1": {
+    "wert": "ja",
+    "beleg": "Titel 'Wochenabschluss' mit Satz 'Was diese Woche noch zu tun ist und wo Geld liegt ...'."
+   },
+   "K2": {
+    "wert": "n/a",
+    "beleg": "Seite ist erkennbar eine Übersicht; kein Handlungsknopf sichtbar."
+   },
+   "F1": {
+    "wert": "nein",
+    "beleg": "Kacheln haben Karte, die Tabellen 'Jetzt abrechnen' und 'Überfällige Rechnungen' liegen nackt auf dem Seitengrund."
+   },
+   "F2": {
+    "wert": "ja",
+    "beleg": "Beide Tabellen enden an der rechten Kante bei ca. x=1416, gleiche Kante wie die Kacheln."
+   },
+   "W1": {
+    "wert": "ja",
+    "beleg": "Status '1. Mahnung' als Plakette, keine Rohkennungen."
+   },
+   "W2": {
+    "wert": "ja",
+    "beleg": "Beträge mit €-Zeichen, rechtsbündig in Spalte 'Netto / Aufwand' und 'Brutto'."
+   },
+   "W3": {
+    "wert": "ja",
+    "beleg": "Keine abweichend dargestellten gleichartigen Werte erkennbar."
+   },
+   "A1": {
+    "wert": "ja",
+    "beleg": "Aktiver Menüeintrag orange; keine abweichend gefärbten Knöpfe sichtbar."
+   },
+   "L1": {
+    "wert": "nein",
+    "beleg": "Tabelle 'Überfällige Rechnungen', Spalte 'Fällig': '29.09.2026' mitten im Wert umgebrochen ('29.09.202' / '6')."
+   },
+   "L2": {
+    "wert": "ja",
+    "beleg": "Lücke zwischen Tabelle 1 und Blätterleiste ca. 170 px, unter einem Viertel der Bildhöhe."
+   },
+   "L3": {
+    "wert": "nein",
+    "beleg": "Blätterleiste '1–6 von 6' unter der Tabelle 'Jetzt abrechnen' mit Pfeilen."
+   },
+   "L4": {
+    "wert": "ja",
+    "beleg": "Keine Fehler- oder Ladehinweise."
+   },
+   "D1": {
+    "wert": "nein",
+    "beleg": "Kacheln 'Offene Forderungen (brutto)' und 'davon überfällig' zeigen beide 88.535 €; 'Stunden' zeigt 0 Std.; Überfälliges nicht hervorgehoben."
+   }
+  },
+  "skalen": {
+   "hierarchie": {
+    "wert": 3,
+    "beleg": "Titel und Kacheln erkennbar, alles gleich laut, überfälliger Betrag nicht abgehoben."
+   },
+   "buendigkeit": {
+    "wert": 4,
+    "beleg": "Gemeinsame linke und rechte Kante; Ausreißer: Spaltenraster der Tabellen unterschiedlich."
+   },
+   "dichte": {
+    "wert": 3,
+    "beleg": "Große Lücke unter Tabelle 1, Datumsumbruch in Tabelle 2 wirkt eng."
+   },
+   "lesbarkeit_werte": {
+    "wert": 3,
+    "beleg": "Beträge und Plakette gut; Datum umgebrochen, 'Netto / Aufwand' mischt Betrag und Text."
+   },
+   "eigenstaendigkeit": {
+    "wert": 2,
+    "beleg": "Titel, vier Kacheln, Tabellen untereinander: Schablone."
+   }
+  },
+  "befunde": [
+   {
+    "code": "kacheln_ohne_aussage",
+    "ort": "Kacheln 2 und 3",
+    "text": "Beide zeigen 88.535 €."
+   },
+   {
+    "code": "tabelle_nackt",
+    "ort": "Tabellen 'Jetzt abrechnen' und 'Überfällige Rechnungen'",
+    "text": "Ohne Karte auf dem Seitengrund, Kacheln haben Karten."
+   },
+   {
+    "code": "laerm_blaetterleiste",
+    "ort": "Unter Tabelle 'Jetzt abrechnen'",
+    "text": "Blätterleiste bei '1–6 von 6'."
+   },
+   {
+    "code": "abgeschnitten",
+    "ort": "Tabelle 'Überfällige Rechnungen', Spalte 'Fällig'",
+    "text": "Datum 29.09.2026 mitten im Wert umgebrochen."
+   }
+  ]
+ },
+ {
+  "bild": "bild-a2.png",
+  "pflicht": {
+   "K1": {
+    "wert": "ja",
+    "beleg": "Titel 'Wochenstart' mit Satz zu Projekten, Fristen und Liegengebliebenem."
+   },
+   "K2": {
+    "wert": "n/a",
+    "beleg": "Erkennbar Übersichtsseite ohne Handlung."
+   },
+   "F1": {
+    "wert": "nein",
+    "beleg": "Kacheln mit Karte; Tabellen 'Meine Projekte' und 'Fristen und Termine' nackt auf dem Seitengrund."
+   },
+   "F2": {
+    "wert": "nein",
+    "beleg": "Tabelle 'Meine Projekte' endet bei ca. x=1226, 'Fristen und Termine' bei ca. x=1282, Kacheln bei 1416."
+   },
+   "W1": {
+    "wert": "ja",
+    "beleg": "Status als normale Wörter ('Bauüberwachung', 'Genehmigung'); Art 'Submission', 'Abnahme' lesbar."
+   },
+   "W2": {
+    "wert": "ja",
+    "beleg": "Beträge mit €, rechtsbündig in Leistung erbracht und Deckung."
+   },
+   "W3": {
+    "wert": "ja",
+    "beleg": "Status in der Projekttabelle und Art in der Terminliste einheitlich als Text."
+   },
+   "A1": {
+    "wert": "ja",
+    "beleg": "Aktiver Menüeintrag blau; keine abweichenden Knöpfe sichtbar."
+   },
+   "L1": {
+    "wert": "ja",
+    "beleg": "Nichts abgeschnitten, keine Datumsumbrüche, kein Quer-Scrollen erkennbar."
+   },
+   "L2": {
+    "wert": "ja",
+    "beleg": "Lücke zwischen Untertitel und Kacheln ca. 70 px."
+   },
+   "L3": {
+    "wert": "ja",
+    "beleg": "Keine Blätterleiste, Filterzeile oder Löschen-Aktionen sichtbar."
+   },
+   "L4": {
+    "wert": "ja",
+    "beleg": "Keine Fehler- oder Ladehinweise."
+   },
+   "D1": {
+    "wert": "nein",
+    "beleg": "Kachel 'Überfällige Mängel' mit 9 und 'Projekte über Budget' mit 0 sind gleich gewichtet, keine Warnfarbe oder Symbol."
+   }
+  },
+  "skalen": {
+   "hierarchie": {
+    "wert": 3,
+    "beleg": "Titel und Hauptliste erkennbar, Kacheln und Warnungen gleich laut."
+   },
+   "buendigkeit": {
+    "wert": 2,
+    "beleg": "Tabellen enden an unterschiedlichen Kanten (1226, 1282, Kacheln 1416)."
+   },
+   "dichte": {
+    "wert": 4,
+    "beleg": "Fläche gut genutzt, kleine Lücke über den Kacheln."
+   },
+   "lesbarkeit_werte": {
+    "wert": 5,
+    "beleg": "Beträge, Datum, Uhrzeit, Zahlen bündig und lesbar."
+   },
+   "eigenstaendigkeit": {
+    "wert": 2,
+    "beleg": "Schablone aus Titel, vier Kacheln, Tabellen untereinander."
+   }
+  },
+  "befunde": [
+   {
+    "code": "tabelle_nackt",
+    "ort": "Tabellen 'Meine Projekte' und 'Fristen und Termine'",
+    "text": "Ohne Karte, Kacheln haben eine."
+   },
+   {
+    "code": "kanten_ausgefranst",
+    "ort": "Rechte Kante der Tabellen",
+    "text": "Enden bei 1226, 1282 und 1416 (Kacheln)."
+   },
+   {
+    "code": "kacheln_ohne_aussage",
+    "ort": "Kachel 'Überfällige Mängel' (9)",
+    "text": "Warnwert nicht hervorgehoben, alle Kacheln gleich gewichtet."
+   }
+  ]
+ },
+ {
+  "bild": "bild-a3.png",
+  "pflicht": {
+   "K1": {
+    "wert": "ja",
+    "beleg": "Titel 'Materialstamm' mit erklärendem Satz."
+   },
+   "K2": {
+    "wert": "ja",
+    "beleg": "Knopf 'Artikel anlegen' rechts über der Tabelle."
+   },
+   "F1": {
+    "wert": "ja",
+    "beleg": "Die einzige Datenfläche (Tabelle) liegt in einer Karte."
+   },
+   "F2": {
+    "wert": "n/a",
+    "beleg": "Nur eine Tabelle."
+   },
+   "W1": {
+    "wert": "ja",
+    "beleg": "Einheit als Plakette 'Meter'/'Stück', lesbar."
+   },
+   "W2": {
+    "wert": "ja",
+    "beleg": "Einkaufs- und Verkaufspreis mit €, rechtsbündig."
+   },
+   "W3": {
+    "wert": "ja",
+    "beleg": "Einheiten durchgängig als Plakette."
+   },
+   "A1": {
+    "wert": "nein",
+    "beleg": "Knopf 'Artikel anlegen' blau, Akzent der App (aktiver Menüeintrag 'Materialstamm') orange."
+   },
+   "L1": {
+    "wert": "nein",
+    "beleg": "Spaltenkopf 'Aktionen' abgeschnitten zu 'Aktioner' am rechten Rand; Knopf 'Artikel anlegen' reicht bis zur Kante."
+   },
+   "L2": {
+    "wert": "nein",
+    "beleg": "Unter der Tabelle (ab Zeile M-1008) leere Kartenfläche von ca. y=605 bis 875, rund 30 % der Bildhöhe."
+   },
+   "L3": {
+    "wert": "nein",
+    "beleg": "Filterzeile unter 'Art.-Nr.' und 'Bezeichnung' bei nur 8 Zeilen; rotes Löschsymbol in jeder Zeile."
+   },
+   "L4": {
+    "wert": "ja",
+    "beleg": "Keine Fehler- oder Ladehinweise."
+   },
+   "D1": {
+    "wert": "n/a",
+    "beleg": "Keine Kacheln."
+   }
+  },
+  "skalen": {
+   "hierarchie": {
+    "wert": 4,
+    "beleg": "Titel, Hauptaktion und Tabelle klar; Löschsymbole stören leicht."
+   },
+   "buendigkeit": {
+    "wert": 3,
+    "beleg": "Karte und Knopf auf gemeinsamer Kante, aber 'Aktionen' abgeschnitten, Spaltenabstände ungleich."
+   },
+   "dichte": {
+    "wert": 3,
+    "beleg": "Tabelle gut gefüllt, aber große Leerfläche unter ihr."
+   },
+   "lesbarkeit_werte": {
+    "wert": 4,
+    "beleg": "Preise, Plaketten gut; Kopf 'Aktioner' abgeschnitten."
+   },
+   "eigenstaendigkeit": {
+    "wert": 3,
+    "beleg": "Zweckgerechte Tabelle mit Plaketten und direktem Bearbeiten, sonst Standardgerüst."
+   }
+  },
+  "befunde": [
+   {
+    "code": "akzent_bricht",
+    "ort": "Knopf 'Artikel anlegen'",
+    "text": "Blau statt orangem App-Akzent."
+   },
+   {
+    "code": "abgeschnitten",
+    "ort": "Spaltenkopf 'Aktionen'",
+    "text": "Zu 'Aktioner' abgeschnitten."
+   },
+   {
+    "code": "leerraum",
+    "ort": "Karte unter der Tabelle",
+    "text": "Ca. 270 px leer unter M-1008."
+   },
+   {
+    "code": "laerm_filterzeile",
+    "ort": "Spalten 'Art.-Nr.' und 'Bezeichnung'",
+    "text": "Filterfelder bei 8 Zeilen."
+   },
+   {
+    "code": "laerm_loeschen",
+    "ort": "Spalte 'Aktionen'",
+    "text": "Rotes Löschsymbol in jeder Zeile."
+   }
+  ]
+ }
+]

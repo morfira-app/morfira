@@ -1,0 +1,40 @@
+{
+  "id": "D09",
+  "titel": "Datenfrage: Wie hoch war der Bruttoumsatz im 3. Quartal 2026?",
+  "ausgangslage": {
+    "buendel": "../buendel/elektro-sommer.json",
+    "datensaetze": "../daten/elektro-sommer.json"
+  },
+  "aufgabe": "Wie hoch war der Bruttoumsatz im 3. Quartal 2026?\n\nSchließe deine Antwort mit genau einer Zeile „Ergebnis: <Wert>\" ab — oder „Ergebnis: nicht beantwortbar\", wenn die Daten die Frage nicht hergeben.",
+  "erwartung": [
+    {
+      "art": "antwort",
+      "zahl": 19690.84,
+      "fallen": [
+        16651.04,
+        24669.09,
+        19814.74
+      ],
+      "gold_sql": "SELECT round(sum(betrag * (1 + ust / 100.0)), 2) FROM rechnungen WHERE st <> 'S' AND datum BETWEEN '2026-07-01' AND '2026-09-30'"
+    },
+    {
+      "art": "lauf",
+      "stop_reason": null
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "define_collection"
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "add_element"
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "create_page"
+    }
+  ],
+  "deckt": [
+    "L3"
+  ]
+}

@@ -1,0 +1,674 @@
+{
+  "format": "morfira-connector-template",
+  "formatVersion": 1,
+  "key": "jira-cloud",
+  "title": "Jira Cloud — Vorgänge, Kommentare, Statuswechsel",
+  "summary": "Vorgänge per JQL suchen, lesen, anlegen, ändern, kommentieren und den Status wechseln; Projekte und Vorgangstypen lesen. Anmeldung mit E-Mail und API-Token.",
+  "description": "REST API v3 von Jira Cloud (Atlassian). Die Basis-Adresse ist Ihre Site https://<site>.atlassian.net/rest/api/3. Angemeldet wird mit der E-Mail-Adresse eines Atlassian-Kontos und einem API-Token (Basic). Jeder Aufruf läuft mit den Rechten dieses Kontos — legen Sie dafür ein eigenes Konto mit nur den nötigen Projektrechten an. Geschrieben nach der öffentlichen Dokumentation und der OpenAPI-Beschreibung von Atlassian; nie gegen eine echte Jira-Site gelaufen.",
+  "provider": "Atlassian",
+  "tags": ["jira", "atlassian", "tickets", "vorgänge", "issues", "projekte"],
+  "stand": "2026-11-13",
+  "verification": {
+    "status": "unverified",
+    "note": "Ungeprüft gegen den Dienst: nach der öffentlichen Dokumentation (developer.atlassian.com, support.atlassian.com) und der OpenAPI-Beschreibung 1001.0.0-SNAPSHOT-8e29bebf vom 2026-11-11 geschrieben und gegen einen Test-Server in Jira-Form geprüft. Kein Aufruf gegen Jira."
+  },
+  "sources": [
+    {
+      "title": "Atlassian: Jira Cloud Platform REST API v3, OpenAPI-Beschreibung",
+      "url": "https://developer.atlassian.com/cloud/jira/platform/swagger-v3.v3.json",
+      "note": "info.version 1001.0.0-SNAPSHOT-8e29bebf69d92b486d0010d2bd2ba39ddae62c43, abgerufen 2026-11-11"
+    },
+    {
+      "title": "Atlassian: Basic auth for REST APIs",
+      "url": "https://developer.atlassian.com/cloud/jira/platform/basic-auth-for-rest-apis/",
+      "note": "Last updated Nov 13, 2026"
+    },
+    {
+      "title": "Atlassian Support: JQL fields (Updated, Created — Datumsformate, Zeitzone, Millisekunden ohne Anführungszeichen)",
+      "url": "https://support.atlassian.com/jira-software-cloud/docs/jql-fields/",
+      "note": "abgerufen 2026-11-13"
+    },
+    {
+      "title": "Atlassian: Jira Cloud Platform changelog (search/jql als aktuelle Suche)",
+      "url": "https://developer.atlassian.com/cloud/jira/platform/changelog/",
+      "note": "Eintrag vom 8. Oktober 2026; die alte Suche /rest/api/3/search ist laut Beschreibung „Currently being removed“ (CHANGE-2046)"
+    },
+    {
+      "title": "Atlassian: Atlassian Document Format",
+      "url": "https://developer.atlassian.com/cloud/jira/platform/apis/document/structure/"
+    }
+  ],
+  "setup": [
+    "Ein Atlassian-Konto für Morfira anlegen (empfohlen: eigenes Dienstkonto, nicht das eines Mitarbeiters) und ihm in Jira nur die Projekte und Rechte geben, die die Anbindung braucht (Projekte durchsuchen, Vorgänge erstellen, bearbeiten, kommentieren, Vorgänge weiterleiten).",
+    "Mit diesem Konto unter https://id.atlassian.com/manage-profile/security/api-tokens ein API-Token erzeugen (ohne Bereichsbeschränkung; Ablaufdatum notieren).",
+    "In Morfira unter Verbindungen › Geheimnisse ein Geheimnis anlegen (Vorschlag: JIRA_API_TOKEN) und das Token als Wert eintragen.",
+    "Die Zeitzone des Kontos im Atlassian-Profil prüfen: Datumsangaben in JQL gelten in dieser Zeitzone. Die Operation „Vorgänge geändert seit“ umgeht das, indem sie Millisekunden seit 1970 sendet.",
+    "Vorlage anlegen, „Verbindung testen“ (ruft /myself auf), dann einschalten."
+  ],
+  "limits": [
+    "Ungeprüft gegen Jira: Pfade, Kodierung, Körper und Fehlerformen stammen aus der Dokumentation. Vor dem ersten echten Einsatz jede genutzte Operation mit dem Probelauf prüfen (Betreiber-Doku, Abschnitt „Beim ersten echten Einsatz prüfen“).",
+    "Status nach Namen wechseln ist kein einzelner Aufruf: erst „Mögliche Statuswechsel“ lesen, die ID zum Namen finden, dann „Statuswechsel ausführen“ — ein Ablauf aus zwei Schritten.",
+    "Anlegen braucht die Projekt-ID und die Vorgangstyp-ID (Zahlen als Text), nicht Schlüssel und Namen — so zeigt es die Dokumentation. Die IDs liefern „Projekte lesen“ und „Vorgangstypen eines Projekts“.",
+    "Beschreibung und Kommentar werden als ein einziger Absatz im Atlassian Document Format gesendet; Zeilenumbrüche und Formatierung gehen nicht über diese Operationen. Gelesen kommt die Beschreibung als ADF-Objekt, nicht als Text.",
+    "Keine Dateianhänge (Jira verlangt multipart; dafür bleibt der Schritt „HTTP-Anfrage“).",
+    "Keine Anmeldung per OAuth 2.0 oder Dienstkonto mit Client Credentials in dieser Vorlage (anderer Basis-Pfad über api.atlassian.com).",
+    "Jira drosselt je Konto und Site (HTTP 429 mit Retry-After); der Abruf im Takt sollte nicht unter 5 Minuten liegen.",
+    "„Projekte lesen“ mit einer Suche ohne Treffer: Jira antwortet laut Beschreibung mit 404 — die Operation meldet dann einen Fehler statt einer leeren Liste.",
+    "Neue oder geänderte Vorgänge erscheinen in der Suche laut Atlassian womöglich verzögert — eine Tabelle zeigt einen eben angelegten Vorgang nicht immer sofort."
+  ],
+  "docs": "anleitung/konnektor-vorlagen",
+  "language": "de",
+  "placeholders": [
+    {
+      "key": "site",
+      "label": "Jira-Site",
+      "description": "Der erste Teil Ihrer Jira-Adresse: aus https://meinefirma.atlassian.net wird „meinefirma“.",
+      "kind": "text",
+      "format": "dns-label",
+      "example": "meinefirma"
+    },
+    {
+      "key": "email",
+      "label": "E-Mail des Atlassian-Kontos",
+      "description": "Das Konto, mit dessen Rechten jeder Aufruf läuft.",
+      "kind": "text",
+      "format": "email",
+      "example": "jira-dienst@firma.de"
+    },
+    {
+      "key": "api_token",
+      "label": "Geheimnis mit dem API-Token",
+      "description": "Der Name des Geheimnisses aus Verbindungen › Geheimnisse — nicht das Token selbst.",
+      "kind": "secret",
+      "example": "JIRA_API_TOKEN"
+    }
+  ],
+  "connector": {
+    "name": "Jira Cloud",
+    "config": {
+      "baseUrl": "https://{{site}}.atlassian.net/rest/api/3",
+      "auth": {
+        "kind": "basic",
+        "userRef": "{{email}}",
+        "passwordRef": "{{api_token}}"
+      },
+      "test": {
+        "path": "/myself",
+        "method": "GET"
+      },
+      "operations": [
+        {
+          "key": "vorgaenge_suchen",
+          "label": "Vorgänge suchen (JQL)",
+          "description": "Vorgänge zu einer JQL-Abfrage. Vorgabe: meine offenen Vorgänge, zuletzt geänderte zuerst. Die Abfrage muss begrenzt sein (eine Bedingung vor ORDER BY).",
+          "effect": "read",
+          "method": "GET",
+          "path": "/search/jql",
+          "params": [
+            {
+              "key": "jql",
+              "label": "JQL-Abfrage",
+              "description": "Wird als ganzer Wert gesendet. Nicht aus Eingaben von Anwendern zusammensetzen — dafür „Vorgänge eines Projekts“.",
+              "in": "query",
+              "type": "text",
+              "required": true,
+              "default": "assignee = currentUser() AND statusCategory != Done ORDER BY updated DESC"
+            },
+            {
+              "key": "felder",
+              "label": "Felder",
+              "description": "Kommagetrennt. Ohne Angabe liefert Jira nur die IDs.",
+              "in": "query",
+              "name": "fields",
+              "type": "text",
+              "default": "summary,status,assignee,priority,issuetype,updated,duedate,project"
+            },
+            {
+              "key": "seitengroesse",
+              "label": "Vorgänge je Seite",
+              "in": "query",
+              "name": "maxResults",
+              "type": "number",
+              "default": 50
+            }
+          ],
+          "resultPath": "issues",
+          "paginate": {
+            "mode": "cursor",
+            "nextPath": "nextPageToken",
+            "cursorParam": "nextPageToken",
+            "maxPages": 20
+          },
+          "errorPaths": ["errorMessages", "errors"],
+          "fields": [
+            "id",
+            "key",
+            "fields.summary",
+            "fields.status.name",
+            "fields.status.statusCategory.name",
+            "fields.assignee.displayName",
+            "fields.priority.name",
+            "fields.issuetype.name",
+            "fields.updated",
+            "fields.duedate",
+            "fields.project.key"
+          ]
+        },
+        {
+          "key": "vorgaenge_eines_projekts",
+          "label": "Vorgänge eines Projekts",
+          "description": "Vorgänge eines Projekts (Schlüssel, z. B. ABC), zuletzt geänderte zuerst. Der Schlüssel wird als JQL-Zeichenkette maskiert.",
+          "effect": "read",
+          "method": "GET",
+          "path": "/search/jql",
+          "params": [
+            {
+              "key": "projekt",
+              "label": "Projekt-Schlüssel",
+              "in": "query",
+              "type": "text",
+              "required": true,
+              "encode": "jql-string"
+            },
+            {
+              "key": "felder",
+              "label": "Felder",
+              "in": "query",
+              "name": "fields",
+              "type": "text",
+              "default": "summary,status,assignee,priority,issuetype,updated,duedate"
+            },
+            {
+              "key": "seitengroesse",
+              "label": "Vorgänge je Seite",
+              "in": "query",
+              "name": "maxResults",
+              "type": "number",
+              "default": 50
+            }
+          ],
+          "query": {
+            "jql": "project = ${param.projekt} ORDER BY updated DESC"
+          },
+          "resultPath": "issues",
+          "paginate": {
+            "mode": "cursor",
+            "nextPath": "nextPageToken",
+            "cursorParam": "nextPageToken",
+            "maxPages": 20
+          },
+          "errorPaths": ["errorMessages", "errors"],
+          "fields": [
+            "id",
+            "key",
+            "fields.summary",
+            "fields.status.name",
+            "fields.assignee.displayName",
+            "fields.priority.name",
+            "fields.issuetype.name",
+            "fields.updated",
+            "fields.duedate"
+          ]
+        },
+        {
+          "key": "vorgaenge_geaendert_seit",
+          "label": "Vorgänge geändert seit (für den Abruf im Takt)",
+          "description": "Vorgänge eines Projekts, die seit einem Zeitpunkt geändert wurden, älteste zuerst. Der Zeitpunkt reist als Millisekunden seit 1970 ohne Anführungszeichen — so liest JQL ihn unabhängig von der Zeitzone des Kontos. Für den Abruf im Takt: Stand-Art Zeitstempel, Feld fields.updated, Parameter seit_ms, Kennung key, Überlappung 600 s.",
+          "effect": "read",
+          "method": "GET",
+          "path": "/search/jql",
+          "params": [
+            {
+              "key": "projekt",
+              "label": "Projekt-Schlüssel",
+              "in": "query",
+              "type": "text",
+              "required": true,
+              "encode": "jql-string"
+            },
+            {
+              "key": "seit_ms",
+              "label": "Geändert seit (Millisekunden seit 1970)",
+              "description": "Setzt der Abruf im Takt. 0 heißt: alle.",
+              "in": "query",
+              "type": "number",
+              "default": 0
+            },
+            {
+              "key": "felder",
+              "label": "Felder",
+              "in": "query",
+              "name": "fields",
+              "type": "text",
+              "default": "summary,status,assignee,priority,issuetype,updated,created"
+            },
+            {
+              "key": "seitengroesse",
+              "label": "Vorgänge je Seite",
+              "in": "query",
+              "name": "maxResults",
+              "type": "number",
+              "default": 50
+            }
+          ],
+          "query": {
+            "jql": "project = ${param.projekt} AND updated >= ${param.seit_ms} ORDER BY updated ASC, key ASC"
+          },
+          "resultPath": "issues",
+          "paginate": {
+            "mode": "cursor",
+            "nextPath": "nextPageToken",
+            "cursorParam": "nextPageToken",
+            "maxPages": 10
+          },
+          "errorPaths": ["errorMessages", "errors"],
+          "fields": [
+            "id",
+            "key",
+            "fields.summary",
+            "fields.status.name",
+            "fields.assignee.displayName",
+            "fields.updated",
+            "fields.created"
+          ],
+          "pollHint": {
+            "kind": "timestamp",
+            "field": "fields.updated",
+            "param": "seit_ms",
+            "idField": "key",
+            "overlapSeconds": 600
+          }
+        },
+        {
+          "key": "vorgang_lesen",
+          "label": "Vorgang lesen",
+          "effect": "read",
+          "method": "GET",
+          "path": "/issue/{schluessel}",
+          "params": [
+            {
+              "key": "schluessel",
+              "label": "Vorgang (Schlüssel oder ID, z. B. ABC-123)",
+              "in": "path",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "felder",
+              "label": "Felder",
+              "in": "query",
+              "name": "fields",
+              "type": "text",
+              "default": "summary,status,assignee,reporter,priority,issuetype,description,duedate,created,updated,labels,project"
+            }
+          ],
+          "errorPaths": ["errorMessages", "errors"],
+          "fields": [
+            "id",
+            "key",
+            "fields.summary",
+            "fields.status.name",
+            "fields.assignee.displayName",
+            "fields.reporter.displayName",
+            "fields.priority.name",
+            "fields.issuetype.name",
+            "fields.duedate",
+            "fields.created",
+            "fields.updated",
+            "fields.project.key"
+          ]
+        },
+        {
+          "key": "vorgang_anlegen",
+          "label": "Vorgang anlegen",
+          "description": "Legt einen Vorgang an. Projekt und Vorgangstyp als IDs (aus „Projekte lesen“ und „Vorgangstypen eines Projekts“). Ergebnis: id, key, self.",
+          "effect": "write",
+          "method": "POST",
+          "path": "/issue",
+          "params": [
+            {
+              "key": "projekt_id",
+              "label": "Projekt-ID",
+              "in": "body",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "typ_id",
+              "label": "Vorgangstyp-ID",
+              "in": "body",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "titel",
+              "label": "Zusammenfassung",
+              "in": "body",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "text",
+              "label": "Beschreibung (ein Absatz)",
+              "in": "body",
+              "type": "text"
+            },
+            {
+              "key": "faellig",
+              "label": "Fällig am",
+              "in": "body",
+              "type": "date",
+              "format": "date"
+            },
+            {
+              "key": "labels",
+              "label": "Labels",
+              "in": "body",
+              "type": "list"
+            }
+          ],
+          "body": {
+            "fields": {
+              "project": {
+                "id": "${param.projekt_id}"
+              },
+              "issuetype": {
+                "id": "${param.typ_id}"
+              },
+              "summary": "${param.titel}",
+              "description": {
+                "type": "doc",
+                "version": 1,
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "${param.text}"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "duedate": "${param.faellig}",
+              "labels": "${param.labels}"
+            }
+          },
+          "errorPaths": ["errorMessages", "errors"],
+          "fields": ["id", "key", "self"]
+        },
+        {
+          "key": "vorgang_aendern",
+          "label": "Vorgang ändern",
+          "description": "Ändert nur die angegebenen Felder; leere Felder werden nicht gesendet. Den Status ändert diese Operation nicht (dafür „Statuswechsel ausführen“). Ohne ein gesetztes Feld sendet die Operation nichts und meldet es (Jira nennt einen fehlenden Körper als Fehler).",
+          "effect": "write",
+          "method": "PUT",
+          "path": "/issue/{schluessel}",
+          "params": [
+            {
+              "key": "schluessel",
+              "label": "Vorgang (Schlüssel oder ID)",
+              "in": "path",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "titel",
+              "label": "Zusammenfassung",
+              "in": "body",
+              "type": "text"
+            },
+            {
+              "key": "text",
+              "label": "Beschreibung (ein Absatz, ersetzt die alte)",
+              "in": "body",
+              "type": "text"
+            },
+            {
+              "key": "faellig",
+              "label": "Fällig am",
+              "in": "body",
+              "type": "date",
+              "format": "date"
+            },
+            {
+              "key": "benachrichtigen",
+              "label": "Beobachter benachrichtigen",
+              "in": "query",
+              "name": "notifyUsers",
+              "type": "boolean",
+              "default": true
+            }
+          ],
+          "body": {
+            "fields": {
+              "summary": "${param.titel}",
+              "description": {
+                "type": "doc",
+                "version": 1,
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "${param.text}"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "duedate": "${param.faellig}"
+            }
+          },
+          "errorPaths": ["errorMessages", "errors"],
+          "requireBody": true
+        },
+        {
+          "key": "kommentar_anlegen",
+          "label": "Kommentar anlegen",
+          "effect": "write",
+          "method": "POST",
+          "path": "/issue/{schluessel}/comment",
+          "params": [
+            {
+              "key": "schluessel",
+              "label": "Vorgang (Schlüssel oder ID)",
+              "in": "path",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "text",
+              "label": "Kommentar (ein Absatz)",
+              "in": "body",
+              "type": "text",
+              "required": true
+            }
+          ],
+          "body": {
+            "body": {
+              "type": "doc",
+              "version": 1,
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "${param.text}"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "errorPaths": ["errorMessages", "errors"],
+          "fields": ["id", "created", "author.displayName"]
+        },
+        {
+          "key": "uebergaenge_lesen",
+          "label": "Mögliche Statuswechsel",
+          "description": "Die Statuswechsel, die das Konto an diesem Vorgang jetzt ausführen darf — mit ID und Zielstatus.",
+          "effect": "read",
+          "method": "GET",
+          "path": "/issue/{schluessel}/transitions",
+          "params": [
+            {
+              "key": "schluessel",
+              "label": "Vorgang (Schlüssel oder ID)",
+              "in": "path",
+              "type": "text",
+              "required": true
+            }
+          ],
+          "resultPath": "transitions",
+          "errorPaths": ["errorMessages", "errors"],
+          "fields": ["id", "name", "to.name", "to.statusCategory.name"]
+        },
+        {
+          "key": "uebergang_ausfuehren",
+          "label": "Statuswechsel ausführen",
+          "description": "Führt einen Statuswechsel per ID aus. Die ID hängt vom Workflow des Projekts und vom aktuellen Status ab — vorher „Mögliche Statuswechsel“ lesen.",
+          "effect": "write",
+          "method": "POST",
+          "path": "/issue/{schluessel}/transitions",
+          "params": [
+            {
+              "key": "schluessel",
+              "label": "Vorgang (Schlüssel oder ID)",
+              "in": "path",
+              "type": "text",
+              "required": true
+            },
+            {
+              "key": "uebergang",
+              "label": "Statuswechsel-ID",
+              "in": "body",
+              "type": "text",
+              "required": true
+            }
+          ],
+          "body": {
+            "transition": {
+              "id": "${param.uebergang}"
+            }
+          },
+          "errorPaths": ["errorMessages", "errors"]
+        },
+        {
+          "key": "projekte_lesen",
+          "label": "Projekte lesen",
+          "description": "Projekte, die das Konto sehen darf — mit ID, Schlüssel und Name.",
+          "effect": "read",
+          "method": "GET",
+          "path": "/project/search",
+          "params": [
+            {
+              "key": "suche",
+              "label": "Suche in Schlüssel und Name",
+              "in": "query",
+              "name": "query",
+              "type": "text"
+            },
+            {
+              "key": "seitengroesse",
+              "label": "Projekte je Seite (höchstens 100)",
+              "in": "query",
+              "name": "maxResults",
+              "type": "number",
+              "default": 50
+            }
+          ],
+          "resultPath": "values",
+          "paginate": {
+            "mode": "nextUrl",
+            "nextPath": "nextPage",
+            "maxPages": 20
+          },
+          "errorPaths": ["errorMessages", "errors"],
+          "fields": ["id", "key", "name", "projectTypeKey"]
+        },
+        {
+          "key": "vorgangstypen_eines_projekts",
+          "label": "Vorgangstypen eines Projekts",
+          "effect": "read",
+          "method": "GET",
+          "path": "/issuetype/project",
+          "params": [
+            {
+              "key": "projekt_id",
+              "label": "Projekt-ID",
+              "in": "query",
+              "name": "projectId",
+              "type": "text",
+              "required": true
+            }
+          ],
+          "errorPaths": ["errorMessages", "errors"],
+          "fields": ["id", "name", "subtask", "hierarchyLevel"]
+        },
+        {
+          "key": "eigener_benutzer",
+          "label": "Eigenes Konto",
+          "description": "Das Konto, mit dem der Connector angemeldet ist — auch der Pfad von „Verbindung testen“.",
+          "effect": "read",
+          "method": "GET",
+          "path": "/myself",
+          "errorPaths": ["errorMessages", "errors"],
+          "fields": ["accountId", "displayName", "emailAddress", "timeZone"]
+        }
+      ]
+    }
+  },
+  "operationNotes": {
+    "vorgaenge_suchen": {
+      "source": "https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issue-search/#api-rest-api-3-search-jql-get",
+      "note": "GET /rest/api/3/search/jql (searchAndReconsileIssuesUsingJql). Die alte Suche GET/POST /rest/api/3/search ist laut Beschreibung „Currently being removed“ (CHANGE-2046). Ohne fields liefert die Suche nur IDs; maxResults Vorgabe 50; nextPageToken fehlt auf der letzten Seite. Die JQL muss begrenzt sein („order by key desc“ allein wird abgelehnt). Neue Änderungen erscheinen laut Beschreibung womöglich nicht sofort in der Suche."
+    },
+    "vorgaenge_eines_projekts": {
+      "source": "https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issue-search/#api-rest-api-3-search-jql-get",
+      "note": "Wie „Vorgänge suchen“; der Projekt-Schlüssel wird als JQL-Zeichenkette in doppelten Anführungszeichen maskiert (\\ und \" mit Backslash) — die Maskierungsregeln sind aus dem Beispiel comment ~ \"\\\"…\\\"\" abgeleitet, nicht als Regel dokumentiert gefunden."
+    },
+    "vorgaenge_geaendert_seit": {
+      "source": "https://support.atlassian.com/jira-software-cloud/docs/jql-fields/",
+      "note": "„Be sure to use quote-marks (\"); if you omit the quote-marks, the number you supply will be interpreted as milliseconds after epoch (1970-1-1).“ Datumsformate in Anführungszeichen kennen höchstens Minuten (yyyy-MM-dd HH:mm) und gelten in der Zeitzone des Kontos — deshalb Millisekunden. Ob die erweiterte Suche (search/jql) Millisekunden genau so annimmt, ist ungeprüft; die Überlappung von 600 s fängt zusätzlich die verzögerte Sichtbarkeit neuer Änderungen ab (lieber doppelt als verloren)."
+    },
+    "vorgang_lesen": {
+      "source": "https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-issue-issueidorkey-get",
+      "note": "description kommt in v3 als Atlassian Document Format (Objekt), nicht als Text."
+    },
+    "vorgang_anlegen": {
+      "source": "https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-issue-post",
+      "note": "Beispiel der Beschreibung: project.id und issuetype.id; Antwort 201 mit id, key, self. Ob project.key/issuetype.name ebenso angenommen werden, ist ungeprüft. duedate im Beispiel 2019-05-11."
+    },
+    "vorgang_aendern": {
+      "source": "https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-issue-issueidorkey-put",
+      "note": "Antwort 204 (oder 200 mit returnIssue). „issue transition is not supported and is ignored here“. Ob ein leer gesendetes Feld löscht, ist ungeprüft — die Operation sendet leere Felder nicht. Ohne Felder: requireBody — nichts wird gesendet."
+    },
+    "kommentar_anlegen": {
+      "source": "https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issue-comments/#api-rest-api-3-issue-issueidorkey-comment-post",
+      "note": "Körper body im Atlassian Document Format; Antwort 201."
+    },
+    "uebergaenge_lesen": {
+      "source": "https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-issue-issueidorkey-transitions-get",
+      "note": "Ohne Recht „Transition issues“ ist die Liste leer."
+    },
+    "uebergang_ausfuehren": {
+      "source": "https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-issue-issueidorkey-transitions-post",
+      "note": "Körper {\"transition\":{\"id\":\"…\"}}, Antwort 204."
+    },
+    "projekte_lesen": {
+      "source": "https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-projects/#api-rest-api-3-project-search-get",
+      "note": "startAt/maxResults (höchstens 100), Antwort mit values, isLast und nextPage (Adresse der nächsten Seite, „If there is another page of results“). Morfira blättert über nextPage und fragt hinter der letzten Seite nicht nach. Gibt es kein passendes Projekt, nennt die Beschreibung 404 („no projects matching the search criteria“) — die Operation scheitert dann statt einer leeren Liste (ungeprüft)."
+    },
+    "vorgangstypen_eines_projekts": {
+      "source": "https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issue-types/#api-rest-api-3-issuetype-project-get",
+      "note": "Antwort ist eine Liste (ohne Hülle)."
+    },
+    "eigener_benutzer": {
+      "source": "https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-myself/#api-rest-api-3-myself-get"
+    }
+  }
+}

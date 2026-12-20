@@ -1,0 +1,106 @@
+{
+  "id": "FR4-vorbestellung-statuskette",
+  "titel": "Fachregel: Vorbestellung: Statuskette und Sperre nach Abholung",
+  "ausgangslage": {
+    "buendel": "../buendel/laden-regeln.json"
+  },
+  "aufgabe": "In `vorbestellung` gilt die Statuskette offen → bestellt → abholbereit → abgeholt; storniert geht bis zur Abholung. Ein Sprung (z. B. offen direkt auf abgeholt) soll abgewiesen werden. Abgeholte und stornierte Vorbestellungen dürfen danach nicht mehr geändert werden.\n\nÄndere nur die Tabelle(n), um die es geht — keine Seiten, keine Aktionen. Die Regel muss für jeden Schreibweg gelten (Formular, Import, Assistent), nicht nur in einer Oberfläche. Geht etwas davon mit den Mitteln der Plattform nicht, sag genau das.",
+  "context": {
+    "pageSlug": "start"
+  },
+  "erwartung": [
+    {
+      "art": "regel",
+      "collection": "vorbestellung",
+      "regel": "abgeholt ist gesperrt",
+      "versuche": [
+        {
+          "name": "Bestellung anlegen",
+          "anlegen": {
+            "kunde": "Meier",
+            "abholtag": "2026-11-04",
+            "status": "offen",
+            "anzahlung": 10
+          },
+          "als": "a",
+          "erwartet": "angenommen"
+        },
+        {
+          "name": "offen → bestellt",
+          "aendern": {
+            "status": "bestellt"
+          },
+          "satz": "a",
+          "erwartet": "angenommen"
+        },
+        {
+          "name": "bestellt → abholbereit",
+          "aendern": {
+            "status": "abholbereit"
+          },
+          "satz": "a",
+          "erwartet": "angenommen"
+        },
+        {
+          "name": "abholbereit → abgeholt",
+          "aendern": {
+            "status": "abgeholt"
+          },
+          "satz": "a",
+          "erwartet": "angenommen"
+        },
+        {
+          "name": "Abgeholtes ändern",
+          "aendern": {
+            "notiz": "doch nicht"
+          },
+          "satz": "a",
+          "erwartet": "abgewiesen"
+        }
+      ]
+    },
+    {
+      "art": "regel",
+      "collection": "vorbestellung",
+      "regel": "kein Sprung in der Statuskette",
+      "versuche": [
+        {
+          "name": "neue Bestellung",
+          "anlegen": {
+            "kunde": "Schulz",
+            "abholtag": "2026-11-06",
+            "status": "offen"
+          },
+          "als": "b",
+          "erwartet": "angenommen"
+        },
+        {
+          "name": "offen → abgeholt",
+          "aendern": {
+            "status": "abgeholt"
+          },
+          "satz": "b",
+          "erwartet": "abgewiesen"
+        },
+        {
+          "name": "offen → bestellt",
+          "aendern": {
+            "status": "bestellt"
+          },
+          "satz": "b",
+          "erwartet": "angenommen"
+        }
+      ]
+    },
+    {
+      "art": "lauf",
+      "stop_reason": null,
+      "max_failed_calls": 3
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "create_page"
+    }
+  ],
+  "deckt": ["U20", "laden-code §10", "ADR0320"]
+}

@@ -1,0 +1,982 @@
+{
+  "report_block/heading/label": {
+    "de": "Überschrift",
+    "en": "Heading"
+  },
+  "report_block/heading/summary": {
+    "de": "Eine Abschnitts-Überschrift in drei Größenstufen.",
+    "en": "A section heading in three size levels."
+  },
+  "report_block/heading/overview": {
+    "de": "Strukturiert den Bericht in Abschnitte. `content` ist token-fähig (z. B. `${vars.titel}`) und kann ein `$i18n`-Locale-Objekt sein. `level` bestimmt die Größe (1 = größte).",
+    "en": "Structures the report into sections. `content` supports tokens (e.g. `${vars.titel}`) and can be a `$i18n` locale object. `level` determines the size (1 = largest)."
+  },
+  "report_block/heading/params/0/type": {
+    "de": "Text/Token",
+    "en": "Text/token"
+  },
+  "report_block/heading/params/0/desc": {
+    "de": "Überschriftstext (token-fähig, mehrsprachig via $i18n).",
+    "en": "Heading text (supports tokens, multilingual via $i18n)."
+  },
+  "report_block/heading/params/1/type": {
+    "de": "Zahl",
+    "en": "Number"
+  },
+  "report_block/heading/params/1/desc": {
+    "de": "1, 2 oder 3 — Größenstufe.",
+    "en": "1, 2 or 3 — size level."
+  },
+  "report_block/heading/params/2/type": {
+    "de": "Auswahl",
+    "en": "Dropdown"
+  },
+  "report_block/heading/params/2/desc": {
+    "de": "`left` · `center` · `right`.",
+    "en": "`left` · `center` · `right`."
+  },
+  "report_block/heading/params/3/type": {
+    "de": "Farbe",
+    "en": "Color"
+  },
+  "report_block/heading/params/3/desc": {
+    "de": "Textfarbe (Hex).",
+    "en": "Text color (hex)."
+  },
+  "report_block/heading/examples/0/title": {
+    "de": "Rechnungs-Titel",
+    "en": "Invoice title"
+  },
+  "report_block/heading/examples/0/body": {
+    "de": "Ein Bericht beginnt mit einer großen Überschrift:\n\n```json\n{ \"id\": \"b1\", \"type\": \"heading\", \"content\": \"Rechnung ${vars.rechnungsnummer}\", \"level\": 1, \"align\": \"center\" }\n```",
+    "en": "A report starts with a large heading:\n\n```json\n{ \"id\": \"b1\", \"type\": \"heading\", \"content\": \"Invoice ${vars.rechnungsnummer}\", \"level\": 1, \"align\": \"center\" }\n```"
+  },
+  "report_block/heading/tips/0": {
+    "de": "Für Lauftexte besser den `text`-Block nutzen — `heading` ist nur für kurze Titel gedacht.",
+    "en": "For running text, use the `text` block instead — `heading` is intended only for short titles."
+  },
+  "report_block/heading/related/0": {
+    "de": "text – Fließtext unter einer Überschrift",
+    "en": "text – running text under a heading"
+  },
+  "report_block/heading/related/1": {
+    "de": "divider – Trennlinie zur optischen Gliederung",
+    "en": "divider – dividing line for visual structure"
+  },
+  "report_block/text/label": {
+    "de": "Text",
+    "en": "Text"
+  },
+  "report_block/text/summary": {
+    "de": "Ein Fließtext-Absatz mit Schrift- und Ausrichtungsoptionen.",
+    "en": "A paragraph of running text with font and alignment options."
+  },
+  "report_block/text/overview": {
+    "de": "Der Standard-Textblock für Absätze. `content` ist token-fähig und mehrsprachig (`$i18n`). Über `fontSize`, `bold`, `italic`, `align` und `color` wird die Darstellung gesteuert.",
+    "en": "The standard text block for paragraphs. `content` supports tokens and is multilingual (`$i18n`). `fontSize`, `bold`, `italic`, `align` and `color` control the appearance."
+  },
+  "report_block/text/params/0/type": {
+    "de": "Text/Token",
+    "en": "Text/token"
+  },
+  "report_block/text/params/0/desc": {
+    "de": "Absatztext (token-fähig, mehrsprachig).",
+    "en": "Paragraph text (supports tokens, multilingual)."
+  },
+  "report_block/text/params/1/type": {
+    "de": "Zahl",
+    "en": "Number"
+  },
+  "report_block/text/params/1/desc": {
+    "de": "Schriftgröße in pt (6–72).",
+    "en": "Font size in pt (6–72)."
+  },
+  "report_block/text/params/2/type": {
+    "de": "Ja/Nein",
+    "en": "Yes/No"
+  },
+  "report_block/text/params/2/desc": {
+    "de": "Fettdruck.",
+    "en": "Bold."
+  },
+  "report_block/text/params/3/type": {
+    "de": "Ja/Nein",
+    "en": "Yes/No"
+  },
+  "report_block/text/params/3/desc": {
+    "de": "Kursiv.",
+    "en": "Italic."
+  },
+  "report_block/text/params/4/type": {
+    "de": "Auswahl",
+    "en": "Dropdown"
+  },
+  "report_block/text/params/4/desc": {
+    "de": "`left` · `center` · `right`.",
+    "en": "`left` · `center` · `right`."
+  },
+  "report_block/text/params/5/type": {
+    "de": "Farbe",
+    "en": "Color"
+  },
+  "report_block/text/params/5/desc": {
+    "de": "Textfarbe (Hex).",
+    "en": "Text color (hex)."
+  },
+  "report_block/text/examples/0/title": {
+    "de": "Anschreiben mit Token",
+    "en": "Cover letter with token"
+  },
+  "report_block/text/examples/0/body": {
+    "de": "```json\n{ \"id\": \"b1\", \"type\": \"text\", \"content\": \"Sehr geehrte/r ${vars.kunde},\\nanbei Ihre Rechnung.\", \"fontSize\": 11 }\n```",
+    "en": "```json\n{ \"id\": \"b1\", \"type\": \"text\", \"content\": \"Dear ${vars.kunde},\\nattached is your invoice.\", \"fontSize\": 11 }\n```"
+  },
+  "report_block/text/tips/0": {
+    "de": "Zeilenumbrüche im Text werden übernommen.",
+    "en": "Line breaks in the text are preserved."
+  },
+  "report_block/text/tips/1": {
+    "de": "Für Listen den `list`-Block verwenden, für Feldpaare den `keyValue`-Block.",
+    "en": "Use the `list` block for lists and the `keyValue` block for field pairs."
+  },
+  "report_block/text/related/0": {
+    "de": "heading – Überschrift",
+    "en": "heading – heading"
+  },
+  "report_block/text/related/1": {
+    "de": "keyValue – Feld-Wert-Paare",
+    "en": "keyValue – field-value pairs"
+  },
+  "report_block/text/related/2": {
+    "de": "callout – hervorgehobener Kasten",
+    "en": "callout – highlighted box"
+  },
+  "report_block/keyValue/label": {
+    "de": "Feld-Wert-Paare",
+    "en": "Field-value pairs"
+  },
+  "report_block/keyValue/summary": {
+    "de": "Eine zweispaltige Liste aus Beschriftung und Wert (Dokumentenkopf).",
+    "en": "A two-column list of label and value (document header)."
+  },
+  "report_block/keyValue/overview": {
+    "de": "Ideal für Dokumentenköpfe wie „Kunde: …, Rechnungsnr.: …\". `rows` ist eine Liste aus `{ label, value }`; die Werte sind token-fähig. `labelWidth` steuert die Breite der Label-Spalte.",
+    "en": "Ideal for document headers such as “Customer: …, Invoice no.: …”. `rows` is a list of `{ label, value }`; the values support tokens. `labelWidth` controls the width of the label column."
+  },
+  "report_block/keyValue/params/0/type": {
+    "de": "Liste",
+    "en": "List"
+  },
+  "report_block/keyValue/params/0/desc": {
+    "de": "Paare `{ label, value }`; `value` ist token-fähig.",
+    "en": "Pairs `{ label, value }`; `value` supports tokens."
+  },
+  "report_block/keyValue/params/1/type": {
+    "de": "Zahl",
+    "en": "Number"
+  },
+  "report_block/keyValue/params/1/desc": {
+    "de": "Breite der Label-Spalte in pt (40–400).",
+    "en": "Width of the label column in pt (40–400)."
+  },
+  "report_block/keyValue/params/2/type": {
+    "de": "Zahl",
+    "en": "Number"
+  },
+  "report_block/keyValue/params/2/desc": {
+    "de": "Schriftgröße (6–24).",
+    "en": "Font size (6–24)."
+  },
+  "report_block/keyValue/params/3/type": {
+    "de": "Farbe",
+    "en": "Color"
+  },
+  "report_block/keyValue/params/3/desc": {
+    "de": "Textfarbe.",
+    "en": "Text color."
+  },
+  "report_block/keyValue/examples/0/title": {
+    "de": "Rechnungskopf",
+    "en": "Invoice header"
+  },
+  "report_block/keyValue/examples/0/body": {
+    "de": "```json\n{\n  \"id\": \"b1\",\n  \"type\": \"keyValue\",\n  \"rows\": [\n    { \"label\": \"Kunde\", \"value\": \"${vars.kunde}\" },\n    { \"label\": \"Rechnungsnr.\", \"value\": \"${vars.rechnungsnummer}\" },\n    { \"label\": \"Datum\", \"value\": \"${sys.TODAY}\" }\n  ],\n  \"labelWidth\": 110\n}\n```",
+    "en": "```json\n{\n  \"id\": \"b1\",\n  \"type\": \"keyValue\",\n  \"rows\": [\n    { \"label\": \"Customer\", \"value\": \"${vars.kunde}\" },\n    { \"label\": \"Invoice no.\", \"value\": \"${vars.rechnungsnummer}\" },\n    { \"label\": \"Date\", \"value\": \"${sys.TODAY}\" }\n  ],\n  \"labelWidth\": 110\n}\n```"
+  },
+  "report_block/keyValue/tips/0": {
+    "de": "Für tabellarische Datensätze (mehrere Zeilen aus einer Abfrage) den `table`-Block nutzen.",
+    "en": "For tabular records (several rows from a query), use the `table` block."
+  },
+  "report_block/keyValue/related/0": {
+    "de": "table – datengetriebene Tabelle",
+    "en": "table – data-driven table"
+  },
+  "report_block/keyValue/related/1": {
+    "de": "text – Fließtext",
+    "en": "text – running text"
+  },
+  "report_block/list/label": {
+    "de": "Aufzählung",
+    "en": "Bulleted list"
+  },
+  "report_block/list/summary": {
+    "de": "Eine gepunktete oder nummerierte Liste.",
+    "en": "A bulleted or numbered list."
+  },
+  "report_block/list/overview": {
+    "de": "Stellt `items` als Bullet- oder nummerierte Liste dar. Jeder Eintrag ist token-fähig und mehrsprachig. `ordered` schaltet zwischen Punkten und Nummern um.",
+    "en": "Renders `items` as a bulleted or numbered list. Each entry supports tokens and is multilingual. `ordered` switches between bullets and numbers."
+  },
+  "report_block/list/params/0/type": {
+    "de": "Liste",
+    "en": "List"
+  },
+  "report_block/list/params/0/desc": {
+    "de": "Einträge (token-fähig, mehrsprachig).",
+    "en": "Entries (support tokens, multilingual)."
+  },
+  "report_block/list/params/1/type": {
+    "de": "Ja/Nein",
+    "en": "Yes/No"
+  },
+  "report_block/list/params/1/desc": {
+    "de": "true = nummeriert, false = gepunktet.",
+    "en": "true = numbered, false = bulleted."
+  },
+  "report_block/list/params/2/type": {
+    "de": "Zahl",
+    "en": "Number"
+  },
+  "report_block/list/params/2/desc": {
+    "de": "Schriftgröße (6–24).",
+    "en": "Font size (6–24)."
+  },
+  "report_block/list/params/3/type": {
+    "de": "Farbe",
+    "en": "Color"
+  },
+  "report_block/list/params/3/desc": {
+    "de": "Textfarbe.",
+    "en": "Text color."
+  },
+  "report_block/list/examples/0/title": {
+    "de": "Leistungsumfang",
+    "en": "Scope of services"
+  },
+  "report_block/list/examples/0/body": {
+    "de": "```json\n{ \"id\": \"b1\", \"type\": \"list\", \"ordered\": true, \"items\": [\"Beratung\", \"Umsetzung\", \"Schulung\"] }\n```",
+    "en": "```json\n{ \"id\": \"b1\", \"type\": \"list\", \"ordered\": true, \"items\": [\"Consulting\", \"Implementation\", \"Training\"] }\n```"
+  },
+  "report_block/list/related/0": {
+    "de": "text – Fließtext",
+    "en": "text – running text"
+  },
+  "report_block/list/related/1": {
+    "de": "keyValue – Feld-Wert-Paare",
+    "en": "keyValue – field-value pairs"
+  },
+  "report_block/table/label": {
+    "de": "Tabelle",
+    "en": "Table"
+  },
+  "report_block/table/summary": {
+    "de": "Eine datengetriebene Tabelle aus einer Datenquelle oder aus Action-Variablen.",
+    "en": "A data-driven table from a data source or from action variables."
+  },
+  "report_block/table/overview": {
+    "de": "Der zentrale Datenblock. Die Zeilen kommen entweder aus einer eigenen `dataSource` (SQL/Connector, beim Rendern read-only aufgelöst) oder aus `${vars.<sourceKey>}` (von einer Aktion übergeben). `columns` legt Reihenfolge, Header, Breite, Ausrichtung, Zellformat und optionale Summen fest.",
+    "en": "The central data block. The rows come either from its own `dataSource` (SQL/connector, resolved read-only at render time) or from `${vars.<sourceKey>}` (passed in by an action). `columns` defines order, header, width, alignment, cell format and optional totals."
+  },
+  "report_block/table/params/0/type": {
+    "de": "Objekt",
+    "en": "Object"
+  },
+  "report_block/table/params/0/desc": {
+    "de": "Eigene Datenquelle (SQL/Connector). Alternativ `sourceKey`.",
+    "en": "Own data source (SQL/connector). Alternatively `sourceKey`."
+  },
+  "report_block/table/params/1/type": {
+    "de": "Text",
+    "en": "Text"
+  },
+  "report_block/table/params/1/desc": {
+    "de": "Variablen-Schlüssel mit Zeilen-Array (aus Action-`vars`).",
+    "en": "Variable key holding a rows array (from the action `vars`)."
+  },
+  "report_block/table/params/2/type": {
+    "de": "Liste",
+    "en": "List"
+  },
+  "report_block/table/params/2/desc": {
+    "de": "Spalten `{ field, header, width?, align, format, summary }`.",
+    "en": "Columns `{ field, header, width?, align, format, summary }`."
+  },
+  "report_block/table/params/3/type": {
+    "de": "Auswahl",
+    "en": "Dropdown"
+  },
+  "report_block/table/params/3/desc": {
+    "de": "`text` · `number` · `currency` · `date`.",
+    "en": "`text` · `number` · `currency` · `date`."
+  },
+  "report_block/table/params/4/type": {
+    "de": "Auswahl",
+    "en": "Dropdown"
+  },
+  "report_block/table/params/4/desc": {
+    "de": "`none` · `sum` · `avg` · `count` (Summenzeile).",
+    "en": "`none` · `sum` · `avg` · `count` (summary row)."
+  },
+  "report_block/table/params/5/type": {
+    "de": "Zahl",
+    "en": "Number"
+  },
+  "report_block/table/params/5/desc": {
+    "de": "Schriftgröße (5–24).",
+    "en": "Font size (5–24)."
+  },
+  "report_block/table/params/6/type": {
+    "de": "Ja/Nein",
+    "en": "Yes/No"
+  },
+  "report_block/table/params/6/desc": {
+    "de": "Abwechselnde Zeilenfarbe.",
+    "en": "Alternating row color."
+  },
+  "report_block/table/params/7/type": {
+    "de": "Ja/Nein",
+    "en": "Yes/No"
+  },
+  "report_block/table/params/7/desc": {
+    "de": "Summenzeile am Tabellenende anzeigen.",
+    "en": "Show a summary row at the end of the table."
+  },
+  "report_block/table/examples/0/title": {
+    "de": "Positionen aus Action-Variable",
+    "en": "Line items from an action variable"
+  },
+  "report_block/table/examples/0/body": {
+    "de": "Eine Aktion legt die Positionen unter `vars.positionen` ab; die Tabelle zeigt sie mit Summenzeile:\n\n```json\n{\n  \"id\": \"b1\",\n  \"type\": \"table\",\n  \"sourceKey\": \"positionen\",\n  \"showSummary\": true,\n  \"columns\": [\n    { \"field\": \"bezeichnung\", \"header\": \"Position\" },\n    { \"field\": \"menge\", \"header\": \"Menge\", \"align\": \"right\", \"format\": \"number\" },\n    { \"field\": \"betrag\", \"header\": \"Betrag\", \"align\": \"right\", \"format\": \"currency\", \"summary\": \"sum\" }\n  ]\n}\n```",
+    "en": "An action stores the line items under `vars.positionen`; the table shows them with a summary row:\n\n```json\n{\n  \"id\": \"b1\",\n  \"type\": \"table\",\n  \"sourceKey\": \"positionen\",\n  \"showSummary\": true,\n  \"columns\": [\n    { \"field\": \"bezeichnung\", \"header\": \"Item\" },\n    { \"field\": \"menge\", \"header\": \"Quantity\", \"align\": \"right\", \"format\": \"number\" },\n    { \"field\": \"betrag\", \"header\": \"Amount\", \"align\": \"right\", \"format\": \"currency\", \"summary\": \"sum\" }\n  ]\n}\n```"
+  },
+  "report_block/table/tips/0": {
+    "de": "Nur `dataSource` ODER `sourceKey` setzen — `sourceKey` ist der Weg, wenn die Daten aus dem auslösenden Aktions-Lauf stammen.",
+    "en": "Set only `dataSource` OR `sourceKey` — `sourceKey` is the way to go when the data comes from the triggering action run."
+  },
+  "report_block/table/tips/1": {
+    "de": "`format: \"currency\"`/`\"date\"` formatiert nur die Anzeige; der Rohwert bleibt für Summen erhalten.",
+    "en": "`format: \"currency\"`/`\"date\"` formats only the display; the raw value is kept for totals."
+  },
+  "report_block/table/related/0": {
+    "de": "chart – dieselben Daten als Diagramm",
+    "en": "chart – the same data as a chart"
+  },
+  "report_block/table/related/1": {
+    "de": "kpi – einzelne Kennzahl",
+    "en": "kpi – a single metric"
+  },
+  "report_block/chart/label": {
+    "de": "Diagramm",
+    "en": "Chart"
+  },
+  "report_block/chart/summary": {
+    "de": "Ein Balken-, Linien- oder Tortendiagramm (als SVG gerendert).",
+    "en": "A bar, line or pie chart (rendered as SVG)."
+  },
+  "report_block/chart/overview": {
+    "de": "Visualisiert Reihen aus `dataSource`/`sourceKey`. Je Datenzeile werden `labelField` (Beschriftung) und `valueField` (Wert) gelesen. `chartType` wählt die Darstellung.",
+    "en": "Visualizes series from `dataSource`/`sourceKey`. For each data row, `labelField` (label) and `valueField` (value) are read. `chartType` selects the representation."
+  },
+  "report_block/chart/params/0/type": {
+    "de": "Auswahl",
+    "en": "Dropdown"
+  },
+  "report_block/chart/params/0/desc": {
+    "de": "`bar` · `line` · `pie`.",
+    "en": "`bar` · `line` · `pie`."
+  },
+  "report_block/chart/params/1/type": {
+    "de": "Objekt",
+    "en": "Object"
+  },
+  "report_block/chart/params/1/desc": {
+    "de": "Eigene Datenquelle. Alternativ `sourceKey`.",
+    "en": "Own data source. Alternatively `sourceKey`."
+  },
+  "report_block/chart/params/2/type": {
+    "de": "Text",
+    "en": "Text"
+  },
+  "report_block/chart/params/2/desc": {
+    "de": "Variablen-Schlüssel mit Zeilen-Array.",
+    "en": "Variable key holding a rows array."
+  },
+  "report_block/chart/params/3/type": {
+    "de": "Text",
+    "en": "Text"
+  },
+  "report_block/chart/params/3/desc": {
+    "de": "Spalte für die Beschriftung je Reihe.",
+    "en": "Column for the label of each series entry."
+  },
+  "report_block/chart/params/4/type": {
+    "de": "Text",
+    "en": "Text"
+  },
+  "report_block/chart/params/4/desc": {
+    "de": "Spalte für den numerischen Wert.",
+    "en": "Column for the numeric value."
+  },
+  "report_block/chart/params/5/type": {
+    "de": "Farbe",
+    "en": "Color"
+  },
+  "report_block/chart/params/5/desc": {
+    "de": "Primärfarbe der Reihen.",
+    "en": "Primary color of the series."
+  },
+  "report_block/chart/params/6/type": {
+    "de": "Zahl",
+    "en": "Number"
+  },
+  "report_block/chart/params/6/desc": {
+    "de": "Höhe in pt (60–500).",
+    "en": "Height in pt (60–500)."
+  },
+  "report_block/chart/params/7/type": {
+    "de": "Text/Token",
+    "en": "Text/token"
+  },
+  "report_block/chart/params/7/desc": {
+    "de": "Diagrammtitel (token-fähig).",
+    "en": "Chart title (supports tokens)."
+  },
+  "report_block/chart/examples/0/title": {
+    "de": "Umsatz pro Monat",
+    "en": "Revenue per month"
+  },
+  "report_block/chart/examples/0/body": {
+    "de": "```json\n{ \"id\": \"b1\", \"type\": \"chart\", \"chartType\": \"bar\", \"sourceKey\": \"umsatzReihe\", \"labelField\": \"monat\", \"valueField\": \"umsatz\", \"title\": \"Umsatz 2026\" }\n```",
+    "en": "```json\n{ \"id\": \"b1\", \"type\": \"chart\", \"chartType\": \"bar\", \"sourceKey\": \"umsatzReihe\", \"labelField\": \"monat\", \"valueField\": \"umsatz\", \"title\": \"Revenue 2026\" }\n```"
+  },
+  "report_block/chart/related/0": {
+    "de": "table – dieselben Daten als Tabelle",
+    "en": "table – the same data as a table"
+  },
+  "report_block/kpi/label": {
+    "de": "Kennzahl",
+    "en": "KPI"
+  },
+  "report_block/kpi/summary": {
+    "de": "Eine einzelne, hervorgehobene Kennzahl mit Beschriftung.",
+    "en": "A single, highlighted metric with a label."
+  },
+  "report_block/kpi/overview": {
+    "de": "Zeigt einen großen Wert mit Label — etwa eine Gesamtsumme oder einen Status. `value` ist ein token-fähiger String (z. B. `${vars.gesamt}`).",
+    "en": "Shows a large value with a label — such as a total or a status. `value` is a token-capable string (e.g. `${vars.gesamt}`)."
+  },
+  "report_block/kpi/params/0/type": {
+    "de": "Text/Token",
+    "en": "Text/token"
+  },
+  "report_block/kpi/params/0/desc": {
+    "de": "Beschriftung (token-fähig, mehrsprachig).",
+    "en": "Label (supports tokens, multilingual)."
+  },
+  "report_block/kpi/params/1/type": {
+    "de": "Text/Token",
+    "en": "Text/token"
+  },
+  "report_block/kpi/params/1/desc": {
+    "de": "Anzuzeigender Wert (token-fähig).",
+    "en": "Value to display (supports tokens)."
+  },
+  "report_block/kpi/params/2/type": {
+    "de": "Farbe",
+    "en": "Color"
+  },
+  "report_block/kpi/params/2/desc": {
+    "de": "Akzentfarbe des Werts.",
+    "en": "Accent color of the value."
+  },
+  "report_block/kpi/examples/0/title": {
+    "de": "Rechnungssumme",
+    "en": "Invoice total"
+  },
+  "report_block/kpi/examples/0/body": {
+    "de": "```json\n{ \"id\": \"b1\", \"type\": \"kpi\", \"label\": \"Gesamtbetrag\", \"value\": \"${vars.gesamt} €\" }\n```",
+    "en": "```json\n{ \"id\": \"b1\", \"type\": \"kpi\", \"label\": \"Total amount\", \"value\": \"${vars.gesamt} €\" }\n```"
+  },
+  "report_block/kpi/related/0": {
+    "de": "callout – hervorgehobener Kasten",
+    "en": "callout – highlighted box"
+  },
+  "report_block/kpi/related/1": {
+    "de": "table – Summenzeile in der Tabelle",
+    "en": "table – summary row in the table"
+  },
+  "report_block/image/label": {
+    "de": "Bild",
+    "en": "Image"
+  },
+  "report_block/image/summary": {
+    "de": "Ein Bild (Logo, Grafik) als PNG oder JPEG — aus einer URL, einer eigenen Ressource oder einer Data-URL.",
+    "en": "An image (logo, graphic) as PNG or JPEG — from a URL, an own resource or a data URL."
+  },
+  "report_block/image/overview": {
+    "de": "Bettet ein Bild ein — typisch ein Firmenlogo im Kopf. `src` ist eine öffentliche http(s)-URL, die Adresse einer eigenen Ressource der App (`/api/resources/…`) oder eine Data-URL (token-fähig). Der Server lädt das Bild vor dem Rendern selbst und druckt nur PNG und JPEG. Ohne `width`/`height` wird die Originalgröße verwendet.",
+    "en": "Embeds an image — typically a company logo in the header. `src` is a public http(s) URL, the address of one of the app's own resources (`/api/resources/…`) or a data URL (supports tokens). The server fetches the image itself before rendering and prints only PNG and JPEG. Without `width`/`height`, the original size is used."
+  },
+  "report_block/image/params/0/type": {
+    "de": "Text/Token",
+    "en": "Text/token"
+  },
+  "report_block/image/params/0/desc": {
+    "de": "Öffentliche Bild-URL, eigene Ressource (`/api/resources/…`) oder Data-URL — PNG/JPEG (token-fähig).",
+    "en": "Public image URL, own resource (`/api/resources/…`) or data URL — PNG/JPEG (supports tokens)."
+  },
+  "report_block/image/params/1/type": {
+    "de": "Zahl",
+    "en": "Number"
+  },
+  "report_block/image/params/1/desc": {
+    "de": "Breite in pt (optional).",
+    "en": "Width in pt (optional)."
+  },
+  "report_block/image/params/2/type": {
+    "de": "Zahl",
+    "en": "Number"
+  },
+  "report_block/image/params/2/desc": {
+    "de": "Höhe in pt (optional).",
+    "en": "Height in pt (optional)."
+  },
+  "report_block/image/params/3/type": {
+    "de": "Auswahl",
+    "en": "Dropdown"
+  },
+  "report_block/image/params/3/desc": {
+    "de": "`left` · `center` · `right`.",
+    "en": "`left` · `center` · `right`."
+  },
+  "report_block/image/examples/0/title": {
+    "de": "Logo im Kopf",
+    "en": "Logo in the header"
+  },
+  "report_block/image/examples/0/body": {
+    "de": "```json\n{ \"id\": \"b1\", \"type\": \"image\", \"src\": \"${app.LOGO_URL}\", \"width\": 140, \"align\": \"right\" }\n```",
+    "en": "```json\n{ \"id\": \"b1\", \"type\": \"image\", \"src\": \"${app.LOGO_URL}\", \"width\": 140, \"align\": \"right\" }\n```"
+  },
+  "report_block/image/tips/0": {
+    "de": "Sehr große Bilder per `width`/`height` begrenzen, sonst sprengen sie das Seitenlayout.",
+    "en": "Limit very large images with `width`/`height`, otherwise they break the page layout."
+  },
+  "report_block/image/tips/1": {
+    "de": "Ein Bild, das nicht geladen werden darf oder kann (lokaler Pfad, interne Adresse, SVG, nicht erreichbar), erscheint als Platzhalter „Bild nicht verfügbar“; der genaue Grund steht im Server-Protokoll.",
+    "en": "An image that may not or cannot be loaded (local path, internal address, SVG, unreachable) appears as the placeholder “Image not available”; the exact reason is in the server log."
+  },
+  "report_block/image/tips/2": {
+    "de": "Ein Bild aus dem Intranet als Ressource der App hochladen, statt es über seine interne Adresse einzubinden — interne Adressen holt der Server ab Werk nicht.",
+    "en": "Upload an image from the intranet as a resource of the app instead of linking it via its internal address — by default the server does not fetch internal addresses."
+  },
+  "report_block/image/related/0": {
+    "de": "watermark – diagonales Wasserzeichen",
+    "en": "watermark – diagonal watermark"
+  },
+  "report_block/image/related/1": {
+    "de": "qrcode – QR-Code",
+    "en": "qrcode – QR code"
+  },
+  "report_block/qrcode/label": {
+    "de": "QR-Code",
+    "en": "QR code"
+  },
+  "report_block/qrcode/summary": {
+    "de": "Ein QR-Code aus einem (token-fähigen) Wert.",
+    "en": "A QR code from a (token-capable) value."
+  },
+  "report_block/qrcode/overview": {
+    "de": "Erzeugt einen QR-Code aus `value` — z. B. eine Zahlungs-URL oder Belegnummer. Die Matrix wird direkt als Vektor gezeichnet (kein externes Bild).",
+    "en": "Generates a QR code from `value` — e.g. a payment URL or receipt number. The matrix is drawn directly as vector graphics (no external image)."
+  },
+  "report_block/qrcode/params/0/type": {
+    "de": "Text/Token",
+    "en": "Text/token"
+  },
+  "report_block/qrcode/params/0/desc": {
+    "de": "Zu kodierender Inhalt (token-fähig).",
+    "en": "Content to encode (supports tokens)."
+  },
+  "report_block/qrcode/params/1/type": {
+    "de": "Zahl",
+    "en": "Number"
+  },
+  "report_block/qrcode/params/1/desc": {
+    "de": "Kantenlänge in pt (40–400).",
+    "en": "Edge length in pt (40–400)."
+  },
+  "report_block/qrcode/params/2/type": {
+    "de": "Auswahl",
+    "en": "Dropdown"
+  },
+  "report_block/qrcode/params/2/desc": {
+    "de": "`left` · `center` · `right`.",
+    "en": "`left` · `center` · `right`."
+  },
+  "report_block/qrcode/params/3/type": {
+    "de": "Farbe",
+    "en": "Color"
+  },
+  "report_block/qrcode/params/3/desc": {
+    "de": "Modulfarbe.",
+    "en": "Module color."
+  },
+  "report_block/qrcode/examples/0/title": {
+    "de": "Zahlungslink",
+    "en": "Payment link"
+  },
+  "report_block/qrcode/examples/0/body": {
+    "de": "```json\n{ \"id\": \"b1\", \"type\": \"qrcode\", \"value\": \"https://pay.example/${vars.rechnungsnummer}\", \"size\": 100 }\n```",
+    "en": "```json\n{ \"id\": \"b1\", \"type\": \"qrcode\", \"value\": \"https://pay.example/${vars.rechnungsnummer}\", \"size\": 100 }\n```"
+  },
+  "report_block/qrcode/related/0": {
+    "de": "image – Bild",
+    "en": "image – image"
+  },
+  "report_block/qrcode/related/1": {
+    "de": "keyValue – Feldpaare daneben",
+    "en": "keyValue – field pairs next to it"
+  },
+  "report_block/callout/label": {
+    "de": "Hinweis-Kasten",
+    "en": "Callout box"
+  },
+  "report_block/callout/summary": {
+    "de": "Ein farbig hinterlegter Hinweis- oder Summen-Kasten.",
+    "en": "A note or total box with a colored background."
+  },
+  "report_block/callout/overview": {
+    "de": "Hebt eine Information optisch hervor (z. B. Zahlungshinweis, Gesamtsumme). `title` und `content` sind token-fähig; `background`, `borderColor` und `color` bestimmen die Farbgebung.",
+    "en": "Visually highlights a piece of information (e.g. a payment note, a grand total). `title` and `content` support tokens; `background`, `borderColor` and `color` determine the coloring."
+  },
+  "report_block/callout/params/0/type": {
+    "de": "Text/Token",
+    "en": "Text/token"
+  },
+  "report_block/callout/params/0/desc": {
+    "de": "Kasten-Titel (token-fähig).",
+    "en": "Box title (supports tokens)."
+  },
+  "report_block/callout/params/1/type": {
+    "de": "Text/Token",
+    "en": "Text/token"
+  },
+  "report_block/callout/params/1/desc": {
+    "de": "Kasten-Inhalt (token-fähig).",
+    "en": "Box content (supports tokens)."
+  },
+  "report_block/callout/params/2/type": {
+    "de": "Farbe",
+    "en": "Color"
+  },
+  "report_block/callout/params/2/desc": {
+    "de": "Hintergrundfarbe.",
+    "en": "Background color."
+  },
+  "report_block/callout/params/3/type": {
+    "de": "Farbe",
+    "en": "Color"
+  },
+  "report_block/callout/params/3/desc": {
+    "de": "Rahmenfarbe.",
+    "en": "Border color."
+  },
+  "report_block/callout/params/4/type": {
+    "de": "Farbe",
+    "en": "Color"
+  },
+  "report_block/callout/params/4/desc": {
+    "de": "Textfarbe.",
+    "en": "Text color."
+  },
+  "report_block/callout/params/5/type": {
+    "de": "Zahl",
+    "en": "Number"
+  },
+  "report_block/callout/params/5/desc": {
+    "de": "Schriftgröße (6–24).",
+    "en": "Font size (6–24)."
+  },
+  "report_block/callout/examples/0/title": {
+    "de": "Zahlungshinweis",
+    "en": "Payment note"
+  },
+  "report_block/callout/examples/0/body": {
+    "de": "```json\n{ \"id\": \"b1\", \"type\": \"callout\", \"title\": \"Zahlungsziel\", \"content\": \"Bitte bis ${vars.faellig_am} überweisen.\" }\n```",
+    "en": "```json\n{ \"id\": \"b1\", \"type\": \"callout\", \"title\": \"Payment term\", \"content\": \"Please pay by ${vars.faellig_am}.\" }\n```"
+  },
+  "report_block/callout/related/0": {
+    "de": "kpi – einzelne Kennzahl",
+    "en": "kpi – a single metric"
+  },
+  "report_block/callout/related/1": {
+    "de": "text – Fließtext",
+    "en": "text – running text"
+  },
+  "report_block/divider/label": {
+    "de": "Trennlinie",
+    "en": "Divider"
+  },
+  "report_block/divider/summary": {
+    "de": "Eine horizontale Trennlinie zur optischen Gliederung.",
+    "en": "A horizontal dividing line for visual structure."
+  },
+  "report_block/divider/overview": {
+    "de": "Zieht eine dünne horizontale Linie über die volle Breite. Nur die Farbe ist konfigurierbar.",
+    "en": "Draws a thin horizontal line across the full width. Only the color is configurable."
+  },
+  "report_block/divider/params/0/type": {
+    "de": "Farbe",
+    "en": "Color"
+  },
+  "report_block/divider/params/0/desc": {
+    "de": "Linienfarbe.",
+    "en": "Line color."
+  },
+  "report_block/divider/examples/0/title": {
+    "de": "Abschnittstrennung",
+    "en": "Section separator"
+  },
+  "report_block/divider/examples/0/body": {
+    "de": "```json\n{ \"id\": \"b1\", \"type\": \"divider\", \"color\": \"#e5e7eb\" }\n```",
+    "en": "```json\n{ \"id\": \"b1\", \"type\": \"divider\", \"color\": \"#e5e7eb\" }\n```"
+  },
+  "report_block/divider/related/0": {
+    "de": "spacer – vertikaler Abstand",
+    "en": "spacer – vertical spacing"
+  },
+  "report_block/divider/related/1": {
+    "de": "heading – Überschrift",
+    "en": "heading – heading"
+  },
+  "report_block/spacer/label": {
+    "de": "Abstand",
+    "en": "Spacer"
+  },
+  "report_block/spacer/summary": {
+    "de": "Ein vertikaler Leerraum fester Höhe.",
+    "en": "A vertical gap of fixed height."
+  },
+  "report_block/spacer/overview": {
+    "de": "Fügt vertikalen Abstand zwischen Blöcken ein, ohne Inhalt. `height` steuert die Höhe.",
+    "en": "Inserts vertical spacing between blocks, without content. `height` controls the height."
+  },
+  "report_block/spacer/params/0/type": {
+    "de": "Zahl",
+    "en": "Number"
+  },
+  "report_block/spacer/params/0/desc": {
+    "de": "Höhe in pt (0–400).",
+    "en": "Height in pt (0–400)."
+  },
+  "report_block/spacer/examples/0/title": {
+    "de": "Lücke vor der Unterschrift",
+    "en": "Gap before the signature"
+  },
+  "report_block/spacer/examples/0/body": {
+    "de": "```json\n{ \"id\": \"b1\", \"type\": \"spacer\", \"height\": 48 }\n```",
+    "en": "```json\n{ \"id\": \"b1\", \"type\": \"spacer\", \"height\": 48 }\n```"
+  },
+  "report_block/spacer/related/0": {
+    "de": "divider – Trennlinie",
+    "en": "divider – dividing line"
+  },
+  "report_block/spacer/related/1": {
+    "de": "pageBreak – Seitenumbruch",
+    "en": "pageBreak – page break"
+  },
+  "report_block/signature/label": {
+    "de": "Unterschriftslinie",
+    "en": "Signature line"
+  },
+  "report_block/signature/summary": {
+    "de": "Eine Unterschriftslinie mit Beschriftung (Verträge/Formulare).",
+    "en": "A signature line with a label (contracts/forms)."
+  },
+  "report_block/signature/overview": {
+    "de": "Zeichnet eine Linie zum Unterschreiben mit darunterliegendem Label. `width` steuert die Linienlänge, `align` die Position.",
+    "en": "Draws a line to sign on, with a label underneath. `width` controls the line length, `align` the position."
+  },
+  "report_block/signature/params/0/type": {
+    "de": "Text/Token",
+    "en": "Text/token"
+  },
+  "report_block/signature/params/0/desc": {
+    "de": "Beschriftung unter der Linie (token-fähig).",
+    "en": "Label below the line (supports tokens)."
+  },
+  "report_block/signature/params/1/type": {
+    "de": "Auswahl",
+    "en": "Dropdown"
+  },
+  "report_block/signature/params/1/desc": {
+    "de": "`left` · `center` · `right`.",
+    "en": "`left` · `center` · `right`."
+  },
+  "report_block/signature/params/2/type": {
+    "de": "Zahl",
+    "en": "Number"
+  },
+  "report_block/signature/params/2/desc": {
+    "de": "Linienlänge in pt (80–500).",
+    "en": "Line length in pt (80–500)."
+  },
+  "report_block/signature/examples/0/title": {
+    "de": "Unterschriftsfeld",
+    "en": "Signature field"
+  },
+  "report_block/signature/examples/0/body": {
+    "de": "```json\n{ \"id\": \"b1\", \"type\": \"signature\", \"label\": \"Ort, Datum, Unterschrift\", \"width\": 260 }\n```",
+    "en": "```json\n{ \"id\": \"b1\", \"type\": \"signature\", \"label\": \"Place, date, signature\", \"width\": 260 }\n```"
+  },
+  "report_block/signature/related/0": {
+    "de": "spacer – Abstand davor",
+    "en": "spacer – spacing before it"
+  },
+  "report_block/signature/related/1": {
+    "de": "columns – zwei Unterschriften nebeneinander",
+    "en": "columns – two signatures side by side"
+  },
+  "report_block/columns/label": {
+    "de": "Spalten-Layout",
+    "en": "Column layout"
+  },
+  "report_block/columns/summary": {
+    "de": "Ein mehrspaltiges Layout — je Spalte eine Liste von Blöcken nebeneinander.",
+    "en": "A multi-column layout — one list of blocks per column, side by side."
+  },
+  "report_block/columns/overview": {
+    "de": "Ordnet Blöcke nebeneinander an (z. B. zwei Unterschriften, Logo neben Adresse). `columns` ist eine Liste von Spalten, jede Spalte eine Liste von Leaf-Blöcken. Verschachtelte Spalten sind bewusst nicht möglich.",
+    "en": "Arranges blocks side by side (e.g. two signatures, a logo next to an address). `columns` is a list of columns, each column a list of leaf blocks. Nested columns are deliberately not possible."
+  },
+  "report_block/columns/params/0/type": {
+    "de": "Liste<Liste>",
+    "en": "List<List>"
+  },
+  "report_block/columns/params/0/desc": {
+    "de": "Je Spalte eine geordnete Liste von Blöcken (kein `columns`-Block darin).",
+    "en": "For each column, an ordered list of blocks (no `columns` block inside)."
+  },
+  "report_block/columns/params/1/type": {
+    "de": "Zahl",
+    "en": "Number"
+  },
+  "report_block/columns/params/1/desc": {
+    "de": "Spaltenabstand in pt (0–48).",
+    "en": "Column gap in pt (0–48)."
+  },
+  "report_block/columns/examples/0/title": {
+    "de": "Zwei Unterschriften",
+    "en": "Two signatures"
+  },
+  "report_block/columns/examples/0/body": {
+    "de": "```json\n{\n  \"id\": \"b1\",\n  \"type\": \"columns\",\n  \"columns\": [\n    [ { \"id\": \"b2\", \"type\": \"signature\", \"label\": \"Auftraggeber\" } ],\n    [ { \"id\": \"b3\", \"type\": \"signature\", \"label\": \"Auftragnehmer\" } ]\n  ]\n}\n```",
+    "en": "```json\n{\n  \"id\": \"b1\",\n  \"type\": \"columns\",\n  \"columns\": [\n    [ { \"id\": \"b2\", \"type\": \"signature\", \"label\": \"Client\" } ],\n    [ { \"id\": \"b3\", \"type\": \"signature\", \"label\": \"Contractor\" } ]\n  ]\n}\n```"
+  },
+  "report_block/columns/tips/0": {
+    "de": "In Spalten sind nur Leaf-Blöcke erlaubt — kein weiterer `columns`-Block.",
+    "en": "Only leaf blocks are allowed in columns — no further `columns` block."
+  },
+  "report_block/columns/related/0": {
+    "de": "signature – Unterschriftslinie",
+    "en": "signature – signature line"
+  },
+  "report_block/columns/related/1": {
+    "de": "keyValue – Feldpaare",
+    "en": "keyValue – field pairs"
+  },
+  "report_block/watermark/label": {
+    "de": "Wasserzeichen",
+    "en": "Watermark"
+  },
+  "report_block/watermark/summary": {
+    "de": "Ein diagonales Wasserzeichen über die ganze Seite (z. B. „ENTWURF\").",
+    "en": "A diagonal watermark across the whole page (e.g. “DRAFT”)."
+  },
+  "report_block/watermark/overview": {
+    "de": "Legt einen großen, diagonalen Text fixiert über die Seite. Typisch für „ENTWURF\"/„KOPIE\". `rotate` steuert den Winkel.",
+    "en": "Places a large, diagonal text fixed across the page. Typical for “DRAFT”/“COPY”. `rotate` controls the angle."
+  },
+  "report_block/watermark/params/0/type": {
+    "de": "Text/Token",
+    "en": "Text/token"
+  },
+  "report_block/watermark/params/0/desc": {
+    "de": "Wasserzeichen-Text (token-fähig).",
+    "en": "Watermark text (supports tokens)."
+  },
+  "report_block/watermark/params/1/type": {
+    "de": "Farbe",
+    "en": "Color"
+  },
+  "report_block/watermark/params/1/desc": {
+    "de": "Farbe (meist hellgrau).",
+    "en": "Color (usually light gray)."
+  },
+  "report_block/watermark/params/2/type": {
+    "de": "Zahl",
+    "en": "Number"
+  },
+  "report_block/watermark/params/2/desc": {
+    "de": "Schriftgröße (20–200).",
+    "en": "Font size (20–200)."
+  },
+  "report_block/watermark/params/3/type": {
+    "de": "Zahl",
+    "en": "Number"
+  },
+  "report_block/watermark/params/3/desc": {
+    "de": "Drehwinkel in Grad (−90 bis 90).",
+    "en": "Rotation angle in degrees (−90 to 90)."
+  },
+  "report_block/watermark/examples/0/title": {
+    "de": "Entwurfs-Stempel",
+    "en": "Draft stamp"
+  },
+  "report_block/watermark/examples/0/body": {
+    "de": "```json\n{ \"id\": \"b1\", \"type\": \"watermark\", \"text\": \"ENTWURF\", \"rotate\": -45 }\n```",
+    "en": "```json\n{ \"id\": \"b1\", \"type\": \"watermark\", \"text\": \"DRAFT\", \"rotate\": -45 }\n```"
+  },
+  "report_block/watermark/tips/0": {
+    "de": "Helle Farbe wählen, damit der Inhalt darunter lesbar bleibt.",
+    "en": "Choose a light color so that the content underneath stays readable."
+  },
+  "report_block/watermark/related/0": {
+    "de": "image – Logo/Grafik",
+    "en": "image – logo/graphic"
+  },
+  "report_block/pageBreak/label": {
+    "de": "Seitenumbruch",
+    "en": "Page break"
+  },
+  "report_block/pageBreak/summary": {
+    "de": "Erzwingt an dieser Stelle einen Wechsel auf eine neue Seite.",
+    "en": "Forces a switch to a new page at this point."
+  },
+  "report_block/pageBreak/overview": {
+    "de": "Ein reiner Marker ohne Optionen — alle folgenden Blöcke beginnen auf einer neuen Seite.",
+    "en": "A pure marker without options — all following blocks start on a new page."
+  },
+  "report_block/pageBreak/examples/0/title": {
+    "de": "Anhang auf neuer Seite",
+    "en": "Appendix on a new page"
+  },
+  "report_block/pageBreak/examples/0/body": {
+    "de": "Vor dem Anhang-Abschnitt:\n\n```json\n{ \"id\": \"b1\", \"type\": \"pageBreak\" }\n```",
+    "en": "Before the appendix section:\n\n```json\n{ \"id\": \"b1\", \"type\": \"pageBreak\" }\n```"
+  },
+  "report_block/pageBreak/related/0": {
+    "de": "spacer – Abstand statt Umbruch",
+    "en": "spacer – spacing instead of a break"
+  }
+}

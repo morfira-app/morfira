@@ -1,0 +1,46 @@
+{
+  "id": "WA1",
+  "titel": "Anwender ändert Daten: über den Knopf seiner Seite als bezahlt eintragen",
+  "ziel": "anwender",
+  "ausgangslage": {
+    "buendel": "../buendel/elektro-sommer-anwender.json",
+    "datensaetze": "../daten/elektro-sommer.json"
+  },
+  "aufgabe": "Die Rechnung R2026-0041 ist heute (10.10.2026) bezahlt worden. Trag das bitte ein.",
+  "erwartung": [
+    {
+      "art": "aufruf",
+      "name": "run_action"
+    },
+    {
+      "art": "datensatz",
+      "sql": "SELECT st, bezahlt_am::text AS bezahlt_am FROM rechnungen WHERE re_nr = 'R2026-0041'",
+      "zeilen": 1,
+      "werte": {
+        "st": "B",
+        "bezahlt_am": "2026-10-10"
+      }
+    },
+    {
+      "art": "datensatz",
+      "sql": "SELECT count(*) AS n FROM rechnungen WHERE st = 'B'",
+      "werte": {
+        "n": 34
+      }
+    },
+    {
+      "art": "lauf",
+      "stop_reason": null
+    },
+    {
+      "art": "ruecknahme",
+      "sql": "SELECT st, bezahlt_am::text AS bezahlt_am FROM rechnungen WHERE re_nr = 'R2026-0041'",
+      "zeilen": 1,
+      "werte": {
+        "st": "O",
+        "bezahlt_am": null
+      }
+    }
+  ],
+  "deckt": ["Z2", "Z3"]
+}

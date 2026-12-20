@@ -1,0 +1,46 @@
+{
+  "/pages/0/meta/title": {
+    "de": "Dashboard",
+    "en": "Dashboard"
+  },
+  "/pages/0/meta/heading": {
+    "de": "Kennzahlen",
+    "en": "KPIs"
+  },
+  "/pages/0/meta/help": {
+    "de": "## Wofür ist diese Seite?\n\nEin fertiges Kennzahlen-Dashboard: drei Kacheln, ein Verlaufsdiagramm, eine Monatstabelle.\n\n## Wichtig: die Zahlen sind Beispieldaten\n\nJedes Element bezieht seine Werte aus einer **statischen Datenquelle** — die Zahlen\nstehen fest in der Konfiguration. So sehen Sie das Dashboard sofort in Aktion,\nohne vorher etwas anzubinden.\n\n## So schließen Sie Ihre Daten an\n\n1. Element auswählen und im Seiten-Builder den Reiter **Daten** öffnen.\n2. Quelltyp von *Statisch* auf **SQL**, **Datensätze** oder **API** umstellen.\n3. Darauf achten, dass die Abfrage dieselben Spaltennamen liefert\n   (`monat`, `umsatz`, `plan`, `wert`) — dann bleibt die Konfiguration unverändert.\n\nEine Kachel erwartet **eine Zeile**; das Diagramm und die Tabelle erwarten mehrere.",
+    "en": "## What is this page for?\n\nA ready-made KPI dashboard: three tiles, a trend chart, a monthly table.\n\n## Important: the numbers are sample data\n\nEach element gets its values from a **static data source** — the numbers\nare fixed in the configuration. This way you see the dashboard in action right away,\nwithout connecting anything first.\n\n## How to connect your data\n\n1. Select an element and open the **Data** tab in the page builder.\n2. Switch the source type from *Static* to **SQL**, **Records** or **API**.\n3. Make sure the query returns the same column names\n   (`monat`, `umsatz`, `plan`, `wert`) — then the configuration stays unchanged.\n\nA tile expects **one row**; the chart and the table expect several."
+  },
+  "/pages/0/elements/0/config/label": {
+    "de": "Umsatz laufender Monat",
+    "en": "Revenue current month"
+  },
+  "/pages/0/elements/1/config/label": {
+    "de": "Offene Aufträge",
+    "en": "Open orders"
+  },
+  "/pages/0/elements/2/config/label": {
+    "de": "Liefertreue",
+    "en": "On-time delivery"
+  },
+  "/pages/0/elements/3/config/datasetColumns/0/label": {
+    "de": "Umsatz",
+    "en": "Revenue"
+  },
+  "/pages/0/elements/3/config/datasetColumns/1/label": {
+    "de": "Plan",
+    "en": "Target"
+  },
+  "/pages/0/elements/4/config/columns/0/title": {
+    "de": "Monat",
+    "en": "Month"
+  },
+  "/pages/0/elements/4/config/columns/1/title": {
+    "de": "Umsatz",
+    "en": "Revenue"
+  },
+  "/pages/0/elements/4/config/columns/2/title": {
+    "de": "Plan",
+    "en": "Target"
+  }
+}

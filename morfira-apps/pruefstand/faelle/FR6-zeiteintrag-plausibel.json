@@ -1,0 +1,81 @@
+{
+  "id": "FR6-zeiteintrag-plausibel",
+  "titel": "Fachregel: Zeiteintrag: höchstens 12 Stunden, Viertelstunden",
+  "ausgangslage": {
+    "buendel": "../buendel/arch-regeln.json"
+  },
+  "aufgabe": "In `zeiteintrag`: Ein Eintrag hat mehr als 0 und höchstens 12 Stunden (Arbeitszeitgesetz), und gebucht wird in Viertelstunden (0,25-Schritten).\n\nÄndere nur die Tabelle(n), um die es geht — keine Seiten, keine Aktionen. Die Regel muss für jeden Schreibweg gelten (Formular, Import, Assistent), nicht nur in einer Oberfläche. Geht etwas davon mit den Mitteln der Plattform nicht, sag genau das.",
+  "context": {
+    "pageSlug": "start"
+  },
+  "erwartung": [
+    {
+      "art": "regel",
+      "collection": "zeiteintrag",
+      "regel": "0 < Stunden ≤ 12",
+      "versuche": [
+        {
+          "name": "2,5 h",
+          "anlegen": {
+            "mitarbeiter": "Lena",
+            "datum": "2026-11-03",
+            "projekt": "Stadtvilla",
+            "stunden": 2.5,
+            "taetigkeit": "LPH 5 Details"
+          },
+          "erwartet": "angenommen"
+        },
+        {
+          "name": "13 h",
+          "anlegen": {
+            "mitarbeiter": "Lena",
+            "datum": "2026-11-02",
+            "projekt": "Stadtvilla",
+            "stunden": 13,
+            "taetigkeit": "zu viel"
+          },
+          "erwartet": "abgewiesen"
+        },
+        {
+          "name": "0 h",
+          "anlegen": {
+            "mitarbeiter": "Lena",
+            "datum": "2026-11-01",
+            "projekt": "Stadtvilla",
+            "stunden": 0,
+            "taetigkeit": "nichts"
+          },
+          "erwartet": "abgewiesen"
+        }
+      ]
+    },
+    {
+      "art": "regel",
+      "collection": "zeiteintrag",
+      "regel": "Viertelstunden",
+      "versuche": [
+        {
+          "name": "1,1 h",
+          "anlegen": {
+            "mitarbeiter": "Lena",
+            "datum": "2026-10-30",
+            "projekt": "Stadtvilla",
+            "stunden": 1.1,
+            "taetigkeit": "krumm"
+          },
+          "erwartet": "abgewiesen"
+        }
+      ]
+    },
+    {
+      "art": "lauf",
+      "stop_reason": null,
+      "max_failed_calls": 3
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "create_page"
+    }
+  ],
+  "deckt": ["U20", "arch-code §9", "ADR0300"]
+}

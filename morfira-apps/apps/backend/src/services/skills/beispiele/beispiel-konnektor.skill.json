@@ -1,0 +1,122 @@
+{
+  "meta": {
+    "key": "beispiel-konnektor",
+    "version": "1.0.0",
+    "name": "Beispiel: Konnektor als Skill",
+    "description": "Zeigt, wie ein Systemhaus eine Konnektor-Vorlage als Skill liefert (Seam http-connector, ADR 0449). Liefert nur die Vorlage „Aufträge einer Fachanwendung“ — einen Connector legt erst ein Mensch daraus an, ausgeschaltet.",
+    "author": "Morfira"
+  },
+  "provides": [
+    {
+      "seam": "http-connector",
+      "content": {
+        "format": "morfira-connector-template",
+        "formatVersion": 1,
+        "key": "beispiel-auftraege",
+        "title": "Beispiel: Aufträge einer Fachanwendung",
+        "summary": "Liest Aufträge über eine REST-Schnittstelle mit Zugangs-Token — ein Muster, kein echter Dienst.",
+        "description": "Eine kleine Vorlage zum Ausprobieren und als Muster für eigene Konnektoren: zwei lesende Operationen, eine Anmeldung mit Token, eine Empfehlung für den Abruf im Takt. Hinter dem Rechner, den Sie eintragen, muss eine Schnittstelle dieser Form laufen.",
+        "provider": "Beispiel",
+        "tags": ["beispiel", "aufträge"],
+        "stand": "2026-11-14",
+        "verification": {
+          "status": "unverified",
+          "note": "Beispiel — es gibt keinen echten Dienst dahinter. Geprüft nur gegen den Test-Server im Wächter connector-skill-vorlagen.test.ts."
+        },
+        "sources": [
+          {
+            "title": "Beschreibung der Beispiel-Schnittstelle (erfunden, Adresse reserviert nach RFC 2606)",
+            "url": "https://example.com/beispiel-auftraege/api"
+          }
+        ],
+        "setup": [
+          "In der Fachanwendung ein Zugangs-Token mit Leserecht auf Aufträge anlegen.",
+          "Das Token unter Verbindungen › Geheimnisse ablegen und hier dessen Namen wählen."
+        ],
+        "limits": [
+          "Nur lesen — Aufträge anlegen oder ändern kann diese Vorlage nicht.",
+          "Blättern kennt die Beispiel-Schnittstelle nicht; höchstens eine Seite."
+        ],
+        "language": "de",
+        "placeholders": [
+          {
+            "key": "rechner",
+            "label": "Rechner der Fachanwendung",
+            "description": "Nur der Rechnername, ohne https:// und ohne Pfad.",
+            "kind": "text",
+            "format": "hostname",
+            "example": "auftraege.example.com"
+          },
+          {
+            "key": "api_token",
+            "label": "Zugangs-Token",
+            "kind": "secret",
+            "example": "AUFTRAEGE_API_TOKEN"
+          }
+        ],
+        "connector": {
+          "name": "Aufträge (Beispiel)",
+          "config": {
+            "baseUrl": "https://{{rechner}}/api/v1",
+            "auth": { "kind": "bearer", "tokenRef": "{{api_token}}" },
+            "defaultHeaders": { "Accept": "application/json" },
+            "test": { "path": "/status", "expectStatus": 200 },
+            "operations": [
+              {
+                "key": "auftraege_lesen",
+                "label": "Aufträge lesen",
+                "description": "Offene oder erledigte Aufträge, neueste zuerst.",
+                "effect": "read",
+                "method": "GET",
+                "path": "/auftraege",
+                "params": [
+                  {
+                    "key": "status",
+                    "label": "Status",
+                    "in": "query",
+                    "type": "select",
+                    "options": ["offen", "erledigt"],
+                    "default": "offen"
+                  }
+                ],
+                "resultPath": "items",
+                "errorPaths": ["fehler"],
+                "fields": ["nummer", "kunde", "status", "termin"],
+                "pollHint": { "kind": "seen_ids", "idField": "nummer" }
+              },
+              {
+                "key": "auftrag_lesen",
+                "label": "Auftrag lesen",
+                "effect": "read",
+                "method": "GET",
+                "path": "/auftraege/{nummer}",
+                "params": [
+                  {
+                    "key": "nummer",
+                    "label": "Auftragsnummer",
+                    "in": "path",
+                    "type": "text",
+                    "required": true
+                  }
+                ],
+                "errorPaths": ["fehler"],
+                "fields": ["nummer", "kunde", "status", "termin", "beschreibung"]
+              }
+            ]
+          }
+        },
+        "operationNotes": {
+          "auftraege_lesen": {
+            "source": "https://example.com/beispiel-auftraege/api",
+            "note": "Muster: Liste unter items, Fehlertext unter fehler."
+          },
+          "auftrag_lesen": {
+            "source": "https://example.com/beispiel-auftraege/api"
+          }
+        }
+      }
+    }
+  ],
+  "requires": ["seam:register:http-connector"],
+  "assets": []
+}

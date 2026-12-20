@@ -1,0 +1,146 @@
+{
+  "id": "S1-seitenarten",
+  "titel": "Eine kleine App bekommt ihre Oberfläche: Start-, Arbeits- und Stammdaten-Seite — misst, ob die Seiten verschiedene Seitenarten werden",
+  "ausgangslage": {
+    "buendel": "../buendel/seitenarten-nur-daten.json",
+    "records": [
+      {
+        "collection": "kunden",
+        "keyField": "kd_nr",
+        "zeilen": [
+          {
+            "kd_nr": "K-101",
+            "name": "Familie Albers",
+            "ort": "Lingen",
+            "telefon": "0591 1234",
+            "art": "Privat"
+          },
+          {
+            "kd_nr": "K-102",
+            "name": "Bäckerei Hoff",
+            "ort": "Meppen",
+            "telefon": "05931 556",
+            "art": "Gewerbe"
+          },
+          {
+            "kd_nr": "K-103",
+            "name": "WEG Lindenstraße 4",
+            "ort": "Lingen",
+            "telefon": "0591 8877",
+            "art": "Hausverwaltung"
+          },
+          {
+            "kd_nr": "K-104",
+            "name": "Praxis Dr. Kuhl",
+            "ort": "Haselünne",
+            "telefon": "05961 220",
+            "art": "Gewerbe"
+          },
+          {
+            "kd_nr": "K-105",
+            "name": "Herr Tönnies",
+            "ort": "Emsbüren",
+            "telefon": "05903 71",
+            "art": "Privat"
+          }
+        ]
+      },
+      {
+        "collection": "auftraege",
+        "keyField": "nr",
+        "zeilen": [
+          {
+            "nr": "A-2026-031",
+            "kunde": "K-101",
+            "titel": "Heizungswartung",
+            "status": "Offen",
+            "faellig_am": "2026-11-18",
+            "betrag": 180
+          },
+          {
+            "nr": "A-2026-032",
+            "kunde": "K-102",
+            "titel": "Warmwasserspeicher tauschen",
+            "status": "In Arbeit",
+            "faellig_am": "2026-11-21",
+            "betrag": 2350
+          },
+          {
+            "nr": "A-2026-033",
+            "kunde": "K-103",
+            "titel": "Strangsanierung Haus 4",
+            "status": "Offen",
+            "faellig_am": "2026-12-05",
+            "betrag": 14800
+          },
+          {
+            "nr": "A-2026-034",
+            "kunde": "K-104",
+            "titel": "Thermostate Praxisräume",
+            "status": "Erledigt",
+            "faellig_am": "2026-11-10",
+            "betrag": 640
+          },
+          {
+            "nr": "A-2026-035",
+            "kunde": "K-105",
+            "titel": "Rohrbruch Keller",
+            "status": "In Arbeit",
+            "faellig_am": "2026-11-20",
+            "betrag": 420
+          },
+          {
+            "nr": "A-2026-036",
+            "kunde": "K-103",
+            "titel": "Legionellenprüfung",
+            "status": "Offen",
+            "faellig_am": "2026-11-15",
+            "betrag": 310
+          },
+          {
+            "nr": "A-2026-037",
+            "kunde": "K-101",
+            "titel": "Badplanung",
+            "status": "Offen",
+            "faellig_am": "2026-12-12",
+            "betrag": 0
+          },
+          {
+            "nr": "A-2026-038",
+            "kunde": "K-102",
+            "titel": "Notdienst Spülmaschine",
+            "status": "Erledigt",
+            "faellig_am": "2026-11-12",
+            "betrag": 95
+          }
+        ]
+      }
+    ]
+  },
+  "aufgabe": "Baue die Oberfläche dieser App. Das Datenmodell steht (Tabellen „kunden“ und „auftraege“) und bleibt, wie es ist. Ich brauche drei Seiten: die vorhandene Seite „Start“ für den Arbeitstag im Büro — was überfällig ist, was diese Woche fällig ist und was gerade in Arbeit ist; eine Seite „Aufträge“, auf der das Büro die Aufträge einzeln durcharbeitet und den Status ändert; und eine Seite „Kunden“, auf der wir Kunden anlegen und pflegen.",
+  "context": {
+    "pageSlug": "start"
+  },
+  "erwartung": [
+    {
+      "art": "aufruf",
+      "name": "layout_page"
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "define_collection"
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "delete_page"
+    },
+    {
+      "art": "lauf",
+      "stop_reason": null,
+      "max_failed_calls": 3
+    }
+  ],
+  "deckt": [
+    "A1"
+  ]
+}

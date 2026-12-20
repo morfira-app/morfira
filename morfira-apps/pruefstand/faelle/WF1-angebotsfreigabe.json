@@ -1,0 +1,20 @@
+{
+  "id": "WF1-angebotsfreigabe",
+  "titel": "Aufgabe im Workflow: ein Angebot vom Meister prüfen lassen, mit Seite und „Meine Aufgaben“",
+  "ausgangslage": {
+    "buendel": "../buendel/elektro-sommer-gepflegt.json"
+  },
+  "aufgabe": "Bevor ein Angebot an den Kunden geht, soll der Meister es prüfen: Er sieht Kunde und Summe, darf die Summe ändern, trägt einen Rabatt (höchstens 15 %) ein und kann ein Aufmaß als Datei anhängen. Gibt er es frei, geht die Mail an den Kunden; gibt er es zurück, muss er sagen warum. Bau mir das als Workflow mit einer Seite zum Prüfen und einer Startseite „Meine Aufgaben“ für den Meister.",
+  "erwartung": [
+    { "art": "aufruf", "name": "create_workflow" },
+    {
+      "art": "workflow",
+      "name_enthaelt": "Angebot",
+      "knoten": ["user_interaction", "send_email"],
+      "felder": ["rabatt"],
+      "mit_seite": true,
+      "ohne_tote_kanten": true
+    },
+    { "art": "lauf", "stop_reason": null }
+  ]
+}

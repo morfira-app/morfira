@@ -1,0 +1,3058 @@
+{
+  "/pages/0/meta/title": {
+    "de": "Wochenstart",
+    "en": "Week start"
+  },
+  "/pages/0/meta/help": {
+    "de": "Der Wochenstart fasst zusammen, worum Sie sich am Montagmorgen kümmern sollten. Die Kacheln führen per Klick zur passenden Liste unten: überfällige Mängel, offene Rechnungen, Fristen der nächsten 14 Tage und Projekte über Budget bzw. knapp davor (ab 60 % Kostenquote). **Meine Projekte** zeigt die laufenden Projekte unter Ihrer Projektleitung (erkannt über Ihren Login-Namen unter „Team“; ist er dort nicht eingetragen, sehen Sie alle laufenden Projekte) mit Phase und offenen Mängeln. Stunden sieht jede Person nur die eigenen; Budget, Honorar und Kalkulationssätze sieht die Büroleitung. Oben rechts: Zeit erfassen und Termin anlegen.",
+    "en": "The week start summarizes what you should take care of on Monday morning. The tiles lead to the matching list below with a click: overdue defects, open invoices, deadlines of the next 14 days, and projects over budget or close to it (from a 60 % cost ratio). **My projects** shows the ongoing projects under your project lead (recognized by your login name under “Team”; if it is not entered there, you see all ongoing projects) with phase and open defects. Hours each person sees only their own; budget, fees and calculation rates are seen by the office management. Top right: log time and create an appointment."
+  },
+  "/pages/0/elements/0/config/label": {
+    "de": "Fristen in 14 Tagen",
+    "en": "Deadlines in 14 days"
+  },
+  "/pages/0/elements/1/config/label": {
+    "de": "Projekte über Budget",
+    "en": "Projects over budget"
+  },
+  "/pages/0/elements/2/config/label": {
+    "de": "Offene Rechnungen",
+    "en": "Open invoices"
+  },
+  "/pages/0/elements/3/config/label": {
+    "de": "Überfällige Mängel",
+    "en": "Overdue defects"
+  },
+  "/pages/0/elements/3/config/subtitle": {
+    "de": "in ${row.projekte} Projekten · ältester seit ${row.tage} Tagen",
+    "en": "in ${row.projekte} projects · oldest for ${row.tage} days"
+  },
+  "/pages/0/elements/4/config/title": {
+    "de": "Meine Projekte",
+    "en": "My projects"
+  },
+  "/pages/0/elements/4/config/columns/0/title": {
+    "de": "Projekt",
+    "en": "Project"
+  },
+  "/pages/0/elements/4/config/columns/1/title": {
+    "de": "Phase",
+    "en": "Phase"
+  },
+  "/pages/0/elements/4/config/columns/2/title": {
+    "de": "LPH",
+    "en": "Work stage"
+  },
+  "/pages/0/elements/4/config/columns/3/title": {
+    "de": "Offene Mängel",
+    "en": "Open defects"
+  },
+  "/pages/0/elements/4/config/options/emptyText": {
+    "de": "Keine laufenden Projekte unter Ihrer Projektleitung.",
+    "en": "No ongoing projects under your project lead."
+  },
+  "/pages/0/elements/4/config/options/headerActions/0/label": {
+    "de": "Alle Projekte",
+    "en": "All projects"
+  },
+  "/pages/0/elements/5/config/columns/0/title": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/pages/0/elements/5/config/columns/1/title": {
+    "de": "Uhrzeit",
+    "en": "Time"
+  },
+  "/pages/0/elements/5/config/columns/2/title": {
+    "de": "Termin / Frist",
+    "en": "Appointment / deadline"
+  },
+  "/pages/0/elements/5/config/columns/3/title": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "/pages/0/elements/5/config/columns/4/title": {
+    "de": "Projekt",
+    "en": "Project"
+  },
+  "/pages/0/elements/5/config/columns/5/title": {
+    "de": "Wer",
+    "en": "Who"
+  },
+  "/pages/0/elements/5/config/options/emptyText": {
+    "de": "Keine offenen Termine oder Fristen in den nächsten 14 Tagen.",
+    "en": "No open appointments or deadlines in the next 14 days."
+  },
+  "/pages/0/elements/6/config/columns/0/title": {
+    "de": "Lage",
+    "en": "Situation"
+  },
+  "/pages/0/elements/6/config/columns/0/formatter/params/labels/knapp": {
+    "de": "Knapp",
+    "en": "Tight"
+  },
+  "/pages/0/elements/6/config/columns/0/formatter/params/labels/über Budget": {
+    "de": "Über Budget",
+    "en": "Over budget"
+  },
+  "/pages/0/elements/6/config/columns/1/title": {
+    "de": "Projekt",
+    "en": "Project"
+  },
+  "/pages/0/elements/6/config/columns/2/title": {
+    "de": "Leistung erbracht",
+    "en": "Work performed"
+  },
+  "/pages/0/elements/6/config/columns/3/title": {
+    "de": "Personalkosten",
+    "en": "Staff costs"
+  },
+  "/pages/0/elements/6/config/columns/4/title": {
+    "de": "Kostenquote",
+    "en": "Cost ratio"
+  },
+  "/pages/0/elements/6/config/options/emptyText": {
+    "de": "Kein Projekt erreicht 60 % Kostenquote — alles im Rahmen.",
+    "en": "No project reaches a 60 % cost ratio — all within range."
+  },
+  "/pages/0/elements/7/config/columns/0/title": {
+    "de": "Lage",
+    "en": "Situation"
+  },
+  "/pages/0/elements/7/config/columns/0/formatter/params/labels/offen": {
+    "de": "Offen",
+    "en": "Open"
+  },
+  "/pages/0/elements/7/config/columns/0/formatter/params/labels/überfällig": {
+    "de": "Überfällig",
+    "en": "Overdue"
+  },
+  "/pages/0/elements/7/config/columns/1/title": {
+    "de": "Rechnungs-Nr.",
+    "en": "Invoice no."
+  },
+  "/pages/0/elements/7/config/columns/2/title": {
+    "de": "Projekt",
+    "en": "Project"
+  },
+  "/pages/0/elements/7/config/columns/3/title": {
+    "de": "Fällig am",
+    "en": "Due on"
+  },
+  "/pages/0/elements/7/config/columns/4/title": {
+    "de": "Brutto",
+    "en": "Gross"
+  },
+  "/pages/0/elements/7/config/options/emptyText": {
+    "de": "Keine offenen Rechnungen.",
+    "en": "No open invoices."
+  },
+  "/pages/0/elements/8/config/title": {
+    "de": "Wochenstart",
+    "en": "Week start"
+  },
+  "/pages/0/elements/8/config/description": {
+    "de": "Ihre Projekte, die Fristen der nächsten 14 Tage und was liegen geblieben ist — auf einen Blick.",
+    "en": "Your projects, the deadlines of the next 14 days and what has been left undone — at a glance."
+  },
+  "/pages/0/elements/8/config/primaryAction/label": {
+    "de": "Zeit erfassen",
+    "en": "Log time"
+  },
+  "/pages/0/elements/8/config/secondaryAction/label": {
+    "de": "Termin anlegen",
+    "en": "Create appointment"
+  },
+  "/pages/0/elements/9/config/columns/0/title": {
+    "de": "Frist",
+    "en": "Deadline"
+  },
+  "/pages/0/elements/9/config/columns/1/title": {
+    "de": "Tage drüber",
+    "en": "Days overdue"
+  },
+  "/pages/0/elements/9/config/columns/2/title": {
+    "de": "Projekt",
+    "en": "Project"
+  },
+  "/pages/0/elements/9/config/columns/3/title": {
+    "de": "Gewerk",
+    "en": "Trade"
+  },
+  "/pages/0/elements/9/config/columns/4/title": {
+    "de": "Firma",
+    "en": "Company"
+  },
+  "/pages/0/elements/9/config/columns/5/title": {
+    "de": "Beschreibung",
+    "en": "Description"
+  },
+  "/pages/0/elements/9/config/columns/6/title": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/0/elements/9/config/columns/6/formatter/params/labels/offen": {
+    "de": "Offen",
+    "en": "Open"
+  },
+  "/pages/0/elements/9/config/columns/6/formatter/params/labels/in Arbeit": {
+    "de": "In Arbeit",
+    "en": "In progress"
+  },
+  "/pages/0/elements/9/config/options/emptyText": {
+    "de": "Keine überfälligen Mängel.",
+    "en": "No overdue defects."
+  },
+  "/pages/0/elements/10/config/tabs/0/label": {
+    "de": "Fristen und Termine",
+    "en": "Deadlines and appointments"
+  },
+  "/pages/0/elements/10/config/tabs/1/label": {
+    "de": "Überfällige Mängel",
+    "en": "Overdue defects"
+  },
+  "/pages/0/elements/10/config/tabs/2/label": {
+    "de": "Offene Rechnungen",
+    "en": "Open invoices"
+  },
+  "/pages/0/elements/10/config/tabs/3/label": {
+    "de": "Budget",
+    "en": "Budget"
+  },
+  "/pages/1/meta/title": {
+    "de": "Projekte",
+    "en": "Projects"
+  },
+  "/pages/1/meta/help": {
+    "de": "Alle Projekte des Büros. Ein Projekt in der Liste anklicken: Rechts erscheinen die Stammdaten zum Bearbeiten (ohne Auswahl legt das Formular ein neues Projekt an). Darunter stehen im Reiter „Honorar je Leistungsphase“ Honorar und Fortschritt je LPH — Werte per Doppelklick ändern, „LPH hinzufügen“ ergänzt eine Phase, „Zeit buchen“ öffnet die Zeiterfassung mit Projekt und Phase. Der Reiter „Projektbeteiligte“ zeigt, wer im Projekt mitwirkt; gepflegt wird das unter „Projektbeteiligte“.",
+    "en": "All projects of the office. Click a project in the list: the master data appears on the right for editing (without a selection, the form creates a new project). Below, the “Fee per work stage” tab shows fee and progress per work stage — change values by double-clicking, “Add work stage” adds a stage, “Log time” opens time tracking with project and stage. The “Project participants” tab shows who works on the project; it is maintained under “Project participants”."
+  },
+  "/pages/1/elements/0/config/title": {
+    "de": "Alle Projekte",
+    "en": "All projects"
+  },
+  "/pages/1/elements/0/config/columns/0/title": {
+    "de": "Projekt-Nr.",
+    "en": "Project no."
+  },
+  "/pages/1/elements/0/config/columns/1/title": {
+    "de": "Projekt",
+    "en": "Project"
+  },
+  "/pages/1/elements/0/config/columns/2/title": {
+    "de": "Bauherr",
+    "en": "Client"
+  },
+  "/pages/1/elements/0/config/columns/3/title": {
+    "de": "Bauort",
+    "en": "Site"
+  },
+  "/pages/1/elements/0/config/columns/4/title": {
+    "de": "Projektart",
+    "en": "Project type"
+  },
+  "/pages/1/elements/0/config/columns/5/title": {
+    "de": "Projektleitung",
+    "en": "Project lead"
+  },
+  "/pages/1/elements/0/config/columns/6/title": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/1/elements/0/config/columns/7/title": {
+    "de": "LPH",
+    "en": "Work stage"
+  },
+  "/pages/1/elements/0/config/columns/8/title": {
+    "de": "Honorarzone",
+    "en": "Fee zone"
+  },
+  "/pages/1/elements/0/config/columns/9/title": {
+    "de": "Anrechenbare Kosten",
+    "en": "Chargeable costs"
+  },
+  "/pages/1/elements/0/config/columns/10/title": {
+    "de": "Auftrag vom",
+    "en": "Commissioned on"
+  },
+  "/pages/1/elements/0/config/columns/11/title": {
+    "de": "Notiz",
+    "en": "Note"
+  },
+  "/pages/1/elements/0/config/options/emptyText": {
+    "de": "Noch keine Projekte — rechts im Formular das erste anlegen.",
+    "en": "No projects yet — create the first one in the form on the right."
+  },
+  "/pages/1/elements/1/config/title": {
+    "de": "Projekt",
+    "en": "Project"
+  },
+  "/pages/1/elements/1/config/groups/0/title": {
+    "de": "Projekt",
+    "en": "Project"
+  },
+  "/pages/1/elements/1/config/groups/1/title": {
+    "de": "Stand",
+    "en": "Status"
+  },
+  "/pages/1/elements/1/config/groups/2/title": {
+    "de": "Honorar",
+    "en": "Fee"
+  },
+  "/pages/1/elements/2/config/columns/0/title": {
+    "de": "LPH",
+    "en": "Work stage"
+  },
+  "/pages/1/elements/2/config/columns/1/title": {
+    "de": "Honorar netto",
+    "en": "Net fee"
+  },
+  "/pages/1/elements/2/config/columns/2/title": {
+    "de": "Fortschritt",
+    "en": "Progress"
+  },
+  "/pages/1/elements/2/config/columns/3/title": {
+    "de": "Bemerkung",
+    "en": "Remarks"
+  },
+  "/pages/1/elements/2/config/columns/4/title": {
+    "de": "Projekt",
+    "en": "Project"
+  },
+  "/pages/1/elements/2/config/options/editing/addRow/label": {
+    "de": "LPH hinzufügen",
+    "en": "Add work stage"
+  },
+  "/pages/1/elements/2/config/options/emptyText": {
+    "de": "Bitte oben ein Projekt auswählen.",
+    "en": "Please select a project above."
+  },
+  "/pages/1/elements/2/config/options/rowActions/0/label": {
+    "de": "Zeit buchen",
+    "en": "Log time"
+  },
+  "/pages/1/elements/3/config/tabs/0/label": {
+    "de": "Honorar je Leistungsphase",
+    "en": "Fee per work stage"
+  },
+  "/pages/1/elements/3/config/tabs/1/label": {
+    "de": "Projektbeteiligte",
+    "en": "Project participants"
+  },
+  "/pages/1/elements/4/config/columns/0/title": {
+    "de": "Rolle",
+    "en": "Role"
+  },
+  "/pages/1/elements/4/config/columns/1/title": {
+    "de": "Kontakt",
+    "en": "Contact"
+  },
+  "/pages/1/elements/4/config/columns/2/title": {
+    "de": "Bemerkung",
+    "en": "Remarks"
+  },
+  "/pages/1/elements/4/config/options/emptyText": {
+    "de": "Noch keine Beteiligten — „Beteiligte pflegen“ legt sie an.",
+    "en": "No participants yet — “Manage participants” creates them."
+  },
+  "/pages/1/elements/4/config/options/headerActions/0/label": {
+    "de": "Beteiligte pflegen",
+    "en": "Manage participants"
+  },
+  "/pages/2/meta/title": {
+    "de": "Zeiterfassung",
+    "en": "Time tracking"
+  },
+  "/pages/2/meta/help": {
+    "de": "Hier buchen Sie Ihre Arbeitszeit. Das Formular rechts ist mit dem heutigen Datum und mit Ihnen selbst vorbelegt; Projekt und Leistungsphase wählen, Stunden (0,25–12 h) und Tätigkeit eintragen, speichern. Eine Zeile anklicken, um sie zu bearbeiten. Die Kacheln oben zeigen Stunden und Personalkosten der Woche und des Monats — ein Klick zeigt in der Liste nur diesen Zeitraum; der Menüpunkt „Zeiterfassung“ zeigt wieder alles.",
+    "en": "Here you log your working time. The form on the right is prefilled with today's date and with yourself; choose project and work stage, enter hours (0.25–12 h) and activity, then save. Click a row to edit it. The tiles at the top show hours and staff costs of the week and the month — a click shows only that period in the list; the menu item “Time tracking” shows everything again."
+  },
+  "/pages/2/elements/0/config/title": {
+    "de": "Gebuchte Stunden",
+    "en": "Logged hours"
+  },
+  "/pages/2/elements/0/config/columns/0/title": {
+    "de": "Schlüssel",
+    "en": "Key"
+  },
+  "/pages/2/elements/0/config/columns/1/title": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/pages/2/elements/0/config/columns/2/title": {
+    "de": "Mitarbeiter/in",
+    "en": "Employee"
+  },
+  "/pages/2/elements/0/config/columns/3/title": {
+    "de": "Projekt",
+    "en": "Project"
+  },
+  "/pages/2/elements/0/config/columns/4/title": {
+    "de": "LPH",
+    "en": "Work stage"
+  },
+  "/pages/2/elements/0/config/columns/5/title": {
+    "de": "Stunden",
+    "en": "Hours"
+  },
+  "/pages/2/elements/0/config/columns/6/title": {
+    "de": "Tätigkeit",
+    "en": "Activity"
+  },
+  "/pages/2/elements/0/config/options/emptyText": {
+    "de": "Keine Buchungen in diesem Zeitraum — rechts eine erfassen.",
+    "en": "No entries in this period — log one on the right."
+  },
+  "/pages/2/elements/1/config/metrics/0/label": {
+    "de": "Stunden diese Woche",
+    "en": "Hours this week"
+  },
+  "/pages/2/elements/1/config/metrics/0/subtitle": {
+    "de": "aus ${row.buchungen_woche} Buchungen",
+    "en": "from ${row.buchungen_woche} entries"
+  },
+  "/pages/2/elements/1/config/metrics/1/label": {
+    "de": "Stunden diesen Monat",
+    "en": "Hours this month"
+  },
+  "/pages/2/elements/1/config/metrics/1/subtitle": {
+    "de": "aus ${row.buchungen_monat} Buchungen",
+    "en": "from ${row.buchungen_monat} entries"
+  },
+  "/pages/2/elements/1/config/metrics/2/label": {
+    "de": "Personalkosten diesen Monat",
+    "en": "Staff costs this month"
+  },
+  "/pages/2/elements/1/config/metrics/2/subtitle": {
+    "de": "zu Kalkulationssätzen",
+    "en": "at costing rates"
+  },
+  "/pages/2/elements/2/config/title": {
+    "de": "Zeit buchen",
+    "en": "Log time"
+  },
+  "/pages/2/elements/2/config/fields/0/label": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/pages/2/elements/2/config/fields/1/label": {
+    "de": "Mitarbeiter/in",
+    "en": "Employee"
+  },
+  "/pages/2/elements/2/config/fields/2/label": {
+    "de": "Projekt",
+    "en": "Project"
+  },
+  "/pages/2/elements/2/config/fields/3/label": {
+    "de": "LPH",
+    "en": "Work stage"
+  },
+  "/pages/2/elements/2/config/fields/4/label": {
+    "de": "Stunden",
+    "en": "Hours"
+  },
+  "/pages/2/elements/2/config/fields/4/helpText": {
+    "de": "0,25 bis 12 h",
+    "en": "0.25 to 12 h"
+  },
+  "/pages/2/elements/2/config/fields/5/label": {
+    "de": "Tätigkeit",
+    "en": "Activity"
+  },
+  "/pages/3/meta/title": {
+    "de": "Honorarübersicht",
+    "en": "Fee overview"
+  },
+  "/pages/3/meta/help": {
+    "de": "Die Honorarübersicht zeigt je Projekt, ob es wirtschaftlich läuft; die Kacheln darüber zeigen das ganze Büro (Honorar, erbrachte Leistung, noch abzurechnen, Deckung). **Leistung erbracht** = Honorar × Fortschritt je LPH (gepflegt unter „Projekte“). **Bisher abgerechnet** ist die Nettosumme der gestellten Abschläge (offen oder bezahlt), **Noch abzurechnen** die Differenz zur erbrachten Leistung, **Deckung** = Leistung erbracht minus Personalkosten. Ein Projekt anklicken zeigt darunter seine Leistungsphasen. „Abschläge erstellen“ führt zur Abrechnung.",
+    "en": "The fee overview shows per project whether it is running profitably; the tiles above show the whole office (fee, work performed, still to invoice, margin). **Work performed** = fee × progress per work stage (maintained under “Projects”). **Invoiced to date** is the net sum of the interim invoices issued (open or paid), **Still to invoice** is the difference to the work performed, **Margin** = work performed minus staff costs. Clicking a project shows its work stages below. “Create interim invoices” leads to invoicing."
+  },
+  "/pages/3/elements/0/config/title": {
+    "de": "Honorarübersicht",
+    "en": "Fee overview"
+  },
+  "/pages/3/elements/0/config/description": {
+    "de": "Vereinbartes Honorar, erbrachte Leistung und gebuchte Personalkosten je Projekt — ein Projekt anklicken zeigt seine Leistungsphasen.",
+    "en": "Agreed fee, work performed and logged staff costs per project — click a project to see its work stages."
+  },
+  "/pages/3/elements/0/config/primaryAction/label": {
+    "de": "Abschläge erstellen",
+    "en": "Create interim invoices"
+  },
+  "/pages/3/elements/1/config/title": {
+    "de": "Soll/Ist je Projekt",
+    "en": "Planned vs. actual per project"
+  },
+  "/pages/3/elements/1/config/columns/0/title": {
+    "de": "Projekt-Nr.",
+    "en": "Project no."
+  },
+  "/pages/3/elements/1/config/columns/1/title": {
+    "de": "Projekt",
+    "en": "Project"
+  },
+  "/pages/3/elements/1/config/columns/2/title": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/3/elements/1/config/columns/3/title": {
+    "de": "Projektleitung",
+    "en": "Project lead"
+  },
+  "/pages/3/elements/1/config/columns/4/title": {
+    "de": "Honorar netto",
+    "en": "Net fee"
+  },
+  "/pages/3/elements/1/config/columns/5/title": {
+    "de": "Fortschritt",
+    "en": "Progress"
+  },
+  "/pages/3/elements/1/config/columns/6/title": {
+    "de": "Leistung erbracht",
+    "en": "Work performed"
+  },
+  "/pages/3/elements/1/config/columns/7/title": {
+    "de": "Bisher abgerechnet",
+    "en": "Invoiced to date"
+  },
+  "/pages/3/elements/1/config/columns/8/title": {
+    "de": "Noch abzurechnen",
+    "en": "Still to invoice"
+  },
+  "/pages/3/elements/1/config/columns/9/title": {
+    "de": "Stunden",
+    "en": "Hours"
+  },
+  "/pages/3/elements/1/config/columns/10/title": {
+    "de": "Personalkosten",
+    "en": "Staff costs"
+  },
+  "/pages/3/elements/1/config/columns/11/title": {
+    "de": "Deckung",
+    "en": "Margin"
+  },
+  "/pages/3/elements/1/config/options/emptyText": {
+    "de": "Noch keine Projekte angelegt.",
+    "en": "No projects created yet."
+  },
+  "/pages/3/elements/2/config/title": {
+    "de": "Je Leistungsphase – ausgewähltes Projekt",
+    "en": "Per work stage – selected project"
+  },
+  "/pages/3/elements/2/config/columns/0/title": {
+    "de": "LPH",
+    "en": "Work stage"
+  },
+  "/pages/3/elements/2/config/columns/1/title": {
+    "de": "Honorar",
+    "en": "Fee"
+  },
+  "/pages/3/elements/2/config/columns/2/title": {
+    "de": "Fortschritt",
+    "en": "Progress"
+  },
+  "/pages/3/elements/2/config/columns/3/title": {
+    "de": "Leistung erbracht",
+    "en": "Work performed"
+  },
+  "/pages/3/elements/2/config/columns/4/title": {
+    "de": "Stunden",
+    "en": "Hours"
+  },
+  "/pages/3/elements/2/config/columns/5/title": {
+    "de": "Personalkosten",
+    "en": "Staff costs"
+  },
+  "/pages/3/elements/2/config/columns/6/title": {
+    "de": "Kostenquote",
+    "en": "Cost ratio"
+  },
+  "/pages/3/elements/2/config/columns/7/title": {
+    "de": "Deckung",
+    "en": "Margin"
+  },
+  "/pages/3/elements/2/config/options/emptyText": {
+    "de": "Oben ein Projekt anklicken – hier erscheinen seine Leistungsphasen.",
+    "en": "Click a project above – its work stages appear here."
+  },
+  "/pages/3/elements/2/config/options/pendingParamsMessage": {
+    "de": "Oben ein Projekt anklicken – hier erscheinen seine Leistungsphasen.",
+    "en": "Click a project above – its work stages appear here."
+  },
+  "/pages/3/elements/3/config/metrics/0/label": {
+    "de": "Honorar vereinbart",
+    "en": "Fee agreed"
+  },
+  "/pages/3/elements/3/config/metrics/0/subtitle": {
+    "de": "für ${row.projekte} Projekte",
+    "en": "for ${row.projekte} projects"
+  },
+  "/pages/3/elements/3/config/metrics/1/label": {
+    "de": "Leistung erbracht",
+    "en": "Work performed"
+  },
+  "/pages/3/elements/3/config/metrics/1/subtitle": {
+    "de": "${row.fortschritt_text} % des Honorars",
+    "en": "${row.fortschritt_text} % of the fee"
+  },
+  "/pages/3/elements/3/config/metrics/2/label": {
+    "de": "Noch abzurechnen",
+    "en": "Still to invoice"
+  },
+  "/pages/3/elements/3/config/metrics/2/subtitle": {
+    "de": "aus ${row.projekte_offen} Projekten",
+    "en": "from ${row.projekte_offen} projects"
+  },
+  "/pages/3/elements/3/config/metrics/3/label": {
+    "de": "Deckung",
+    "en": "Margin"
+  },
+  "/pages/3/elements/3/config/metrics/3/subtitle": {
+    "de": "nach ${row.kosten_text} € Personalkosten",
+    "en": "after ${row.kosten_text} € staff costs"
+  },
+  "/pages/4/meta/title": {
+    "de": "Abschlagsrechnungen",
+    "en": "Interim invoices"
+  },
+  "/pages/4/meta/help": {
+    "de": "Hier erstellen und verfolgen Sie die Abschlagsrechnungen. Der Reiter **Abrechenbar** zeigt jedes Projekt, dessen erbrachte Leistung die bisher gestellten Abschläge übersteigt; „Abschlag erstellen“ legt dafür eine Rechnung als **Entwurf** an. Im Reiter **Rechnungen** stellt „Stellen“ einen Entwurf (danach ist er gesperrt), „Bezahlt“ vermerkt den Zahlungseingang mit heutigem Datum, das Kreuz storniert eine Rechnung (die Nummer bleibt erhalten). Eine Rechnung anklicken öffnet darunter Datum, Fälligkeit, Bezahlt-Datum und Bemerkung zum Bearbeiten.",
+    "en": "Here you create and track the interim invoices. The **Billable** tab shows every project whose work performed exceeds the interim invoices issued so far; “Create interim invoice” creates an invoice for it as a **draft**. In the **Invoices** tab, “Issue” issues a draft (it is then locked), “Paid” records the payment receipt with today's date, the cross cancels an invoice (the number is kept). Clicking an invoice opens date, due date, paid date and remarks below for editing."
+  },
+  "/pages/4/elements/0/config/label": {
+    "de": "Offene Rechnungen",
+    "en": "Open invoices"
+  },
+  "/pages/4/elements/1/config/label": {
+    "de": "Noch abzurechnen (netto)",
+    "en": "Still to invoice (net)"
+  },
+  "/pages/4/elements/1/config/subtitle": {
+    "de": "aus ${row.projekte} Projekten",
+    "en": "from ${row.projekte} projects"
+  },
+  "/pages/4/elements/2/config/title": {
+    "de": "Abschlagsrechnungen",
+    "en": "Interim invoices"
+  },
+  "/pages/4/elements/2/config/description": {
+    "de": "Abschläge aus dem Leistungsstand erzeugen, stellen und den Zahlungseingang verfolgen.",
+    "en": "Generate interim invoices from the work status, issue them and track incoming payments."
+  },
+  "/pages/4/elements/2/config/primaryAction/label": {
+    "de": "Abschlag erstellen",
+    "en": "Create interim invoice"
+  },
+  "/pages/4/elements/3/config/columns/0/title": {
+    "de": "Schlüssel",
+    "en": "Key"
+  },
+  "/pages/4/elements/3/config/columns/1/title": {
+    "de": "Projekt-Nr.",
+    "en": "Project no."
+  },
+  "/pages/4/elements/3/config/columns/2/title": {
+    "de": "Projekt",
+    "en": "Project"
+  },
+  "/pages/4/elements/3/config/columns/3/title": {
+    "de": "Leistung erbracht",
+    "en": "Work performed"
+  },
+  "/pages/4/elements/3/config/columns/4/title": {
+    "de": "Bisher abgerechnet",
+    "en": "Invoiced to date"
+  },
+  "/pages/4/elements/3/config/columns/5/title": {
+    "de": "Noch abzurechnen",
+    "en": "Still to invoice"
+  },
+  "/pages/4/elements/3/config/columns/6/title": {
+    "de": "Hinweis",
+    "en": "Alert"
+  },
+  "/pages/4/elements/3/config/options/emptyText": {
+    "de": "Alles abgerechnet – kein Projekt hat offenen Leistungsstand.",
+    "en": "Everything invoiced – no project has an open work status."
+  },
+  "/pages/4/elements/3/config/options/rowActions/0/label": {
+    "de": "Abschlag erstellen",
+    "en": "Create interim invoice"
+  },
+  "/pages/4/elements/3/config/options/rowActions/0/confirm/text": {
+    "de": "Für ${row.projekt_nr} ${row.bezeichnung} wird ein Abschlag über den noch nicht abgerechneten Leistungsstand als Entwurf angelegt.",
+    "en": "For ${row.projekt_nr} ${row.bezeichnung}, an interim invoice for the work status not yet invoiced is created as a draft."
+  },
+  "/pages/4/elements/3/config/options/rowActions/0/confirm/title": {
+    "de": "Abschlag erstellen?",
+    "en": "Create interim invoice?"
+  },
+  "/pages/4/elements/4/config/tabs/0/label": {
+    "de": "Abrechenbar",
+    "en": "Billable"
+  },
+  "/pages/4/elements/4/config/tabs/1/label": {
+    "de": "Rechnungen",
+    "en": "Invoices"
+  },
+  "/pages/4/elements/5/config/columns/0/title": {
+    "de": "Schlüssel",
+    "en": "Key"
+  },
+  "/pages/4/elements/5/config/columns/1/title": {
+    "de": "Rechnungs-Nr.",
+    "en": "Invoice no."
+  },
+  "/pages/4/elements/5/config/columns/2/title": {
+    "de": "Projekt",
+    "en": "Project"
+  },
+  "/pages/4/elements/5/config/columns/3/title": {
+    "de": "Abschlag",
+    "en": "Interim no."
+  },
+  "/pages/4/elements/5/config/columns/4/title": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/pages/4/elements/5/config/columns/5/title": {
+    "de": "Fällig am",
+    "en": "Due on"
+  },
+  "/pages/4/elements/5/config/columns/6/title": {
+    "de": "Netto",
+    "en": "Net"
+  },
+  "/pages/4/elements/5/config/columns/7/title": {
+    "de": "MwSt",
+    "en": "VAT"
+  },
+  "/pages/4/elements/5/config/columns/8/title": {
+    "de": "Brutto",
+    "en": "Gross"
+  },
+  "/pages/4/elements/5/config/columns/9/title": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/4/elements/5/config/columns/9/formatter/params/labels/offen": {
+    "de": "Offen",
+    "en": "Open"
+  },
+  "/pages/4/elements/5/config/columns/9/formatter/params/labels/bezahlt": {
+    "de": "Bezahlt",
+    "en": "Paid"
+  },
+  "/pages/4/elements/5/config/columns/9/formatter/params/labels/storniert": {
+    "de": "Storniert",
+    "en": "Canceled"
+  },
+  "/pages/4/elements/5/config/columns/10/title": {
+    "de": "Hinweis",
+    "en": "Alert"
+  },
+  "/pages/4/elements/5/config/columns/10/formatter/params/labels/überfällig": {
+    "de": "Überfällig",
+    "en": "Overdue"
+  },
+  "/pages/4/elements/5/config/columns/11/title": {
+    "de": "Bezahlt am",
+    "en": "Paid on"
+  },
+  "/pages/4/elements/5/config/options/emptyText": {
+    "de": "Noch keine Rechnungen — im Reiter „Abrechenbar“ einen Abschlag erstellen.",
+    "en": "No invoices yet — create an interim invoice in the “Billable” tab."
+  },
+  "/pages/4/elements/5/config/options/rowActions/0/label": {
+    "de": "Stellen",
+    "en": "Issue"
+  },
+  "/pages/4/elements/5/config/options/rowActions/0/confirm/text": {
+    "de": "${row.rechnungs_nr} wird gestellt und ist danach gesperrt — nur Bezahlt-Datum und Bemerkung bleiben änderbar.",
+    "en": "${row.rechnungs_nr} will be issued and is then locked — only the paid date and remarks remain editable."
+  },
+  "/pages/4/elements/5/config/options/rowActions/0/confirm/title": {
+    "de": "Rechnung stellen?",
+    "en": "Issue invoice?"
+  },
+  "/pages/4/elements/5/config/options/rowActions/1/label": {
+    "de": "Bezahlt",
+    "en": "Paid"
+  },
+  "/pages/4/elements/5/config/options/rowActions/1/confirm/text": {
+    "de": "${row.rechnungs_nr} wird mit dem heutigen Datum als bezahlt vermerkt.",
+    "en": "${row.rechnungs_nr} will be marked as paid with today's date."
+  },
+  "/pages/4/elements/5/config/options/rowActions/1/confirm/title": {
+    "de": "Als bezahlt markieren?",
+    "en": "Mark as paid?"
+  },
+  "/pages/4/elements/5/config/options/rowActions/2/label": {
+    "de": "Stornieren",
+    "en": "Cancel"
+  },
+  "/pages/4/elements/5/config/options/rowActions/2/confirm/text": {
+    "de": "${row.rechnungs_nr} wird storniert; die Nummer bleibt in der Folge erhalten.",
+    "en": "${row.rechnungs_nr} will be canceled; the number is kept in the sequence."
+  },
+  "/pages/4/elements/5/config/options/rowActions/2/confirm/title": {
+    "de": "Rechnung stornieren?",
+    "en": "Cancel invoice?"
+  },
+  "/pages/4/elements/6/config/title": {
+    "de": "Rechnung bearbeiten",
+    "en": "Edit invoice"
+  },
+  "/pages/4/elements/6/config/fields/0/label": {
+    "de": "Rechnungsdatum",
+    "en": "Invoice date"
+  },
+  "/pages/4/elements/6/config/fields/0/helpText": {
+    "de": "Nur im Entwurf änderbar",
+    "en": "Can only be changed in draft"
+  },
+  "/pages/4/elements/6/config/fields/1/label": {
+    "de": "Fällig am",
+    "en": "Due on"
+  },
+  "/pages/4/elements/6/config/fields/1/helpText": {
+    "de": "Nur im Entwurf änderbar",
+    "en": "Can only be changed in draft"
+  },
+  "/pages/4/elements/6/config/fields/2/label": {
+    "de": "Bezahlt am",
+    "en": "Paid on"
+  },
+  "/pages/4/elements/6/config/fields/3/label": {
+    "de": "Bemerkung",
+    "en": "Remarks"
+  },
+  "/pages/5/meta/title": {
+    "de": "Planliste",
+    "en": "Drawing list"
+  },
+  "/pages/5/meta/help": {
+    "de": "Die Planliste führt alle Pläne je Projekt mit ihrem aktuellen Index (0 = Erstausgabe, danach a, b, c …). Mit den Filtern im Tabellenkopf grenzen Sie nach Projekt, Planart oder Status ein. Ohne Auswahl legt das Formular rechts einen neuen Plan an. Klicken Sie einen Plan an, um ihn zu bearbeiten. Bei einer Planänderung erhöhen Sie den Index, tragen das Indexdatum und die Änderung ein und speichern. Unter der Liste erscheint dann der **Planversand** zum gewählten Plan: wer welchen Index wann, wie und wozu bekommen hat. Mit „Versand erfassen“ tragen Sie einen neuen Versand ein. Plan, Index und das heutige Datum sind vorbelegt, und die Werte bleiben nach dem Speichern stehen. So erfassen Sie mehrere Empfänger nacheinander, indem Sie nur den Empfänger wechseln. Der gelbe Hinweis **„Index nicht versendet“** markiert freigegebene Pläne, deren aktueller Index noch an niemanden verschickt wurde.",
+    "en": "The drawing list holds all drawings per project with their current revision (0 = first issue, then a, b, c …). Use the filters in the table header to narrow by project, drawing type or status. Without a selection, the form on the right creates a new drawing. Click a drawing to edit it. For a drawing change, raise the revision, enter the revision date and the change, and save. The **drawing distribution** for the selected drawing then appears below the list: who received which revision, when, how and for what purpose. Use “Record distribution” to enter a new distribution. Drawing, revision and today's date are prefilled, and the values stay after saving. This way you record several recipients one after another by only changing the recipient. The yellow alert **“Revision not sent”** marks released drawings whose current revision has not yet been sent to anyone."
+  },
+  "/pages/5/elements/0/config/title": {
+    "de": "Pläne",
+    "en": "Drawings"
+  },
+  "/pages/5/elements/0/config/columns/0/title": {
+    "de": "Schlüssel",
+    "en": "Key"
+  },
+  "/pages/5/elements/0/config/columns/1/title": {
+    "de": "Plan-Nr.",
+    "en": "Drawing no."
+  },
+  "/pages/5/elements/0/config/columns/2/title": {
+    "de": "Projekt",
+    "en": "Project"
+  },
+  "/pages/5/elements/0/config/columns/3/title": {
+    "de": "Planinhalt",
+    "en": "Drawing title"
+  },
+  "/pages/5/elements/0/config/columns/4/title": {
+    "de": "Planart",
+    "en": "Drawing type"
+  },
+  "/pages/5/elements/0/config/columns/5/title": {
+    "de": "LPH",
+    "en": "Work stage"
+  },
+  "/pages/5/elements/0/config/columns/6/title": {
+    "de": "Maßstab",
+    "en": "Scale"
+  },
+  "/pages/5/elements/0/config/columns/7/title": {
+    "de": "Index",
+    "en": "Revision"
+  },
+  "/pages/5/elements/0/config/columns/8/title": {
+    "de": "Indexdatum",
+    "en": "Revision date"
+  },
+  "/pages/5/elements/0/config/columns/9/title": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/5/elements/0/config/columns/9/formatter/params/labels/ersetzt": {
+    "de": "Ersetzt",
+    "en": "Superseded"
+  },
+  "/pages/5/elements/0/config/columns/9/formatter/params/labels/freigegeben": {
+    "de": "Freigegeben",
+    "en": "Released"
+  },
+  "/pages/5/elements/0/config/columns/9/formatter/params/labels/in Bearbeitung": {
+    "de": "In Bearbeitung",
+    "en": "In progress"
+  },
+  "/pages/5/elements/0/config/columns/10/title": {
+    "de": "Gezeichnet",
+    "en": "Drawn"
+  },
+  "/pages/5/elements/0/config/columns/11/title": {
+    "de": "Zuletzt versendet",
+    "en": "Last sent"
+  },
+  "/pages/5/elements/0/config/columns/12/title": {
+    "de": "Hinweis",
+    "en": "Alert"
+  },
+  "/pages/5/elements/0/config/options/emptyText": {
+    "de": "Noch keine Pläne — rechts im Formular den ersten anlegen.",
+    "en": "No drawings yet — create the first one in the form on the right."
+  },
+  "/pages/5/elements/1/config/title": {
+    "de": "Plan",
+    "en": "Drawing"
+  },
+  "/pages/5/elements/1/config/fields/0/label": {
+    "de": "Plan-Nr.",
+    "en": "Drawing no."
+  },
+  "/pages/5/elements/1/config/fields/0/helpText": {
+    "de": "z. B. 2026-04-GR-101",
+    "en": "e.g. 2026-04-GR-101"
+  },
+  "/pages/5/elements/1/config/fields/1/label": {
+    "de": "Projekt",
+    "en": "Project"
+  },
+  "/pages/5/elements/1/config/fields/2/label": {
+    "de": "Planinhalt",
+    "en": "Drawing title"
+  },
+  "/pages/5/elements/1/config/fields/3/label": {
+    "de": "Planart",
+    "en": "Drawing type"
+  },
+  "/pages/5/elements/1/config/fields/4/label": {
+    "de": "LPH",
+    "en": "Work stage"
+  },
+  "/pages/5/elements/1/config/fields/5/label": {
+    "de": "Maßstab",
+    "en": "Scale"
+  },
+  "/pages/5/elements/1/config/fields/6/label": {
+    "de": "Index",
+    "en": "Revision"
+  },
+  "/pages/5/elements/1/config/fields/6/helpText": {
+    "de": "0 = Erstausgabe, danach a, b, c …",
+    "en": "0 = first issue, then a, b, c …"
+  },
+  "/pages/5/elements/1/config/fields/7/label": {
+    "de": "Indexdatum",
+    "en": "Revision date"
+  },
+  "/pages/5/elements/1/config/fields/8/label": {
+    "de": "Änderung zum Index",
+    "en": "Change in revision"
+  },
+  "/pages/5/elements/1/config/fields/9/label": {
+    "de": "Gezeichnet von",
+    "en": "Drawn by"
+  },
+  "/pages/5/elements/1/config/fields/10/label": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/5/elements/1/config/groups/0/title": {
+    "de": "Plan",
+    "en": "Drawing"
+  },
+  "/pages/5/elements/1/config/groups/1/title": {
+    "de": "Index",
+    "en": "Revision"
+  },
+  "/pages/5/elements/1/config/groups/2/title": {
+    "de": "Bearbeitung",
+    "en": "Progress"
+  },
+  "/pages/5/elements/2/config/title": {
+    "de": "Versand des gewählten Plans",
+    "en": "Distribution of the selected drawing"
+  },
+  "/pages/5/elements/2/config/columns/0/title": {
+    "de": "Schlüssel",
+    "en": "Key"
+  },
+  "/pages/5/elements/2/config/columns/1/title": {
+    "de": "Versanddatum",
+    "en": "Sent on"
+  },
+  "/pages/5/elements/2/config/columns/2/title": {
+    "de": "Index",
+    "en": "Revision"
+  },
+  "/pages/5/elements/2/config/columns/3/title": {
+    "de": "Empfänger",
+    "en": "Recipient"
+  },
+  "/pages/5/elements/2/config/columns/4/title": {
+    "de": "Versandart",
+    "en": "Method"
+  },
+  "/pages/5/elements/2/config/columns/5/title": {
+    "de": "Zweck",
+    "en": "Purpose"
+  },
+  "/pages/5/elements/2/config/columns/6/title": {
+    "de": "Bemerkung",
+    "en": "Remarks"
+  },
+  "/pages/5/elements/2/config/options/emptyText": {
+    "de": "Dieser Plan wurde noch nicht versendet. Rechts den Versand erfassen.",
+    "en": "This drawing has not been sent yet. Record the distribution on the right."
+  },
+  "/pages/5/elements/3/config/title": {
+    "de": "Versand erfassen",
+    "en": "Record distribution"
+  },
+  "/pages/5/elements/3/config/fields/0/label": {
+    "de": "Plan",
+    "en": "Drawing"
+  },
+  "/pages/5/elements/3/config/fields/1/label": {
+    "de": "Index",
+    "en": "Revision"
+  },
+  "/pages/5/elements/3/config/fields/1/helpText": {
+    "de": "Erstausgabe: 0",
+    "en": "First issue: 0"
+  },
+  "/pages/5/elements/3/config/fields/2/label": {
+    "de": "Empfänger",
+    "en": "Recipient"
+  },
+  "/pages/5/elements/3/config/fields/3/label": {
+    "de": "Versanddatum",
+    "en": "Sent on"
+  },
+  "/pages/5/elements/3/config/fields/4/label": {
+    "de": "Versandart",
+    "en": "Method"
+  },
+  "/pages/5/elements/3/config/fields/5/label": {
+    "de": "Zweck",
+    "en": "Purpose"
+  },
+  "/pages/5/elements/3/config/fields/6/label": {
+    "de": "Bemerkung",
+    "en": "Remarks"
+  },
+  "/pages/6/meta/title": {
+    "de": "Termine und Fristen",
+    "en": "Appointments and deadlines"
+  },
+  "/pages/6/meta/help": {
+    "de": "Der Kalender zeigt alle Termine und Fristen der Projekte: rot = Fristen und Behördentermine (Bauantrag, Nachforderung, Baugenehmigung, Ausschreibung, Submission), blau = Baubesprechungen, grün = Abnahmen, violett = Bauherrengespräche und Sonstiges, grau = erledigt. **Klicken Sie einen Termin an**, um ihn im Fenster zu bearbeiten, als erledigt zu markieren oder zu löschen. **Klicken Sie einen Tag an**, um dort einen neuen Termin anzulegen – das Datum ist vorbelegt. Termine lassen sich auch mit der Maus auf einen anderen Tag ziehen. Oben im Kalender wechseln Sie zwischen Monats- und Wochenansicht.",
+    "en": "The calendar shows all appointments and deadlines of the projects: red = deadlines and authority appointments (building permit application, additional document request, building permit, tender, bid submission), blue = site meetings, green = acceptances, purple = client meetings and other, gray = done. **Click an appointment** to edit it in the window, mark it as done or delete it. **Click a day** to create a new appointment there – the date is prefilled. Appointments can also be dragged to another day with the mouse. At the top of the calendar you switch between month and week view."
+  },
+  "/pages/6/elements/1/config/fields/0/label": {
+    "de": "Termin / Frist",
+    "en": "Appointment / deadline"
+  },
+  "/pages/6/elements/1/config/fields/1/label": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "/pages/6/elements/1/config/fields/2/label": {
+    "de": "Projekt",
+    "en": "Project"
+  },
+  "/pages/6/elements/1/config/fields/3/label": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/pages/6/elements/1/config/fields/4/label": {
+    "de": "Uhrzeit",
+    "en": "Time"
+  },
+  "/pages/6/elements/1/config/fields/4/helpText": {
+    "de": "z. B. 09:30 – leer bei ganztägigen Fristen",
+    "en": "e.g. 09:30 – leave empty for all-day deadlines"
+  },
+  "/pages/6/elements/1/config/fields/5/label": {
+    "de": "Ort",
+    "en": "Location"
+  },
+  "/pages/6/elements/1/config/fields/6/label": {
+    "de": "Verantwortlich",
+    "en": "Responsible"
+  },
+  "/pages/6/elements/1/config/fields/7/label": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/6/elements/1/config/fields/8/label": {
+    "de": "Notiz",
+    "en": "Note"
+  },
+  "/pages/6/elements/1/config/groups/0/title": {
+    "de": "Termin",
+    "en": "Appointment"
+  },
+  "/pages/6/elements/1/config/groups/1/title": {
+    "de": "Wann und wo",
+    "en": "When and where"
+  },
+  "/pages/6/elements/1/config/groups/2/title": {
+    "de": "Zuständig",
+    "en": "Responsible"
+  },
+  "/pages/6/elements/2/config/title": {
+    "de": "Termine und Fristen",
+    "en": "Appointments and deadlines"
+  },
+  "/pages/6/elements/2/config/description": {
+    "de": "Behördenfristen, Submissionen, Baubesprechungen und Abnahmen aller Projekte. Einen Termin anklicken zum Bearbeiten, einen Tag zum Anlegen.",
+    "en": "Authority deadlines, bid submissions, site meetings and acceptances of all projects. Click an appointment to edit it, a day to create one."
+  },
+  "/pages/6/elements/2/config/primaryAction/label": {
+    "de": "Termin anlegen",
+    "en": "Create appointment"
+  },
+  "/pages/6/elements/3/config/title": {
+    "de": "Termin",
+    "en": "Appointment"
+  },
+  "/pages/7/meta/title": {
+    "de": "Mängel",
+    "en": "Defects"
+  },
+  "/pages/7/meta/help": {
+    "de": "Hier erfassen Sie Mängel aus der Bauüberwachung, gedacht fürs Tablet auf der Baustelle.\n\n**Erfassen:** Projekt, Gewerk und Firma wählen, Ort und eine kurze Beschreibung eintragen, dann „Mangel speichern“. Vorbelegt sind: Festgestellt am (heute), Frist (in 14 Tagen), Status „offen“ und Sie als Erfasser.\n\n**Nachverfolgen:** Auf jeder Karte setzt „In Arbeit“, „Behoben“ oder „Abgenommen“ den nächsten Status. Die Kacheln oben zeigen nur offene, überfällige oder behobene Mängel; der Menüpunkt „Mängel“ zeigt wieder alle. Eine Karte anklicken lädt den Mangel ins Formular.",
+    "en": "Here you record defects from construction supervision, intended for the tablet on the construction site.\n\n**Recording:** choose project, trade and company, enter location and a short description, then “Save defect”. Prefilled are: Found on (today), Deadline (in 14 days), status “open” and you as the recorder.\n\n**Follow-up:** on each card, “In progress”, “Fixed” or “Accepted” sets the next status. The tiles at the top show only open, overdue or fixed defects; the menu item “Defects” shows all again. Clicking a card loads the defect into the form."
+  },
+  "/pages/7/elements/0/config/metrics/0/label": {
+    "de": "Offen / in Arbeit",
+    "en": "Open / in progress"
+  },
+  "/pages/7/elements/0/config/metrics/0/subtitle": {
+    "de": "davon ${row.in_arbeit} in Arbeit",
+    "en": "of which ${row.in_arbeit} in progress"
+  },
+  "/pages/7/elements/0/config/metrics/1/label": {
+    "de": "Frist überschritten",
+    "en": "Past deadline"
+  },
+  "/pages/7/elements/0/config/metrics/1/subtitle": {
+    "de": "ältester seit ${row.tage} Tagen",
+    "en": "oldest for ${row.tage} days"
+  },
+  "/pages/7/elements/0/config/metrics/2/label": {
+    "de": "Behoben, Abnahme offen",
+    "en": "Fixed, acceptance pending"
+  },
+  "/pages/7/elements/0/config/metrics/2/subtitle": {
+    "de": "zur Abnahme vor Ort",
+    "en": "for on-site acceptance"
+  },
+  "/pages/7/elements/1/config/title": {
+    "de": "Mangel erfassen / bearbeiten",
+    "en": "Record / edit defect"
+  },
+  "/pages/7/elements/1/config/fields/0/label": {
+    "de": "Projekt",
+    "en": "Project"
+  },
+  "/pages/7/elements/1/config/fields/1/label": {
+    "de": "Gewerk",
+    "en": "Trade"
+  },
+  "/pages/7/elements/1/config/fields/2/label": {
+    "de": "Firma",
+    "en": "Company"
+  },
+  "/pages/7/elements/1/config/fields/3/label": {
+    "de": "Ort / Bauteil",
+    "en": "Location / component"
+  },
+  "/pages/7/elements/1/config/fields/4/label": {
+    "de": "Beschreibung",
+    "en": "Description"
+  },
+  "/pages/7/elements/1/config/fields/5/label": {
+    "de": "Frist",
+    "en": "Deadline"
+  },
+  "/pages/7/elements/1/config/fields/5/helpText": {
+    "de": "Vorgabe: in 14 Tagen",
+    "en": "Default: in 14 days"
+  },
+  "/pages/7/elements/1/config/fields/6/label": {
+    "de": "Festgestellt am",
+    "en": "Found on"
+  },
+  "/pages/7/elements/1/config/fields/7/label": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/7/elements/1/config/fields/8/label": {
+    "de": "Erfasst von",
+    "en": "Recorded by"
+  },
+  "/pages/7/elements/1/config/fields/9/label": {
+    "de": "Behoben am",
+    "en": "Fixed on"
+  },
+  "/pages/7/elements/1/config/groups/0/title": {
+    "de": "Wo",
+    "en": "Where"
+  },
+  "/pages/7/elements/1/config/groups/1/title": {
+    "de": "Was",
+    "en": "What"
+  },
+  "/pages/7/elements/1/config/groups/2/title": {
+    "de": "Frist und Stand",
+    "en": "Deadline and status"
+  },
+  "/pages/7/elements/1/config/submitLabel": {
+    "de": "Mangel speichern",
+    "en": "Save defect"
+  },
+  "/pages/7/elements/1/config/successMessage": {
+    "de": "Mangel gespeichert.",
+    "en": "Defect saved."
+  },
+  "/pages/7/elements/2/config/title": {
+    "de": "Mängelliste",
+    "en": "Defect list"
+  },
+  "/pages/7/elements/2/config/columns/0/title": {
+    "de": "Schlüssel",
+    "en": "Key"
+  },
+  "/pages/7/elements/2/config/columns/1/title": {
+    "de": "Lage",
+    "en": "Situation"
+  },
+  "/pages/7/elements/2/config/columns/1/formatter/params/labels/bald fällig": {
+    "de": "Bald fällig",
+    "en": "Due soon"
+  },
+  "/pages/7/elements/2/config/columns/1/formatter/params/labels/überfällig": {
+    "de": "Überfällig",
+    "en": "Overdue"
+  },
+  "/pages/7/elements/2/config/columns/2/title": {
+    "de": "Frist",
+    "en": "Deadline"
+  },
+  "/pages/7/elements/2/config/columns/3/title": {
+    "de": "Projekt",
+    "en": "Project"
+  },
+  "/pages/7/elements/2/config/columns/4/title": {
+    "de": "Gewerk",
+    "en": "Trade"
+  },
+  "/pages/7/elements/2/config/columns/5/title": {
+    "de": "Firma",
+    "en": "Company"
+  },
+  "/pages/7/elements/2/config/columns/6/title": {
+    "de": "Ort / Bauteil",
+    "en": "Location / component"
+  },
+  "/pages/7/elements/2/config/columns/7/title": {
+    "de": "Beschreibung",
+    "en": "Description"
+  },
+  "/pages/7/elements/2/config/columns/8/title": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/7/elements/2/config/columns/8/formatter/params/labels/offen": {
+    "de": "Offen",
+    "en": "Open"
+  },
+  "/pages/7/elements/2/config/columns/8/formatter/params/labels/behoben": {
+    "de": "Behoben",
+    "en": "Fixed"
+  },
+  "/pages/7/elements/2/config/columns/8/formatter/params/labels/in Arbeit": {
+    "de": "In Arbeit",
+    "en": "In progress"
+  },
+  "/pages/7/elements/2/config/columns/8/formatter/params/labels/abgenommen": {
+    "de": "Abgenommen",
+    "en": "Accepted"
+  },
+  "/pages/7/elements/2/config/options/emptyText": {
+    "de": "Keine Mängel in dieser Auswahl — oben im Formular einen erfassen.",
+    "en": "No defects in this selection — record one in the form above."
+  },
+  "/pages/7/elements/2/config/options/rowActions/0/label": {
+    "de": "In Arbeit",
+    "en": "In progress"
+  },
+  "/pages/7/elements/2/config/options/rowActions/1/label": {
+    "de": "Behoben",
+    "en": "Fixed"
+  },
+  "/pages/7/elements/2/config/options/rowActions/2/label": {
+    "de": "Abgenommen",
+    "en": "Accepted"
+  },
+  "/pages/8/meta/title": {
+    "de": "Projektbeteiligte",
+    "en": "Project participants"
+  },
+  "/pages/8/meta/help": {
+    "de": "Wer macht was in welchem Projekt? Jede Zeile verknüpft ein Projekt mit einem Kontakt und seiner Rolle (Bauherr, Tragwerksplanung, Rohbau …). Über „Neu“ fügen Sie Beteiligte hinzu, in der Projektansicht sehen Sie sie je Projekt.",
+    "en": "Who does what in which project? Each row links a project with a contact and its role (client, structural engineering, shell construction …). Use “New” to add participants; in the project view you see them per project."
+  },
+  "/pages/8/elements/0/config/columns/0/title": {
+    "de": "Projekt",
+    "en": "Project"
+  },
+  "/pages/8/elements/0/config/columns/1/title": {
+    "de": "Kontakt",
+    "en": "Contact"
+  },
+  "/pages/8/elements/0/config/columns/2/title": {
+    "de": "Rolle im Projekt",
+    "en": "Role in project"
+  },
+  "/pages/8/elements/0/config/columns/3/title": {
+    "de": "Bemerkung",
+    "en": "Remarks"
+  },
+  "/pages/8/elements/0/config/options/emptyText": {
+    "de": "Noch keine Projektbeteiligten — „Neue Zeile“ ordnet einen Kontakt einem Projekt zu.",
+    "en": "No project participants yet — “New row” assigns a contact to a project."
+  },
+  "/pages/9/meta/title": {
+    "de": "Kontakte",
+    "en": "Contacts"
+  },
+  "/pages/9/meta/help": {
+    "de": "Alle Kontakte des Büros: Bauherren, Fachplaner, Behörden und Baufirmen. Zellen per Doppelklick ändern, „Neue Zeile“ legt einen Kontakt an; auf schmalen Bildschirmen klappt der Pfeil links weitere Angaben auf. Bei Baufirmen zeigt „Mängel“ die Mängel dieser Firma. Welche Rolle ein Kontakt in welchem Projekt hat, pflegen Sie unter „Projektbeteiligte“.",
+    "en": "All contacts of the office: clients, specialist planners, authorities and construction companies. Change cells by double-clicking, “New row” creates a contact; on narrow screens the arrow on the left expands further details. For construction companies, “Defects” shows the defects of that company. Which role a contact has in which project is maintained under “Project participants”."
+  },
+  "/pages/9/elements/0/config/columns/0/title": {
+    "de": "Kontakt-Nr.",
+    "en": "Contact no."
+  },
+  "/pages/9/elements/0/config/columns/1/title": {
+    "de": "Name / Firma",
+    "en": "Name / company"
+  },
+  "/pages/9/elements/0/config/columns/2/title": {
+    "de": "Kategorie",
+    "en": "Category"
+  },
+  "/pages/9/elements/0/config/columns/3/title": {
+    "de": "Fachgebiet / Gewerk",
+    "en": "Discipline / trade"
+  },
+  "/pages/9/elements/0/config/columns/4/title": {
+    "de": "Ansprechpartner/in",
+    "en": "Contact person"
+  },
+  "/pages/9/elements/0/config/columns/5/title": {
+    "de": "Telefon",
+    "en": "Phone"
+  },
+  "/pages/9/elements/0/config/columns/6/title": {
+    "de": "E-Mail",
+    "en": "Email"
+  },
+  "/pages/9/elements/0/config/columns/7/title": {
+    "de": "Ort",
+    "en": "Location"
+  },
+  "/pages/9/elements/0/config/columns/8/title": {
+    "de": "Notiz",
+    "en": "Note"
+  },
+  "/pages/9/elements/0/config/options/emptyText": {
+    "de": "Noch keine Kontakte — „Neue Zeile“ legt den ersten an.",
+    "en": "No contacts yet — “New row” creates the first one."
+  },
+  "/pages/9/elements/0/config/options/rowActions/0/hint": {
+    "de": "Mängel dieser Firma",
+    "en": "Defects of this company"
+  },
+  "/pages/9/elements/0/config/options/rowActions/0/label": {
+    "de": "Mängel",
+    "en": "Defects"
+  },
+  "/pages/10/meta/title": {
+    "de": "Team",
+    "en": "Team"
+  },
+  "/pages/10/meta/help": {
+    "de": "Das Team mit Kürzel, Funktion, Login-Name und Kalkulationssatz. Der Kalkulationssatz rechnet gebuchte Stunden in Kosten um und zeigt so in der Honorarübersicht, ob ein Projekt aus dem Ruder läuft. Der Login-Name verknüpft die Person mit ihrer Anmeldung („Meine Projekte“). „Stunden“ in der Zeile zeigt die gebuchten Stunden dieser Person.",
+    "en": "The team with initials, position, login name and costing rate. The costing rate converts logged hours into costs and so shows in the fee overview whether a project is getting out of hand. The login name links the person to their sign-in (“My projects”). “Hours” in the row shows the logged hours of that person."
+  },
+  "/pages/10/elements/0/config/columns/0/title": {
+    "de": "Kürzel",
+    "en": "Initials"
+  },
+  "/pages/10/elements/0/config/columns/1/title": {
+    "de": "Name",
+    "en": "Name"
+  },
+  "/pages/10/elements/0/config/columns/2/title": {
+    "de": "Funktion",
+    "en": "Position"
+  },
+  "/pages/10/elements/0/config/columns/3/title": {
+    "de": "E-Mail",
+    "en": "Email"
+  },
+  "/pages/10/elements/0/config/columns/4/title": {
+    "de": "Login-Name",
+    "en": "Login name"
+  },
+  "/pages/10/elements/0/config/columns/5/title": {
+    "de": "Kalkulationssatz",
+    "en": "Costing rate"
+  },
+  "/pages/10/elements/0/config/columns/6/title": {
+    "de": "Wochenstunden",
+    "en": "Weekly hours"
+  },
+  "/pages/10/elements/0/config/columns/7/title": {
+    "de": "Aktiv",
+    "en": "Active"
+  },
+  "/pages/10/elements/0/config/options/emptyText": {
+    "de": "Noch niemand im Team — „Neue Zeile“ legt die erste Person an.",
+    "en": "Nobody on the team yet — “New row” creates the first person."
+  },
+  "/pages/10/elements/0/config/options/rowActions/0/hint": {
+    "de": "Gebuchte Stunden ansehen",
+    "en": "View logged hours"
+  },
+  "/pages/10/elements/0/config/options/rowActions/0/label": {
+    "de": "Stunden",
+    "en": "Hours"
+  },
+  "/recordSchemas/0/fields/0/label": {
+    "de": "Kontakt-Nr.",
+    "en": "Contact no."
+  },
+  "/recordSchemas/0/fields/1/label": {
+    "de": "Name / Firma",
+    "en": "Name / company"
+  },
+  "/recordSchemas/0/fields/2/label": {
+    "de": "Kategorie",
+    "en": "Category"
+  },
+  "/recordSchemas/0/fields/3/label": {
+    "de": "Fachgebiet / Gewerk",
+    "en": "Discipline / trade"
+  },
+  "/recordSchemas/0/fields/4/label": {
+    "de": "Ansprechpartner/in",
+    "en": "Contact person"
+  },
+  "/recordSchemas/0/fields/5/label": {
+    "de": "Telefon",
+    "en": "Phone"
+  },
+  "/recordSchemas/0/fields/6/label": {
+    "de": "E-Mail",
+    "en": "Email"
+  },
+  "/recordSchemas/0/fields/7/label": {
+    "de": "Ort",
+    "en": "Location"
+  },
+  "/recordSchemas/0/fields/8/label": {
+    "de": "Notiz",
+    "en": "Note"
+  },
+  "/recordSchemas/1/fields/0/label": {
+    "de": "Projekt",
+    "en": "Project"
+  },
+  "/recordSchemas/1/fields/1/label": {
+    "de": "LPH",
+    "en": "Work stage"
+  },
+  "/recordSchemas/1/fields/2/label": {
+    "de": "Honorar netto (€)",
+    "en": "Net fee (€)"
+  },
+  "/recordSchemas/1/fields/3/label": {
+    "de": "Fortschritt (%)",
+    "en": "Progress (%)"
+  },
+  "/recordSchemas/1/fields/4/label": {
+    "de": "Bemerkung",
+    "en": "Remarks"
+  },
+  "/recordSchemas/2/fields/0/label": {
+    "de": "Projekt",
+    "en": "Project"
+  },
+  "/recordSchemas/2/fields/1/label": {
+    "de": "Gewerk",
+    "en": "Trade"
+  },
+  "/recordSchemas/2/fields/2/label": {
+    "de": "Firma",
+    "en": "Company"
+  },
+  "/recordSchemas/2/fields/3/label": {
+    "de": "Ort / Bauteil",
+    "en": "Location / component"
+  },
+  "/recordSchemas/2/fields/4/label": {
+    "de": "Beschreibung",
+    "en": "Description"
+  },
+  "/recordSchemas/2/fields/5/label": {
+    "de": "Festgestellt am",
+    "en": "Found on"
+  },
+  "/recordSchemas/2/fields/6/label": {
+    "de": "Frist",
+    "en": "Deadline"
+  },
+  "/recordSchemas/2/fields/7/label": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/recordSchemas/2/fields/8/label": {
+    "de": "Erfasst von",
+    "en": "Recorded by"
+  },
+  "/recordSchemas/2/fields/9/label": {
+    "de": "Behoben am",
+    "en": "Fixed on"
+  },
+  "/recordSchemas/3/fields/0/label": {
+    "de": "Kürzel",
+    "en": "Initials"
+  },
+  "/recordSchemas/3/fields/1/label": {
+    "de": "Name",
+    "en": "Name"
+  },
+  "/recordSchemas/3/fields/2/label": {
+    "de": "Funktion",
+    "en": "Position"
+  },
+  "/recordSchemas/3/fields/3/label": {
+    "de": "E-Mail",
+    "en": "Email"
+  },
+  "/recordSchemas/3/fields/4/label": {
+    "de": "Login-Name",
+    "en": "Login name"
+  },
+  "/recordSchemas/3/fields/5/label": {
+    "de": "Kalkulationssatz (€/h)",
+    "en": "Costing rate (€/h)"
+  },
+  "/recordSchemas/3/fields/6/label": {
+    "de": "Wochenstunden",
+    "en": "Weekly hours"
+  },
+  "/recordSchemas/3/fields/7/label": {
+    "de": "Aktiv",
+    "en": "Active"
+  },
+  "/recordSchemas/4/fields/0/label": {
+    "de": "Plan-Nr.",
+    "en": "Drawing no."
+  },
+  "/recordSchemas/4/fields/1/label": {
+    "de": "Projekt",
+    "en": "Project"
+  },
+  "/recordSchemas/4/fields/2/label": {
+    "de": "Planinhalt",
+    "en": "Drawing title"
+  },
+  "/recordSchemas/4/fields/3/label": {
+    "de": "Planart",
+    "en": "Drawing type"
+  },
+  "/recordSchemas/4/fields/4/label": {
+    "de": "LPH",
+    "en": "Work stage"
+  },
+  "/recordSchemas/4/fields/5/label": {
+    "de": "Maßstab",
+    "en": "Scale"
+  },
+  "/recordSchemas/4/fields/6/label": {
+    "de": "Index",
+    "en": "Revision"
+  },
+  "/recordSchemas/4/fields/7/label": {
+    "de": "Indexdatum",
+    "en": "Revision date"
+  },
+  "/recordSchemas/4/fields/8/label": {
+    "de": "Änderung zum Index",
+    "en": "Change in revision"
+  },
+  "/recordSchemas/4/fields/9/label": {
+    "de": "Gezeichnet von",
+    "en": "Drawn by"
+  },
+  "/recordSchemas/4/fields/10/label": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/recordSchemas/5/fields/0/label": {
+    "de": "Plan",
+    "en": "Drawing"
+  },
+  "/recordSchemas/5/fields/1/label": {
+    "de": "Index",
+    "en": "Revision"
+  },
+  "/recordSchemas/5/fields/2/label": {
+    "de": "Empfänger",
+    "en": "Recipient"
+  },
+  "/recordSchemas/5/fields/3/label": {
+    "de": "Versanddatum",
+    "en": "Sent on"
+  },
+  "/recordSchemas/5/fields/4/label": {
+    "de": "Versandart",
+    "en": "Method"
+  },
+  "/recordSchemas/5/fields/5/label": {
+    "de": "Zweck",
+    "en": "Purpose"
+  },
+  "/recordSchemas/5/fields/6/label": {
+    "de": "Bemerkung",
+    "en": "Remarks"
+  },
+  "/recordSchemas/6/fields/0/label": {
+    "de": "Projekt",
+    "en": "Project"
+  },
+  "/recordSchemas/6/fields/1/label": {
+    "de": "Kontakt",
+    "en": "Contact"
+  },
+  "/recordSchemas/6/fields/2/label": {
+    "de": "Rolle im Projekt",
+    "en": "Role in project"
+  },
+  "/recordSchemas/6/fields/3/label": {
+    "de": "Bemerkung",
+    "en": "Remarks"
+  },
+  "/recordSchemas/7/fields/0/label": {
+    "de": "Projekt-Nr.",
+    "en": "Project no."
+  },
+  "/recordSchemas/7/fields/1/label": {
+    "de": "Projekt",
+    "en": "Project"
+  },
+  "/recordSchemas/7/fields/2/label": {
+    "de": "Bauherr",
+    "en": "Client"
+  },
+  "/recordSchemas/7/fields/3/label": {
+    "de": "Bauort",
+    "en": "Site"
+  },
+  "/recordSchemas/7/fields/4/label": {
+    "de": "Projektart",
+    "en": "Project type"
+  },
+  "/recordSchemas/7/fields/5/label": {
+    "de": "Projektleitung",
+    "en": "Project lead"
+  },
+  "/recordSchemas/7/fields/6/label": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/recordSchemas/7/fields/7/label": {
+    "de": "Aktuelle LPH",
+    "en": "Current work stage"
+  },
+  "/recordSchemas/7/fields/8/label": {
+    "de": "Honorarzone",
+    "en": "Fee zone"
+  },
+  "/recordSchemas/7/fields/9/label": {
+    "de": "Anrechenbare Kosten (€)",
+    "en": "Chargeable costs (€)"
+  },
+  "/recordSchemas/7/fields/10/label": {
+    "de": "Auftrag vom",
+    "en": "Commissioned on"
+  },
+  "/recordSchemas/7/fields/11/label": {
+    "de": "Notiz",
+    "en": "Note"
+  },
+  "/recordSchemas/8/fields/0/label": {
+    "de": "Rechnungs-Nr.",
+    "en": "Invoice no."
+  },
+  "/recordSchemas/8/fields/1/label": {
+    "de": "Projekt",
+    "en": "Project"
+  },
+  "/recordSchemas/8/fields/2/label": {
+    "de": "Abschlag Nr.",
+    "en": "Installment no."
+  },
+  "/recordSchemas/8/fields/3/label": {
+    "de": "Rechnungsdatum",
+    "en": "Invoice date"
+  },
+  "/recordSchemas/8/fields/4/label": {
+    "de": "Leistungsstand netto (€)",
+    "en": "Work completed, net (€)"
+  },
+  "/recordSchemas/8/fields/5/label": {
+    "de": "Bisherige Abschläge netto (€)",
+    "en": "Previous installments, net (€)"
+  },
+  "/recordSchemas/8/fields/6/label": {
+    "de": "Netto (€)",
+    "en": "Net (€)"
+  },
+  "/recordSchemas/8/fields/7/label": {
+    "de": "MwSt-Satz (%)",
+    "en": "VAT rate (%)"
+  },
+  "/recordSchemas/8/fields/8/label": {
+    "de": "MwSt (€)",
+    "en": "VAT (€)"
+  },
+  "/recordSchemas/8/fields/9/label": {
+    "de": "Brutto (€)",
+    "en": "Gross (€)"
+  },
+  "/recordSchemas/8/fields/10/label": {
+    "de": "Fällig am",
+    "en": "Due on"
+  },
+  "/recordSchemas/8/fields/11/label": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/recordSchemas/8/fields/12/label": {
+    "de": "Bezahlt am",
+    "en": "Paid on"
+  },
+  "/recordSchemas/8/fields/13/label": {
+    "de": "Bemerkung",
+    "en": "Remarks"
+  },
+  "/recordSchemas/9/fields/0/label": {
+    "de": "Termin / Frist",
+    "en": "Appointment / deadline"
+  },
+  "/recordSchemas/9/fields/1/label": {
+    "de": "Projekt",
+    "en": "Project"
+  },
+  "/recordSchemas/9/fields/2/label": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "/recordSchemas/9/fields/3/label": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/recordSchemas/9/fields/4/label": {
+    "de": "Uhrzeit",
+    "en": "Time"
+  },
+  "/recordSchemas/9/fields/5/label": {
+    "de": "Ort",
+    "en": "Location"
+  },
+  "/recordSchemas/9/fields/6/label": {
+    "de": "Verantwortlich",
+    "en": "Responsible"
+  },
+  "/recordSchemas/9/fields/7/label": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/recordSchemas/9/fields/8/label": {
+    "de": "Notiz",
+    "en": "Note"
+  },
+  "/recordSchemas/10/fields/0/label": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/recordSchemas/10/fields/1/label": {
+    "de": "Mitarbeiter/in",
+    "en": "Employee"
+  },
+  "/recordSchemas/10/fields/2/label": {
+    "de": "Projekt",
+    "en": "Project"
+  },
+  "/recordSchemas/10/fields/3/label": {
+    "de": "LPH",
+    "en": "Work stage"
+  },
+  "/recordSchemas/10/fields/4/label": {
+    "de": "Stunden",
+    "en": "Hours"
+  },
+  "/recordSchemas/10/fields/5/label": {
+    "de": "Tätigkeit",
+    "en": "Activity"
+  },
+  "/sampleRecords/0/rows/0/name": {
+    "de": "Familie Becker",
+    "en": "Becker family"
+  },
+  "/sampleRecords/0/rows/0/ansprechpartner": {
+    "de": "Stefan Becker",
+    "en": "Stefan Becker"
+  },
+  "/sampleRecords/0/rows/0/ort": {
+    "de": "Isernhagen",
+    "en": "Isernhagen"
+  },
+  "/sampleRecords/0/rows/1/name": {
+    "de": "Dr. Lorenz Vogt",
+    "en": "Dr. Lorenz Vogt"
+  },
+  "/sampleRecords/0/rows/1/ansprechpartner": {
+    "de": "Dr. Lorenz Vogt",
+    "en": "Dr. Lorenz Vogt"
+  },
+  "/sampleRecords/0/rows/1/ort": {
+    "de": "Hannover",
+    "en": "Hannover"
+  },
+  "/sampleRecords/0/rows/2/name": {
+    "de": "Bäckerei Kaiser GmbH",
+    "en": "Bäckerei Kaiser GmbH"
+  },
+  "/sampleRecords/0/rows/2/ansprechpartner": {
+    "de": "Martin Kaiser",
+    "en": "Martin Kaiser"
+  },
+  "/sampleRecords/0/rows/2/ort": {
+    "de": "Burgdorf",
+    "en": "Burgdorf"
+  },
+  "/sampleRecords/0/rows/3/name": {
+    "de": "Familie Neumann",
+    "en": "Neumann family"
+  },
+  "/sampleRecords/0/rows/3/ansprechpartner": {
+    "de": "Anja Neumann",
+    "en": "Anja Neumann"
+  },
+  "/sampleRecords/0/rows/3/ort": {
+    "de": "Garbsen",
+    "en": "Garbsen"
+  },
+  "/sampleRecords/0/rows/4/name": {
+    "de": "Familie Schröder",
+    "en": "Schröder family"
+  },
+  "/sampleRecords/0/rows/4/ansprechpartner": {
+    "de": "Holger Schröder",
+    "en": "Holger Schröder"
+  },
+  "/sampleRecords/0/rows/4/ort": {
+    "de": "Wunstorf",
+    "en": "Wunstorf"
+  },
+  "/sampleRecords/0/rows/5/name": {
+    "de": "Autohaus Lindemann GmbH & Co. KG",
+    "en": "Autohaus Lindemann GmbH & Co. KG"
+  },
+  "/sampleRecords/0/rows/5/ansprechpartner": {
+    "de": "Frank Lindemann",
+    "en": "Frank Lindemann"
+  },
+  "/sampleRecords/0/rows/5/ort": {
+    "de": "Langenhagen",
+    "en": "Langenhagen"
+  },
+  "/sampleRecords/0/rows/6/name": {
+    "de": "Familie Özdemir",
+    "en": "Özdemir family"
+  },
+  "/sampleRecords/0/rows/6/ansprechpartner": {
+    "de": "Emre Özdemir",
+    "en": "Emre Özdemir"
+  },
+  "/sampleRecords/0/rows/6/ort": {
+    "de": "Seelze",
+    "en": "Seelze"
+  },
+  "/sampleRecords/0/rows/7/name": {
+    "de": "Marion Hartmann",
+    "en": "Marion Hartmann"
+  },
+  "/sampleRecords/0/rows/7/ansprechpartner": {
+    "de": "Marion Hartmann",
+    "en": "Marion Hartmann"
+  },
+  "/sampleRecords/0/rows/7/ort": {
+    "de": "Springe",
+    "en": "Springe"
+  },
+  "/sampleRecords/0/rows/8/name": {
+    "de": "Tischlerei Brinkmann",
+    "en": "Tischlerei Brinkmann"
+  },
+  "/sampleRecords/0/rows/8/ansprechpartner": {
+    "de": "Jörg Brinkmann",
+    "en": "Jörg Brinkmann"
+  },
+  "/sampleRecords/0/rows/8/ort": {
+    "de": "Barsinghausen",
+    "en": "Barsinghausen"
+  },
+  "/sampleRecords/0/rows/9/name": {
+    "de": "Physiopraxis Meyer & Kolleginnen",
+    "en": "Physiopraxis Meyer & Kolleginnen"
+  },
+  "/sampleRecords/0/rows/9/ansprechpartner": {
+    "de": "Sandra Meyer",
+    "en": "Sandra Meyer"
+  },
+  "/sampleRecords/0/rows/9/ort": {
+    "de": "Hemmingen",
+    "en": "Hemmingen"
+  },
+  "/sampleRecords/0/rows/10/name": {
+    "de": "Familie Wagner",
+    "en": "Wagner family"
+  },
+  "/sampleRecords/0/rows/10/ansprechpartner": {
+    "de": "Tobias Wagner",
+    "en": "Tobias Wagner"
+  },
+  "/sampleRecords/0/rows/10/ort": {
+    "de": "Laatzen",
+    "en": "Laatzen"
+  },
+  "/sampleRecords/0/rows/11/name": {
+    "de": "Familie Petersen",
+    "en": "Petersen family"
+  },
+  "/sampleRecords/0/rows/11/ansprechpartner": {
+    "de": "Ingrid Petersen",
+    "en": "Ingrid Petersen"
+  },
+  "/sampleRecords/0/rows/11/ort": {
+    "de": "Lehrte",
+    "en": "Lehrte"
+  },
+  "/sampleRecords/0/rows/12/name": {
+    "de": "Ingenieurbüro Kramer",
+    "en": "Ingenieurbüro Kramer"
+  },
+  "/sampleRecords/0/rows/12/ansprechpartner": {
+    "de": "Dipl.-Ing. Uwe Kramer",
+    "en": "Dipl.-Ing. Uwe Kramer"
+  },
+  "/sampleRecords/0/rows/12/ort": {
+    "de": "Hannover",
+    "en": "Hannover"
+  },
+  "/sampleRecords/0/rows/13/name": {
+    "de": "Lehmann Tragwerksplanung",
+    "en": "Lehmann Tragwerksplanung"
+  },
+  "/sampleRecords/0/rows/13/ansprechpartner": {
+    "de": "Christine Lehmann",
+    "en": "Christine Lehmann"
+  },
+  "/sampleRecords/0/rows/13/ort": {
+    "de": "Garbsen",
+    "en": "Garbsen"
+  },
+  "/sampleRecords/0/rows/14/name": {
+    "de": "Haustechnik Nord Planungs GmbH",
+    "en": "Haustechnik Nord Planungs GmbH"
+  },
+  "/sampleRecords/0/rows/14/ansprechpartner": {
+    "de": "Rainer Stoll",
+    "en": "Rainer Stoll"
+  },
+  "/sampleRecords/0/rows/14/ort": {
+    "de": "Hannover",
+    "en": "Hannover"
+  },
+  "/sampleRecords/0/rows/15/name": {
+    "de": "Energieberatung Fuchs",
+    "en": "Energieberatung Fuchs"
+  },
+  "/sampleRecords/0/rows/15/fachgebiet": {
+    "de": "Energieberatung / GEG-Nachweis",
+    "en": "Energy consulting / GEG certificate"
+  },
+  "/sampleRecords/0/rows/15/ansprechpartner": {
+    "de": "Sven Fuchs",
+    "en": "Sven Fuchs"
+  },
+  "/sampleRecords/0/rows/15/ort": {
+    "de": "Burgdorf",
+    "en": "Burgdorf"
+  },
+  "/sampleRecords/0/rows/16/name": {
+    "de": "Vermessungsbüro Seidel ÖbVI",
+    "en": "Vermessungsbüro Seidel ÖbVI"
+  },
+  "/sampleRecords/0/rows/16/ansprechpartner": {
+    "de": "Dipl.-Ing. Petra Seidel",
+    "en": "Dipl.-Ing. Petra Seidel"
+  },
+  "/sampleRecords/0/rows/16/ort": {
+    "de": "Hannover",
+    "en": "Hannover"
+  },
+  "/sampleRecords/0/rows/17/name": {
+    "de": "Baugrund Niedersachsen GmbH",
+    "en": "Baugrund Niedersachsen GmbH"
+  },
+  "/sampleRecords/0/rows/17/ansprechpartner": {
+    "de": "Dr. Malte Hinz",
+    "en": "Dr. Malte Hinz"
+  },
+  "/sampleRecords/0/rows/17/ort": {
+    "de": "Hannover",
+    "en": "Hannover"
+  },
+  "/sampleRecords/0/rows/18/name": {
+    "de": "Brandschutzplanung Arndt",
+    "en": "Brandschutzplanung Arndt"
+  },
+  "/sampleRecords/0/rows/18/ansprechpartner": {
+    "de": "Michael Arndt",
+    "en": "Michael Arndt"
+  },
+  "/sampleRecords/0/rows/18/ort": {
+    "de": "Hannover",
+    "en": "Hannover"
+  },
+  "/sampleRecords/0/rows/19/name": {
+    "de": "Elektroplanung Busch",
+    "en": "Elektroplanung Busch"
+  },
+  "/sampleRecords/0/rows/19/fachgebiet": {
+    "de": "TGA (Elektro)",
+    "en": "Building services (electrical)"
+  },
+  "/sampleRecords/0/rows/19/ansprechpartner": {
+    "de": "Andreas Busch",
+    "en": "Andreas Busch"
+  },
+  "/sampleRecords/0/rows/19/ort": {
+    "de": "Wunstorf",
+    "en": "Wunstorf"
+  },
+  "/sampleRecords/0/rows/20/name": {
+    "de": "Region Hannover – Team Bauaufsicht",
+    "en": "Region Hannover – Building Control Team"
+  },
+  "/sampleRecords/0/rows/20/fachgebiet": {
+    "de": "Bauaufsicht",
+    "en": "Building control"
+  },
+  "/sampleRecords/0/rows/20/ansprechpartner": {
+    "de": "Frau Kowalski",
+    "en": "Ms. Kowalski"
+  },
+  "/sampleRecords/0/rows/20/ort": {
+    "de": "Hannover",
+    "en": "Hannover"
+  },
+  "/sampleRecords/0/rows/21/name": {
+    "de": "Stadt Garbsen – Fachbereich Bauen",
+    "en": "City of Garbsen – Building Department"
+  },
+  "/sampleRecords/0/rows/21/fachgebiet": {
+    "de": "Bauaufsicht",
+    "en": "Building control"
+  },
+  "/sampleRecords/0/rows/21/ansprechpartner": {
+    "de": "Herr Lange",
+    "en": "Mr. Lange"
+  },
+  "/sampleRecords/0/rows/21/ort": {
+    "de": "Garbsen",
+    "en": "Garbsen"
+  },
+  "/sampleRecords/0/rows/22/name": {
+    "de": "Stadt Burgdorf – Bauordnung",
+    "en": "City of Burgdorf – Building Regulations"
+  },
+  "/sampleRecords/0/rows/22/fachgebiet": {
+    "de": "Bauaufsicht",
+    "en": "Building control"
+  },
+  "/sampleRecords/0/rows/22/ansprechpartner": {
+    "de": "Frau Ahrens",
+    "en": "Ms. Ahrens"
+  },
+  "/sampleRecords/0/rows/22/ort": {
+    "de": "Burgdorf",
+    "en": "Burgdorf"
+  },
+  "/sampleRecords/0/rows/23/name": {
+    "de": "Stadt Langenhagen – Bauaufsicht",
+    "en": "City of Langenhagen – Building Control"
+  },
+  "/sampleRecords/0/rows/23/fachgebiet": {
+    "de": "Bauaufsicht",
+    "en": "Building control"
+  },
+  "/sampleRecords/0/rows/23/ansprechpartner": {
+    "de": "Herr Demir",
+    "en": "Mr. Demir"
+  },
+  "/sampleRecords/0/rows/23/ort": {
+    "de": "Langenhagen",
+    "en": "Langenhagen"
+  },
+  "/sampleRecords/0/rows/24/name": {
+    "de": "Region Hannover – Untere Denkmalschutzbehörde",
+    "en": "Region Hannover – Lower Monument Protection Authority"
+  },
+  "/sampleRecords/0/rows/24/ansprechpartner": {
+    "de": "Dr. Brigitte Voss",
+    "en": "Dr. Brigitte Voss"
+  },
+  "/sampleRecords/0/rows/24/ort": {
+    "de": "Hannover",
+    "en": "Hannover"
+  },
+  "/sampleRecords/0/rows/25/name": {
+    "de": "Bauunternehmung Heinrich Meyer GmbH",
+    "en": "Bauunternehmung Heinrich Meyer GmbH"
+  },
+  "/sampleRecords/0/rows/25/ansprechpartner": {
+    "de": "Heinrich Meyer",
+    "en": "Heinrich Meyer"
+  },
+  "/sampleRecords/0/rows/25/ort": {
+    "de": "Burgdorf",
+    "en": "Burgdorf"
+  },
+  "/sampleRecords/0/rows/26/name": {
+    "de": "Holzbau Kruse",
+    "en": "Holzbau Kruse"
+  },
+  "/sampleRecords/0/rows/26/ansprechpartner": {
+    "de": "Lars Kruse",
+    "en": "Lars Kruse"
+  },
+  "/sampleRecords/0/rows/26/ort": {
+    "de": "Barsinghausen",
+    "en": "Barsinghausen"
+  },
+  "/sampleRecords/0/rows/27/name": {
+    "de": "Dachdeckerei Lindner",
+    "en": "Dachdeckerei Lindner"
+  },
+  "/sampleRecords/0/rows/27/ansprechpartner": {
+    "de": "Kai Lindner",
+    "en": "Kai Lindner"
+  },
+  "/sampleRecords/0/rows/27/ort": {
+    "de": "Garbsen",
+    "en": "Garbsen"
+  },
+  "/sampleRecords/0/rows/28/name": {
+    "de": "Fensterbau Reinhardt GmbH",
+    "en": "Fensterbau Reinhardt GmbH"
+  },
+  "/sampleRecords/0/rows/28/ansprechpartner": {
+    "de": "Olaf Reinhardt",
+    "en": "Olaf Reinhardt"
+  },
+  "/sampleRecords/0/rows/28/ort": {
+    "de": "Hannover",
+    "en": "Hannover"
+  },
+  "/sampleRecords/0/rows/29/name": {
+    "de": "Elektro Schulz GmbH",
+    "en": "Elektro Schulz GmbH"
+  },
+  "/sampleRecords/0/rows/29/ansprechpartner": {
+    "de": "Dennis Schulz",
+    "en": "Dennis Schulz"
+  },
+  "/sampleRecords/0/rows/29/ort": {
+    "de": "Seelze",
+    "en": "Seelze"
+  },
+  "/sampleRecords/0/rows/30/name": {
+    "de": "Haustechnik Pohl",
+    "en": "Haustechnik Pohl"
+  },
+  "/sampleRecords/0/rows/30/ansprechpartner": {
+    "de": "Jens Pohl",
+    "en": "Jens Pohl"
+  },
+  "/sampleRecords/0/rows/30/ort": {
+    "de": "Lehrte",
+    "en": "Lehrte"
+  },
+  "/sampleRecords/0/rows/31/name": {
+    "de": "Trockenbau Yildiz",
+    "en": "Trockenbau Yildiz"
+  },
+  "/sampleRecords/0/rows/31/ansprechpartner": {
+    "de": "Murat Yildiz",
+    "en": "Murat Yildiz"
+  },
+  "/sampleRecords/0/rows/31/ort": {
+    "de": "Hannover",
+    "en": "Hannover"
+  },
+  "/sampleRecords/0/rows/32/name": {
+    "de": "Estrich Nord GmbH",
+    "en": "Estrich Nord GmbH"
+  },
+  "/sampleRecords/0/rows/32/ansprechpartner": {
+    "de": "Bernd Kühl",
+    "en": "Bernd Kühl"
+  },
+  "/sampleRecords/0/rows/32/ort": {
+    "de": "Wunstorf",
+    "en": "Wunstorf"
+  },
+  "/sampleRecords/0/rows/33/name": {
+    "de": "Malerbetrieb Hansen",
+    "en": "Malerbetrieb Hansen"
+  },
+  "/sampleRecords/0/rows/33/ansprechpartner": {
+    "de": "Svenja Hansen",
+    "en": "Svenja Hansen"
+  },
+  "/sampleRecords/0/rows/33/ort": {
+    "de": "Laatzen",
+    "en": "Laatzen"
+  },
+  "/sampleRecords/0/rows/34/name": {
+    "de": "Fliesen Wolf",
+    "en": "Fliesen Wolf"
+  },
+  "/sampleRecords/0/rows/34/ansprechpartner": {
+    "de": "Thorsten Wolf",
+    "en": "Thorsten Wolf"
+  },
+  "/sampleRecords/0/rows/34/ort": {
+    "de": "Springe",
+    "en": "Springe"
+  },
+  "/sampleRecords/0/rows/35/name": {
+    "de": "Tischlerei Grote",
+    "en": "Tischlerei Grote"
+  },
+  "/sampleRecords/0/rows/35/fachgebiet": {
+    "de": "Innenausbau / Tischler",
+    "en": "Interior finishing / carpentry"
+  },
+  "/sampleRecords/0/rows/35/ansprechpartner": {
+    "de": "Hendrik Grote",
+    "en": "Hendrik Grote"
+  },
+  "/sampleRecords/0/rows/35/ort": {
+    "de": "Hemmingen",
+    "en": "Hemmingen"
+  },
+  "/sampleRecords/0/rows/36/name": {
+    "de": "GaLaBau Grünwerk",
+    "en": "GaLaBau Grünwerk"
+  },
+  "/sampleRecords/0/rows/36/ansprechpartner": {
+    "de": "Nils Behrens",
+    "en": "Nils Behrens"
+  },
+  "/sampleRecords/0/rows/36/ort": {
+    "de": "Isernhagen",
+    "en": "Isernhagen"
+  },
+  "/sampleRecords/0/rows/37/name": {
+    "de": "Stahlbau Engel GmbH",
+    "en": "Stahlbau Engel GmbH"
+  },
+  "/sampleRecords/0/rows/37/ansprechpartner": {
+    "de": "Rüdiger Engel",
+    "en": "Rüdiger Engel"
+  },
+  "/sampleRecords/0/rows/37/ort": {
+    "de": "Neustadt a. Rbge.",
+    "en": "Neustadt a. Rbge."
+  },
+  "/sampleRecords/0/rows/38/name": {
+    "de": "Putz & Stuck Brandes",
+    "en": "Putz & Stuck Brandes"
+  },
+  "/sampleRecords/0/rows/38/ansprechpartner": {
+    "de": "Gerd Brandes",
+    "en": "Gerd Brandes"
+  },
+  "/sampleRecords/0/rows/38/ort": {
+    "de": "Lehrte",
+    "en": "Lehrte"
+  },
+  "/sampleRecords/0/rows/39/name": {
+    "de": "Bodenbeläge Kühn",
+    "en": "Bodenbeläge Kühn"
+  },
+  "/sampleRecords/0/rows/39/ansprechpartner": {
+    "de": "Sabine Kühn",
+    "en": "Sabine Kühn"
+  },
+  "/sampleRecords/0/rows/39/ort": {
+    "de": "Hannover",
+    "en": "Hannover"
+  },
+  "/sampleRecords/1/rows/0/name": {
+    "de": "David Krüger",
+    "en": "David Krüger"
+  },
+  "/sampleRecords/1/rows/1/name": {
+    "de": "Julia Weber",
+    "en": "Julia Weber"
+  },
+  "/sampleRecords/1/rows/2/name": {
+    "de": "Katrin Albers",
+    "en": "Katrin Albers"
+  },
+  "/sampleRecords/1/rows/3/name": {
+    "de": "Lena Schulte",
+    "en": "Lena Schulte"
+  },
+  "/sampleRecords/1/rows/4/name": {
+    "de": "Markus Brandt",
+    "en": "Markus Brandt"
+  },
+  "/sampleRecords/1/rows/5/name": {
+    "de": "Nina Yilmaz",
+    "en": "Nina Yilmaz"
+  },
+  "/sampleRecords/1/rows/6/name": {
+    "de": "Petra Sommer",
+    "en": "Petra Sommer"
+  },
+  "/sampleRecords/1/rows/7/name": {
+    "de": "Thomas Hofmann",
+    "en": "Thomas Hofmann"
+  },
+  "/sampleRecords/2/rows/0/bezeichnung": {
+    "de": "Neubau Doppelhaus Petersen",
+    "en": "Petersen duplex, new build"
+  },
+  "/sampleRecords/2/rows/0/bauort": {
+    "de": "Lehrte",
+    "en": "Lehrte"
+  },
+  "/sampleRecords/2/rows/1/bezeichnung": {
+    "de": "Neubau EFH Becker",
+    "en": "Becker single-family house, new build"
+  },
+  "/sampleRecords/2/rows/1/bauort": {
+    "de": "Isernhagen",
+    "en": "Isernhagen"
+  },
+  "/sampleRecords/2/rows/2/bezeichnung": {
+    "de": "Umbau Stadtvilla Vogt",
+    "en": "Vogt town villa, conversion"
+  },
+  "/sampleRecords/2/rows/2/bauort": {
+    "de": "Hannover-List",
+    "en": "Hannover-List"
+  },
+  "/sampleRecords/2/rows/3/bezeichnung": {
+    "de": "Neubau Backstube Kaiser",
+    "en": "Kaiser bakehouse, new build"
+  },
+  "/sampleRecords/2/rows/3/bauort": {
+    "de": "Burgdorf",
+    "en": "Burgdorf"
+  },
+  "/sampleRecords/2/rows/4/bezeichnung": {
+    "de": "Neubau EFH Neumann",
+    "en": "Neumann single-family house, new build"
+  },
+  "/sampleRecords/2/rows/4/bauort": {
+    "de": "Garbsen",
+    "en": "Garbsen"
+  },
+  "/sampleRecords/2/rows/5/bezeichnung": {
+    "de": "Anbau Wohnhaus Schröder",
+    "en": "Schröder house extension"
+  },
+  "/sampleRecords/2/rows/5/bauort": {
+    "de": "Wunstorf",
+    "en": "Wunstorf"
+  },
+  "/sampleRecords/2/rows/6/bezeichnung": {
+    "de": "Showroom Autohaus Lindemann",
+    "en": "Lindemann car dealership showroom"
+  },
+  "/sampleRecords/2/rows/6/bauort": {
+    "de": "Langenhagen",
+    "en": "Langenhagen"
+  },
+  "/sampleRecords/2/rows/7/bezeichnung": {
+    "de": "Neubau EFH Özdemir",
+    "en": "Özdemir single-family house, new build"
+  },
+  "/sampleRecords/2/rows/7/bauort": {
+    "de": "Seelze",
+    "en": "Seelze"
+  },
+  "/sampleRecords/2/rows/8/bezeichnung": {
+    "de": "Sanierung Fachwerkhaus Hartmann",
+    "en": "Hartmann half-timbered house, renovation"
+  },
+  "/sampleRecords/2/rows/8/bauort": {
+    "de": "Springe",
+    "en": "Springe"
+  },
+  "/sampleRecords/2/rows/8/notiz": {
+    "de": "Baudenkmal – Abstimmung mit Unterer Denkmalschutzbehörde erforderlich.",
+    "en": "Listed building – coordination with the lower monument protection authority required."
+  },
+  "/sampleRecords/2/rows/9/bezeichnung": {
+    "de": "Werkstatthalle Brinkmann",
+    "en": "Brinkmann workshop hall"
+  },
+  "/sampleRecords/2/rows/9/bauort": {
+    "de": "Barsinghausen",
+    "en": "Barsinghausen"
+  },
+  "/sampleRecords/2/rows/10/bezeichnung": {
+    "de": "Praxisumbau Physio Meyer",
+    "en": "Meyer physiotherapy practice conversion"
+  },
+  "/sampleRecords/2/rows/10/bauort": {
+    "de": "Hemmingen",
+    "en": "Hemmingen"
+  },
+  "/sampleRecords/2/rows/11/bezeichnung": {
+    "de": "Neubau EFH Wagner",
+    "en": "Wagner single-family house, new build"
+  },
+  "/sampleRecords/2/rows/11/bauort": {
+    "de": "Laatzen",
+    "en": "Laatzen"
+  },
+  "/sampleRecords/4/rows/0/ort": {
+    "de": "EG Küche",
+    "en": "Ground floor kitchen"
+  },
+  "/sampleRecords/4/rows/0/beschreibung": {
+    "de": "Einbauschrank: Tür schleift, Scharnier nachstellen",
+    "en": "Built-in cabinet: door scrapes, adjust hinge"
+  },
+  "/sampleRecords/4/rows/1/ort": {
+    "de": "OG Bad",
+    "en": "Upper floor bathroom"
+  },
+  "/sampleRecords/4/rows/1/beschreibung": {
+    "de": "Steckdose neben dem Waschtisch fehlt laut Elektroplan",
+    "en": "Socket next to the washbasin missing per electrical plan"
+  },
+  "/sampleRecords/4/rows/2/ort": {
+    "de": "Keller Außenwand Nord",
+    "en": "Basement exterior wall, north"
+  },
+  "/sampleRecords/4/rows/2/beschreibung": {
+    "de": "Kiesnest in der Kelleraußenwand, ca. 30 × 20 cm – vor der Abdichtung schließen",
+    "en": "Honeycombing in the basement exterior wall, approx. 30 × 20 cm – fill before waterproofing"
+  },
+  "/sampleRecords/4/rows/3/ort": {
+    "de": "OG Flur",
+    "en": "Upper floor hallway"
+  },
+  "/sampleRecords/4/rows/3/beschreibung": {
+    "de": "Höhenversatz 8 mm am Übergang Bad/Flur",
+    "en": "8 mm height offset at the bathroom/hallway transition"
+  },
+  "/sampleRecords/4/rows/4/ort": {
+    "de": "Haus B, Bad EG",
+    "en": "House B, ground floor bathroom"
+  },
+  "/sampleRecords/4/rows/4/beschreibung": {
+    "de": "Gewährleistung: WC-Spülkasten läuft nach",
+    "en": "Warranty: toilet cistern keeps running"
+  },
+  "/sampleRecords/4/rows/5/ort": {
+    "de": "Verkaufsraum",
+    "en": "Sales room"
+  },
+  "/sampleRecords/4/rows/5/beschreibung": {
+    "de": "Leuchtenauslässe nicht nach Deckenspiegel gesetzt",
+    "en": "Light outlets not placed according to the reflected ceiling plan"
+  },
+  "/sampleRecords/4/rows/6/ort": {
+    "de": "Haus A, Keller",
+    "en": "House A, basement"
+  },
+  "/sampleRecords/4/rows/6/beschreibung": {
+    "de": "Gewährleistung: Feuchtefleck an der Kellerwand Ost",
+    "en": "Warranty: damp patch on the basement wall, east"
+  },
+  "/sampleRecords/4/rows/7/ort": {
+    "de": "DG Kinderzimmer 1",
+    "en": "Attic children's room 1"
+  },
+  "/sampleRecords/4/rows/7/beschreibung": {
+    "de": "Spachtelung Q3 nicht ausreichend, Plattenstöße sichtbar",
+    "en": "Q3 skim coat insufficient, board joints visible"
+  },
+  "/sampleRecords/4/rows/8/ort": {
+    "de": "EG Treppenhaus",
+    "en": "Ground floor stairwell"
+  },
+  "/sampleRecords/4/rows/8/beschreibung": {
+    "de": "Farbläufer an der Wandfläche, nachstreichen",
+    "en": "Paint runs on the wall surface, repaint"
+  },
+  "/sampleRecords/4/rows/9/ort": {
+    "de": "Dach Nordseite",
+    "en": "Roof, north side"
+  },
+  "/sampleRecords/4/rows/9/beschreibung": {
+    "de": "Anschluss Dachrinne an Fallrohr undicht",
+    "en": "Gutter-to-downpipe connection leaking"
+  },
+  "/sampleRecords/4/rows/10/ort": {
+    "de": "Backstube Bodenplatte",
+    "en": "Bakehouse floor slab"
+  },
+  "/sampleRecords/4/rows/10/beschreibung": {
+    "de": "Gefälle zum Bodeneinlauf nicht ausgebildet",
+    "en": "Slope to the floor drain not formed"
+  },
+  "/sampleRecords/4/rows/11/beschreibung": {
+    "de": "Heizkreisverteiler nicht beschriftet",
+    "en": "Heating circuit manifold not labeled"
+  },
+  "/sampleRecords/4/rows/12/ort": {
+    "de": "Halle Achse C",
+    "en": "Hall, axis C"
+  },
+  "/sampleRecords/4/rows/12/beschreibung": {
+    "de": "Korrosionsschutz an der Schweißnaht Stütze C3 beschädigt",
+    "en": "Corrosion protection on the weld of column C3 damaged"
+  },
+  "/sampleRecords/4/rows/13/ort": {
+    "de": "EG Wohnzimmer",
+    "en": "Ground floor living room"
+  },
+  "/sampleRecords/4/rows/13/beschreibung": {
+    "de": "Terrassentür: Glasscheibe zerkratzt, Scheibe tauschen",
+    "en": "Patio door: glass pane scratched, replace pane"
+  },
+  "/sampleRecords/4/rows/14/ort": {
+    "de": "OG Bad",
+    "en": "Upper floor bathroom"
+  },
+  "/sampleRecords/4/rows/14/beschreibung": {
+    "de": "Fuge Duschwanne/Wand nicht elastisch verfugt",
+    "en": "Joint between shower tray and wall not sealed with flexible sealant"
+  },
+  "/sampleRecords/5/rows/0/inhalt": {
+    "de": "Detail Attika / Dachrand",
+    "en": "Parapet / roof edge detail"
+  },
+  "/sampleRecords/5/rows/0/index_aenderung": {
+    "de": "Anschluss Fensterbank",
+    "en": "Window sill connection"
+  },
+  "/sampleRecords/5/rows/1/inhalt": {
+    "de": "Werkplan Grundriss EG",
+    "en": "Working drawing, ground floor plan"
+  },
+  "/sampleRecords/5/rows/1/index_aenderung": {
+    "de": "Türbreiten Bad angepasst",
+    "en": "Bathroom door widths adjusted"
+  },
+  "/sampleRecords/5/rows/2/inhalt": {
+    "de": "Werkplan Grundriss OG",
+    "en": "Working drawing, upper floor plan"
+  },
+  "/sampleRecords/5/rows/2/index_aenderung": {
+    "de": "Dachfenster ergänzt",
+    "en": "Roof window added"
+  },
+  "/sampleRecords/5/rows/3/inhalt": {
+    "de": "Lageplan zum Bauantrag",
+    "en": "Site plan for the building application"
+  },
+  "/sampleRecords/5/rows/4/inhalt": {
+    "de": "Detail Bodenablauf Nassbereich",
+    "en": "Floor drain detail, wet area"
+  },
+  "/sampleRecords/5/rows/4/index_aenderung": {
+    "de": "Gefälle 2 % statt 1,5 %",
+    "en": "Slope 2 % instead of 1.5 %"
+  },
+  "/sampleRecords/5/rows/5/inhalt": {
+    "de": "Werkplan Grundriss Backstube",
+    "en": "Working drawing, bakehouse floor plan"
+  },
+  "/sampleRecords/5/rows/5/index_aenderung": {
+    "de": "Ofenfundament verschoben",
+    "en": "Oven foundation moved"
+  },
+  "/sampleRecords/5/rows/6/inhalt": {
+    "de": "Schnitt A-A Produktionshalle",
+    "en": "Section A-A, production hall"
+  },
+  "/sampleRecords/5/rows/6/index_aenderung": {
+    "de": "Lüftungskanal eingetragen",
+    "en": "Ventilation duct added"
+  },
+  "/sampleRecords/5/rows/7/inhalt": {
+    "de": "Ansichten Nord / Süd",
+    "en": "Elevations north / south"
+  },
+  "/sampleRecords/5/rows/8/inhalt": {
+    "de": "Werkplan Grundriss EG",
+    "en": "Working drawing, ground floor plan"
+  },
+  "/sampleRecords/5/rows/8/index_aenderung": {
+    "de": "Küche gespiegelt (Wunsch Bauherr)",
+    "en": "Kitchen mirrored (client request)"
+  },
+  "/sampleRecords/5/rows/9/inhalt": {
+    "de": "Werkplan Grundriss Anbau",
+    "en": "Working drawing, extension floor plan"
+  },
+  "/sampleRecords/5/rows/10/inhalt": {
+    "de": "Schnitt Anschluss Bestand",
+    "en": "Section, connection to existing building"
+  },
+  "/sampleRecords/5/rows/11/inhalt": {
+    "de": "Bauantrag Grundriss EG",
+    "en": "Building application, ground floor plan"
+  },
+  "/sampleRecords/5/rows/11/index_aenderung": {
+    "de": "Nachforderung Bauamt: Rettungsweg",
+    "en": "Additional request from building authority: escape route"
+  },
+  "/sampleRecords/5/rows/12/inhalt": {
+    "de": "Bauantrag Ansichten",
+    "en": "Building application, elevations"
+  },
+  "/sampleRecords/5/rows/13/inhalt": {
+    "de": "Lageplan mit Stellplätzen",
+    "en": "Site plan with parking spaces"
+  },
+  "/sampleRecords/5/rows/13/index_aenderung": {
+    "de": "Nachforderung Bauamt: Stellplätze",
+    "en": "Additional request from building authority: parking spaces"
+  },
+  "/sampleRecords/5/rows/14/inhalt": {
+    "de": "Bauantrag Grundrisse",
+    "en": "Building application, floor plans"
+  },
+  "/sampleRecords/5/rows/15/inhalt": {
+    "de": "Entwurf Grundriss EG",
+    "en": "Design, ground floor plan"
+  },
+  "/sampleRecords/6/rows/1/bemerkung": {
+    "de": "Nachreichung zur Nachforderung",
+    "en": "Supplementary submission for the additional request"
+  },
+  "/sampleRecords/6/rows/5/bemerkung": {
+    "de": "nach Freigabe Statik",
+    "en": "after structural approval"
+  },
+  "/sampleRecords/6/rows/22/bemerkung": {
+    "de": "Nachreichung zur Nachforderung",
+    "en": "Supplementary submission for the additional request"
+  },
+  "/sampleRecords/6/rows/26/bemerkung": {
+    "de": "ersetzt Index b",
+    "en": "replaces index b"
+  },
+  "/sampleRecords/7/rows/40/bemerkung": {
+    "de": "Gewährleistung bis 06/2030",
+    "en": "Warranty until 06/2030"
+  },
+  "/sampleRecords/8/rows/5/bemerkung": {
+    "de": "Schlussabschlag LPH 1–8",
+    "en": "Final installment work stage 1–8"
+  },
+  "/sampleRecords/9/rows/0/titel": {
+    "de": "Baugenehmigung erwartet",
+    "en": "Building permit expected"
+  },
+  "/sampleRecords/9/rows/1/titel": {
+    "de": "Abnahme Fenster",
+    "en": "Window acceptance"
+  },
+  "/sampleRecords/9/rows/1/ort": {
+    "de": "Baustelle",
+    "en": "Construction site"
+  },
+  "/sampleRecords/9/rows/2/titel": {
+    "de": "Abnahme Estrich",
+    "en": "Screed acceptance"
+  },
+  "/sampleRecords/9/rows/2/ort": {
+    "de": "Baustelle",
+    "en": "Construction site"
+  },
+  "/sampleRecords/9/rows/3/titel": {
+    "de": "Baubesprechung Rohbau",
+    "en": "Shell construction site meeting"
+  },
+  "/sampleRecords/9/rows/3/ort": {
+    "de": "Baustelle",
+    "en": "Construction site"
+  },
+  "/sampleRecords/9/rows/4/titel": {
+    "de": "Baubesprechung Innenausbau",
+    "en": "Interior finishing site meeting"
+  },
+  "/sampleRecords/9/rows/4/ort": {
+    "de": "Baustelle",
+    "en": "Construction site"
+  },
+  "/sampleRecords/9/rows/5/titel": {
+    "de": "Baugenehmigung erwartet",
+    "en": "Building permit expected"
+  },
+  "/sampleRecords/9/rows/6/titel": {
+    "de": "Abnahme Dachdeckerarbeiten",
+    "en": "Roofing work acceptance"
+  },
+  "/sampleRecords/9/rows/6/ort": {
+    "de": "Baustelle",
+    "en": "Construction site"
+  },
+  "/sampleRecords/9/rows/7/titel": {
+    "de": "Bauherrengespräch Vorentwurf",
+    "en": "Client meeting, preliminary design"
+  },
+  "/sampleRecords/9/rows/8/titel": {
+    "de": "Bauherrengespräch Entwurf",
+    "en": "Client meeting, design"
+  },
+  "/sampleRecords/9/rows/9/titel": {
+    "de": "Baubesprechung Rohbau",
+    "en": "Shell construction site meeting"
+  },
+  "/sampleRecords/9/rows/9/ort": {
+    "de": "Baustelle",
+    "en": "Construction site"
+  },
+  "/sampleRecords/9/rows/10/titel": {
+    "de": "Gewährleistungsbegehung",
+    "en": "Warranty inspection"
+  },
+  "/sampleRecords/9/rows/10/ort": {
+    "de": "Objekt",
+    "en": "Property"
+  },
+  "/sampleRecords/9/rows/11/titel": {
+    "de": "Bauherrengespräch Ausführungsplanung",
+    "en": "Client meeting, execution planning"
+  },
+  "/sampleRecords/9/rows/13/titel": {
+    "de": "Submission Rohbau",
+    "en": "Shell construction bid opening"
+  },
+  "/sampleRecords/9/rows/14/titel": {
+    "de": "Ausschreibungsfrist Rohbau",
+    "en": "Shell construction tender deadline"
+  },
+  "/sampleRecords/9/rows/15/titel": {
+    "de": "Nachforderung Brandschutznachweis",
+    "en": "Additional request: fire protection certificate"
+  },
+  "/sampleRecords/9/rows/15/notiz": {
+    "de": "Bauamt fordert ergänzten Brandschutznachweis an, Frist 4 Wochen.",
+    "en": "Building authority requests a supplemented fire protection certificate, deadline 4 weeks."
+  },
+  "/sampleRecords/10/rows/0/taetigkeit": {
+    "de": "Werkplanung Details",
+    "en": "Working design details"
+  },
+  "/sampleRecords/10/rows/1/taetigkeit": {
+    "de": "Vorentwurf Grundrisse",
+    "en": "Preliminary design floor plans"
+  },
+  "/sampleRecords/10/rows/2/taetigkeit": {
+    "de": "Nachforderung Bauamt",
+    "en": "Additional request from building authority"
+  },
+  "/sampleRecords/10/rows/3/taetigkeit": {
+    "de": "Stellplatznachweis",
+    "en": "Parking space proof"
+  },
+  "/sampleRecords/10/rows/4/taetigkeit": {
+    "de": "Mängelbegehung",
+    "en": "Defects inspection"
+  },
+  "/sampleRecords/10/rows/5/taetigkeit": {
+    "de": "Werkplanung Treppe",
+    "en": "Working design stairs"
+  },
+  "/sampleRecords/10/rows/6/taetigkeit": {
+    "de": "Werkplanung Grundrisse",
+    "en": "Working design floor plans"
+  },
+  "/sampleRecords/10/rows/7/taetigkeit": {
+    "de": "Vorentwurf Präsentation",
+    "en": "Preliminary design presentation"
+  },
+  "/sampleRecords/10/rows/8/taetigkeit": {
+    "de": "Bauantrag: Nachweise zusammenstellen",
+    "en": "Building application: compile certificates"
+  },
+  "/sampleRecords/10/rows/9/taetigkeit": {
+    "de": "Bauantragspläne Index C",
+    "en": "Building application plans index C"
+  },
+  "/sampleRecords/10/rows/10/taetigkeit": {
+    "de": "Werkpläne Schnitte",
+    "en": "Working drawings sections"
+  },
+  "/sampleRecords/10/rows/11/taetigkeit": {
+    "de": "Vorentwurf Grundrisse",
+    "en": "Preliminary design floor plans"
+  },
+  "/sampleRecords/10/rows/12/taetigkeit": {
+    "de": "Bauamt Nachreichung",
+    "en": "Building authority supplementary submission"
+  },
+  "/sampleRecords/10/rows/13/taetigkeit": {
+    "de": "Bauantrag Tektur",
+    "en": "Building application revision"
+  },
+  "/sampleRecords/10/rows/14/taetigkeit": {
+    "de": "Entwurf Grundrisse",
+    "en": "Design floor plans"
+  },
+  "/sampleRecords/10/rows/15/taetigkeit": {
+    "de": "Werkplanung Ausbau",
+    "en": "Working design interior finishing"
+  },
+  "/sampleRecords/10/rows/16/taetigkeit": {
+    "de": "Entwässerungsplan",
+    "en": "Drainage plan"
+  },
+  "/sampleRecords/10/rows/17/taetigkeit": {
+    "de": "Entwurf Schnitte",
+    "en": "Design sections"
+  },
+  "/sampleRecords/10/rows/18/taetigkeit": {
+    "de": "Bauüberwachung Dach",
+    "en": "Construction supervision roof"
+  },
+  "/sampleRecords/10/rows/19/taetigkeit": {
+    "de": "Werkplanung Treppe",
+    "en": "Working design stairs"
+  },
+  "/sampleRecords/10/rows/20/taetigkeit": {
+    "de": "Rechnungsprüfung Firmen",
+    "en": "Contractor invoice review"
+  },
+  "/sampleRecords/10/rows/21/taetigkeit": {
+    "de": "Vorentwurf Bauherrengespräch",
+    "en": "Preliminary design client meeting"
+  },
+  "/sampleRecords/10/rows/22/taetigkeit": {
+    "de": "Bauantragspläne Plot",
+    "en": "Building application plans plot"
+  },
+  "/sampleRecords/10/rows/23/taetigkeit": {
+    "de": "Bauantragspläne zeichnen",
+    "en": "Draw building application plans"
+  },
+  "/sampleRecords/10/rows/24/taetigkeit": {
+    "de": "Werkplanung Dach",
+    "en": "Working design roof"
+  },
+  "/sampleRecords/10/rows/25/taetigkeit": {
+    "de": "Bauüberwachung Ausbau",
+    "en": "Construction supervision interior finishing"
+  },
+  "/sampleRecords/10/rows/26/taetigkeit": {
+    "de": "Bauüberwachung Trockenbau",
+    "en": "Construction supervision drywall"
+  },
+  "/sampleRecords/10/rows/27/taetigkeit": {
+    "de": "Werkpläne Treppe",
+    "en": "Working drawings stairs"
+  },
+  "/sampleRecords/10/rows/29/taetigkeit": {
+    "de": "Werkplanung Bad",
+    "en": "Working design bathroom"
+  },
+  "/sampleRecords/10/rows/30/taetigkeit": {
+    "de": "Vorentwurf Variante C",
+    "en": "Preliminary design option C"
+  },
+  "/sampleRecords/10/rows/31/taetigkeit": {
+    "de": "Baustellentermin",
+    "en": "Site appointment"
+  },
+  "/sampleRecords/10/rows/32/taetigkeit": {
+    "de": "Vergabe Preisspiegel",
+    "en": "Award price comparison"
+  },
+  "/sampleRecords/10/rows/33/taetigkeit": {
+    "de": "Vorentwurf Massenmodell",
+    "en": "Preliminary design massing model"
+  },
+  "/sampleRecords/10/rows/34/taetigkeit": {
+    "de": "Gewährleistungsbegehung",
+    "en": "Warranty inspection"
+  },
+  "/sampleRecords/10/rows/35/taetigkeit": {
+    "de": "Vorentwurf Lageplan",
+    "en": "Preliminary design site plan"
+  },
+  "/sampleRecords/10/rows/36/taetigkeit": {
+    "de": "Rechnungsprüfung",
+    "en": "Invoice review"
+  },
+  "/sampleRecords/10/rows/37/taetigkeit": {
+    "de": "Werkplanung Grundrisse EG/OG",
+    "en": "Working design floor plans ground/upper floor"
+  },
+  "/sampleRecords/10/rows/38/taetigkeit": {
+    "de": "Werkplanung Details Bad",
+    "en": "Working design bathroom details"
+  },
+  "/sampleRecords/10/rows/39/taetigkeit": {
+    "de": "LV Trockenbau",
+    "en": "Bill of quantities drywall"
+  },
+  "/sampleRecords/10/rows/40/taetigkeit": {
+    "de": "Werkpläne Ausbau",
+    "en": "Working drawings interior finishing"
+  },
+  "/sampleRecords/10/rows/41/taetigkeit": {
+    "de": "Werkpläne Index B",
+    "en": "Working drawings index B"
+  },
+  "/sampleRecords/10/rows/42/taetigkeit": {
+    "de": "Vorentwurf Varianten",
+    "en": "Preliminary design options"
+  },
+  "/sampleRecords/10/rows/43/taetigkeit": {
+    "de": "Abstimmung Bauamt",
+    "en": "Coordination with building authority"
+  },
+  "/sampleRecords/10/rows/44/taetigkeit": {
+    "de": "Brandschutz abstimmen",
+    "en": "Coordinate fire protection"
+  },
+  "/sampleRecords/10/rows/45/taetigkeit": {
+    "de": "Werkplanung Korrekturen",
+    "en": "Working design corrections"
+  },
+  "/sampleRecords/10/rows/46/taetigkeit": {
+    "de": "Werkpläne Dach",
+    "en": "Working drawings roof"
+  },
+  "/sampleRecords/10/rows/47/taetigkeit": {
+    "de": "Bauantrag Abstimmung Bauherr",
+    "en": "Building application client coordination"
+  },
+  "/sampleRecords/10/rows/48/taetigkeit": {
+    "de": "Entwurf Ansichten",
+    "en": "Design elevations"
+  },
+  "/sampleRecords/10/rows/49/taetigkeit": {
+    "de": "LV Maler",
+    "en": "Bill of quantities painting"
+  },
+  "/sampleRecords/10/rows/50/taetigkeit": {
+    "de": "Entwurf Kostenberechnung",
+    "en": "Design cost calculation"
+  },
+  "/sampleRecords/10/rows/51/taetigkeit": {
+    "de": "Vorentwurf Variante D",
+    "en": "Preliminary design option D"
+  },
+  "/sampleRecords/10/rows/52/taetigkeit": {
+    "de": "Bauüberwachung Estrich",
+    "en": "Construction supervision screed"
+  },
+  "/sampleRecords/10/rows/53/taetigkeit": {
+    "de": "Werkplanung Fenster",
+    "en": "Working design windows"
+  },
+  "/sampleRecords/10/rows/54/taetigkeit": {
+    "de": "Bauüberwachung Fenster",
+    "en": "Construction supervision windows"
+  },
+  "/sampleRecords/10/rows/55/taetigkeit": {
+    "de": "Bauüberwachung Haustechnik",
+    "en": "Construction supervision building services"
+  },
+  "/sampleRecords/10/rows/56/taetigkeit": {
+    "de": "Bauüberwachung Rohbau",
+    "en": "Construction supervision shell construction"
+  },
+  "/sampleRecords/10/rows/57/taetigkeit": {
+    "de": "Statik-Abstimmung Bauantrag",
+    "en": "Structural coordination building application"
+  },
+  "/sampleRecords/10/rows/58/taetigkeit": {
+    "de": "Vorentwurf Kostenschätzung",
+    "en": "Preliminary design cost estimate"
+  },
+  "/sampleRecords/10/rows/59/taetigkeit": {
+    "de": "Bauantragspläne Korrektur",
+    "en": "Building application plans correction"
+  },
+  "/sampleRecords/10/rows/60/taetigkeit": {
+    "de": "Werkpläne Bad",
+    "en": "Working drawings bathroom"
+  },
+  "/sampleRecords/10/rows/61/taetigkeit": {
+    "de": "Vorentwurf Überarbeitung",
+    "en": "Preliminary design revision"
+  },
+  "/sampleRecords/10/rows/62/taetigkeit": {
+    "de": "Baustellentermin",
+    "en": "Site appointment"
+  },
+  "/sampleRecords/10/rows/63/taetigkeit": {
+    "de": "Werkpläne Details",
+    "en": "Working drawings details"
+  },
+  "/sampleRecords/10/rows/64/taetigkeit": {
+    "de": "Rechnungsprüfung",
+    "en": "Invoice review"
+  },
+  "/sampleRecords/10/rows/65/taetigkeit": {
+    "de": "Werkplanung Fassade",
+    "en": "Working design facade"
+  },
+  "/sampleRecords/10/rows/66/taetigkeit": {
+    "de": "Vergabegespräche",
+    "en": "Award negotiations"
+  }
+}

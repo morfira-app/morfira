@@ -1,0 +1,44 @@
+# Assessed runtime findings of the weekly audit (scripts/audit/osv-bewerten.py, audit.yml).
+#
+# An exception is a decision, not a filing cabinet: it names the identifiers (a new report on the
+# same package is not covered and turns the run red), why the finding does not apply here or
+# why it is not yet fixed, and until when that holds — one year at most. What can be raised
+# is raised instead of being entered.
+#
+# Form: [[ausnahme]] with paket, ids (one identifier per report, GHSA or alias), grund, bis (date).
+#
+# Classified in the first run over all lockfiles (2026-12); everything else was raised.
+
+[[ausnahme]]
+paket = "zod"
+ids   = ["GHSA-mrhx-c7xc-m3w5"]
+grund = """Behoben erst in zod 4.6.6; Backend, Frontend und die geteilten Schemas stehen auf zod 3 (nur die MCP-Werkzeuge nutzen zod 4). Wirkung begrenzt das Body-Limit von 1 MB: gemessen 150 MB Heap und 0,5 s für ein Feld mit 500 000 falschen Elementen, dazu 120 Anfragen je Minute und IP. Der Umstieg auf zod 4 ist ein eigener Strang; kurze Frist, damit er nicht liegen bleibt."""
+bis   = 2027-03-31
+
+[[ausnahme]]
+paket = "litellm"
+ids   = ["GHSA-7hp6-4w63-5g45"]
+grund = """Betrifft nur den LiteLLM-Proxy-Server (internal_user → proxy_admin über den Salt-Key); der Core nutzt litellm als Bibliothek, ohne Proxy, Konten oder Schlüsselverwaltung. Behoben ab 1.100.4, das boto3/botocore als feste Abhängigkeit mitbringt; angehoben auf 1.95.1 (behebt GHSA-g5ff-637f-6q2m)."""
+bis   = 2027-06-30
+
+[[ausnahme]]
+paket = "decode-uri-component"
+ids   = ["GHSA-qr28-fpjm-wq7f", "GHSA-vcc3-ghjq-m6fr"]
+grund = """Nur über minio 8.0.7 → query-string 7 im Baum. minio ruft von query-string nur stringify auf (Kodieren eigener Parameter), nie parse — decodeUriComponent läuft nicht. Fix (0.5.x) ist ESM-only und passt nicht unter query-string 7; neue minio-Version abwarten."""
+bis   = 2027-06-30
+
+[[ausnahme]]
+paket = "stream-json"
+ids   = ["GHSA-528h-pc64-c93x", "GHSA-hqr4-qq8f-hg3x", "GHSA-mjw6-4jj6-33hc"]
+grund = """Nur über minio 8.0.7 im Baum, dort nur in listenBucketNotification (JSONL-Parser); das Backend ruft diese Funktion nicht auf (Ablage über putObject/getObject/statObject). Fix ist stream-json 3 mit neuer Schnittstelle; neue minio-Version abwarten."""
+bis   = 2027-06-30
+
+[[ausnahme]]
+paket = "glob"
+ids   = ["GHSA-c6wh-w8c3-cv3g"]
+grund = """Nur über exceljs 4.4.0 → archiver 5 im Baum (archiver.glob/directory). exceljs nutzt archiver nur mit append() für Puffer, nie glob — die ignore-Muster werden nicht ausgewertet. Fix ist glob 14 mit neuer Schnittstelle; exceljs hat keine neuere Version."""
+bis   = 2027-06-30
+
+[werkzeug]
+# Do not go into the product: recordings of the explainer videos, browser harness of the validation.
+lockfiles = ["erklaervideos/package-lock.json", "validation/playwright/package-lock.json"]

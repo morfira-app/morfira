@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "titel": "Prüfliste V3 (Spike AP 0.4)",
+  "stand": "2026-11-19",
+  "herkunft": "Wörtlich aus Spike V3. Gegen diese Fassung sind die Urteile in aufzeichnung-v3/ entstanden. Sie misst Mängel, nicht Gestaltung — eine nur konfigurierte Seite erreicht hier dasselbe wie das Zielbild. Nicht mehr für neue Messungen; Version 2 ersetzt sie.",
+  "einleitung": "Du bewertest das Aussehen einer Geschäftsanwendung anhand eines einzigen Bildschirmfotos. Beurteile nur, was im Bild zu sehen ist. Die dunkle Leiste links (App-Menü) und die Kopfzeile ganz oben gehören zur Plattform und werden **nicht** bewertet — bewertet wird nur die Inhaltsfläche rechts davon. Was du nicht sicher erkennst, beantwortest du mit `\"n/a\"` und nicht mit einer Vermutung. Jede Antwort „nein“ und jede Skala ≤ 3 braucht einen Beleg: was genau im Bild, wo (z. B. „Tabelle 2, Spalte ‚Status‘“). Antworte ausschließlich mit einem JSON-Objekt nach dem Schema unten, ohne Text davor oder danach.",
+  "werte": [
+    "ja",
+    "nein",
+    "n/a"
+  ],
+  "werte_erklaerung": "`\"ja\"` = in Ordnung, `\"nein\"` = Mangel, `\"n/a\"` = kommt im Bild nicht vor / nicht erkennbar",
+  "pflicht": [
+    {
+      "id": "K1",
+      "text": "Oben steht ein Seitentitel mit einem Satz, wozu die Seite dient.",
+      "gewicht": 1
+    },
+    {
+      "id": "K2",
+      "text": "Die wichtigste Handlung der Seite ist als benannter Knopf im sichtbaren Bereich erkennbar (oder die Seite ist erkennbar eine reine Übersicht ohne Handlung → `n/a`).",
+      "gewicht": 1
+    },
+    {
+      "id": "F1",
+      "text": "Alle Datenflächen (Tabellen, Diagramme, Listen) haben dieselbe Art von Fläche wie Kacheln und Formulare — keine liegt „nackt“ auf dem Seitengrund, während andere eine Karte haben.",
+      "gewicht": 1
+    },
+    {
+      "id": "F2",
+      "text": "Mehrere Tabellen/Blöcke untereinander enden an derselben rechten Kante.",
+      "gewicht": 1
+    },
+    {
+      "id": "W1",
+      "text": "Status- und Kategorie-Werte erscheinen als lesbare Beschriftung (Plakette oder normales Wort), nicht als Rohkennung (kleingeschrieben ohne Umlaut, mit Unterstrich oder als Code wie `stoerung`, `pruefung`, `neubau`, `stk`).",
+      "gewicht": 1
+    },
+    {
+      "id": "W2",
+      "text": "Geldbeträge tragen ein Währungszeichen, Zahlen stehen rechtsbündig untereinander.",
+      "gewicht": 1
+    },
+    {
+      "id": "W3",
+      "text": "Gleichartige Werte sind gleich dargestellt (z. B. Status nicht in einer Tabelle als Plakette, in der nächsten als Text).",
+      "gewicht": 1
+    },
+    {
+      "id": "A1",
+      "text": "Knöpfe, Verweise, Hervorhebungen und Diagramme folgen einer Akzentfarbe; kein Knopf weicht farblich vom Akzent der App ab (Akzent = Farbe des aktiven Menüeintrags links).",
+      "gewicht": 1
+    },
+    {
+      "id": "L1",
+      "text": "Kein Text ist abgeschnitten (Titel, Spaltenköpfe, Zellen, Kachelbeschriftungen), keine Datumsangabe ist mitten im Wert umgebrochen, und keine Tabelle verlangt waagerechtes Scrollen.",
+      "gewicht": 1
+    },
+    {
+      "id": "L2",
+      "text": "Keine leere Fläche größer als etwa ein Viertel der Bildhöhe zwischen oder innerhalb von Inhalten (eine leere Tabelle mit Leertext zählt als Inhalt).",
+      "gewicht": 1
+    },
+    {
+      "id": "L3",
+      "text": "Bedienelemente erscheinen nur, wo sie etwas bewirken: keine Blätterleiste bei „1–6 von 6“ oder „0 Einträge“, keine Filterzeile unter jeder Spalte einer kurzen Liste, Löschen nicht als einzige, rote Textaktion in jeder Zeile.",
+      "gewicht": 1
+    },
+    {
+      "id": "L4",
+      "text": "Keine Fehlermeldung, kein Fehlerband und kein Ladehinweis („Laden…“, „Too many requests“, „konnten nicht geladen werden“) im Bild.",
+      "gewicht": 1
+    },
+    {
+      "id": "D1",
+      "text": "Kennzahl-Kacheln (falls vorhanden) unterscheiden sich in Aussage oder Gewicht: Kein Wert steht doppelt, und Wichtiges (Warnung, Überfälliges) hebt sich ab (Farbe, Symbol, Reihenfolge). Keine Kacheln → `n/a`.",
+      "gewicht": 1
+    }
+  ],
+  "skalen_erklaerung": "ganze Zahlen; Anker beachten, nicht nach Gefühl mitteln",
+  "skalen": [
+    {
+      "id": "hierarchie",
+      "text": "Sieht man in drei Sekunden, was zuerst zählt? 1 = alles gleich laut, kein Einstieg · 3 = Titel und Hauptliste erkennbar, Rest gleichrangig · 5 = klare Reihenfolge Titel → Wichtigstes → Details, Warnungen fallen zuerst auf."
+    },
+    {
+      "id": "buendigkeit",
+      "text": "Kanten, Abstände, Ausrichtung. 1 = Blöcke enden an verschiedenen Kanten, Abstände schwanken sichtbar · 3 = Raster erkennbar, einzelne Ausreißer · 5 = alle Blöcke auf gemeinsamen Linien, gleichmäßige Abstände."
+    },
+    {
+      "id": "dichte",
+      "text": "Verhältnis Inhalt zu Fläche. 1 = große Leerflächen oder gedrängt bis zur Unlesbarkeit · 3 = brauchbar, aber merkliche Lücken oder Enge an einer Stelle · 5 = Fläche ist genutzt, nichts wirkt leer oder gequetscht."
+    },
+    {
+      "id": "lesbarkeit_werte",
+      "text": "Kann man Werte ohne Nachdenken lesen? 1 = Rohkennungen, unformatierte Zahlen, abgeschnittene Werte · 3 = überwiegend formatiert, einzelne Rohwerte · 5 = jeder Wert in seiner Form (Betrag, Datum, Plakette), Zahlen bündig."
+    },
+    {
+      "id": "eigenstaendigkeit",
+      "text": "Wirkt die Seite für ihren Zweck gestaltet oder wie eine Schablone? 1 = generisches Gerüst (Titel, vier gleiche Kacheln, Tabellen untereinander), nichts verrät die Branche außer den Daten · 3 = Schablone mit einzelnen zweckgerechten Entscheidungen · 5 = Aufbau und Darstellung folgen erkennbar der Aufgabe (z. B. Karten für eine Theke, Zeitleiste für Termine)."
+    }
+  ],
+  "befunde_erklaerung": "Liste jeden Mangel, den du siehst, mit genau einem Code aus dieser Liste (andere Codes sind nicht erlaubt; passt keiner, nimm `sonstiges` und beschreibe ihn)",
+  "befund_codes": [
+    "kacheln_ohne_aussage",
+    "tabelle_nackt",
+    "kanten_ausgefranst",
+    "rohwerte",
+    "geld_ohne_format",
+    "laerm_filterzeile",
+    "laerm_loeschen",
+    "laerm_blaetterleiste",
+    "akzent_bricht",
+    "formular_schlauch",
+    "leerraum",
+    "abgeschnitten",
+    "quer_scrollen",
+    "kein_kopf",
+    "keine_hauptaktion",
+    "fehlerband",
+    "sonstiges"
+  ]
+}

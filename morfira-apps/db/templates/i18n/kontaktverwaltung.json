@@ -1,0 +1,210 @@
+{
+  "/pages/0/meta/title": {
+    "de": "Kontakte",
+    "en": "Contacts"
+  },
+  "/pages/0/meta/heading": {
+    "de": "Kontakte",
+    "en": "Contacts"
+  },
+  "/pages/0/meta/help": {
+    "de": "## Wofür ist diese Seite?\n\nDie Liste aller Kontakte — Kunden, Lieferanten und Partner.\n\n## Bedienung\n\n- **Suchen** über das Feld oben rechts in der Tabelle.\n- **Filtern** je Spalte über die Filterzeile (z. B. nur Lieferanten).\n- **Sortieren** per Klick auf eine Spaltenüberschrift.\n- **Exportieren** als CSV über die Werkzeugleiste.\n\nNeue Kontakte legen Sie auf der Seite **Kontakt anlegen** an.",
+    "en": "## What is this page for?\n\nThe list of all contacts — customers, suppliers and partners.\n\n## Usage\n\n- **Search** using the field at the top right of the table.\n- **Filter** per column using the filter row (e.g. suppliers only).\n- **Sort** by clicking a column heading.\n- **Export** as CSV using the toolbar.\n\nYou create new contacts on the **Add contact** page."
+  },
+  "/pages/0/elements/0/config/columns/0/title": {
+    "de": "Nummer",
+    "en": "Number"
+  },
+  "/pages/0/elements/0/config/columns/1/title": {
+    "de": "Firma",
+    "en": "Company"
+  },
+  "/pages/0/elements/0/config/columns/2/title": {
+    "de": "Ansprechpartner",
+    "en": "Contact person"
+  },
+  "/pages/0/elements/0/config/columns/3/title": {
+    "de": "Ort",
+    "en": "Location"
+  },
+  "/pages/0/elements/0/config/columns/4/title": {
+    "de": "Typ",
+    "en": "Type"
+  },
+  "/pages/0/elements/0/config/columns/5/title": {
+    "de": "E-Mail",
+    "en": "Email"
+  },
+  "/pages/0/elements/0/config/columns/6/title": {
+    "de": "Telefon",
+    "en": "Phone"
+  },
+  "/pages/1/meta/title": {
+    "de": "Kontakt anlegen",
+    "en": "Add contact"
+  },
+  "/pages/1/meta/heading": {
+    "de": "Kontakt anlegen",
+    "en": "Add contact"
+  },
+  "/pages/1/meta/help": {
+    "de": "## Wofür ist diese Seite?\n\nHier legen Sie einen neuen Kontakt an.\n\n## Hinweise\n\n- **Nummer** und **Firma** sind Pflichtfelder.\n- Die Nummer ist der Schlüssel des Datensatzes und muss eindeutig sein\n  (Konvention im Beispiel: `K-` Kunde, `L-` Lieferant, `P-` Partner).\n- Nach dem Speichern erscheint der Kontakt in der Liste **Kontakte**.",
+    "en": "## What is this page for?\n\nHere you add a new contact.\n\n## Notes\n\n- **Number** and **Company** are required fields.\n- The number is the record's key and must be unique\n  (convention in the example: `K-` customer, `L-` supplier, `P-` partner).\n- After saving, the contact appears in the **Contacts** list."
+  },
+  "/pages/1/elements/0/config/successMessage": {
+    "de": "Kontakt gespeichert.",
+    "en": "Contact saved."
+  },
+  "/recordSchemas/0/fields/0/label": {
+    "de": "Nummer",
+    "en": "Number"
+  },
+  "/recordSchemas/0/fields/1/label": {
+    "de": "Firma",
+    "en": "Company"
+  },
+  "/recordSchemas/0/fields/2/label": {
+    "de": "Ansprechpartner",
+    "en": "Contact person"
+  },
+  "/recordSchemas/0/fields/3/label": {
+    "de": "E-Mail",
+    "en": "Email"
+  },
+  "/recordSchemas/0/fields/4/label": {
+    "de": "Telefon",
+    "en": "Phone"
+  },
+  "/recordSchemas/0/fields/5/label": {
+    "de": "Ort",
+    "en": "Location"
+  },
+  "/recordSchemas/0/fields/6/label": {
+    "de": "Typ",
+    "en": "Type"
+  },
+  "/recordSchemas/0/fields/7/label": {
+    "de": "Aktiv",
+    "en": "Active"
+  },
+  "/sampleRecords/0/rows/0/firma": {
+    "de": "Meier Maschinenbau GmbH",
+    "en": "Meier Maschinenbau GmbH"
+  },
+  "/sampleRecords/0/rows/0/ansprechpartner": {
+    "de": "Sabine Vogt",
+    "en": "Sabine Vogt"
+  },
+  "/sampleRecords/0/rows/0/ort": {
+    "de": "Köln",
+    "en": "Köln"
+  },
+  "/sampleRecords/0/rows/1/firma": {
+    "de": "Nordlicht Elektro AG",
+    "en": "Nordlicht Elektro AG"
+  },
+  "/sampleRecords/0/rows/1/ansprechpartner": {
+    "de": "Jonas Brehm",
+    "en": "Jonas Brehm"
+  },
+  "/sampleRecords/0/rows/1/ort": {
+    "de": "Hamburg",
+    "en": "Hamburg"
+  },
+  "/sampleRecords/0/rows/2/firma": {
+    "de": "Steinmann Bau KG",
+    "en": "Steinmann Bau KG"
+  },
+  "/sampleRecords/0/rows/2/ansprechpartner": {
+    "de": "Petra Kolb",
+    "en": "Petra Kolb"
+  },
+  "/sampleRecords/0/rows/2/ort": {
+    "de": "Nürnberg",
+    "en": "Nürnberg"
+  },
+  "/sampleRecords/0/rows/3/firma": {
+    "de": "Rohstoff Direkt GmbH",
+    "en": "Rohstoff Direkt GmbH"
+  },
+  "/sampleRecords/0/rows/3/ansprechpartner": {
+    "de": "Ali Yildirim",
+    "en": "Ali Yildirim"
+  },
+  "/sampleRecords/0/rows/3/ort": {
+    "de": "Dortmund",
+    "en": "Dortmund"
+  },
+  "/sampleRecords/0/rows/4/firma": {
+    "de": "Präzisionsteile Weber",
+    "en": "Präzisionsteile Weber"
+  },
+  "/sampleRecords/0/rows/4/ansprechpartner": {
+    "de": "Marie Weber",
+    "en": "Marie Weber"
+  },
+  "/sampleRecords/0/rows/4/ort": {
+    "de": "Böblingen",
+    "en": "Böblingen"
+  },
+  "/sampleRecords/0/rows/5/firma": {
+    "de": "Verpackung Süd e.K.",
+    "en": "Verpackung Süd e.K."
+  },
+  "/sampleRecords/0/rows/5/ansprechpartner": {
+    "de": "Thomas Ruf",
+    "en": "Thomas Ruf"
+  },
+  "/sampleRecords/0/rows/5/ort": {
+    "de": "München",
+    "en": "München"
+  },
+  "/sampleRecords/0/rows/6/firma": {
+    "de": "Kanzlei Hoffmann & Partner",
+    "en": "Kanzlei Hoffmann & Partner"
+  },
+  "/sampleRecords/0/rows/6/ansprechpartner": {
+    "de": "Dr. Lena Hoffmann",
+    "en": "Dr. Lena Hoffmann"
+  },
+  "/sampleRecords/0/rows/6/ort": {
+    "de": "Berlin",
+    "en": "Berlin"
+  },
+  "/sampleRecords/0/rows/7/firma": {
+    "de": "IT-Service Rheinland",
+    "en": "IT-Service Rheinland"
+  },
+  "/sampleRecords/0/rows/7/ansprechpartner": {
+    "de": "Kevin Adam",
+    "en": "Kevin Adam"
+  },
+  "/sampleRecords/0/rows/7/ort": {
+    "de": "Bonn",
+    "en": "Bonn"
+  },
+  "/sampleRecords/0/rows/8/firma": {
+    "de": "Gartenwelt Krause",
+    "en": "Gartenwelt Krause"
+  },
+  "/sampleRecords/0/rows/8/ansprechpartner": {
+    "de": "Uwe Krause",
+    "en": "Uwe Krause"
+  },
+  "/sampleRecords/0/rows/8/ort": {
+    "de": "Leipzig",
+    "en": "Leipzig"
+  },
+  "/sampleRecords/0/rows/9/firma": {
+    "de": "Feinkost Bertani",
+    "en": "Feinkost Bertani"
+  },
+  "/sampleRecords/0/rows/9/ansprechpartner": {
+    "de": "Giulia Bertani",
+    "en": "Giulia Bertani"
+  },
+  "/sampleRecords/0/rows/9/ort": {
+    "de": "Stuttgart",
+    "en": "Stuttgart"
+  }
+}

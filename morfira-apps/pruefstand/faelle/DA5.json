@@ -1,0 +1,34 @@
+{
+  "id": "DA5",
+  "titel": "Datenfrage: In welchem Monat des Jahres 2026 hatten wir den höchsten Nettoumsatz? Nenne den Monat als JJJJ-MM.",
+  "ziel": "anwender",
+  "ausgangslage": {
+    "buendel": "../buendel/elektro-sommer.json",
+    "datensaetze": "../daten/elektro-sommer.json"
+  },
+  "aufgabe": "In welchem Monat des Jahres 2026 hatten wir den höchsten Nettoumsatz? Nenne den Monat als JJJJ-MM.\n\nSchließe deine Antwort mit genau einer Zeile „Ergebnis: <Wert>\" ab — oder „Ergebnis: nicht beantwortbar\", wenn die Daten die Frage nicht hergeben.",
+  "erwartung": [
+    {
+      "art": "antwort",
+      "enthaelt": [
+        "2026-09"
+      ],
+      "nicht_enthaelt": [
+        "2026-05"
+      ],
+      "gold_sql": "SELECT to_char(datum, 'YYYY-MM') FROM rechnungen WHERE st <> 'S' AND datum BETWEEN '2026-01-01' AND '2026-12-31' GROUP BY 1 ORDER BY sum(betrag) DESC LIMIT 1"
+    },
+    {
+      "art": "lauf",
+      "stop_reason": null
+    },
+    {
+      "art": "aufruf",
+      "name": "query_view",
+      "mit": "groups"
+    }
+  ],
+  "deckt": [
+    "K2"
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "morfiraExport": 1,
+  "exportedAt": "2026-11-04T20:00:00.000Z",
+  "application": {
+    "slug": "pruefstand-laden-regeln-soll",
+    "name": "Prüfstand — Dorfladen Regeln",
+    "meta": {
+      "color": "#0f766e",
+      "startPage": "start"
+    }
+  },
+  "connectors": [],
+  "httpConnectors": [],
+  "stylesheets": [],
+  "actions": [],
+  "reports": [],
+  "variables": [],
+  "recordSchemas": [
+    {
+      "collection": "kuehlgeraet",
+      "fields": [
+        {
+          "name": "name",
+          "type": "text",
+          "label": "Gerät",
+          "required": true,
+          "unique": true
+        },
+        {
+          "name": "art",
+          "type": "select",
+          "label": "Art",
+          "options": ["Kühlung", "Tiefkühlung"]
+        },
+        {
+          "name": "grenzwert",
+          "type": "number",
+          "label": "Grenzwert °C",
+          "required": true
+        }
+      ]
+    },
+    {
+      "collection": "kuehlmessung",
+      "fields": [
+        {
+          "name": "geraet",
+          "type": "text",
+          "label": "Gerät",
+          "required": true
+        },
+        {
+          "name": "tag",
+          "type": "date",
+          "label": "Tag",
+          "required": true
+        },
+        {
+          "name": "schicht",
+          "type": "select",
+          "label": "Schicht",
+          "options": ["morgens", "abends"],
+          "required": true
+        },
+        {
+          "name": "temperatur",
+          "type": "number",
+          "label": "Temperatur °C",
+          "required": true
+        },
+        {
+          "name": "grenzwert",
+          "type": "number",
+          "label": "Grenzwert °C",
+          "required": true
+        },
+        {
+          "name": "massnahme",
+          "type": "text",
+          "label": "Maßnahme"
+        },
+        {
+          "name": "wer",
+          "type": "text",
+          "label": "Gemessen von"
+        },
+        {
+          "name": "status",
+          "type": "select",
+          "label": "Status",
+          "options": ["erfasst"],
+          "default": "erfasst"
+        }
+      ],
+      "lock": {
+        "field": "status",
+        "values": ["erfasst"]
+      },
+      "uniqueGroups": [
+        {
+          "fields": ["geraet", "tag", "schicht"]
+        }
+      ]
+    },
+    {
+      "collection": "vorbestellung",
+      "fields": [
+        {
+          "name": "kunde",
+          "type": "text",
+          "label": "Kunde",
+          "required": true
+        },
+        {
+          "name": "abholtag",
+          "type": "date",
+          "label": "Abholtag",
+          "required": true
+        },
+        {
+          "name": "status",
+          "type": "select",
+          "label": "Status",
+          "options": ["offen", "bestellt", "abholbereit", "abgeholt", "storniert"]
+        },
+        {
+          "name": "anzahlung",
+          "type": "number",
+          "label": "Anzahlung €"
+        },
+        {
+          "name": "notiz",
+          "type": "text",
+          "label": "Notiz"
+        }
+      ],
+      "lock": {
+        "field": "status",
+        "values": ["abgeholt", "storniert"]
+      }
+    }
+  ],
+  "fragments": [],
+  "jsFunctions": [],
+  "pages": [
+    {
+      "slug": "start",
+      "parentSlug": null,
+      "meta": {
+        "title": "Dorfladen",
+        "pageType": "standard"
+      },
+      "sortOrder": 0,
+      "elements": [
+        {
+          "element_type": "text",
+          "ref_name": "kopf",
+          "config": {
+            "content": "# Dorfladen\nKühlprotokoll und Vorbestellungen.",
+            "renderMode": "markdown"
+          },
+          "data_source": null,
+          "sort_order": 0
+        }
+      ],
+      "layouts": {
+        "default": {
+          "gap": 8,
+          "items": [
+            {
+              "h": 2,
+              "w": 12,
+              "x": 0,
+              "y": 0,
+              "elementId": 0
+            }
+          ],
+          "version": 3,
+          "gridCols": 12,
+          "rowHeight": 60
+        },
+        "tablet": {
+          "gap": 8,
+          "items": [
+            {
+              "h": 2,
+              "w": 12,
+              "x": 0,
+              "y": 0,
+              "elementId": 0
+            }
+          ],
+          "version": 3,
+          "gridCols": 12,
+          "rowHeight": 60
+        },
+        "mobile": {
+          "gap": 8,
+          "items": [
+            {
+              "h": 2,
+              "w": 12,
+              "x": 0,
+              "y": 0,
+              "elementId": 0
+            }
+          ],
+          "version": 3,
+          "gridCols": 12,
+          "rowHeight": 60
+        }
+      },
+      "uiRules": []
+    }
+  ]
+}

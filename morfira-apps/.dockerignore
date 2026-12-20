@@ -1,0 +1,15 @@
+# Build context for the G8 images (repo root) — keep it lean, no secrets/artifacts.
+.git
+node_modules
+**/node_modules
+**/dist
+.turbo
+**/.turbo
+.env
+.env.*
+!.env.example
+data
+input
+playwright-report
+test-results
+*.log

@@ -1,0 +1,9 @@
+{
+  "name": "pdf_parser",
+  "version": "0.1.0",
+  "type": "parser",
+  "module_path": "pdf_parser",
+  "entrypoint": "PdfParser",
+  "config": {},
+  "description": "PDF-Text-Extraktion via pypdf (leichtgewichtig, ohne OCR)."
+}

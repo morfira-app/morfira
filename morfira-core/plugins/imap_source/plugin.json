@@ -1,0 +1,9 @@
+{
+  "name": "imap_source",
+  "version": "0.1.0",
+  "type": "data_source",
+  "module_path": "imap_source",
+  "entrypoint": "ImapSource",
+  "config": {},
+  "description": "IMAP-Postfach als Wissensquelle (E-Mails → Text; Passwort über verschlüsseltes Source-Secret; inkrementell via UID)."
+}

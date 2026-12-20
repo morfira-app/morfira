@@ -1,0 +1,9 @@
+{
+  "name": "plaintext_parser",
+  "version": "0.1.0",
+  "type": "parser",
+  "module_path": "plaintext_parser",
+  "entrypoint": "PlaintextParser",
+  "config": {},
+  "description": "Parser für Klartext-Dateien (.txt/.text/.log, text/*)."
+}

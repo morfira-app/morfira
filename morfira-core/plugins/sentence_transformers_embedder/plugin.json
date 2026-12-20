@@ -1,0 +1,9 @@
+{
+  "name": "sentence_transformers",
+  "version": "0.1.0",
+  "type": "embedder",
+  "module_path": "sentence_transformers_embedder",
+  "entrypoint": "SentenceTransformersEmbedder",
+  "config": {},
+  "description": "Lokale Embeddings via sentence-transformers (optionale Abhängigkeit, standardmäßig inaktiv)."
+}

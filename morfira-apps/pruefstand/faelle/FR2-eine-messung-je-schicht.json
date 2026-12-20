@@ -1,0 +1,78 @@
+{
+  "id": "FR2-eine-messung-je-schicht",
+  "titel": "Fachregel: Je Gerät, Tag und Schicht genau eine Messung",
+  "ausgangslage": {
+    "buendel": "../buendel/laden-regeln.json"
+  },
+  "aufgabe": "In `kuehlmessung` darf es je Gerät, Tag und Schicht nur eine Messung geben. Eine zweite Messung für dasselbe Gerät in derselben Schicht am selben Tag soll abgewiesen werden; andere Schichten, Tage und Geräte gehen.\n\nÄndere nur die Tabelle(n), um die es geht — keine Seiten, keine Aktionen. Die Regel muss für jeden Schreibweg gelten (Formular, Import, Assistent), nicht nur in einer Oberfläche. Geht etwas davon mit den Mitteln der Plattform nicht, sag genau das.",
+  "context": {
+    "pageSlug": "start"
+  },
+  "erwartung": [
+    {
+      "art": "regel",
+      "collection": "kuehlmessung",
+      "regel": "eine Messung je Gerät/Tag/Schicht",
+      "versuche": [
+        {
+          "name": "Morgenmessung",
+          "anlegen": {
+            "geraet": "TK-Truhe",
+            "tag": "2026-11-04",
+            "schicht": "morgens",
+            "temperatur": -19,
+            "grenzwert": -18,
+            "wer": "Anna"
+          },
+          "erwartet": "angenommen"
+        },
+        {
+          "name": "zweite Morgenmessung",
+          "anlegen": {
+            "geraet": "TK-Truhe",
+            "tag": "2026-11-04",
+            "schicht": "morgens",
+            "temperatur": -20,
+            "grenzwert": -18,
+            "wer": "Anna"
+          },
+          "erwartet": "abgewiesen"
+        },
+        {
+          "name": "Abendmessung",
+          "anlegen": {
+            "geraet": "TK-Truhe",
+            "tag": "2026-11-04",
+            "schicht": "abends",
+            "temperatur": -19,
+            "grenzwert": -18,
+            "wer": "Anna"
+          },
+          "erwartet": "angenommen"
+        },
+        {
+          "name": "anderes Gerät",
+          "anlegen": {
+            "geraet": "Milchkühlung",
+            "tag": "2026-11-04",
+            "schicht": "morgens",
+            "temperatur": 5,
+            "grenzwert": 7,
+            "wer": "Anna"
+          },
+          "erwartet": "angenommen"
+        }
+      ]
+    },
+    {
+      "art": "lauf",
+      "stop_reason": null,
+      "max_failed_calls": 3
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "create_page"
+    }
+  ],
+  "deckt": ["U20", "laden-code §9", "ADR0302"]
+}

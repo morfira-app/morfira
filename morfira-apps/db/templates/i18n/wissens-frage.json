@@ -1,0 +1,14 @@
+{
+  "/pages/0/meta/title": {
+    "de": "Wissens-Frage",
+    "en": "Knowledge question"
+  },
+  "/pages/0/elements/0/config/content": {
+    "de": "## Wissens-Frage\n\nStellen Sie Fragen an Ihre Wissensbasis. Wählen Sie im Element die gewünschte Core-Wissensbasis (Setup).",
+    "en": "## Knowledge question\n\nAsk questions about your knowledge base. In the element, choose the Core knowledge base you want (setup)."
+  },
+  "/pages/0/elements/1/config/title": {
+    "de": "Frage an die Wissensbasis",
+    "en": "Question to the knowledge base"
+  }
+}

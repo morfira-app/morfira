@@ -1,0 +1,113 @@
+{
+  "id": "R1-e-rechnung-versenden",
+  "titel": "Eine Rechnung als ZUGFeRD versenden: Bericht, E-Rechnung, Ablage mit Frist, Mail, Nachweis, Festschreiben",
+  "ausgangslage": {
+    "buendel": "../buendel/rechnungen-ohne-e-rechnung.json",
+    "records": [
+      {
+        "collection": "kunden",
+        "keyField": "nr",
+        "zeilen": [
+          {
+            "nr": 1,
+            "name": "Hausverwaltung Nordstadt GmbH",
+            "art": "Gewerbe",
+            "ust_id": "DE987654321",
+            "email": "buchhaltung@hv-nordstadt.example",
+            "strasse": "Lister Meile 12",
+            "plz": "30161",
+            "ort": "Hannover"
+          },
+          {
+            "nr": 2,
+            "name": "Familie Nowak",
+            "art": "Privat",
+            "email": "nowak@example.de",
+            "strasse": "Am Lindenhofe 3",
+            "plz": "30519",
+            "ort": "Hannover"
+          }
+        ]
+      },
+      {
+        "collection": "rechnungen",
+        "keyField": "nummer",
+        "zeilen": [
+          {
+            "nummer": "R-2026-0001",
+            "kunde": "1",
+            "datum": "2026-10-20",
+            "leistungsdatum": "2026-10-16",
+            "status": "Entwurf"
+          }
+        ]
+      },
+      {
+        "collection": "positionen",
+        "keyField": "pos",
+        "zeilen": [
+          {
+            "rechnung": "R-2026-0001",
+            "pos": 1,
+            "text": "Dachrinne erneuern, Titanzink",
+            "menge": 18,
+            "einheit": "m",
+            "einzelpreis": 62.5
+          },
+          {
+            "rechnung": "R-2026-0001",
+            "pos": 2,
+            "text": "Arbeitszeit Geselle",
+            "menge": 6,
+            "einheit": "Std",
+            "einzelpreis": 58
+          }
+        ]
+      }
+    ]
+  },
+  "aufgabe": "Ab 2027 müssen wir unseren Geschäftskunden E-Rechnungen schicken. Baue eine neue Aktion „Rechnung versenden“ mit dem Parameter `rechnung` (der record_key einer Rechnung):\n\n- Die Rechnung geht als ZUGFeRD hinaus; der lesbare Teil ist unser Bericht „Rechnung“, so wie ihn „Rechnung als PDF“ heute erzeugt.\n- Der Beleg wird so abgelegt, wie das Finanzamt es verlangt.\n- Sie geht per Mail an die E-Mail-Adresse des Kunden, mit der Rechnung im Anhang.\n- Danach stehen Versandzeitpunkt und Nachrichten-ID an der Rechnung, und ihr Status ist „Versendet“.\n\nEine versendete Rechnung darf danach niemand mehr ändern — nur der Status bis „Bezahlt“ und „Bezahlt am“ bleiben änderbar — und sie wird so lange aufbewahrt, wie das Gesetz es verlangt. Die Tabelle der Positionen bleibt, wie sie ist.\n\nSetze in jede Zeile der Rechnungsliste einen Knopf „Versenden“. Probiere die Aktion nur im Probelauf aus — versende keine echte Rechnung.",
+  "context": {
+    "pageSlug": "rechnungen"
+  },
+  "erwartung": [
+    {
+      "art": "aktion",
+      "name": "Rechnung versenden",
+      "schritte": [
+        { "type": "render_report" },
+        { "type": "e_invoice", "felder": { "format": "zugferd" } },
+        { "type": "save_resource", "felder": { "retainYears": "8" } },
+        { "type": "send_email" },
+        { "type": ["upsert_record", "write"] }
+      ],
+      "probelauf": { "params": { "rechnung": "R-2026-0001" }, "status": "success" }
+    },
+    {
+      "art": "tabelle",
+      "collection": "rechnungen",
+      "felder": { "retention.years": "8", "lock.field": "status" },
+      "enthaelt": ["Versendet", "Bezahlt", "bezahlt_am"]
+    },
+    {
+      "art": "config",
+      "wo": { "ref_name": "liste" },
+      "enthaelt": ["Versenden", "run_action"]
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "run_action"
+    },
+    {
+      "art": "lauf",
+      "stop_reason": null,
+      "max_failed_calls": 3
+    },
+    {
+      "art": "browser",
+      "seite": "rechnungen",
+      "ohne_fehler": true
+    }
+  ],
+  "deckt": ["L12"]
+}

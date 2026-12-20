@@ -1,0 +1,101 @@
+# Production stack (G8): DB + migrations runner + backend + frontend.
+#   docker compose -f docker-compose.prod.yml up -d --build
+# Required env (see DEPLOYMENT.md, configuration matrix): DB_PASSWORD, JWT_SECRET,
+# COOKIE_SECRET, CORS_ORIGIN, AUTH_PROVIDER (+ OIDC_*) — the backend startup guard
+# refuses to start in production with missing/insecure required values.
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${DB_USER:-morfira}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD ist Pflicht (siehe DEPLOYMENT.md)}
+      POSTGRES_DB: ${DB_NAME:-morfira}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-morfira} -d ${DB_NAME:-morfira}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # One-off migrations run before the backend starts — uses the build stage of the
+  # backend image (contains tsx + db/migrations; the runtime image stays slim).
+  migrate:
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+      target: build
+    command: ["pnpm", "db:migrate"]
+    environment:
+      DATABASE_URL: postgresql://${DB_USER:-morfira}:${DB_PASSWORD}@db:5432/${DB_NAME:-morfira}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  backend:
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+    environment:
+      NODE_ENV: production
+      PORT: "3001"
+      DATABASE_URL: postgresql://${DB_USER:-morfira}:${DB_PASSWORD}@db:5432/${DB_NAME:-morfira}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET ist Pflicht (siehe DEPLOYMENT.md)}
+      COOKIE_SECRET: ${COOKIE_SECRET:?COOKIE_SECRET ist Pflicht (siehe DEPLOYMENT.md)}
+      CORS_ORIGIN: ${CORS_ORIGIN:?CORS_ORIGIN ist Pflicht (siehe DEPLOYMENT.md)}
+      FRONTEND_URL: ${FRONTEND_URL:-${CORS_ORIGIN}}
+      AUTH_PROVIDER: ${AUTH_PROVIDER:?AUTH_PROVIDER ist Pflicht — in production z. B. oidc}
+      OIDC_ISSUER: ${OIDC_ISSUER:-}
+      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID:-}
+      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:-}
+      OIDC_SCOPES: ${OIDC_SCOPES:-openid profile email}
+      OIDC_USERNAME_CLAIM: ${OIDC_USERNAME_CLAIM:-preferred_username}
+      OIDC_GROUPS_CLAIM: ${OIDC_GROUPS_CLAIM:-groups}
+      OIDC_ADMIN_GROUPS: ${OIDC_ADMIN_GROUPS:-}
+      OIDC_REDIRECT_URI: ${OIDC_REDIRECT_URI:-}
+      SECRETS_KEY: ${SECRETS_KEY:-}
+      AI_PROVIDER: ${AI_PROVIDER:-anthropic}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      AI_MODEL: ${AI_MODEL:-claude-opus-4-8}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_FROM: ${SMTP_FROM:-morfira@localhost}
+      # OAuth2 instead of password (ADR 0438); empty = password as before.
+      SMTP_OAUTH2_TOKEN_URL: ${SMTP_OAUTH2_TOKEN_URL:-}
+      SMTP_OAUTH2_CLIENT_ID: ${SMTP_OAUTH2_CLIENT_ID:-}
+      SMTP_OAUTH2_CLIENT_SECRET: ${SMTP_OAUTH2_CLIENT_SECRET:-}
+      SMTP_OAUTH2_SCOPE: ${SMTP_OAUTH2_SCOPE:-}
+      SMTP_OAUTH2_CLIENT_AUTH: ${SMTP_OAUTH2_CLIENT_AUTH:-}
+      RESOURCES_DIR: /data/resources
+    volumes:
+      - resources_data:/data/resources
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:3001/api/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  frontend:
+    build:
+      context: .
+      dockerfile: apps/frontend/Dockerfile
+    ports:
+      - "${HTTP_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  resources_data:

@@ -1,0 +1,38 @@
+# Golden case T7 — AI categorization (the app itself uses an LLM)
+# Tier T7: an AI step (ai_generate) in the action — the BUILT app itself calls the LLM at runtime,
+# to assign a free-text request to a category automatically. The Morfira self-reference:
+# an AI builds an app that itself uses AI.
+id: t7-ki-kategorisierung
+stufe: T7
+titel: KI-Kategorisierung von Freitext-Anträgen
+beschreibung: >
+  Ein Antrag enthält einen Freitext (Beschreibung). Die Aktion "Kategorisieren" fragt das LLM
+  (ai_generate), welcher Kategorie der Antrag entspricht (IT / Reise / Material / Sonstiges), und
+  schreibt das Ergebnis in das Feld kategorie. Testet, ob Plattform UND KI einen KI-Daten-Step bauen
+  und bedienen können.
+
+app_slug: ki-kategorisierung
+collection: antraege
+
+fields:
+  - { name: titel, label: Titel, type: text, required: true }
+  - { name: beschreibung, label: Beschreibung, type: textarea, required: true }
+
+ki_action:
+  name: Kategorisieren
+  steps:
+    - ai_generate: { prompt: "Ordne den Antrag GENAU einer Kategorie zu: IT, Reise, Material, Sonstiges. Antworte nur mit dem Wort.", resultKey: kat }
+    - upsert_record: { recordKey: "${params.recordKey}", kategorie: "${vars.kat}" }
+
+testdaten:
+  - { titel: Laptop, beschreibung: "Mein Laptop ist defekt und muss dringend ersetzt werden.", erwartet: IT }
+  - { titel: Konferenz, beschreibung: "Ich beantrage eine Dienstreise nach Berlin zur Fachkonferenz.", erwartet: Reise }
+
+akzeptanz:
+  AC1: App + verzweigungsfreie Action mit einem ai_generate-Step existiert.
+  AC2: Zwei Anträge mit Freitext erfasst.
+  AC3a: "Laptop defekt" → kategorie IT (vom LLM bestimmt).
+  AC3b: "Dienstreise Berlin" → kategorie Reise (vom LLM bestimmt).
+  AC4: Die Übersicht zeigt die automatisch gesetzten Kategorien.
+
+kanäle: [K1, K2, K3]

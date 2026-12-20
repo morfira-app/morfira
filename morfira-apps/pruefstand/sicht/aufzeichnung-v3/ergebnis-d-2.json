@@ -1,0 +1,242 @@
+[
+ {
+  "bild": "bild-d1.png",
+  "pflicht": {
+   "K1": {
+    "wert": "ja",
+    "beleg": "Titel 'Wochenstart' mit Untertitel 'Ihre Projekte, die Fristen der naechsten 14 Tage und was liegen geblieben ist - auf einen Blick.'"
+   },
+   "K2": {
+    "wert": "ja",
+    "beleg": "Knopf 'Zeit erfassen' (blau gefuellt) und 'Termin anlegen' oben rechts; 'Neues Projekt' im Kartenkopf."
+   },
+   "F1": {
+    "wert": "ja",
+    "beleg": "Kacheln, Tabelle 'Meine Projekte' und untere Bloecke liegen alle als weisse Karten mit Rand auf dem Grund."
+   },
+   "F2": {
+    "wert": "ja",
+    "beleg": "Tabellenkarte und die zwei unteren Karten enden rechts an derselben Kante (ca. x=1415)."
+   },
+   "W1": {
+    "wert": "ja",
+    "beleg": "Phase als Plaketten (Objektbetreuung, Bauueberwachung, Vergabe ...), offene Maengel als Zahlenplakette."
+   },
+   "W2": {
+    "wert": "ja",
+    "beleg": "Betraege mit Euro-Zeichen in 'Leistung erbracht' und 'Deckung', rechtsbuendig; LPH und Maengel ebenfalls buendig."
+   },
+   "W3": {
+    "wert": "ja",
+    "beleg": "Alle Phasen in der Tabelle gleichartig als Plakette, nur farblich nach Stufe unterschieden."
+   },
+   "A1": {
+    "wert": "ja",
+    "beleg": "Aktiver Menueeintrag blau; 'Zeit erfassen' blau, Plaketten blau; Warnkacheln rot/orange sind semantisch."
+   },
+   "L1": {
+    "wert": "ja",
+    "beleg": "Kein abgeschnittener Text in Titel, Spalten oder Kacheln sichtbar; kein Quer-Scrollen; Datum 'Do 19.11., 10:00' nicht umgebrochen."
+   },
+   "L2": {
+    "wert": "ja",
+    "beleg": "Keine nennenswerte Leerflaeche."
+   },
+   "L3": {
+    "wert": "ja",
+    "beleg": "Keine Blaetterleiste, keine Filterzeile unter Spalten; ein einzelner Filter-Knopf im Kartenkopf."
+   },
+   "L4": {
+    "wert": "ja",
+    "beleg": "Keine Fehlermeldung oder Ladehinweis sichtbar."
+   },
+   "D1": {
+    "wert": "ja",
+    "beleg": "Vier Kacheln mit unterschiedlichen Werten (8, 49.385 EUR, 4, 0); ueberfaellige Maengel rot und offene Rechnungen orange hervorgehoben, andere neutral."
+   }
+  },
+  "skalen": {
+   "hierarchie": {
+    "wert": 4,
+    "beleg": "Titel, rote Warnkachel, dann Hauptliste klar gestaffelt; Warnungen fallen zuerst auf."
+   },
+   "buendigkeit": {
+    "wert": 5,
+    "beleg": "Alle Karten auf gemeinsamen Kanten links und rechts, gleichmaessige Abstaende."
+   },
+   "dichte": {
+    "wert": 5,
+    "beleg": "Flaeche gut genutzt, nichts leer oder gequetscht."
+   },
+   "lesbarkeit_werte": {
+    "wert": 5,
+    "beleg": "Betraege, Plaketten, Datum durchgehend formatiert, Zahlen buendig."
+   },
+   "eigenstaendigkeit": {
+    "wert": 3,
+    "beleg": "Kacheln plus Tabelle plus Bloecke ist schablonenhaft, aber Warnkacheln und Fristen-Text sind zweckgerecht."
+   }
+  },
+  "befunde": []
+ },
+ {
+  "bild": "bild-d2.png",
+  "pflicht": {
+   "K1": {
+    "wert": "ja",
+    "beleg": "Titel 'Materialstamm' mit Untertitel 'Artikel mit Einkaufs- und Verkaufspreis und Lagerbestand - Grundlage fuer Aufmass und Rechnung.'"
+   },
+   "K2": {
+    "wert": "ja",
+    "beleg": "Knopf 'Neu' (orange gefuellt) im Kartenkopf Artikel; 'Speichern' im Formular."
+   },
+   "F1": {
+    "wert": "ja",
+    "beleg": "Tabelle und Formular liegen beide als weisse Karten auf dem grauen Grund."
+   },
+   "F2": {
+    "wert": "n/a",
+    "beleg": "Nur eine Tabelle; Tabellenkarte und Formularkarte stehen nebeneinander, nicht untereinander."
+   },
+   "W1": {
+    "wert": "ja",
+    "beleg": "Kategorie als Plaketten (Kabel, Installation, Schutztechnik, Leuchten) lesbar."
+   },
+   "W2": {
+    "wert": "ja",
+    "beleg": "Einkauf und Verkauf mit Euro-Zeichen, rechtsbuendig; Bestand mit Einheit (250 m, 120 Stk.) rechtsbuendig."
+   },
+   "W3": {
+    "wert": "ja",
+    "beleg": "Alle Kategorien einheitlich als Plakette."
+   },
+   "A1": {
+    "wert": "ja",
+    "beleg": "Aktiver Menueeintrag orange; Knoepfe 'Neu' und 'Speichern' orange, ebenso Zeilenmarker; kein abweichender Knopf."
+   },
+   "L1": {
+    "wert": "ja",
+    "beleg": "Nichts abgeschnitten, kein Quer-Scrollen; Formular scrollt nur senkrecht (Abschnitt 'Lager' angeschnitten)."
+   },
+   "L2": {
+    "wert": "ja",
+    "beleg": "Unter der Tabelle ca. 20 % Bildhoehe leer, unter einem Viertel."
+   },
+   "L3": {
+    "wert": "ja",
+    "beleg": "Keine Blaetterleiste, keine Filterzeilen; Loeschen nur als ein Symbol im Formular, nicht je Zeile."
+   },
+   "L4": {
+    "wert": "ja",
+    "beleg": "Keine Fehlermeldung oder Ladehinweis."
+   },
+   "D1": {
+    "wert": "n/a",
+    "beleg": "Keine Kennzahl-Kacheln im Bild."
+   }
+  },
+  "skalen": {
+   "hierarchie": {
+    "wert": 4,
+    "beleg": "Titel, Liste und Detailformular klar; Zeile M-1006 mit Warnung 15 Stk. faellt auf."
+   },
+   "buendigkeit": {
+    "wert": 4,
+    "beleg": "Karten teilen obere Kante und Raender; Tabellenkarte endet frueher als Formular unten, leichter Ausreisser."
+   },
+   "dichte": {
+    "wert": 4,
+    "beleg": "Gut genutzt, unter der Tabelle etwas Leerraum."
+   },
+   "lesbarkeit_werte": {
+    "wert": 5,
+    "beleg": "Betraege, Einheiten, Plaketten durchgehend formatiert und buendig."
+   },
+   "eigenstaendigkeit": {
+    "wert": 3,
+    "beleg": "Liste mit Detailformular daneben und markierter Zeile ist zweckgerecht, sonst Standardaufbau."
+   }
+  },
+  "befunde": []
+ },
+ {
+  "bild": "bild-d3.png",
+  "pflicht": {
+   "K1": {
+    "wert": "ja",
+    "beleg": "Titel 'Wochenstart' mit Untertitel 'Ihre Projekte, die Fristen der naechsten 14 Tage und was liegen geblieben ist - auf einen Blick.'"
+   },
+   "K2": {
+    "wert": "ja",
+    "beleg": "Knopf 'Zeit erfassen' (blau gefuellt) und 'Termin anlegen' oben rechts; 'Neues Projekt' im Kartenkopf."
+   },
+   "F1": {
+    "wert": "ja",
+    "beleg": "Kacheln, Tabelle und untere Bloecke sind alle umrandete weisse Karten."
+   },
+   "F2": {
+    "wert": "ja",
+    "beleg": "Tabellenkarte und die zwei unteren Karten enden rechts an derselben Kante (ca. x=1415)."
+   },
+   "W1": {
+    "wert": "ja",
+    "beleg": "Phase als Plaketten (Objektbetreuung, Bauueberwachung, Vergabe ...), offene Maengel als Zahlenplakette."
+   },
+   "W2": {
+    "wert": "ja",
+    "beleg": "Betraege mit Euro-Zeichen in 'Leistung erbracht' und 'Deckung', rechtsbuendig; LPH und Maengel ebenfalls buendig."
+   },
+   "W3": {
+    "wert": "ja",
+    "beleg": "Alle Phasen einheitlich als eckige Plakette."
+   },
+   "A1": {
+    "wert": "ja",
+    "beleg": "Aktiver Menueeintrag blau, 'Zeit erfassen' blau, Plaketten blau; Warnkacheln semantisch."
+   },
+   "L1": {
+    "wert": "ja",
+    "beleg": "Nichts abgeschnitten, kein Quer-Scrollen; Spaltenkoepfe in Grossbuchstaben vollstaendig lesbar."
+   },
+   "L2": {
+    "wert": "ja",
+    "beleg": "Keine nennenswerte Leerflaeche."
+   },
+   "L3": {
+    "wert": "ja",
+    "beleg": "Keine Blaetterleiste, keine Filterzeile unter Spalten; ein einzelner Filter-Knopf im Kartenkopf."
+   },
+   "L4": {
+    "wert": "ja",
+    "beleg": "Keine Fehlermeldung oder Ladehinweis sichtbar."
+   },
+   "D1": {
+    "wert": "ja",
+    "beleg": "Vier Kacheln mit unterschiedlichen Werten (8, 49.385 EUR, 4, 0); ueberfaellige Maengel rot und offene Rechnungen orange hervorgehoben, andere neutral."
+   }
+  },
+  "skalen": {
+   "hierarchie": {
+    "wert": 4,
+    "beleg": "Fetter Titel, rote Warnkachel, dunkler Tabellenkopf; Reihenfolge klar, der schwarze Kopf konkurriert aber leicht."
+   },
+   "buendigkeit": {
+    "wert": 5,
+    "beleg": "Alle Karten auf gemeinsamen Kanten, gleichmaessige Abstaende."
+   },
+   "dichte": {
+    "wert": 5,
+    "beleg": "Flaeche genutzt, nichts leer oder gequetscht."
+   },
+   "lesbarkeit_werte": {
+    "wert": 5,
+    "beleg": "Betraege mit Euro, Plaketten, Datum formatiert, Zahlen buendig."
+   },
+   "eigenstaendigkeit": {
+    "wert": 3,
+    "beleg": "Gleiches Geruest wie Kacheln plus Tabelle plus Bloecke; kraeftigere Typografie, aber Aufbau schablonenhaft."
+   }
+  },
+  "befunde": []
+ }
+]

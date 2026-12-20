@@ -1,0 +1,9 @@
+{
+  "name": "sql_source",
+  "version": "0.1.0",
+  "type": "data_source",
+  "module_path": "sql_source",
+  "entrypoint": "SqlSource",
+  "config": {},
+  "description": "Zeilen einer SQL-Query als Wissensquelle (read-only erzwungen; Connection-URL über verschlüsseltes Source-Secret)."
+}

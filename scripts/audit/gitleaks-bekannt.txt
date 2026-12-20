@@ -1,0 +1,27 @@
+# Bekannte gitleaks-Funde — keine echten Geheimnisse. Bewertet von gitleaks-bewerten.py (Job
+# `geheimnisse` in .github/workflows/ci.yml). Format: Regel<TAB>Datei, je Fund eine Zeile; eine Datei
+# mit zwei Funden steht zweimal da. Neue Zeile nur, wenn der Fund geprüft ist.
+#
+# Schlüssel-Attrappen in Tests: Sie prüfen, dass echte Schlüssel nicht ins Log, in eine Antwort oder
+# in eine Vorlage gelangen.
+generic-api-key	morfira-apps/apps/backend/src/__tests__/abfrage-kern.test.ts
+generic-api-key	morfira-apps/apps/backend/src/__tests__/geheime-pfade-nicht-im-log.test.ts
+generic-api-key	morfira-apps/apps/backend/src/__tests__/geraet-sitzung.test.ts
+generic-api-key	morfira-apps/apps/backend/src/__tests__/llm-connection-secret.test.ts
+generic-api-key	morfira-apps/apps/backend/src/__tests__/startup-checks.test.ts
+generic-api-key	morfira-apps/apps/backend/src/__tests__/web-push-krypto.test.ts
+generic-api-key	morfira-apps/apps/backend/src/__tests__/webhook-eingang.test.ts
+generic-api-key	morfira-apps/apps/backend/src/__tests__/webhook-signatur.test.ts
+generic-api-key	morfira-apps/apps/backend/src/__tests__/webhook-signatur.test.ts
+generic-api-key	morfira-apps/apps/frontend/src/__tests__/geraet-personenwechsel.test.tsx
+generic-api-key	morfira-apps/apps/frontend/src/__tests__/webhook-token-einmal.test.tsx
+generic-api-key	morfira-apps/packages/builder-shared/src/__tests__/geheime-pfade.test.ts
+generic-api-key	morfira-apps/packages/zod-schemas/src/__tests__/connector-template.test.ts
+generic-api-key	morfira-apps/packages/zod-schemas/src/__tests__/connector-template.test.ts
+generic-api-key	morfira-core/backend/tests/test_platzhalter_schluessel.py
+private-key	scripts/__tests__/backup.test.sh
+#
+# Fehlalarm in einer Steuerdatei: „`Authorization`-Header“ sieht für die Regel wie eine Zuweisung aus.
+# (Die drei Fehlalarme in deutschen Kommentaren von api-client.ts/resource-links.ts sind mit der
+# Übersetzung der Kommentare entfallen.)
+generic-api-key	morfira-apps/CLAUDE.md

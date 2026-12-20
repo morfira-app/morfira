@@ -1,0 +1,45 @@
+# Validation use case (golden set)
+id: t1-besucherregistrierung
+tier: T1            # CRUD (form + table over the app record store)
+title: Besucherregistrierung
+description: >
+  Eine interne App, mit der Mitarbeitende Besucher erfassen (Name, Firma, Grund) und in einer
+  Übersicht alle erfassten Besucher sehen. Klassischer CRUD-Fall für den Mittelstand.
+
+# Domain model that the app is to implement.
+app:
+  name: Besucherregistrierung
+  collection: besucher
+  fields:
+    - { key: name,  label: Name,  type: text, required: true }
+    - { key: firma, label: Firma, type: text }
+    - { key: grund, label: Grund, type: text }
+  pages:
+    - { slug: erfassen,  title: Besucher erfassen, elements: [record-form] }
+    - { slug: uebersicht, title: Übersicht,         elements: [table] }
+
+# Channels in which this use case is validated (phase 0: K1 only).
+channels: [K1]   # K1 = build via browser editor + use via browser
+
+# Test data for the usage step.
+testdata:
+  besucher:
+    name: Erika Mustermann
+    firma: Beispiel GmbH
+    grund: Wartung
+
+# Machine-checkable acceptance criteria. Every line is verified automatically
+# (source: db = SQL against the shared DB, ui = Playwright assertion, api = HTTP).
+acceptance:
+  - id: AC1
+    desc: Die App 'Besucherregistrierung' existiert mit mindestens zwei Seiten.
+    source: db
+  - id: AC2
+    desc: Das Formular legt beim Absenden einen Datensatz in der Collection 'besucher' an.
+    source: db
+  - id: AC3
+    desc: Der angelegte Datensatz trägt name='Erika Mustermann' (Daten kommen wirklich an).
+    source: db
+  - id: AC4
+    desc: Die Übersicht-Seite zeigt 'Erika Mustermann' in der Tabelle (End-to-End sichtbar).
+    source: ui

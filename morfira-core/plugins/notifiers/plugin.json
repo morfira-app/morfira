@@ -1,0 +1,9 @@
+{
+  "name": "webhook / smtp",
+  "version": "0.1.0",
+  "type": "notifier",
+  "module_path": "notifiers",
+  "entrypoint": "WebhookNotifier | SmtpNotifier (zwei Registry-Einträge, ein Modul)",
+  "config": {},
+  "description": "Benachrichtigungs-Kanäle: Webhook-POST und SMTP-E-Mail."
+}

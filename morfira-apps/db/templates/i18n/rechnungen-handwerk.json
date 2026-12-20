@@ -1,0 +1,726 @@
+{
+  "/pages/0/meta/title": {
+    "de": "Rechnungen",
+    "en": "Invoices"
+  },
+  "/pages/0/meta/help": {
+    "de": "## Ablauf\n\n1. **Neue Rechnung:** ohne Auswahl in der Liste das Formular „Rechnung\" ausfüllen und speichern — die Nummer vergibt die Datenbank.\n2. **Positionen:** Rechnung in der Liste wählen, unten „Neue Zeile\" — Arbeit, Material, Pauschalen.\n3. **Festschreiben:** prüft die Rechnung als E-Rechnung und macht sie unveränderlich. Fehlt eine Pflichtangabe, sagt die Meldung welche.\n4. **Versenden:** im Format des Kunden (ZUGFeRD, XRechnung oder PDF), mit Ablage für acht Jahre und Versandnachweis.\n5. **Korrigieren:** nie ändern, sondern **stornieren** — es entsteht eine Stornorechnung als Entwurf, die festgeschrieben und versendet wird.\n\nEin Entwurf wird **verworfen**, nicht gelöscht: So bleibt die Nummernfolge lückenlos.\n\n## Firmendaten\n\nName, Anschrift, USt-IdNr., Bankverbindung und die Rechnungsarten stehen unter **Verwaltung → Variablen** dieser App. Die Rechnungsarten für Abschlags-, Schluss- und Stornorechnungen (`TYP_*`) mit dem Steuerberater abstimmen.",
+    "en": "## Process\n\n1. **New invoice:** with nothing selected in the list, fill in the \"Invoice\" form and save — the database assigns the number.\n2. **Line items:** select an invoice in the list, then \"New row\" below — labor, material, flat rates.\n3. **Lock:** checks the invoice as an e-invoice and makes it immutable. If a required detail is missing, the message says which.\n4. **Send:** in the customer's format (ZUGFeRD, XRechnung, or PDF), with eight-year storage and proof of delivery.\n5. **Correct:** never edit, always **cancel** — this creates a cancellation invoice as a draft, which is locked and sent.\n\nA draft is **discarded**, not deleted: that keeps the number sequence gapless.\n\n## Company data\n\nName, address, VAT ID, bank details, and the invoice types are under **Administration → Variables** of this app. Coordinate the invoice types for partial, final, and cancellation invoices (`TYP_*`) with your tax advisor."
+  },
+  "/pages/0/elements/0/config/content": {
+    "de": "## Rechnungen\nListe wählen → Kopf und Positionen bearbeiten → **Festschreiben** → **Versenden**. Korrekturen nur per **Stornieren**. Firmendaten unter *Verwaltung → Variablen*.",
+    "en": "## Invoices\nSelect from list → edit header and line items → **Lock** → **Send**. Corrections only via **Cancel**. Company data under *Administration → Variables*."
+  },
+  "/pages/0/elements/1/config/title": {
+    "de": "Rechnungen",
+    "en": "Invoices"
+  },
+  "/pages/0/elements/1/config/columns/0/title": {
+    "de": "Schlüssel",
+    "en": "Key"
+  },
+  "/pages/0/elements/1/config/columns/1/title": {
+    "de": "Nummer",
+    "en": "Number"
+  },
+  "/pages/0/elements/1/config/columns/2/title": {
+    "de": "Typ",
+    "en": "Type"
+  },
+  "/pages/0/elements/1/config/columns/3/title": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/pages/0/elements/1/config/columns/4/title": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/pages/0/elements/1/config/columns/5/title": {
+    "de": "Bauvorhaben",
+    "en": "Construction project"
+  },
+  "/pages/0/elements/1/config/columns/6/title": {
+    "de": "Betrag",
+    "en": "Amount"
+  },
+  "/pages/0/elements/1/config/columns/7/title": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/0/elements/1/config/columns/8/title": {
+    "de": "Beleg",
+    "en": "Document"
+  },
+  "/pages/0/elements/1/config/columns/9/title": {
+    "de": "Beleg-Adresse",
+    "en": "Document address"
+  },
+  "/pages/0/elements/1/config/options/emptyText": {
+    "de": "Noch keine Rechnungen — Formular rechts ausfüllen.",
+    "en": "No invoices yet — fill in the form on the right."
+  },
+  "/pages/0/elements/1/config/options/rowActions/0/label": {
+    "de": "PDF ansehen",
+    "en": "View PDF"
+  },
+  "/pages/0/elements/1/config/options/rowActions/1/label": {
+    "de": "Festschreiben",
+    "en": "Lock"
+  },
+  "/pages/0/elements/1/config/options/rowActions/1/confirm/title": {
+    "de": "Rechnung ${row.rechnung_nr} festschreiben?",
+    "en": "Lock invoice ${row.rechnung_nr}?"
+  },
+  "/pages/0/elements/1/config/options/rowActions/1/confirm/text": {
+    "de": "Danach lassen sich Kopf und Positionen nicht mehr ändern; Korrektur nur per Storno.",
+    "en": "After this, header and line items can no longer be changed; corrections only via cancellation."
+  },
+  "/pages/0/elements/1/config/options/rowActions/2/label": {
+    "de": "Versenden",
+    "en": "Send"
+  },
+  "/pages/0/elements/1/config/options/rowActions/2/confirm/title": {
+    "de": "Rechnung ${row.rechnung_nr} versenden?",
+    "en": "Send invoice ${row.rechnung_nr}?"
+  },
+  "/pages/0/elements/1/config/options/rowActions/2/confirm/text": {
+    "de": "An die E-Mail-Adresse des Kunden.",
+    "en": "To the customer's email address."
+  },
+  "/pages/0/elements/1/config/options/rowActions/3/label": {
+    "de": "Stornieren",
+    "en": "Cancel"
+  },
+  "/pages/0/elements/1/config/options/rowActions/3/confirm/title": {
+    "de": "Rechnung ${row.rechnung_nr} stornieren?",
+    "en": "Cancel invoice ${row.rechnung_nr}?"
+  },
+  "/pages/0/elements/1/config/options/rowActions/3/confirm/text": {
+    "de": "Es entsteht eine Stornorechnung als Entwurf; diese Rechnung steht danach auf „Storniert\".",
+    "en": "A cancellation invoice is created as a draft; this invoice is then set to \"Canceled\"."
+  },
+  "/pages/0/elements/1/config/options/rowActions/4/label": {
+    "de": "Entwurf verwerfen",
+    "en": "Discard draft"
+  },
+  "/pages/0/elements/1/config/options/rowActions/4/confirm/title": {
+    "de": "Entwurf ${row.rechnung_nr} verwerfen?",
+    "en": "Discard draft ${row.rechnung_nr}?"
+  },
+  "/pages/0/elements/1/config/options/rowActions/4/confirm/text": {
+    "de": "Die Nummer bleibt belegt.",
+    "en": "The number stays reserved."
+  },
+  "/pages/0/elements/2/config/title": {
+    "de": "Rechnung",
+    "en": "Invoice"
+  },
+  "/pages/0/elements/2/config/fields/0/label": {
+    "de": "Rechnungstyp",
+    "en": "Invoice type"
+  },
+  "/pages/0/elements/2/config/fields/1/label": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/pages/0/elements/2/config/fields/2/label": {
+    "de": "Rechnungsdatum",
+    "en": "Invoice date"
+  },
+  "/pages/0/elements/2/config/fields/3/label": {
+    "de": "Fällig am",
+    "en": "Due on"
+  },
+  "/pages/0/elements/2/config/fields/4/label": {
+    "de": "Leistung von",
+    "en": "Service from"
+  },
+  "/pages/0/elements/2/config/fields/5/label": {
+    "de": "Leistung bis",
+    "en": "Service until"
+  },
+  "/pages/0/elements/2/config/fields/6/label": {
+    "de": "Bauvorhaben",
+    "en": "Construction project"
+  },
+  "/pages/0/elements/2/config/fields/6/helpText": {
+    "de": "Schlussrechnungen ziehen die Abschläge desselben Bauvorhabens ab.",
+    "en": "Final invoices deduct the partial invoices of the same construction project."
+  },
+  "/pages/0/elements/2/config/fields/7/label": {
+    "de": "Bestellnummer / Ihr Zeichen",
+    "en": "Order number / Your reference"
+  },
+  "/pages/0/elements/2/config/fields/8/label": {
+    "de": "§ 13b (Steuerschuldnerschaft des Empfängers)",
+    "en": "§ 13b (reverse charge)"
+  },
+  "/pages/0/elements/2/config/fields/9/label": {
+    "de": "Text zur Rechnung",
+    "en": "Invoice text"
+  },
+  "/pages/0/elements/2/config/fields/10/label": {
+    "de": "Bezahlt am",
+    "en": "Paid on"
+  },
+  "/pages/0/elements/3/config/title": {
+    "de": "Positionen",
+    "en": "Line items"
+  },
+  "/pages/0/elements/3/config/columns/0/title": {
+    "de": "Schlüssel",
+    "en": "Key"
+  },
+  "/pages/0/elements/3/config/columns/1/title": {
+    "de": "Rechnung",
+    "en": "Invoice"
+  },
+  "/pages/0/elements/3/config/columns/2/title": {
+    "de": "Pos.",
+    "en": "Item"
+  },
+  "/pages/0/elements/3/config/columns/3/title": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "/pages/0/elements/3/config/columns/4/title": {
+    "de": "Leistung",
+    "en": "Service"
+  },
+  "/pages/0/elements/3/config/columns/5/title": {
+    "de": "Menge",
+    "en": "Quantity"
+  },
+  "/pages/0/elements/3/config/columns/6/title": {
+    "de": "Einheit",
+    "en": "Unit"
+  },
+  "/pages/0/elements/3/config/columns/7/title": {
+    "de": "Einzelpreis",
+    "en": "Unit price"
+  },
+  "/pages/0/elements/3/config/columns/8/title": {
+    "de": "USt %",
+    "en": "VAT %"
+  },
+  "/pages/0/elements/3/config/options/emptyText": {
+    "de": "Noch keine Positionen — „Neue Zeile\".",
+    "en": "No line items yet — \"New row\"."
+  },
+  "/pages/0/elements/3/config/options/pendingParamsMessage": {
+    "de": "Oben eine Rechnung wählen.",
+    "en": "Select an invoice above."
+  },
+  "/pages/0/elements/3/config/options/editing/addRow/label": {
+    "de": "Neue Zeile",
+    "en": "New row"
+  },
+  "/pages/0/elements/4/config/title": {
+    "de": "Summen",
+    "en": "Totals"
+  },
+  "/pages/0/elements/4/config/columns/0/title": {
+    "de": "Netto",
+    "en": "Net"
+  },
+  "/pages/0/elements/4/config/columns/1/title": {
+    "de": "Umsatzsteuer",
+    "en": "VAT"
+  },
+  "/pages/0/elements/4/config/columns/2/title": {
+    "de": "Brutto",
+    "en": "Gross"
+  },
+  "/pages/0/elements/4/config/columns/3/title": {
+    "de": "davon Arbeit (§ 35a)",
+    "en": "of which labor (§ 35a)"
+  },
+  "/pages/0/elements/4/config/options/pendingParamsMessage": {
+    "de": "Oben eine Rechnung wählen.",
+    "en": "Select an invoice above."
+  },
+  "/pages/1/meta/title": {
+    "de": "Kunden",
+    "en": "Customers"
+  },
+  "/pages/1/meta/help": {
+    "de": "## Kunden\n\nDie **Kundenart** steuert, was eine Rechnung braucht: Geschäftskunden bekommen eine E-Rechnung (ZUGFeRD), öffentliche Auftraggeber eine XRechnung mit **Leitweg-ID**, Privatkunden ein PDF mit den Hinweisen nach § 14 UStG und § 35a EStG.\n\nOhne **E-Mail** lässt sich eine Rechnung nicht versenden.\n\n**Öffentliche Auftraggeber:** Die Leitweg-ID steht im Auftrag (`99…` = Bund, `01…`–`16…` = ein Land oder eine Kommune). Rechnungen an den Bund gehen an die OZG-RE: dort einmal kostenlos registrieren, den Kanal E-Mail freischalten und dessen Einreichungs-Adresse beim Kunden als E-Mail eintragen — oder die abgelegte XRechnung im Portal hochladen. Länder und Kommunen nennen ihren eigenen Rechnungseingang.",
+    "en": "## Customers\n\nThe **customer type** controls what an invoice needs: business customers get an e-invoice (ZUGFeRD), public clients an XRechnung with a **Leitweg-ID**, private customers a PDF with the notices required by § 14 UStG and § 35a EStG.\n\nWithout an **email address**, an invoice cannot be sent.\n\n**Public clients:** The Leitweg-ID is in the order (`99…` = federal government, `01…`–`16…` = a state or municipality). Invoices to the federal government go to OZG-RE: register there once for free, enable the email channel, and enter its submission address as the customer's email — or upload the stored XRechnung in the portal. States and municipalities specify their own invoice receipt."
+  },
+  "/pages/1/elements/0/config/title": {
+    "de": "Kunden",
+    "en": "Customers"
+  },
+  "/pages/1/elements/0/config/columns/0/title": {
+    "de": "Nr.",
+    "en": "No."
+  },
+  "/pages/1/elements/0/config/columns/1/title": {
+    "de": "Name",
+    "en": "Name"
+  },
+  "/pages/1/elements/0/config/columns/2/title": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "/pages/1/elements/0/config/columns/3/title": {
+    "de": "Ort",
+    "en": "Location"
+  },
+  "/pages/1/elements/0/config/columns/4/title": {
+    "de": "E-Mail",
+    "en": "Email"
+  },
+  "/pages/1/elements/0/config/columns/5/title": {
+    "de": "Format",
+    "en": "Format"
+  },
+  "/pages/1/elements/0/config/options/emptyText": {
+    "de": "Noch keine Kunden.",
+    "en": "No customers yet."
+  },
+  "/pages/1/elements/1/config/title": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/pages/2/meta/title": {
+    "de": "Rechnungseingang",
+    "en": "Incoming invoices"
+  },
+  "/pages/2/meta/help": {
+    "de": "## Rechnungseingang\n\nDatei wählen (XRechnung als XML, ZUGFeRD-PDF oder ein beliebiges PDF) und **Lesen**. Eine E-Rechnung wird gelesen und vom Prüfdienst geprüft; Lieferant, Nummer, Datum und Beträge stehen danach in der Liste. Bei jeder anderen Datei entsteht ein Eintrag zum Erfassen von Hand.\n\nDas Original liegt acht Jahre unveränderlich in der Ablage (mit Prüfsumme) und ist nur angemeldet abrufbar.\n\nAutomatisch geht es auch: Ein Eingangskanal (E-Mail-Postfach) legt jede Datei ab — ein Workflow auf `resource:uploaded` ruft dann diese Aktion.",
+    "en": "## Incoming invoices\n\nSelect a file (XRechnung as XML, ZUGFeRD PDF, or any PDF) and **Read**. An e-invoice is read and checked by the validation service; supplier, number, date, and amounts then appear in the list. Any other file creates an entry for manual capture.\n\nThe original is stored immutably for eight years (with checksum) and can only be retrieved when signed in.\n\nIt also works automatically: an inbound channel (email mailbox) stores each file — a workflow on `resource:uploaded` then calls this action."
+  },
+  "/pages/2/elements/0/config/label": {
+    "de": "Rechnung (XML oder PDF)",
+    "en": "Invoice (XML or PDF)"
+  },
+  "/pages/2/elements/1/config/label": {
+    "de": "Lesen",
+    "en": "Read"
+  },
+  "/pages/2/elements/2/config/title": {
+    "de": "Eingangsrechnungen",
+    "en": "Incoming invoices"
+  },
+  "/pages/2/elements/2/config/columns/0/title": {
+    "de": "Schlüssel",
+    "en": "Key"
+  },
+  "/pages/2/elements/2/config/columns/1/title": {
+    "de": "Beleg",
+    "en": "Document"
+  },
+  "/pages/2/elements/2/config/columns/2/title": {
+    "de": "Lieferant",
+    "en": "Supplier"
+  },
+  "/pages/2/elements/2/config/columns/3/title": {
+    "de": "Rechnungsnr.",
+    "en": "Invoice no."
+  },
+  "/pages/2/elements/2/config/columns/4/title": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/pages/2/elements/2/config/columns/5/title": {
+    "de": "Zahlbetrag",
+    "en": "Payment amount"
+  },
+  "/pages/2/elements/2/config/columns/6/title": {
+    "de": "Fällig",
+    "en": "Due"
+  },
+  "/pages/2/elements/2/config/columns/7/title": {
+    "de": "Prüfung",
+    "en": "Check"
+  },
+  "/pages/2/elements/2/config/columns/8/title": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/2/elements/2/config/columns/9/title": {
+    "de": "Original",
+    "en": "Original"
+  },
+  "/pages/2/elements/2/config/columns/10/title": {
+    "de": "Ansicht",
+    "en": "View"
+  },
+  "/pages/2/elements/2/config/columns/11/title": {
+    "de": "Original-Adresse",
+    "en": "Original address"
+  },
+  "/pages/2/elements/2/config/columns/12/title": {
+    "de": "Ansicht-Adresse",
+    "en": "View address"
+  },
+  "/pages/2/elements/2/config/options/emptyText": {
+    "de": "Noch keine Eingangsrechnungen.",
+    "en": "No incoming invoices yet."
+  },
+  "/recordSchemas/0/description": {
+    "de": "Eine Zeile je Kunde — Geschäftskunde, Privatkunde oder öffentlicher Auftraggeber.",
+    "en": "One row per customer — business customer, private customer, or public client."
+  },
+  "/recordSchemas/0/fields/0/label": {
+    "de": "Kundennummer",
+    "en": "Customer number"
+  },
+  "/recordSchemas/0/fields/1/label": {
+    "de": "Name",
+    "en": "Name"
+  },
+  "/recordSchemas/0/fields/2/label": {
+    "de": "Kundenart",
+    "en": "Customer type"
+  },
+  "/recordSchemas/0/fields/2/description": {
+    "de": "Gewerbe: E-Rechnung ist Pflicht (ab 2027/2028). Privat: PDF genügt, mit Hinweisen nach § 14 UStG und § 35a EStG. Öffentlich: XRechnung mit Leitweg-ID.",
+    "en": "Business: e-invoice is mandatory (from 2027/2028). Private: PDF is enough, with notices per § 14 UStG and § 35a EStG. Public: XRechnung with Leitweg-ID."
+  },
+  "/recordSchemas/0/fields/3/label": {
+    "de": "Ansprechpartner",
+    "en": "Contact person"
+  },
+  "/recordSchemas/0/fields/4/label": {
+    "de": "Straße",
+    "en": "Street"
+  },
+  "/recordSchemas/0/fields/5/label": {
+    "de": "PLZ",
+    "en": "Postal code"
+  },
+  "/recordSchemas/0/fields/6/label": {
+    "de": "Ort",
+    "en": "Location"
+  },
+  "/recordSchemas/0/fields/7/label": {
+    "de": "Land",
+    "en": "Country"
+  },
+  "/recordSchemas/0/fields/7/description": {
+    "de": "Zweistelliger Ländercode (DE, AT, …).",
+    "en": "Two-letter country code (DE, AT, …)."
+  },
+  "/recordSchemas/0/fields/8/label": {
+    "de": "E-Mail (Rechnungen)",
+    "en": "Email (invoices)"
+  },
+  "/recordSchemas/0/fields/8/description": {
+    "de": "An diese Adresse geht die Rechnung. Bund: die Einreichungs-Adresse aus Ihrem Konto bei der OZG-RE (einmal registrieren, Kanal E-Mail freischalten). Länder und Kommunen: Vorgabe ihres Rechnungseingangs.",
+    "en": "The invoice is sent to this address. Federal government: the submission address from your OZG-RE account (register once, enable the email channel). States and municipalities: the requirement of their invoice receipt."
+  },
+  "/recordSchemas/0/fields/9/label": {
+    "de": "Telefon",
+    "en": "Phone"
+  },
+  "/recordSchemas/0/fields/10/label": {
+    "de": "USt-IdNr.",
+    "en": "VAT ID"
+  },
+  "/recordSchemas/0/fields/11/label": {
+    "de": "Leitweg-ID",
+    "en": "Leitweg-ID"
+  },
+  "/recordSchemas/0/fields/11/description": {
+    "de": "Nur öffentliche Auftraggeber: Adresse der Rechnung im Rechnungseingang der Behörde, steht im Auftrag. Die letzten zwei Ziffern sind eine Prüfziffer — eine vertippte ID meldet die Rechnungsprüfung als MORFIRA-LEITWEG-ID.",
+    "en": "Public clients only: address of the invoice in the authority's invoice receipt, stated in the order. The last two digits are a check digit — a mistyped ID is reported by the invoice check as MORFIRA-LEITWEG-ID."
+  },
+  "/recordSchemas/0/fields/12/label": {
+    "de": "Rechnungsformat",
+    "en": "Invoice format"
+  },
+  "/recordSchemas/0/fields/12/description": {
+    "de": "ZUGFeRD: PDF mit eingebetteter E-Rechnung (Regelfall). XRechnung: reine XML. PDF: ohne E-Rechnung (Privatkunden).",
+    "en": "ZUGFeRD: PDF with embedded e-invoice (standard case). XRechnung: plain XML. PDF: without e-invoice (private customers)."
+  },
+  "/recordSchemas/0/fields/13/label": {
+    "de": "Zahlungsziel (Tage)",
+    "en": "Payment term (days)"
+  },
+  "/recordSchemas/1/description": {
+    "de": "Eine Zeile je Ausgangsrechnung. Die Nummer vergibt die Datenbank lückenlos je Jahr. Ab „Festgeschrieben\" ist die Rechnung unveränderlich und acht Jahre aufzubewahren.",
+    "en": "One row per outgoing invoice. The database assigns the number gaplessly per year. From \"Locked\" on, the invoice is immutable and must be retained for eight years."
+  },
+  "/recordSchemas/1/fields/0/label": {
+    "de": "Rechnungsnummer",
+    "en": "Invoice number"
+  },
+  "/recordSchemas/1/fields/1/label": {
+    "de": "Rechnungstyp",
+    "en": "Invoice type"
+  },
+  "/recordSchemas/1/fields/2/label": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/recordSchemas/1/fields/3/label": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/recordSchemas/1/fields/4/label": {
+    "de": "Rechnungsdatum",
+    "en": "Invoice date"
+  },
+  "/recordSchemas/1/fields/5/label": {
+    "de": "Leistung von",
+    "en": "Service from"
+  },
+  "/recordSchemas/1/fields/6/label": {
+    "de": "Leistung bis",
+    "en": "Service until"
+  },
+  "/recordSchemas/1/fields/7/label": {
+    "de": "Fällig am",
+    "en": "Due on"
+  },
+  "/recordSchemas/1/fields/8/label": {
+    "de": "Bauvorhaben",
+    "en": "Construction project"
+  },
+  "/recordSchemas/1/fields/8/description": {
+    "de": "Schlussrechnungen ziehen die Abschläge desselben Bauvorhabens ab.",
+    "en": "Final invoices deduct the partial invoices of the same construction project."
+  },
+  "/recordSchemas/1/fields/9/label": {
+    "de": "Bestellnummer / Ihr Zeichen",
+    "en": "Order number / Your reference"
+  },
+  "/recordSchemas/1/fields/10/label": {
+    "de": "§ 13b (Steuerschuldnerschaft des Empfängers)",
+    "en": "§ 13b (reverse charge)"
+  },
+  "/recordSchemas/1/fields/11/label": {
+    "de": "Bezieht sich auf",
+    "en": "Refers to"
+  },
+  "/recordSchemas/1/fields/12/label": {
+    "de": "Text zur Rechnung",
+    "en": "Invoice text"
+  },
+  "/recordSchemas/1/fields/13/label": {
+    "de": "Netto",
+    "en": "Net"
+  },
+  "/recordSchemas/1/fields/14/label": {
+    "de": "Umsatzsteuer",
+    "en": "VAT"
+  },
+  "/recordSchemas/1/fields/15/label": {
+    "de": "Brutto",
+    "en": "Gross"
+  },
+  "/recordSchemas/1/fields/16/label": {
+    "de": "Abzüglich Abschläge",
+    "en": "Less partial payments"
+  },
+  "/recordSchemas/1/fields/17/label": {
+    "de": "Zahlbetrag",
+    "en": "Payment amount"
+  },
+  "/recordSchemas/1/fields/18/label": {
+    "de": "Arbeitskosten § 35a",
+    "en": "Labor costs § 35a"
+  },
+  "/recordSchemas/1/fields/19/label": {
+    "de": "Prüfung",
+    "en": "Check"
+  },
+  "/recordSchemas/1/fields/19/description": {
+    "de": "Urteil des Prüfdienstes beim Festschreiben: valid, released oder not_checked.",
+    "en": "Verdict of the validation service when locking: valid, released, or not_checked."
+  },
+  "/recordSchemas/1/fields/20/label": {
+    "de": "Versendet am",
+    "en": "Sent on"
+  },
+  "/recordSchemas/1/fields/21/label": {
+    "de": "Versendet an",
+    "en": "Sent to"
+  },
+  "/recordSchemas/1/fields/22/label": {
+    "de": "Nachrichten-ID",
+    "en": "Message ID"
+  },
+  "/recordSchemas/1/fields/23/label": {
+    "de": "Beleg",
+    "en": "Document"
+  },
+  "/recordSchemas/1/fields/24/label": {
+    "de": "Bezahlt am",
+    "en": "Paid on"
+  },
+  "/recordSchemas/2/description": {
+    "de": "Eine Zeile je Rechnungsposition. Mit der Rechnung festgeschrieben.",
+    "en": "One row per invoice line item. Locked together with the invoice."
+  },
+  "/recordSchemas/2/fields/0/label": {
+    "de": "Rechnung",
+    "en": "Invoice"
+  },
+  "/recordSchemas/2/fields/1/label": {
+    "de": "Pos.",
+    "en": "Item"
+  },
+  "/recordSchemas/2/fields/2/label": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "/recordSchemas/2/fields/2/description": {
+    "de": "Arbeit zählt für den Ausweis der Arbeitskosten nach § 35a EStG.",
+    "en": "Labor counts toward the labor cost statement under § 35a EStG."
+  },
+  "/recordSchemas/2/fields/3/label": {
+    "de": "Bezeichnung",
+    "en": "Name"
+  },
+  "/recordSchemas/2/fields/4/label": {
+    "de": "Menge",
+    "en": "Quantity"
+  },
+  "/recordSchemas/2/fields/5/label": {
+    "de": "Einheit",
+    "en": "Unit"
+  },
+  "/recordSchemas/2/fields/6/label": {
+    "de": "Einzelpreis netto",
+    "en": "Unit price net"
+  },
+  "/recordSchemas/2/fields/7/label": {
+    "de": "USt %",
+    "en": "VAT %"
+  },
+  "/recordSchemas/2/fields/8/label": {
+    "de": "Festgeschrieben",
+    "en": "Locked"
+  },
+  "/recordSchemas/3/description": {
+    "de": "Eine Zeile je eingegangener Rechnung — Original und Ansicht liegen acht Jahre in der Ablage.",
+    "en": "One row per received invoice — original and view are stored for eight years."
+  },
+  "/recordSchemas/3/fields/0/label": {
+    "de": "Belegnummer",
+    "en": "Document number"
+  },
+  "/recordSchemas/3/fields/1/label": {
+    "de": "Lieferant",
+    "en": "Supplier"
+  },
+  "/recordSchemas/3/fields/2/label": {
+    "de": "Rechnungsnummer",
+    "en": "Invoice number"
+  },
+  "/recordSchemas/3/fields/3/label": {
+    "de": "Rechnungsdatum",
+    "en": "Invoice date"
+  },
+  "/recordSchemas/3/fields/4/label": {
+    "de": "Fällig am",
+    "en": "Due on"
+  },
+  "/recordSchemas/3/fields/5/label": {
+    "de": "Netto",
+    "en": "Net"
+  },
+  "/recordSchemas/3/fields/6/label": {
+    "de": "Brutto",
+    "en": "Gross"
+  },
+  "/recordSchemas/3/fields/7/label": {
+    "de": "Zahlbetrag",
+    "en": "Payment amount"
+  },
+  "/recordSchemas/3/fields/8/label": {
+    "de": "Währung",
+    "en": "Currency"
+  },
+  "/recordSchemas/3/fields/9/label": {
+    "de": "Prüfung",
+    "en": "Check"
+  },
+  "/recordSchemas/3/fields/10/label": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/recordSchemas/3/fields/11/label": {
+    "de": "Original",
+    "en": "Original"
+  },
+  "/recordSchemas/3/fields/12/label": {
+    "de": "Ansicht",
+    "en": "View"
+  },
+  "/recordSchemas/3/fields/13/label": {
+    "de": "Prüfsumme (SHA-256)",
+    "en": "Checksum (SHA-256)"
+  },
+  "/recordSchemas/3/fields/14/label": {
+    "de": "Notiz",
+    "en": "Note"
+  },
+  "/sampleRecords/0/rows/0/name": {
+    "de": "Hausverwaltung Nordstadt GmbH",
+    "en": "Hausverwaltung Nordstadt GmbH"
+  },
+  "/sampleRecords/0/rows/0/strasse": {
+    "de": "Lister Meile 12",
+    "en": "Lister Meile 12"
+  },
+  "/sampleRecords/0/rows/1/name": {
+    "de": "Familie Krüger",
+    "en": "Familie Krüger"
+  },
+  "/sampleRecords/0/rows/1/strasse": {
+    "de": "Am Lindenhof 3",
+    "en": "Am Lindenhof 3"
+  },
+  "/sampleRecords/0/rows/2/name": {
+    "de": "Stadt Langenhagen — Gebäudemanagement",
+    "en": "Stadt Langenhagen — Gebäudemanagement"
+  },
+  "/sampleRecords/0/rows/2/strasse": {
+    "de": "Marktplatz 1",
+    "en": "Marktplatz 1"
+  },
+  "/sampleRecords/0/rows/2/ort": {
+    "de": "Langenhagen",
+    "en": "Langenhagen"
+  },
+  "/sampleRecords/1/rows/0/bauvorhaben": {
+    "de": "Lister Meile 12, Dachsanierung",
+    "en": "Lister Meile 12, roof renovation"
+  },
+  "/sampleRecords/1/rows/0/text_oben": {
+    "de": "Für die Neueindeckung berechnen wir:",
+    "en": "For the new roofing, we charge:"
+  },
+  "/sampleRecords/1/rows/1/bauvorhaben": {
+    "de": "Am Lindenhof 3, Reparatur",
+    "en": "Am Lindenhof 3, repair"
+  },
+  "/sampleRecords/1/rows/1/text_oben": {
+    "de": "Für die Reparatur nach dem Sturm berechnen wir:",
+    "en": "For the repair after the storm, we charge:"
+  },
+  "/sampleRecords/2/rows/0/bezeichnung": {
+    "de": "Alte Eindeckung abnehmen und entsorgen",
+    "en": "Remove and dispose of old roofing"
+  },
+  "/sampleRecords/2/rows/1/bezeichnung": {
+    "de": "Tondachziegel, Farbe rot",
+    "en": "Clay roof tiles, red"
+  },
+  "/sampleRecords/2/rows/2/bezeichnung": {
+    "de": "Neueindeckung",
+    "en": "New roofing"
+  },
+  "/sampleRecords/2/rows/3/bezeichnung": {
+    "de": "Firstziegel neu setzen",
+    "en": "Reset ridge tiles"
+  },
+  "/sampleRecords/2/rows/4/bezeichnung": {
+    "de": "Firstziegel",
+    "en": "Ridge tiles"
+  }
+}

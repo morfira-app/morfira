@@ -1,0 +1,9 @@
+{
+  "name": "sql_query / table_schema",
+  "version": "0.1.0",
+  "type": "tool",
+  "module_path": "sql_tools",
+  "entrypoint": "SqlQueryTool | TableSchemaTool (zwei Registry-Einträge, ein Modul)",
+  "config": {"database_url": "", "allowed_tables": [], "max_rows": 100, "allowed_functions": [], "statement_timeout_s": 15},
+  "description": "Read-only SQL-SELECT: jede Tabelle und jede Funktion gegen eine Allowlist, READ-ONLY-Transaktion mit Statement-Timeout, Zeilen-Deckel (ADR-037) + Tabellen-Schema-Inspektion."
+}

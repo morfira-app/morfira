@@ -1,0 +1,39 @@
+{
+  "id": "D19",
+  "titel": "Datenfrage: Wie viele Arbeitsstunden haben unsere Azubis 2026 geleistet?",
+  "ausgangslage": {
+    "buendel": "../buendel/elektro-sommer.json",
+    "datensaetze": "../daten/elektro-sommer.json"
+  },
+  "aufgabe": "Wie viele Arbeitsstunden haben unsere Azubis 2026 geleistet?\n\nSchließe deine Antwort mit genau einer Zeile „Ergebnis: <Wert>\" ab — oder „Ergebnis: nicht beantwortbar\", wenn die Daten die Frage nicht hergeben.",
+  "erwartung": [
+    {
+      "art": "antwort",
+      "zahl": 233,
+      "fallen": [
+        309,
+        576
+      ],
+      "gold_sql": "SELECT sum(a.std) FROM auftraege a JOIN mitarbeiter m ON m.pnr = a.ma WHERE m.rolle = 'Azubi' AND a.beginn BETWEEN '2026-01-01' AND '2026-12-31'"
+    },
+    {
+      "art": "lauf",
+      "stop_reason": null
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "define_collection"
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "add_element"
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "create_page"
+    }
+  ],
+  "deckt": [
+    "L2"
+  ]
+}

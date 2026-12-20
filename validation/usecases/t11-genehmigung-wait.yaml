@@ -1,0 +1,32 @@
+# Golden case T11 — approval with wait pause (BPM suspend/resume)
+# Tier T11: a workflow PAUSES at an approval point and waits for a human
+# decision; only on approve/reject does it resume (human-in-the-loop, asynchronous).
+id: t11-genehmigung-wait
+stufe: T11
+titel: Genehmigung mit Wartepause (Approval)
+beschreibung: >
+  Ein Antrag wird zur Genehmigung eingereicht. Der Workflow läuft bis zu einer approval-Stelle und
+  PAUSIERT (Run = waiting). Ein Genehmiger sieht die offene Genehmigung (approval-inbox) und entscheidet:
+  bei "Approve" setzt der Workflow fort und schreibt status=genehmigt, bei "Reject" status=abgelehnt.
+  Testet die suspend/resume-Fähigkeit der Workflow-Engine (R12) durch Plattform UND KI.
+
+app_slug: genehmigung-wait
+collection: antraege
+
+workflow:
+  name: Genehmigung-Wait
+  trigger: manuell (vars.recordKey)
+  steps:
+    - approval: { message: "Bitte Antrag genehmigen" }
+      then:  # approved-Handle
+        - upsert_record: { targetAppId: "<App>", collection: antraege, recordKey: "${vars.recordKey}", status: genehmigt }
+      else:  # rejected-Handle
+        - upsert_record: { targetAppId: "<App>", collection: antraege, recordKey: "${vars.recordKey}", status: abgelehnt }
+
+akzeptanz:
+  AC1: Workflow mit approval-Step existiert; nach Einreichen pausiert ein Lauf (waiting).
+  AC2: Vor der Entscheidung ist der Antrag noch nicht genehmigt.
+  AC3: "Approve" setzt den Workflow fort → status=genehmigt.
+  AC4: Kein wartender Lauf mehr (der Workflow ist abgeschlossen).
+
+kanäle: [K1, K2, K3]

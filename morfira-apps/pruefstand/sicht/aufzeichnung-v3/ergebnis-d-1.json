@@ -1,0 +1,242 @@
+[
+ {
+  "bild": "bild-d1.png",
+  "pflicht": {
+   "K1": {
+    "wert": "ja",
+    "beleg": "Titel 'Wochenstart' mit Untertitelsatz zum Zweck der Seite."
+   },
+   "K2": {
+    "wert": "ja",
+    "beleg": "Knopf 'Zeit erfassen' (blau, gefüllt) und 'Termin anlegen' oben rechts."
+   },
+   "F1": {
+    "wert": "ja",
+    "beleg": "Tabelle 'Meine Projekte', 'Diese Woche im Blick' und 'Leistung nach Phase' liegen alle auf weißen Karten wie die Kacheln."
+   },
+   "F2": {
+    "wert": "ja",
+    "beleg": "Tabellenkarte endet bei x≈1415, die untere Kartenreihe ebenfalls."
+   },
+   "W1": {
+    "wert": "ja",
+    "beleg": "Phase als Plaketten (Objektbetreuung, Bauüberwachung ...), lesbare Wörter."
+   },
+   "W2": {
+    "wert": "ja",
+    "beleg": "Beträge mit €, rechtsbündig in Spalten 'Leistung erbracht' und 'Deckung'."
+   },
+   "W3": {
+    "wert": "ja",
+    "beleg": "Alle Phasen einheitlich als Plakette, Mängelzahlen einheitlich als rote Plakette."
+   },
+   "A1": {
+    "wert": "ja",
+    "beleg": "Aktiver Menüeintrag blau; Knopf 'Zeit erfassen', Plaketten und Reiter folgen dem Blau."
+   },
+   "L1": {
+    "wert": "ja",
+    "beleg": "Kein abgeschnittener Text in Titel, Spalten, Kacheln; kein Querscrollen."
+   },
+   "L2": {
+    "wert": "ja",
+    "beleg": "Keine größeren Leerflächen sichtbar."
+   },
+   "L3": {
+    "wert": "ja",
+    "beleg": "Nur ein Filterknopf im Tabellenkopf, keine Blätterleiste, kein Löschen je Zeile."
+   },
+   "L4": {
+    "wert": "ja",
+    "beleg": "Keine Fehler- oder Ladehinweise."
+   },
+   "D1": {
+    "wert": "ja",
+    "beleg": "Vier Kacheln mit unterschiedlichen Werten; 'Überfällige Mängel' rot, 'Offene Rechnungen' orange hervorgehoben."
+   }
+  },
+  "skalen": {
+   "hierarchie": {
+    "wert": 4,
+    "beleg": "Titel, rot/orange Warnkacheln, dann Hauptliste; Details darunter."
+   },
+   "buendigkeit": {
+    "wert": 4,
+    "beleg": "Gemeinsame rechte Kante und gleichmäßige Abstände; Kachelkarten sehr leicht verschieden hoch zu Tabelle nicht auffällig."
+   },
+   "dichte": {
+    "wert": 4,
+    "beleg": "Fläche gut genutzt, nichts gequetscht."
+   },
+   "lesbarkeit_werte": {
+    "wert": 5,
+    "beleg": "Beträge, Plaketten und Zahlen durchgängig formatiert und bündig."
+   },
+   "eigenstaendigkeit": {
+    "wert": 3,
+    "beleg": "Schablone aus Kacheln und Tabelle mit zweckgerechten Details (Mängel, Fristen, Phase-Plaketten)."
+   }
+  },
+  "befunde": []
+ },
+ {
+  "bild": "bild-d2.png",
+  "pflicht": {
+   "K1": {
+    "wert": "ja",
+    "beleg": "Titel 'Materialstamm' mit erklärendem Satz."
+   },
+   "K2": {
+    "wert": "ja",
+    "beleg": "Knopf 'Neu' (orange, gefüllt) im Tabellenkopf und 'Preisliste importieren' oben rechts."
+   },
+   "F1": {
+    "wert": "ja",
+    "beleg": "Artikeltabelle und Bearbeitungsformular liegen beide auf weißen Karten."
+   },
+   "F2": {
+    "wert": "n/a",
+    "beleg": "Nur eine Tabelle; Karten stehen nebeneinander, nicht untereinander."
+   },
+   "W1": {
+    "wert": "ja",
+    "beleg": "Kategorie als Plakette (Kabel, Installation, Schutztechnik, Leuchten) lesbar."
+   },
+   "W2": {
+    "wert": "ja",
+    "beleg": "Einkauf/Verkauf mit €, rechtsbündig; Preisfelder mit € rechtsbündig."
+   },
+   "W3": {
+    "wert": "ja",
+    "beleg": "Kategorien einheitlich als Plaketten, Bestand einheitlich mit Einheit."
+   },
+   "A1": {
+    "wert": "ja",
+    "beleg": "Aktiver Menüeintrag orange; Knöpfe 'Neu' und 'Speichern' ebenfalls orange."
+   },
+   "L1": {
+    "wert": "ja",
+    "beleg": "Kein Text abgeschnitten, kein Querscrollen."
+   },
+   "L2": {
+    "wert": "ja",
+    "beleg": "Unter der Tabelle ca. 180 px frei (unter einem Viertel der Höhe)."
+   },
+   "L3": {
+    "wert": "ja",
+    "beleg": "Keine Blätterleiste bei 8 Einträgen, keine Filterzeile je Spalte, Löschen nur im Formular als Symbol."
+   },
+   "L4": {
+    "wert": "ja",
+    "beleg": "Keine Fehler- oder Ladehinweise."
+   },
+   "D1": {
+    "wert": "n/a",
+    "beleg": "Keine Kennzahl-Kacheln."
+   }
+  },
+  "skalen": {
+   "hierarchie": {
+    "wert": 4,
+    "beleg": "Titel, Tabelle mit hervorgehobener ausgewählter, warnender Zeile (M-1006), Formular daneben."
+   },
+   "buendigkeit": {
+    "wert": 4,
+    "beleg": "Karten bündig oben und rechts; Tabellenkarte endet kürzer als Formular."
+   },
+   "dichte": {
+    "wert": 4,
+    "beleg": "Gut genutzt, Leerraum unter der Tabelle moderat."
+   },
+   "lesbarkeit_werte": {
+    "wert": 5,
+    "beleg": "Beträge, Bestand mit Einheit, Plaketten, Warnsymbol bei niedrigem Bestand."
+   },
+   "eigenstaendigkeit": {
+    "wert": 3,
+    "beleg": "Liste mit Detailformular, Warnung bei geringem Bestand; ansonsten Standardaufbau."
+   }
+  },
+  "befunde": []
+ },
+ {
+  "bild": "bild-d3.png",
+  "pflicht": {
+   "K1": {
+    "wert": "ja",
+    "beleg": "Titel 'Wochenstart' mit Untertitelsatz."
+   },
+   "K2": {
+    "wert": "ja",
+    "beleg": "Knopf 'Zeit erfassen' (blau, fett) oben rechts."
+   },
+   "F1": {
+    "wert": "ja",
+    "beleg": "Tabelle und untere Blöcke haben umrandete Karten wie die Kacheln."
+   },
+   "F2": {
+    "wert": "ja",
+    "beleg": "Tabellenkarte und untere Kartenreihe enden bei x≈1415."
+   },
+   "W1": {
+    "wert": "ja",
+    "beleg": "Phase als Plaketten mit lesbaren Wörtern."
+   },
+   "W2": {
+    "wert": "ja",
+    "beleg": "Beträge mit €, rechtsbündig."
+   },
+   "W3": {
+    "wert": "ja",
+    "beleg": "Phasen und Mängelzahlen jeweils einheitlich als Plakette."
+   },
+   "A1": {
+    "wert": "ja",
+    "beleg": "Aktiver Menüeintrag und Knopf 'Zeit erfassen' blau, Plaketten folgen dem Blau."
+   },
+   "L1": {
+    "wert": "ja",
+    "beleg": "Kein Text abgeschnitten, kein Querscrollen."
+   },
+   "L2": {
+    "wert": "ja",
+    "beleg": "Keine größeren Leerflächen."
+   },
+   "L3": {
+    "wert": "ja",
+    "beleg": "Nur ein Filterknopf im Kopf, keine Blätterleiste, kein Löschen je Zeile."
+   },
+   "L4": {
+    "wert": "ja",
+    "beleg": "Keine Fehler- oder Ladehinweise."
+   },
+   "D1": {
+    "wert": "ja",
+    "beleg": "Vier Kacheln mit unterschiedlichen Werten; rote und orange Kachel heben Überfälliges hervor."
+   }
+  },
+  "skalen": {
+   "hierarchie": {
+    "wert": 5,
+    "beleg": "Dunkle Tabellenkopfzeile, Trennlinie unter Titel, rote/orange Warnkacheln: klare Reihenfolge Titel, Warnungen, Liste."
+   },
+   "buendigkeit": {
+    "wert": 4,
+    "beleg": "Gemeinsame Kanten, gleichmäßige Abstände."
+   },
+   "dichte": {
+    "wert": 4,
+    "beleg": "Fläche genutzt, nichts gequetscht."
+   },
+   "lesbarkeit_werte": {
+    "wert": 5,
+    "beleg": "Beträge, Plaketten und Zahlen formatiert und bündig."
+   },
+   "eigenstaendigkeit": {
+    "wert": 3,
+    "beleg": "Schablone aus Kacheln und Tabelle mit zweckgerechten Details (Mängel, Fristen)."
+   }
+  },
+  "befunde": []
+ }
+]

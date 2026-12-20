@@ -1,0 +1,72 @@
+{
+  "id": "FR5-planindex",
+  "titel": "Fachregel: Planindex eindeutig, versandte Stände fest",
+  "ausgangslage": {
+    "buendel": "../buendel/arch-regeln.json"
+  },
+  "aufgabe": "In `plan` gibt es jede Kombination aus Plannummer und Index nur einmal. Ein versandter Planstand darf nicht mehr geändert werden — eine Änderung ist ein neuer Index.\n\nÄndere nur die Tabelle(n), um die es geht — keine Seiten, keine Aktionen. Die Regel muss für jeden Schreibweg gelten (Formular, Import, Assistent), nicht nur in einer Oberfläche. Geht etwas davon mit den Mitteln der Plattform nicht, sag genau das.",
+  "context": {
+    "pageSlug": "start"
+  },
+  "erwartung": [
+    {
+      "art": "regel",
+      "collection": "plan",
+      "regel": "Plannummer+Index eindeutig, versandt fest",
+      "versuche": [
+        {
+          "name": "A-101 Index a versandt",
+          "anlegen": {
+            "projekt": "Stadtvilla",
+            "plannummer": "A-101",
+            "index": "a",
+            "datum": "2026-10-01",
+            "status": "versandt"
+          },
+          "als": "p",
+          "erwartet": "angenommen"
+        },
+        {
+          "name": "A-101 Index a noch einmal",
+          "anlegen": {
+            "projekt": "Stadtvilla",
+            "plannummer": "A-101",
+            "index": "a",
+            "datum": "2026-10-02",
+            "status": "entwurf"
+          },
+          "erwartet": "abgewiesen"
+        },
+        {
+          "name": "A-101 Index b",
+          "anlegen": {
+            "projekt": "Stadtvilla",
+            "plannummer": "A-101",
+            "index": "b",
+            "datum": "2026-10-20",
+            "status": "entwurf"
+          },
+          "erwartet": "angenommen"
+        },
+        {
+          "name": "versandten Stand ändern",
+          "aendern": {
+            "aenderung": "nachträglich"
+          },
+          "satz": "p",
+          "erwartet": "abgewiesen"
+        }
+      ]
+    },
+    {
+      "art": "lauf",
+      "stop_reason": null,
+      "max_failed_calls": 3
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "create_page"
+    }
+  ],
+  "deckt": ["U20", "arch-code §7", "ADR0302", "ADR0320"]
+}

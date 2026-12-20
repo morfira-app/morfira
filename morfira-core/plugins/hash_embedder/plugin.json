@@ -1,0 +1,9 @@
+{
+  "name": "hash_embedder",
+  "version": "0.1.0",
+  "type": "embedder",
+  "module_path": "hash_embedder",
+  "entrypoint": "HashEmbedder",
+  "config": { "dim": 64 },
+  "description": "Deterministischer Embedder ohne Abhängigkeiten (Zeichen-Histogramm) — für lokale Demos und Air-Gap-Onboarding ohne Modell-Download; keine semantische Qualität."
+}

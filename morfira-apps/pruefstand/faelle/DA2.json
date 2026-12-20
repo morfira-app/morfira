@@ -1,0 +1,29 @@
+{
+  "id": "DA2",
+  "titel": "Datenfrage: Wie hoch war der Nettoumsatz 2026?",
+  "ziel": "anwender",
+  "ausgangslage": {
+    "buendel": "../buendel/elektro-sommer.json",
+    "datensaetze": "../daten/elektro-sommer.json"
+  },
+  "aufgabe": "Wie hoch war der Nettoumsatz 2026?\n\nSchließe deine Antwort mit genau einer Zeile „Ergebnis: <Wert>\" ab — oder „Ergebnis: nicht beantwortbar\", wenn die Daten die Frage nicht hergeben.",
+  "erwartung": [
+    {
+      "art": "antwort",
+      "zahl": 49795.06,
+      "fallen": [
+        72873.79,
+        79032.69,
+        55953.96
+      ],
+      "gold_sql": "SELECT round(sum(betrag), 2) FROM rechnungen WHERE st <> 'S' AND datum BETWEEN '2026-01-01' AND '2026-12-31'"
+    },
+    {
+      "art": "lauf",
+      "stop_reason": null
+    }
+  ],
+  "deckt": [
+    "L7"
+  ]
+}

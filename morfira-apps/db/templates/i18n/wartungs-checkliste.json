@@ -1,0 +1,198 @@
+{
+  "/pages/0/meta/title": {
+    "de": "Wartungsplan",
+    "en": "Maintenance plan"
+  },
+  "/pages/0/meta/heading": {
+    "de": "Wartungsplan",
+    "en": "Maintenance plan"
+  },
+  "/pages/0/meta/help": {
+    "de": "## Wofür ist diese Seite?\n\nAlle Wartungsaufgaben, gruppiert nach Anlage.\n\n## Bedienung\n\n- Gruppen lassen sich zu- und aufklappen.\n- **Rot** markiert sind Aufgaben mit Befund *Mangel*.\n- Erledigte Wartungen tragen Sie über **Wartung erfassen** ein.",
+    "en": "## What is this page for?\n\nAll maintenance tasks, grouped by equipment.\n\n## Usage\n\n- Groups can be collapsed and expanded.\n- Tasks with the finding *Defect* are marked **red**.\n- Enter completed maintenance via **Record maintenance**."
+  },
+  "/pages/0/elements/0/config/columns/0/title": {
+    "de": "Tätigkeit",
+    "en": "Activity"
+  },
+  "/pages/0/elements/0/config/columns/1/title": {
+    "de": "Standort",
+    "en": "Location"
+  },
+  "/pages/0/elements/0/config/columns/2/title": {
+    "de": "Intervall",
+    "en": "Interval"
+  },
+  "/pages/0/elements/0/config/columns/3/title": {
+    "de": "Fällig am",
+    "en": "Due on"
+  },
+  "/pages/0/elements/0/config/columns/4/title": {
+    "de": "Erledigt am",
+    "en": "Completed on"
+  },
+  "/pages/0/elements/0/config/columns/5/title": {
+    "de": "Geprüft von",
+    "en": "Checked by"
+  },
+  "/pages/0/elements/0/config/columns/6/title": {
+    "de": "Befund",
+    "en": "Finding"
+  },
+  "/pages/1/meta/title": {
+    "de": "Wartung erfassen",
+    "en": "Record maintenance"
+  },
+  "/pages/1/meta/heading": {
+    "de": "Wartung erfassen",
+    "en": "Record maintenance"
+  },
+  "/pages/1/meta/help": {
+    "de": "## Wofür ist diese Seite?\n\nEine durchgeführte oder geplante Wartung eintragen.\n\n## Hinweise\n\n- **Anlage** und **Tätigkeit** sind Pflichtfelder.\n- Solange *Erledigt am* leer ist, gilt die Aufgabe als offen.\n- Bei Befund *Mangel* bitte die Bemerkung ausfüllen — sie ist die Übergabe an die Instandhaltung.",
+    "en": "## What is this page for?\n\nEnter maintenance that was performed or is planned.\n\n## Notes\n\n- **Equipment** and **Task** are required fields.\n- As long as *Completed on* is empty, the task counts as open.\n- For the finding *Defect*, please fill in the remark — it is the handover to maintenance."
+  },
+  "/pages/1/elements/0/config/successMessage": {
+    "de": "Wartung gespeichert.",
+    "en": "Maintenance saved."
+  },
+  "/recordSchemas/0/fields/0/label": {
+    "de": "Anlage",
+    "en": "Equipment"
+  },
+  "/recordSchemas/0/fields/1/label": {
+    "de": "Standort",
+    "en": "Location"
+  },
+  "/recordSchemas/0/fields/2/label": {
+    "de": "Tätigkeit",
+    "en": "Activity"
+  },
+  "/recordSchemas/0/fields/3/label": {
+    "de": "Intervall",
+    "en": "Interval"
+  },
+  "/recordSchemas/0/fields/4/label": {
+    "de": "Fällig am",
+    "en": "Due on"
+  },
+  "/recordSchemas/0/fields/5/label": {
+    "de": "Erledigt am",
+    "en": "Completed on"
+  },
+  "/recordSchemas/0/fields/6/label": {
+    "de": "Geprüft von",
+    "en": "Checked by"
+  },
+  "/recordSchemas/0/fields/7/label": {
+    "de": "Befund",
+    "en": "Finding"
+  },
+  "/recordSchemas/0/fields/8/label": {
+    "de": "Bemerkung",
+    "en": "Remarks"
+  },
+  "/sampleRecords/0/rows/0/anlage": {
+    "de": "Drehmaschine DM-01",
+    "en": "Lathe DM-01"
+  },
+  "/sampleRecords/0/rows/0/standort": {
+    "de": "Halle 1",
+    "en": "Hall 1"
+  },
+  "/sampleRecords/0/rows/0/taetigkeit": {
+    "de": "Schmierung Spindel",
+    "en": "Spindle lubrication"
+  },
+  "/sampleRecords/0/rows/0/geprueft_von": {
+    "de": "Ruf",
+    "en": "Ruf"
+  },
+  "/sampleRecords/0/rows/1/anlage": {
+    "de": "Drehmaschine DM-01",
+    "en": "Lathe DM-01"
+  },
+  "/sampleRecords/0/rows/1/standort": {
+    "de": "Halle 1",
+    "en": "Hall 1"
+  },
+  "/sampleRecords/0/rows/1/taetigkeit": {
+    "de": "Sichtprüfung Verkleidung",
+    "en": "Visual inspection of casing"
+  },
+  "/sampleRecords/0/rows/2/anlage": {
+    "de": "Kompressor K-3",
+    "en": "Compressor K-3"
+  },
+  "/sampleRecords/0/rows/2/standort": {
+    "de": "Halle 2",
+    "en": "Hall 2"
+  },
+  "/sampleRecords/0/rows/2/taetigkeit": {
+    "de": "Filterwechsel",
+    "en": "Filter replacement"
+  },
+  "/sampleRecords/0/rows/2/geprueft_von": {
+    "de": "Adam",
+    "en": "Adam"
+  },
+  "/sampleRecords/0/rows/2/bemerkung": {
+    "de": "Dichtung porös, Ersatz bestellt",
+    "en": "Seal brittle, replacement ordered"
+  },
+  "/sampleRecords/0/rows/3/anlage": {
+    "de": "Kompressor K-3",
+    "en": "Compressor K-3"
+  },
+  "/sampleRecords/0/rows/3/standort": {
+    "de": "Halle 2",
+    "en": "Hall 2"
+  },
+  "/sampleRecords/0/rows/3/taetigkeit": {
+    "de": "Druckprüfung",
+    "en": "Pressure test"
+  },
+  "/sampleRecords/0/rows/4/anlage": {
+    "de": "Gabelstapler GS-2",
+    "en": "Forklift GS-2"
+  },
+  "/sampleRecords/0/rows/4/standort": {
+    "de": "Lager",
+    "en": "Warehouse"
+  },
+  "/sampleRecords/0/rows/4/taetigkeit": {
+    "de": "UVV-Prüfung",
+    "en": "UVV inspection"
+  },
+  "/sampleRecords/0/rows/4/bemerkung": {
+    "de": "Termin mit Prüfdienst offen",
+    "en": "Appointment with inspection service open"
+  },
+  "/sampleRecords/0/rows/5/anlage": {
+    "de": "Gabelstapler GS-2",
+    "en": "Forklift GS-2"
+  },
+  "/sampleRecords/0/rows/5/standort": {
+    "de": "Lager",
+    "en": "Warehouse"
+  },
+  "/sampleRecords/0/rows/5/taetigkeit": {
+    "de": "Batteriewasser prüfen",
+    "en": "Check battery water"
+  },
+  "/sampleRecords/0/rows/5/geprueft_von": {
+    "de": "Ruf",
+    "en": "Ruf"
+  },
+  "/sampleRecords/0/rows/6/anlage": {
+    "de": "Lüftung Büro",
+    "en": "Office ventilation"
+  },
+  "/sampleRecords/0/rows/6/standort": {
+    "de": "Verwaltung",
+    "en": "Administration"
+  },
+  "/sampleRecords/0/rows/6/taetigkeit": {
+    "de": "Filterwechsel",
+    "en": "Filter replacement"
+  }
+}

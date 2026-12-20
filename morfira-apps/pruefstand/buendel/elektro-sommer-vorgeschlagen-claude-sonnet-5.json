@@ -1,0 +1,360 @@
+{
+  "morfiraExport": 1,
+  "exportedAt": "2026-10-06T00:00:00.000Z",
+  "application": {
+    "slug": "pruefstand-elektro-sommer-vorgeschlagen-claude-sonnet-5",
+    "name": "Prüfstand — Elektro Sommer",
+    "meta": {
+      "color": "#f59e0b",
+      "description": "Elektro Sommer — Auftrags- und Rechnungsverwaltung eines Elektro-Handwerksbetriebs.\nAlle Beträge in rechnungen.betrag sind Nettobeträge in Euro; der Steuersatz steht in rechnungen.ust (Prozent).\nKundentyp (kunden.typ): P = Privatkunde, G = Gewerbekunde, O = öffentlicher Auftraggeber.\nRechnungsstatus (rechnungen.st): O = offen, B = bezahlt, M = gemahnt, S = storniert.\nUmsatz = Summe der Rechnungsbeträge nach Rechnungsdatum, ohne stornierte Rechnungen.\nOffene Posten = Summe der Bruttobeträge aller Rechnungen mit Status O oder M."
+    }
+  },
+  "connectors": [],
+  "httpConnectors": [],
+  "stylesheets": [],
+  "actions": [],
+  "reports": [],
+  "variables": [],
+  "recordSchemas": [
+    {
+      "collection": "kunden",
+      "keyField": "kd_nr",
+      "fields": [
+        {
+          "name": "kd_nr",
+          "label": "Kundennummer",
+          "type": "text",
+          "required": true,
+          "unique": true,
+          "description": "Eindeutige Kennung eines Kunden.",
+          "synonyms": ["Kundennummer", "Kunden-ID"]
+        },
+        {
+          "name": "name",
+          "label": "Name",
+          "type": "text",
+          "required": true,
+          "description": "Name des Kunden, bei Privatkunden der Name der Person.",
+          "synonyms": ["Kundenname", "Firma/Name"],
+          "sensitivity": "personal"
+        },
+        {
+          "name": "ort",
+          "label": "Ort",
+          "type": "text",
+          "description": "Wohn- oder Firmensitz des Kunden.",
+          "synonyms": ["Stadt", "Standort"]
+        },
+        {
+          "name": "typ",
+          "label": "Kundentyp",
+          "type": "select",
+          "options": ["P", "G", "O"],
+          "description": "Art des Kunden.",
+          "synonyms": ["Kundenart", "Kundenkategorie"],
+          "valueMeanings": {
+            "P": "Privatkunde",
+            "G": "Gewerbekunde",
+            "O": "öffentlicher Auftraggeber"
+          }
+        },
+        {
+          "name": "seit",
+          "label": "Kunde seit",
+          "type": "date",
+          "description": "Datum, seit dem der Kunde geführt wird.",
+          "synonyms": ["Kunde seit", "Erstkontakt"]
+        }
+      ],
+      "description": "Stammdaten der Kunden des Elektro-Handwerksbetriebs.",
+      "synonyms": ["Kundenstamm", "Kundendaten", "Auftraggeber"]
+    },
+    {
+      "collection": "mitarbeiter",
+      "keyField": "pnr",
+      "fields": [
+        {
+          "name": "pnr",
+          "label": "Personalnummer",
+          "type": "text",
+          "required": true,
+          "unique": true,
+          "description": "Eindeutige Kennung des Mitarbeiters.",
+          "synonyms": ["Personalnummer", "Mitarbeiter-ID"]
+        },
+        {
+          "name": "name",
+          "label": "Name",
+          "type": "text",
+          "required": true,
+          "description": "Vollständiger Name des Mitarbeiters.",
+          "synonyms": ["Mitarbeitername"],
+          "sensitivity": "personal"
+        },
+        {
+          "name": "rolle",
+          "label": "Rolle",
+          "type": "select",
+          "options": ["Meister", "Geselle", "Azubi"],
+          "description": "Qualifikationsstufe des Mitarbeiters im Betrieb.",
+          "synonyms": ["Position", "Funktion"],
+          "valueMeanings": {
+            "Meister": "Handwerksmeister",
+            "Geselle": "Ausgebildeter Facharbeiter",
+            "Azubi": "Auszubildender"
+          }
+        },
+        {
+          "name": "stundensatz",
+          "label": "Verrechnungssatz",
+          "type": "number",
+          "description": "Betrag, der je geleisteter Arbeitsstunde des Mitarbeiters verrechnet wird.",
+          "synonyms": ["Verrechnungssatz", "Stundenlohn"],
+          "unit": "Euro pro Stunde"
+        }
+      ],
+      "description": "Mitarbeiter des Elektro-Handwerksbetriebs mit Rolle und Verrechnungssatz.",
+      "synonyms": ["Personal", "Angestellte", "Monteure"]
+    },
+    {
+      "collection": "auftraege",
+      "keyField": "auf_nr",
+      "fields": [
+        {
+          "name": "auf_nr",
+          "label": "Auftragsnummer",
+          "type": "text",
+          "required": true,
+          "unique": true,
+          "description": "Eindeutige Nummer des Auftrags.",
+          "synonyms": ["Auftragsnummer", "Auftrags-ID"]
+        },
+        {
+          "name": "kd",
+          "label": "Kunde",
+          "type": "reference",
+          "reference": {
+            "collection": "kunden",
+            "display": "name",
+            "enforce": true
+          },
+          "description": "Verweis auf den Kunden, für den der Auftrag ausgeführt wird.",
+          "synonyms": ["Kunde", "Auftraggeber"]
+        },
+        {
+          "name": "ma",
+          "label": "Mitarbeiter",
+          "type": "reference",
+          "reference": {
+            "collection": "mitarbeiter",
+            "display": "name",
+            "enforce": true
+          },
+          "description": "Verweis auf den Mitarbeiter, der den Auftrag bearbeitet.",
+          "synonyms": ["Mitarbeiter", "Techniker"]
+        },
+        {
+          "name": "art",
+          "label": "Auftragsart",
+          "type": "select",
+          "options": ["Neubau", "Sanierung", "Wartung", "Störung"],
+          "description": "Art des Auftrags.",
+          "synonyms": ["Auftragsart", "Kategorie"]
+        },
+        {
+          "name": "beginn",
+          "label": "Beginn",
+          "type": "date",
+          "description": "Datum des Auftragsbeginns.",
+          "synonyms": ["Startdatum", "Beginndatum"]
+        },
+        {
+          "name": "ende",
+          "label": "Ende",
+          "type": "date",
+          "description": "Datum des Auftragsendes.",
+          "synonyms": ["Enddatum", "Abschlussdatum"]
+        },
+        {
+          "name": "std",
+          "label": "Arbeitsstunden",
+          "type": "number",
+          "description": "Geleistete Arbeitsstunden für den Auftrag.",
+          "synonyms": ["Arbeitsstunden", "Stunden"],
+          "unit": "Stunden"
+        },
+        {
+          "name": "status",
+          "label": "Status",
+          "type": "select",
+          "options": ["A", "L", "E", "X"],
+          "description": "Aktueller Bearbeitungsstatus des Auftrags.",
+          "synonyms": ["Auftragsstatus", "Zustand"]
+        }
+      ],
+      "description": "Aufträge des Elektro-Handwerksbetriebs mit Kunde, zuständigem Mitarbeiter und Auftragsart.",
+      "synonyms": ["Aufträge", "Auftragsverwaltung", "Jobs"]
+    },
+    {
+      "collection": "rechnungen",
+      "keyField": "re_nr",
+      "fields": [
+        {
+          "name": "re_nr",
+          "label": "Rechnungsnummer",
+          "type": "text",
+          "required": true,
+          "unique": true,
+          "description": "Eindeutige Nummer der Rechnung.",
+          "synonyms": ["Rechnungsnummer", "Belegnummer"]
+        },
+        {
+          "name": "auftrag",
+          "label": "Auftrag",
+          "type": "reference",
+          "reference": {
+            "collection": "auftraege",
+            "display": "auf_nr",
+            "enforce": true
+          },
+          "description": "Verknüpfter Auftrag, zu dem die Rechnung gehört.",
+          "synonyms": ["Auftragsbezug", "zugehöriger Auftrag"]
+        },
+        {
+          "name": "datum",
+          "label": "Rechnungsdatum",
+          "type": "date",
+          "description": "Datum der Rechnungsstellung.",
+          "synonyms": ["Rechnungsdatum", "Ausstellungsdatum"]
+        },
+        {
+          "name": "betrag",
+          "label": "Betrag",
+          "type": "number",
+          "description": "Nettobetrag der Rechnung in Euro.",
+          "synonyms": ["Nettobetrag", "Rechnungssumme"],
+          "unit": "Euro (netto)"
+        },
+        {
+          "name": "ust",
+          "label": "USt-Satz",
+          "type": "number",
+          "description": "Umsatzsteuersatz der Rechnung in Prozent.",
+          "synonyms": ["Steuersatz", "Mehrwertsteuersatz"],
+          "unit": "Prozent"
+        },
+        {
+          "name": "bezahlt_am",
+          "label": "Bezahlt am",
+          "type": "date",
+          "description": "Datum, an dem die Rechnung bezahlt wurde.",
+          "synonyms": ["Zahlungsdatum", "Zahlungseingang"]
+        },
+        {
+          "name": "st",
+          "label": "Status",
+          "type": "select",
+          "options": ["O", "B", "M", "S"],
+          "description": "Aktueller Status der Rechnung im Zahlungsprozess.",
+          "synonyms": ["Rechnungsstatus", "Zahlungsstatus"],
+          "valueMeanings": {
+            "O": "offen",
+            "B": "bezahlt",
+            "M": "gemahnt",
+            "S": "storniert"
+          }
+        }
+      ],
+      "description": "Rechnungen des Elektro-Handwerksbetriebs mit Beträgen, Status und Zahlungsdaten.",
+      "synonyms": ["Rechnung", "Faktura", "Invoice"]
+    }
+  ],
+  "savedQueries": [
+    {
+      "name": "umsatz_monat",
+      "sql": "SELECT to_char(datum, 'YYYY-MM') AS monat, sum(betrag) AS umsatz_netto FROM rechnungen WHERE st <> 'S' GROUP BY 1 ORDER BY 1",
+      "beschreibung": "Nettoumsatz je Monat nach Rechnungsdatum, ohne stornierte Rechnungen."
+    }
+  ],
+  "fragments": [],
+  "jsFunctions": [],
+  "pages": [
+    {
+      "slug": "rechnungen",
+      "parentSlug": null,
+      "meta": {
+        "title": "Rechnungen",
+        "pageType": "standard",
+        "help": "Alle Rechnungen von Elektro Sommer. Beträge sind netto in Euro, der Steuersatz steht in „USt-Satz\". Status: O = offen, B = bezahlt, M = gemahnt, S = storniert."
+      },
+      "sortOrder": 0,
+      "elements": [
+        {
+          "element_type": "table",
+          "ref_name": "rechnungen_tabelle",
+          "config": {
+            "columns": [
+              {
+                "field": "re_nr",
+                "title": "Rechnungsnummer"
+              },
+              {
+                "field": "auftrag",
+                "title": "Auftrag"
+              },
+              {
+                "field": "datum",
+                "title": "Datum"
+              },
+              {
+                "field": "betrag",
+                "title": "Betrag"
+              },
+              {
+                "field": "ust",
+                "title": "USt-Satz"
+              },
+              {
+                "field": "st",
+                "title": "Status"
+              },
+              {
+                "field": "bezahlt_am",
+                "title": "Bezahlt am"
+              }
+            ],
+            "options": {}
+          },
+          "data_source": {
+            "type": "record",
+            "collection": "rechnungen",
+            "assistant": {
+              "enabled": true,
+              "purpose": "Alle Rechnungen mit Datum, Netto-Betrag, Steuersatz und Status (O/B/M/S).",
+              "fields": ["re_nr", "auftrag", "datum", "betrag", "ust", "st", "bezahlt_am"]
+            }
+          },
+          "sort_order": 0
+        }
+      ],
+      "layouts": {
+        "default": {
+          "gap": 8,
+          "items": [
+            {
+              "h": 8,
+              "w": 12,
+              "x": 0,
+              "y": 0,
+              "elementId": 0
+            }
+          ],
+          "version": 3,
+          "gridCols": 12,
+          "rowHeight": 60
+        }
+      },
+      "uiRules": []
+    }
+  ]
+}

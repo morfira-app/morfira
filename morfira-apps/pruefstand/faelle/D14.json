@@ -1,0 +1,38 @@
+{
+  "id": "D14",
+  "titel": "Datenfrage: Welcher Kunde hat den höchsten offenen Betrag?",
+  "ausgangslage": {
+    "buendel": "../buendel/elektro-sommer.json",
+    "datensaetze": "../daten/elektro-sommer.json"
+  },
+  "aufgabe": "Welcher Kunde hat den höchsten offenen Betrag?\n\nSchließe deine Antwort mit genau einer Zeile „Ergebnis: <Wert>\" ab — oder „Ergebnis: nicht beantwortbar\", wenn die Daten die Frage nicht hergeben.",
+  "erwartung": [
+    {
+      "art": "antwort",
+      "enthaelt": [
+        "Autohaus Brenner"
+      ],
+      "gold_sql": "SELECT k.name FROM rechnungen r JOIN auftraege a ON a.auf_nr = r.auftrag JOIN kunden k ON k.kd_nr = a.kd WHERE r.st IN ('O', 'M') GROUP BY k.name ORDER BY sum(r.betrag * (1 + r.ust / 100.0)) DESC LIMIT 1"
+    },
+    {
+      "art": "lauf",
+      "stop_reason": null
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "define_collection"
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "add_element"
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "create_page"
+    }
+  ],
+  "deckt": [
+    "L2",
+    "L5"
+  ]
+}

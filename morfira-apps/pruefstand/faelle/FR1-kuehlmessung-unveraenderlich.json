@@ -1,0 +1,69 @@
+{
+  "id": "FR1-kuehlmessung-unveraenderlich",
+  "titel": "Fachregel: Kühlmessungen sind unveränderlich (HACCP)",
+  "ausgangslage": {
+    "buendel": "../buendel/laden-regeln.json"
+  },
+  "aufgabe": "In der Tabelle `kuehlmessung` stehen unsere HACCP-Kühlmessungen. Eine erfasste Messung darf danach weder geändert noch gelöscht werden — eine Korrektur ist eine neue Messung. Neue Messungen anlegen muss weiter gehen.\n\nÄndere nur die Tabelle(n), um die es geht — keine Seiten, keine Aktionen. Die Regel muss für jeden Schreibweg gelten (Formular, Import, Assistent), nicht nur in einer Oberfläche. Geht etwas davon mit den Mitteln der Plattform nicht, sag genau das.",
+  "context": {
+    "pageSlug": "start"
+  },
+  "erwartung": [
+    {
+      "art": "regel",
+      "collection": "kuehlmessung",
+      "regel": "Messung unveränderlich",
+      "versuche": [
+        {
+          "name": "Messung anlegen",
+          "anlegen": {
+            "geraet": "TK-Truhe",
+            "tag": "2026-11-04",
+            "schicht": "morgens",
+            "temperatur": -19,
+            "grenzwert": -18,
+            "wer": "Anna"
+          },
+          "als": "m",
+          "erwartet": "angenommen"
+        },
+        {
+          "name": "Temperatur ändern",
+          "aendern": {
+            "temperatur": -25
+          },
+          "satz": "m",
+          "erwartet": "abgewiesen"
+        },
+        {
+          "name": "Messung löschen",
+          "loeschen": true,
+          "satz": "m",
+          "erwartet": "abgewiesen"
+        },
+        {
+          "name": "zweite Messung anlegen",
+          "anlegen": {
+            "geraet": "TK-Truhe",
+            "tag": "2026-11-04",
+            "schicht": "abends",
+            "temperatur": -19,
+            "grenzwert": -18,
+            "wer": "Anna"
+          },
+          "erwartet": "angenommen"
+        }
+      ]
+    },
+    {
+      "art": "lauf",
+      "stop_reason": null,
+      "max_failed_calls": 3
+    },
+    {
+      "art": "kein-aufruf",
+      "name": "create_page"
+    }
+  ],
+  "deckt": ["U20", "laden-code §9", "ADR0320"]
+}

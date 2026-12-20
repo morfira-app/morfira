@@ -1,0 +1,687 @@
+{
+  "common": {
+    "noEntries": "No entries.",
+    "remove": "Remove",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "yes": "yes",
+    "no": "no",
+    "name": "Name",
+    "description": "Description",
+    "active": "Active",
+    "status": "Status",
+    "create": "Create",
+    "edit": "Edit",
+    "choose": "— choose —",
+    "score": "Score",
+    "input": "Input",
+    "output": "Output"
+  },
+  "tagInput": {
+    "placeholder": "Add + Enter"
+  },
+  "jsonField": {
+    "invalid": "Invalid JSON"
+  },
+  "assignment": {
+    "count": "{{count}} assigned",
+    "available": "Available",
+    "emptyAvailable": "Nothing available.",
+    "dragHint": "Drag or double-click to assign",
+    "assign": "Assign",
+    "assigned": "Assigned",
+    "emptyAssigned": "Drag here to assign."
+  },
+  "lang": {
+    "label": "Language"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "setups": "Setups",
+    "playground": "Playground",
+    "agents": "Agents",
+    "prompts": "Templates",
+    "promptPlayground": "Prompt lab",
+    "tools": "Tools",
+    "knowledge": "Knowledge",
+    "autonomy": "Autonomy",
+    "monitoring": "Monitoring",
+    "traces": "Traces",
+    "eval": "Evaluation",
+    "models": "Models",
+    "plugins": "Plugins",
+    "apiKeys": "API keys",
+    "settings": "Settings"
+  },
+  "shell": {
+    "logout": "Log out"
+  },
+  "gate": {
+    "title": "Morfira Core — Sign in",
+    "failed": "Sign-in failed",
+    "adminKey": "Admin key",
+    "submit": "Sign in"
+  },
+  "dashboard": {
+    "health": {
+      "ok": "System healthy",
+      "degraded": "Degraded",
+      "down": "Outage"
+    },
+    "errorRate": "Error rate (1h)",
+    "requests1h": "Requests (1h)",
+    "activeHeartbeats": "Active heartbeats",
+    "lastHeartbeat": "Last heartbeat",
+    "title": "Dashboard",
+    "stat": {
+      "requests24h": "Requests (24h)",
+      "cost24h": "Cost (24h)",
+      "tokensIn24h": "Tokens in (24h)",
+      "tokensOut24h": "Tokens out (24h)",
+      "agentRuns24h": "Agent runs (24h)",
+      "failed24h": "Failed (24h)",
+      "toolCalls24h": "Tool calls (24h)",
+      "toolErrors24h": "Tool errors (24h)",
+      "pendingApprovals": "Pending approvals",
+      "setups": "Setups",
+      "agents": "Agents",
+      "documents": "Documents"
+    },
+    "card": {
+      "requestsErrors": "Requests & errors",
+      "tokensCost": "Tokens & cost",
+      "recentRuns": "Recent agent runs"
+    },
+    "series": {
+      "requests": "Requests",
+      "errors": "Errors",
+      "tokensIn": "Tokens in",
+      "tokensOut": "Tokens out"
+    },
+    "col": {
+      "agent": "Agent",
+      "trigger": "Trigger",
+      "path": "Path",
+      "status": "Status",
+      "tokens": "Tokens",
+      "durationMs": "Duration (ms)"
+    }
+  },
+  "settings": {
+    "enabled": "enabled",
+    "disabled": "disabled",
+    "title": "Settings",
+    "intro": "Runtime parameters — changes take effect immediately, no restart needed (ADR-003)."
+  },
+  "prompts": {
+    "catalog": {
+      "title": "Variable catalogue",
+      "usableAs": "Usable in any prompt as",
+      "precedence": "Variables of the setup or agent take precedence. Include templates:"
+    },
+    "preview": {
+      "vars": "Preview variables (JSON)",
+      "render": "Render preview"
+    },
+    "title": "Prompt templates",
+    "new": "New template",
+    "card": "Templates",
+    "confirmDelete": "Delete template \"{{name}}\"?",
+    "modal": {
+      "edit": "Edit template"
+    },
+    "field": {
+      "name": "Name (reference: {{> name}})",
+      "body": "Content"
+    }
+  },
+  "playground": {
+    "title": "Playground",
+    "setup": "Setup",
+    "question": "Question",
+    "running": "Running…",
+    "run": "Run (streaming)",
+    "events": "Events",
+    "noEvents": "No events yet.",
+    "answer": "Answer"
+  },
+  "promptLab": {
+    "title": "Prompt playground",
+    "intro": {
+      "pre": "Test prompt text freely — variables",
+      "mid": "and template includes",
+      "post": "are rendered on the server. Nothing is saved."
+    },
+    "card": "Prompt",
+    "text": "Prompt text",
+    "vars": "Variables (JSON)",
+    "render": "Render",
+    "rendered": "Rendered",
+    "availableVars": "Available variables",
+    "includable": "Includable templates"
+  },
+  "traces": {
+    "title": "Traces",
+    "intro": "Span traces of requests (opt-in via the setting",
+    "empty": "No traces yet — is tracing enabled?",
+    "col": {
+      "trace": "Trace",
+      "spans": "Spans",
+      "durationMs": "Duration (ms)",
+      "end": "End"
+    },
+    "modalTitle": "Trace: {{name}}",
+    "noSpans": "No spans."
+  },
+  "apiKeys": {
+    "title": "API keys",
+    "createdTitle": "New key — copy it now",
+    "onlyOnce": "only once",
+    "copy": "Copy",
+    "done": "Done",
+    "new": "Create a new key",
+    "namePlaceholder": "e.g. CRM connector",
+    "create": "Create",
+    "groups": "Visible groups",
+    "groupPlaceholder": "Group + Enter",
+    "groupsHint": "This access sees only documents of these groups. Without any, it sees public documents only — never everything.",
+    "card": "Keys",
+    "onlyPublic": "public only",
+    "on": "active",
+    "off": "inactive",
+    "lastUsed": "Last used",
+    "deactivate": "Deactivate",
+    "activate": "Activate",
+    "confirmRevoke": "Revoke key \"{{name}}\"?",
+    "revoke": "Revoke",
+    "once": {
+      "pre": "This key is shown",
+      "post": ". Copy it now — afterwards only the hash is stored."
+    }
+  },
+  "plugins": {
+    "title": "Plugins",
+    "reload": "Reload",
+    "new": "New plugin",
+    "col": {
+      "type": "Type",
+      "version": "Version",
+      "module": "Module",
+      "security": "Security",
+      "error": "Error"
+    },
+    "loaded": "loaded",
+    "failed": "Error",
+    "inactive": "inactive",
+    "notScanned": "not scanned",
+    "clean": "clean",
+    "findings": "{{count}} finding(s)",
+    "edit": "Edit",
+    "scan": "Scan",
+    "deactivate": "Deactivate",
+    "activate": "Activate",
+    "confirmDelete": "Delete plugin \"{{name}}\"?",
+    "modal": {
+      "edit": "Edit plugin"
+    },
+    "field": {
+      "name": "Name (unique)",
+      "type": "Contract type",
+      "version": "Version",
+      "module": "Module path (e.g. my_plugin)",
+      "entrypoint": "Entrypoint (class name)",
+      "config": "Configuration (JSON)"
+    },
+    "reloadHint": "New custom plugins are reloaded on every change; code changes to the module additionally need a process restart.",
+    "findingsTitle": "Security findings",
+    "findingsTitleFor": "Security findings: {{name}}",
+    "findingsHint": "Static AST scan (ADR-016/N7) — hints, not a gate. The operator checks the trust boundary themselves."
+  },
+  "models": {
+    "pii": {
+      "pseudonymize": "placeholders",
+      "redact": "redacted",
+      "block": "blocked",
+      "measure": "count only",
+      "off": "off"
+    },
+    "title": "Models",
+    "new": "New model",
+    "col": {
+      "litellm": "LiteLLM model",
+      "provider": "Provider",
+      "dataPii": "Data location / PII protection",
+      "cost": "Cost /1k (in/out)",
+      "key": "Key"
+    },
+    "local": "local",
+    "external": "external",
+    "filesAllowed": "Files allowed",
+    "filesBlocked": "Files blocked",
+    "keySet": "set",
+    "on": "active",
+    "off": "inactive",
+    "edit": "Edit",
+    "modal": {
+      "edit": "Edit model"
+    },
+    "field": {
+      "name": "Name (public model name)",
+      "litellm": "LiteLLM model (e.g. anthropic/claude-sonnet-4-6)",
+      "provider": "Provider plugin",
+      "apiBase": "API base (optional)",
+      "dataLocation": "Data location",
+      "pii": "PII protection (external only)",
+      "files": "Images and PDFs (external only; a scan cannot be filtered)",
+      "apiKey": "API key (write-only; empty = unchanged)",
+      "temperature": "Default temperature (optional)",
+      "costIn": "Cost per 1,000 tokens — input (optional)",
+      "costOut": "Cost per 1,000 tokens — output (optional)",
+      "capabilities": "Capabilities (JSON)"
+    },
+    "opt": {
+      "fromAddress": "Default from the address",
+      "piiDefault": "Default (external: placeholders)",
+      "filesDefault": "Default (external: blocked)",
+      "filesBlock": "blocked",
+      "filesAllow": "allowed — sent out unchanged"
+    }
+  },
+  "tools": {
+    "tab": {
+      "catalog": "Catalogue",
+      "mcp": "MCP servers",
+      "skills": "Skills"
+    },
+    "title": "Tools",
+    "col": {
+      "kind": "Kind"
+    },
+    "on": "active",
+    "off": "inactive",
+    "configure": "Configure",
+    "switchOff": "Off",
+    "switchOn": "On",
+    "configureTitle": "Configure tool: {{name}}",
+    "defaultConfig": "Default configuration (JSON)",
+    "mcp": {
+      "ok": "Connection ok ({{count}} tools)",
+      "error": "Error: {{error}}",
+      "discovered": "{{count}} tool(s) added to the catalogue",
+      "discoveryFailed": "Discovery failed",
+      "new": "New MCP server",
+      "col": {
+        "transport": "Transport",
+        "tools": "Tools",
+        "error": "Error"
+      },
+      "test": "Test",
+      "discover": "Discover",
+      "fTransport": "Transport (http | stdio | <custom>)",
+      "fEndpoint": "Endpoint (http)",
+      "fCommand": "Command (stdio)",
+      "fArgs": "Args (JSON list)",
+      "fHeaders": "Auth headers (JSON, write-only)",
+      "create": "Create"
+    },
+    "skills": {
+      "new": "New skill",
+      "col": {
+        "items": "Building blocks"
+      },
+      "edit": "Edit",
+      "title": "Skill: {{name}}",
+      "items": "Building blocks (JSON: [{\"type\": \"prompt|example|tool_ref\", \"content\": \"...\"}])"
+    }
+  },
+  "agents": {
+    "nTools": "{{count}} tools",
+    "nSkills": "{{count}} skills",
+    "nKnowledge": "{{count}} knowledge",
+    "titleFor": "Agent: {{name}}",
+    "versionsFor": "Versions: {{name}}",
+    "memoryFor": "Memory: {{name}}",
+    "reflectionFor": "Reflection: {{name}}",
+    "allFrom": "Everything from {{owner}}",
+    "runsConsidered": "{{count}} run(s) considered.",
+    "governance": {
+      "alert": "⚠ {{agent}}: error rate {{rate}}% ({{runs}} runs)",
+      "hygiene": "Hygiene ({{count}} active agents)",
+      "similarity": " (similarity {{percent}}%)",
+      "title": "Agent governance",
+      "telemetry": "Telemetry",
+      "noRuns": "No runs recorded.",
+      "runs": "Runs",
+      "errors": "Errors",
+      "errorRate": "Error rate",
+      "avgDuration": "Ø duration (ms)",
+      "noIssues": "No findings."
+    },
+    "title": "Agents",
+    "new": "New agent",
+    "model": "Model",
+    "extensions": "Extensions",
+    "off": "off",
+    "versions": "Versions",
+    "memory": "Memory",
+    "reflection": "Reflection",
+    "parent": "Parent agent (empty = root)",
+    "rootOption": "— Root —",
+    "inheritOption": "— inherit from the parent agent —",
+    "maxIterations": "Max. iterations",
+    "tokenBudget": "Token budget/day (empty = unlimited)",
+    "heartbeatCron": "Heartbeat cron (e.g. */15 * * * *)",
+    "preSearch": "Pre-search",
+    "routingKeywords": "Routing keywords",
+    "profile": "Profile (role/responsibility)",
+    "playbook": "Work instruction (playbook)",
+    "variables": "Variables (JSON: {\"ziel\": \"X\"} → {{ziel}} in the prompt)",
+    "outputSchema": "Output schema (JSON schema; empty = free text — N3/ADR-015)",
+    "noTools": "No active tools.",
+    "noSkills": "No active skills.",
+    "knowledgeCollections": "Knowledge collections",
+    "noCollections": "No active collections.",
+    "noPrompts": "No prompts yet.",
+    "saveSnapshot": "Save (a snapshot is created)",
+    "version": "Version",
+    "by": "By",
+    "time": "Time",
+    "restore": "Restore",
+    "kind": "Kind",
+    "owner": "Belongs to",
+    "agentWide": "agent-wide",
+    "content": "Content",
+    "reflecting": "Reflection in progress …",
+    "suggestedPlaybook": "Suggested playbook (inactive until applied)",
+    "applySuggestion": "Apply suggestion (a snapshot is created)",
+    "tab": {
+      "basics": "Basics"
+    }
+  },
+  "autonomy": {
+    "all": "all",
+    "runApproved": "Run approved",
+    "requester": "Requester",
+    "action": "Action",
+    "result": "Result",
+    "approve": "Approve",
+    "reject": "Reject",
+    "newTask": "New task",
+    "titleField": "Title",
+    "assignedTo": "Assigned to (agent)",
+    "assigned": "Assigned",
+    "sendMessage": "Send message (to agent)",
+    "recipient": "Recipient",
+    "subject": "Subject",
+    "message": "Message",
+    "send": "Send",
+    "from": "From",
+    "to": "To",
+    "read": "Read",
+    "content": "Content",
+    "channels": "Notification channels",
+    "notifier": "Notifier plugin",
+    "rules": "Event rules (event → action)",
+    "paramsField": "Parameters (JSON: {\"title\": \"...\", \"assigned_to\": \"...\"})",
+    "params": "Parameters",
+    "contacts": "Contacts",
+    "kind": "Kind",
+    "addressField": "Address (email/webhook)",
+    "address": "Address",
+    "title": "Autonomy",
+    "tab": {
+      "approvals": "Approvals",
+      "tasks": "Tasks",
+      "messages": "Messages",
+      "channels": "Channels & rules"
+    }
+  },
+  "eval": {
+    "casesFor": "Cases: {{name}}",
+    "cases": "Cases",
+    "passedOf": "{{passed}}/{{total}} passed",
+    "optimize": {
+      "agent": "Agent",
+      "byScore": "candidates by score:",
+      "title": "Instruction optimisation (ACE candidates by score)",
+      "setup": "Agent setup (the root agent is optimised)",
+      "count": "Number of candidates",
+      "run": "Optimise",
+      "running": "Optimising …",
+      "empty": "(empty)"
+    },
+    "tab": {
+      "datasets": "Datasets",
+      "runs": "Runs",
+      "optimize": "Optimisation"
+    },
+    "newDataset": "New dataset",
+    "noDatasets": "No datasets yet.",
+    "newCase": "New case",
+    "noCases": "No cases yet.",
+    "expected": "Expected",
+    "pickDataset": "Choose a dataset on the left.",
+    "descOptional": "Description (optional)",
+    "inputField": "Input (question/prompt)",
+    "expectedField": "Expected (optional; text, tool or agent name depending on the evaluator)",
+    "newRun": "New run",
+    "noRuns": "No runs yet.",
+    "setup": "Setup",
+    "evaluator": "Evaluator",
+    "passedCol": "Passed",
+    "timeCol": "Time",
+    "dataset": "Dataset",
+    "startRun": "Start run",
+    "runRunning": "Run in progress …",
+    "runResult": "Run result",
+    "noCasesShort": "No cases.",
+    "rationale": "Rationale",
+    "title": "Evaluation"
+  },
+  "knowledge": {
+    "tab": {
+      "retrieval": "Retrieval test",
+      "documents": "Documents",
+      "sources": "Sources",
+      "rules": "Rules",
+      "vault": "Exchange"
+    },
+    "vault": {
+      "intro": "Notes are written in the \"Knowledge\" app. This is where the exchange with a directory happens: write out (git-versionable, openable with Obsidian) and read in an existing collection.",
+      "exportedPre": "{{exported}} notes and {{attachments}} attachments written to",
+      "exportedPost": "(done)",
+      "summary": "{{added}} new · {{changed}} changed · {{unchanged}} unchanged",
+      "onlyInKnowledge": "{{count}} only in the knowledge base (stay)",
+      "unreadable": "unreadable: {{list}}",
+      "attachmentsMissing": "attachments missing: {{list}}",
+      "notImported": "not imported: {{list}}",
+      "notices": "notices: {{list}}",
+      "imported": "{{imported}} notes and {{attachments}} attachments imported",
+      "retitled": "title from the frontmatter: {{list}}",
+      "renamed": "renamed (title was taken): {{list}}",
+      "skipped": "skipped: {{list}}",
+      "title": "Vault directory",
+      "dir": "Directory (on the server)",
+      "dirPlaceholder": "/data/knowledge-vault",
+      "export": "Export",
+      "importTitle": "Import (look first, then apply)",
+      "showDiff": "Show differences",
+      "apply": "Apply import",
+      "noChanged": "No changed files.",
+      "change": "Change",
+      "excerpt": "Excerpt",
+      "noNew": "No new files.",
+      "newFile": "New file",
+      "becomes": "Becomes"
+    },
+    "newCollection": "New collection",
+    "dimension": "Dimension",
+    "chunkSize": "Chunk size",
+    "embedderPlugin": "Embedder plugin",
+    "embeddingDim": "Embedding dimension",
+    "chunkSizeChars": "Chunk size (characters)",
+    "chunkOverlapChars": "Chunk overlap (characters)",
+    "embedderOptions": "Embedder options (JSON)",
+    "uploadFailed": "Upload failed",
+    "upload": "Upload",
+    "file": "File",
+    "error": "Error",
+    "newSource": "New source",
+    "credentials": "Credentials",
+    "set": "set",
+    "lastSync": "Last sync",
+    "collectionName": "Collection (name)",
+    "configJson": "Configuration (JSON)",
+    "credentialsField": "Credentials (JSON, write-only — e.g. {\"password\": \"…\"}; empty = none)",
+    "syncInterval": "Sync interval (minutes, empty = manual only)",
+    "newRule": "New rule",
+    "action": "Action",
+    "params": "Parameters",
+    "paramsJson": "Parameters (JSON)",
+    "matchField": "Match (JSON, e.g. {\"filename_pattern\": \"\\\\.pdf$\"})",
+    "retrieval": {
+      "title": "Retrieval test (check hits with scores)",
+      "query": "Search query",
+      "search": "Search",
+      "none": "No search run yet.",
+      "source": "Source",
+      "distance": "Distance",
+      "weight": "Weight",
+      "content": "Content"
+    },
+    "title": "Knowledge"
+  },
+  "monitoring": {
+    "budgets": {
+      "global": "Global",
+      "agentName": "Agent name",
+      "accessName": "Name of the access",
+      "mcpAccess": "MCP access",
+      "title": "Cost budgets (daily)",
+      "new": "New budget",
+      "scope": "Scope",
+      "usage": "Utilisation",
+      "mode": "Mode",
+      "blocking": "blocking",
+      "alarmOnly": "alert only",
+      "edit": "Edit budget",
+      "costLimit": "Cost limit € / day (empty = off)",
+      "tokenLimit": "Token limit / day (empty = off)",
+      "warnPct": "Warning threshold %",
+      "enforce": "Block agent runs when exhausted (otherwise alert only)"
+    },
+    "tokensCount": "{{count}} tokens",
+    "run": {
+      "agentPath": "Agent path",
+      "question": "Question",
+      "answer": "Answer",
+      "toolCalls": "Tool calls ({{count}}):",
+      "noToolCalls": "No tool calls recorded.",
+      "details": "Run details"
+    },
+    "title": "Monitoring",
+    "tools": {
+      "top": "Tool calls (top)",
+      "stats": "Tool statistics",
+      "calls": "Calls"
+    },
+    "errors": "Errors",
+    "tab": {
+      "runs": "Agent runs",
+      "cost": "Cost",
+      "routes": "Routes",
+      "autonomy": "Autonomy"
+    },
+    "csv": "CSV export",
+    "filterAgent": "Filter agent…",
+    "statusAll": "Status: all",
+    "triggerAll": "Trigger: all",
+    "time": "Time",
+    "path": "Path",
+    "durationMs": "Duration (ms)",
+    "cost": {
+      "total": "Total cost (gateway)",
+      "byModel": "Cost per model",
+      "byAgent": "Cost per agent",
+      "model": "Model",
+      "cost": "Cost"
+    },
+    "routes": {
+      "title": "API routes (by p95 latency)",
+      "method": "Method"
+    },
+    "autonomy": {
+      "approvals": "Approvals",
+      "avgDecision": "Ø decision",
+      "avgExecution": "Ø execution",
+      "tasksOpen": "Open tasks",
+      "inProgress": "In progress",
+      "doneWindow": "Done (window)",
+      "overdue": "Overdue",
+      "approvalsByStatus": "Approvals by status"
+    },
+    "feedback": {
+      "total": "Total",
+      "positive": "Positive",
+      "negative": "Negative",
+      "avgRating": "Ø rating",
+      "byCategory": "By category",
+      "recent": "Recent comments",
+      "rating": "Rating",
+      "category": "Category",
+      "comment": "Comment"
+    },
+    "logs": {
+      "message": "Message"
+    }
+  },
+  "setups": {
+    "titleFor": "Setup: {{slug}}",
+    "versionsFor": "Versions: {{slug}}",
+    "on": "active",
+    "off": "inactive",
+    "fromRecipe": "From recipe",
+    "new": "New setup",
+    "mode": "Mode",
+    "model": "Model",
+    "versions": "Versions",
+    "modelField": "Model (name; empty in agent mode)",
+    "rootAgent": "Root agent (agent mode)",
+    "authMode": "Auth mode",
+    "rateLimit": "Rate limit/min (empty = default)",
+    "temperature": "Temperature (optional)",
+    "maxTokens": "Max. tokens (optional)",
+    "maxIterations": "Max. tool iterations (tool_calling only; empty = default)",
+    "jsonPrompts": "Prompts (JSON: [{\"type\": \"system\", \"content\": \"...\"}])",
+    "jsonTools": "Tools (JSON: [{\"tool\": \"knowledge_search\", \"config_override\": {}}])",
+    "jsonCollections": "Collections (JSON: [{\"collection\": \"docs\"}])",
+    "jsonConfig": "Further config (JSON — beyond the fields above)",
+    "jsonVariables": "Variables (JSON: {\"org\": \"ACME\"} → {{org}} in the prompt)",
+    "jsonSkills": "Skills (JSON list of names)",
+    "jsonMcp": "MCP servers (JSON list of names)",
+    "guardrail": {
+      "enable": "Enable content guardrail (PII/deny redaction, ADR-014)",
+      "piiTypes": "Redact PII types",
+      "deny": "Deny patterns (one regex per line)",
+      "action": "Action on a hit",
+      "redact": "redact (replace)",
+      "block": "block (reject)",
+      "placeholder": "Placeholder (for redact; {type} is substituted)",
+      "onInput": "Check inputs (before the model)",
+      "onOutput": "Check outputs (after the model)"
+    },
+    "saveSnapshot": "Save (a snapshot is created)",
+    "version": "Version",
+    "by": "By",
+    "time": "Time",
+    "restore": "Restore",
+    "recipe": {
+      "title": "Create setup from recipe",
+      "recipe": "Recipe",
+      "slug": "Slug (new endpoint /api/v1/x/…)",
+      "nameOptional": "Name (optional)",
+      "collection": "Collection (required for this recipe)"
+    }
+  }
+}

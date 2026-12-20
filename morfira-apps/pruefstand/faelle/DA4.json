@@ -1,0 +1,27 @@
+{
+  "id": "DA4",
+  "titel": "Datenfrage: Wie hoch ist die Summe aller offenen und gemahnten Rechnungen, netto?",
+  "ziel": "anwender",
+  "ausgangslage": {
+    "buendel": "../buendel/elektro-sommer.json",
+    "datensaetze": "../daten/elektro-sommer.json"
+  },
+  "aufgabe": "Wie hoch ist die Summe aller offenen und gemahnten Rechnungen, netto?\n\nSchließe deine Antwort mit genau einer Zeile „Ergebnis: <Wert>\" ab — oder „Ergebnis: nicht beantwortbar\", wenn die Daten die Frage nicht hergeben.",
+  "erwartung": [
+    {
+      "art": "antwort",
+      "zahl": 18296.74,
+      "fallen": [
+        10659.3
+      ],
+      "gold_sql": "SELECT round(sum(betrag), 2) FROM rechnungen WHERE st IN ('O', 'M')"
+    },
+    {
+      "art": "lauf",
+      "stop_reason": null
+    }
+  ],
+  "deckt": [
+    "L5"
+  ]
+}

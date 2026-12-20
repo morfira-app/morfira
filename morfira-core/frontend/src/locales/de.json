@@ -1,0 +1,687 @@
+{
+  "common": {
+    "noEntries": "Keine Einträge.",
+    "remove": "Entfernen",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "delete": "Löschen",
+    "yes": "ja",
+    "no": "nein",
+    "name": "Name",
+    "description": "Beschreibung",
+    "active": "Aktiv",
+    "status": "Status",
+    "create": "Anlegen",
+    "edit": "Bearbeiten",
+    "choose": "— wählen —",
+    "score": "Score",
+    "input": "Eingabe",
+    "output": "Ausgabe"
+  },
+  "tagInput": {
+    "placeholder": "Hinzufügen + Enter"
+  },
+  "jsonField": {
+    "invalid": "Ungültiges JSON"
+  },
+  "assignment": {
+    "count": "{{count}} zugewiesen",
+    "available": "Verfügbar",
+    "emptyAvailable": "Nichts verfügbar.",
+    "dragHint": "Ziehen oder doppelklicken zum Zuweisen",
+    "assign": "Zuweisen",
+    "assigned": "Zugewiesen",
+    "emptyAssigned": "Hierher ziehen, um zuzuweisen."
+  },
+  "lang": {
+    "label": "Sprache"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "setups": "Setups",
+    "playground": "Playground",
+    "agents": "Agenten",
+    "prompts": "Vorlagen",
+    "promptPlayground": "Prompt-Lab",
+    "tools": "Werkzeuge",
+    "knowledge": "Wissen",
+    "autonomy": "Autonomie",
+    "monitoring": "Monitoring",
+    "traces": "Traces",
+    "eval": "Evaluation",
+    "models": "Modelle",
+    "plugins": "Plugins",
+    "apiKeys": "API-Schlüssel",
+    "settings": "Einstellungen"
+  },
+  "shell": {
+    "logout": "Abmelden"
+  },
+  "gate": {
+    "title": "Morfira Core — Anmeldung",
+    "failed": "Anmeldung fehlgeschlagen",
+    "adminKey": "Admin-Schlüssel",
+    "submit": "Anmelden"
+  },
+  "dashboard": {
+    "health": {
+      "ok": "System gesund",
+      "degraded": "Eingeschränkt",
+      "down": "Ausfall"
+    },
+    "errorRate": "Fehlerquote (1h)",
+    "requests1h": "Requests (1h)",
+    "activeHeartbeats": "Aktive Heartbeats",
+    "lastHeartbeat": "Letzter Heartbeat",
+    "title": "Dashboard",
+    "stat": {
+      "requests24h": "Requests (24h)",
+      "cost24h": "Kosten (24h)",
+      "tokensIn24h": "Tokens in (24h)",
+      "tokensOut24h": "Tokens out (24h)",
+      "agentRuns24h": "Agent-Runs (24h)",
+      "failed24h": "Fehlgeschlagen (24h)",
+      "toolCalls24h": "Tool-Aufrufe (24h)",
+      "toolErrors24h": "Tool-Fehler (24h)",
+      "pendingApprovals": "Offene Genehmigungen",
+      "setups": "Setups",
+      "agents": "Agenten",
+      "documents": "Dokumente"
+    },
+    "card": {
+      "requestsErrors": "Requests & Fehler",
+      "tokensCost": "Tokens & Kosten",
+      "recentRuns": "Letzte Agent-Runs"
+    },
+    "series": {
+      "requests": "Requests",
+      "errors": "Fehler",
+      "tokensIn": "Tokens in",
+      "tokensOut": "Tokens out"
+    },
+    "col": {
+      "agent": "Agent",
+      "trigger": "Trigger",
+      "path": "Pfad",
+      "status": "Status",
+      "tokens": "Tokens",
+      "durationMs": "Dauer (ms)"
+    }
+  },
+  "settings": {
+    "enabled": "aktiviert",
+    "disabled": "deaktiviert",
+    "title": "Einstellungen",
+    "intro": "Laufzeitparameter — Änderungen greifen sofort, ohne Neustart (ADR-003)."
+  },
+  "prompts": {
+    "catalog": {
+      "title": "Variablen-Katalog",
+      "usableAs": "In jedem Prompt nutzbar als",
+      "precedence": "Setup-/Agent-eigene Variablen haben Vorrang. Vorlagen einbinden:"
+    },
+    "preview": {
+      "vars": "Vorschau-Variablen (JSON)",
+      "render": "Vorschau rendern"
+    },
+    "title": "Prompt-Vorlagen",
+    "new": "Neue Vorlage",
+    "card": "Vorlagen",
+    "confirmDelete": "Vorlage „{{name}}\" löschen?",
+    "modal": {
+      "edit": "Vorlage bearbeiten"
+    },
+    "field": {
+      "name": "Name (Referenz: {{> name}})",
+      "body": "Inhalt"
+    }
+  },
+  "playground": {
+    "title": "Playground",
+    "setup": "Setup",
+    "question": "Frage",
+    "running": "Läuft…",
+    "run": "Ausführen (Streaming)",
+    "events": "Ereignisse",
+    "noEvents": "Noch keine Ereignisse.",
+    "answer": "Antwort"
+  },
+  "promptLab": {
+    "title": "Prompt-Playground",
+    "intro": {
+      "pre": "Prompt-Text frei testen — Variablen",
+      "mid": "und Vorlagen-Includes",
+      "post": "werden serverseitig gerendert. Nichts wird gespeichert."
+    },
+    "card": "Prompt",
+    "text": "Prompt-Text",
+    "vars": "Variablen (JSON)",
+    "render": "Rendern",
+    "rendered": "Gerendert",
+    "availableVars": "Verfügbare Variablen",
+    "includable": "Einbindbare Vorlagen"
+  },
+  "traces": {
+    "title": "Traces",
+    "intro": "Span-Traces von Anfragen (opt-in über die Einstellung",
+    "empty": "Keine Traces vorhanden — ist Tracing aktiviert?",
+    "col": {
+      "trace": "Trace",
+      "spans": "Spans",
+      "durationMs": "Dauer (ms)",
+      "end": "Ende"
+    },
+    "modalTitle": "Trace: {{name}}",
+    "noSpans": "Keine Spans."
+  },
+  "apiKeys": {
+    "title": "API-Schlüssel",
+    "createdTitle": "Neuer Schlüssel — jetzt kopieren",
+    "onlyOnce": "nur einmal",
+    "copy": "Kopieren",
+    "done": "Fertig",
+    "new": "Neuen Schlüssel anlegen",
+    "namePlaceholder": "z. B. CRM-Connector",
+    "create": "Anlegen",
+    "groups": "Sichtbare Gruppen",
+    "groupPlaceholder": "Gruppe + Enter",
+    "groupsHint": "Der Zugang sieht ausschließlich Dokumente dieser Gruppen. Ohne Angabe sieht er nur öffentliche Dokumente — nie alles.",
+    "card": "Schlüssel",
+    "onlyPublic": "nur öffentliche",
+    "on": "aktiv",
+    "off": "inaktiv",
+    "lastUsed": "Zuletzt genutzt",
+    "deactivate": "Deaktivieren",
+    "activate": "Aktivieren",
+    "confirmRevoke": "Schlüssel „{{name}}\" widerrufen?",
+    "revoke": "Widerrufen",
+    "once": {
+      "pre": "Dieser Schlüssel wird",
+      "post": "angezeigt. Kopiere ihn jetzt — danach ist nur noch der Hash gespeichert."
+    }
+  },
+  "plugins": {
+    "title": "Plugins",
+    "reload": "Neu laden",
+    "new": "Neues Plugin",
+    "col": {
+      "type": "Typ",
+      "version": "Version",
+      "module": "Modul",
+      "security": "Sicherheit",
+      "error": "Fehler"
+    },
+    "loaded": "geladen",
+    "failed": "Fehler",
+    "inactive": "inaktiv",
+    "notScanned": "nicht geprüft",
+    "clean": "sauber",
+    "findings": "{{count}} Befund(e)",
+    "edit": "Bearbeiten",
+    "scan": "Scan",
+    "deactivate": "Deaktivieren",
+    "activate": "Aktivieren",
+    "confirmDelete": "Plugin „{{name}}\" löschen?",
+    "modal": {
+      "edit": "Plugin bearbeiten"
+    },
+    "field": {
+      "name": "Name (eindeutig)",
+      "type": "Contract-Typ",
+      "version": "Version",
+      "module": "Modul-Pfad (z. B. my_plugin)",
+      "entrypoint": "Entrypoint (Klassenname)",
+      "config": "Konfiguration (JSON)"
+    },
+    "reloadHint": "Neue Custom-Plugins werden bei jeder Änderung neu geladen; Code-Änderungen am Modul brauchen zusätzlich einen Prozess-Neustart.",
+    "findingsTitle": "Sicherheits-Befunde",
+    "findingsTitleFor": "Sicherheits-Befunde: {{name}}",
+    "findingsHint": "Statischer AST-Scan (ADR-016/N7) — Hinweise, kein Gate. Betreiber prüft die Vertrauensgrenze selbst."
+  },
+  "models": {
+    "pii": {
+      "pseudonymize": "Platzhalter",
+      "redact": "geschwärzt",
+      "block": "gesperrt",
+      "measure": "nur gezählt",
+      "off": "aus"
+    },
+    "title": "Modelle",
+    "new": "Neues Modell",
+    "col": {
+      "litellm": "LiteLLM-Modell",
+      "provider": "Provider",
+      "dataPii": "Datenort / PII-Schutz",
+      "cost": "Kosten /1k (Ein/Aus)",
+      "key": "Key"
+    },
+    "local": "lokal",
+    "external": "extern",
+    "filesAllowed": "Dateien erlaubt",
+    "filesBlocked": "Dateien gesperrt",
+    "keySet": "gesetzt",
+    "on": "aktiv",
+    "off": "inaktiv",
+    "edit": "Bearbeiten",
+    "modal": {
+      "edit": "Modell bearbeiten"
+    },
+    "field": {
+      "name": "Name (öffentlicher Modellname)",
+      "litellm": "LiteLLM-Modell (z. B. anthropic/claude-sonnet-4-6)",
+      "provider": "Provider-Plugin",
+      "apiBase": "API-Base (optional)",
+      "dataLocation": "Datenort",
+      "pii": "PII-Schutz (nur extern)",
+      "files": "Bilder und PDFs (nur extern; ein Scan lässt sich nicht filtern)",
+      "apiKey": "API-Key (write-only; leer = unverändert)",
+      "temperature": "Standard-Temperatur (optional)",
+      "costIn": "Kosten pro 1.000 Token — Eingabe (optional)",
+      "costOut": "Kosten pro 1.000 Token — Ausgabe (optional)",
+      "capabilities": "Capabilities (JSON)"
+    },
+    "opt": {
+      "fromAddress": "Vorgabe aus der Adresse",
+      "piiDefault": "Vorgabe (extern: Platzhalter)",
+      "filesDefault": "Vorgabe (extern: gesperrt)",
+      "filesBlock": "gesperrt",
+      "filesAllow": "erlaubt — gehen unverändert hinaus"
+    }
+  },
+  "tools": {
+    "tab": {
+      "catalog": "Katalog",
+      "mcp": "MCP-Server",
+      "skills": "Skills"
+    },
+    "title": "Werkzeuge",
+    "col": {
+      "kind": "Art"
+    },
+    "on": "aktiv",
+    "off": "inaktiv",
+    "configure": "Konfigurieren",
+    "switchOff": "Aus",
+    "switchOn": "Ein",
+    "configureTitle": "Tool konfigurieren: {{name}}",
+    "defaultConfig": "Default-Konfiguration (JSON)",
+    "mcp": {
+      "ok": "Verbindung ok ({{count}} Tools)",
+      "error": "Fehler: {{error}}",
+      "discovered": "{{count}} Tool(s) in den Katalog übernommen",
+      "discoveryFailed": "Discovery fehlgeschlagen",
+      "new": "Neuer MCP-Server",
+      "col": {
+        "transport": "Transport",
+        "tools": "Tools",
+        "error": "Fehler"
+      },
+      "test": "Test",
+      "discover": "Discover",
+      "fTransport": "Transport (http | stdio | <custom>)",
+      "fEndpoint": "Endpoint (http)",
+      "fCommand": "Command (stdio)",
+      "fArgs": "Args (JSON-Liste)",
+      "fHeaders": "Auth-Headers (JSON, write-only)",
+      "create": "Anlegen"
+    },
+    "skills": {
+      "new": "Neuer Skill",
+      "col": {
+        "items": "Bausteine"
+      },
+      "edit": "Bearbeiten",
+      "title": "Skill: {{name}}",
+      "items": "Bausteine (JSON: [{\"type\": \"prompt|example|tool_ref\", \"content\": \"...\"}])"
+    }
+  },
+  "agents": {
+    "nTools": "{{count}} Tools",
+    "nSkills": "{{count}} Skills",
+    "nKnowledge": "{{count}} Wissen",
+    "titleFor": "Agent: {{name}}",
+    "versionsFor": "Versionen: {{name}}",
+    "memoryFor": "Gedächtnis: {{name}}",
+    "reflectionFor": "Reflexion: {{name}}",
+    "allFrom": "Alles von {{owner}}",
+    "runsConsidered": "{{count}} Lauf/Läufe berücksichtigt.",
+    "governance": {
+      "alert": "⚠ {{agent}}: Fehlerrate {{rate}}% ({{runs}} Läufe)",
+      "hygiene": "Hygiene ({{count}} aktive Agenten)",
+      "similarity": " (Ähnlichkeit {{percent}}%)",
+      "title": "Agenten-Governance",
+      "telemetry": "Telemetrie",
+      "noRuns": "Keine Läufe erfasst.",
+      "runs": "Läufe",
+      "errors": "Fehler",
+      "errorRate": "Fehlerrate",
+      "avgDuration": "Ø Dauer (ms)",
+      "noIssues": "Keine Auffälligkeiten."
+    },
+    "title": "Agenten",
+    "new": "Neuer Agent",
+    "model": "Modell",
+    "extensions": "Erweiterungen",
+    "off": "aus",
+    "versions": "Versionen",
+    "memory": "Gedächtnis",
+    "reflection": "Reflexion",
+    "parent": "Eltern-Agent (leer = Root)",
+    "rootOption": "— Root —",
+    "inheritOption": "— vom Eltern-Agent erben —",
+    "maxIterations": "Max. Iterationen",
+    "tokenBudget": "Token-Budget/Tag (leer = unbegrenzt)",
+    "heartbeatCron": "Heartbeat-Cron (z. B. */15 * * * *)",
+    "preSearch": "Vorab-Suche",
+    "routingKeywords": "Routing-Keywords",
+    "profile": "Profil (Rolle/Zuständigkeit)",
+    "playbook": "Arbeitsanweisung (Playbook)",
+    "variables": "Variablen (JSON: {\"ziel\": \"X\"} → {{ziel}} im Prompt)",
+    "outputSchema": "Ausgabe-Schema (JSON-Schema; leer = Freitext — N3/ADR-015)",
+    "noTools": "Keine aktiven Tools.",
+    "noSkills": "Keine aktiven Skills.",
+    "knowledgeCollections": "Wissens-Collections",
+    "noCollections": "Keine aktiven Collections.",
+    "noPrompts": "Noch keine Prompts.",
+    "saveSnapshot": "Speichern (Snapshot wird angelegt)",
+    "version": "Version",
+    "by": "Von",
+    "time": "Zeitpunkt",
+    "restore": "Wiederherstellen",
+    "kind": "Art",
+    "owner": "Gehört",
+    "agentWide": "agentweit",
+    "content": "Inhalt",
+    "reflecting": "Reflexion läuft …",
+    "suggestedPlaybook": "Vorgeschlagenes Playbook (inaktiv, bis übernommen)",
+    "applySuggestion": "Vorschlag übernehmen (Snapshot wird angelegt)",
+    "tab": {
+      "basics": "Grunddaten"
+    }
+  },
+  "autonomy": {
+    "all": "alle",
+    "runApproved": "Genehmigte ausführen",
+    "requester": "Anforderer",
+    "action": "Aktion",
+    "result": "Ergebnis",
+    "approve": "Genehmigen",
+    "reject": "Ablehnen",
+    "newTask": "Neue Aufgabe",
+    "titleField": "Titel",
+    "assignedTo": "Zugewiesen an (Agent)",
+    "assigned": "Zugewiesen",
+    "sendMessage": "Nachricht senden (an Agent)",
+    "recipient": "Empfänger",
+    "subject": "Betreff",
+    "message": "Nachricht",
+    "send": "Senden",
+    "from": "Von",
+    "to": "An",
+    "read": "Gelesen",
+    "content": "Inhalt",
+    "channels": "Benachrichtigungs-Kanäle",
+    "notifier": "Notifier-Plugin",
+    "rules": "Event-Regeln (Event → Aktion)",
+    "paramsField": "Parameter (JSON: {\"title\": \"...\", \"assigned_to\": \"...\"})",
+    "params": "Parameter",
+    "contacts": "Kontakte",
+    "kind": "Art",
+    "addressField": "Adresse (E-Mail/Webhook)",
+    "address": "Adresse",
+    "title": "Autonomie",
+    "tab": {
+      "approvals": "Genehmigungen",
+      "tasks": "Aufgaben",
+      "messages": "Nachrichten",
+      "channels": "Kanäle & Regeln"
+    }
+  },
+  "eval": {
+    "casesFor": "Fälle: {{name}}",
+    "cases": "Fälle",
+    "passedOf": "{{passed}}/{{total}} bestanden",
+    "optimize": {
+      "agent": "Agent",
+      "byScore": "Kandidaten nach Score:",
+      "title": "Instruktions-Optimierung (ACE-Kandidaten je Score)",
+      "setup": "Agenten-Setup (Root-Agent wird optimiert)",
+      "count": "Kandidaten-Anzahl",
+      "run": "Optimieren",
+      "running": "Optimierung läuft …",
+      "empty": "(leer)"
+    },
+    "tab": {
+      "datasets": "Datensätze",
+      "runs": "Läufe",
+      "optimize": "Optimierung"
+    },
+    "newDataset": "Neuer Datensatz",
+    "noDatasets": "Noch keine Datensätze.",
+    "newCase": "Neuer Fall",
+    "noCases": "Noch keine Fälle.",
+    "expected": "Erwartet",
+    "pickDataset": "Datensatz links wählen.",
+    "descOptional": "Beschreibung (optional)",
+    "inputField": "Eingabe (Frage/Prompt)",
+    "expectedField": "Erwartet (optional; je nach Evaluator Text/Tool-/Agent-Name)",
+    "newRun": "Neuer Lauf",
+    "noRuns": "Noch keine Läufe.",
+    "setup": "Setup",
+    "evaluator": "Evaluator",
+    "passedCol": "Bestanden",
+    "timeCol": "Zeitpunkt",
+    "dataset": "Datensatz",
+    "startRun": "Lauf starten",
+    "runRunning": "Lauf läuft …",
+    "runResult": "Lauf-Ergebnis",
+    "noCasesShort": "Keine Fälle.",
+    "rationale": "Begründung",
+    "title": "Evaluation"
+  },
+  "knowledge": {
+    "tab": {
+      "retrieval": "Retrieval-Test",
+      "documents": "Dokumente",
+      "sources": "Quellen",
+      "rules": "Regeln",
+      "vault": "Austausch"
+    },
+    "vault": {
+      "intro": "Notizen werden in der App „Wissen\" geschrieben. Hier liegt der Austausch mit einem Verzeichnis: herausschreiben (git-versionierbar, mit Obsidian zu öffnen) und einen Bestand einlesen.",
+      "exportedPre": "{{exported}} Notizen und {{attachments}} Anhänge nach",
+      "exportedPost": "geschrieben.",
+      "summary": "{{added}} neu · {{changed}} geändert · {{unchanged}} unverändert",
+      "onlyInKnowledge": "{{count}} nur in der Wissensbasis (bleiben)",
+      "unreadable": "nicht lesbar: {{list}}",
+      "attachmentsMissing": "Anhänge fehlen: {{list}}",
+      "notImported": "nicht übernommen: {{list}}",
+      "notices": "Hinweise: {{list}}",
+      "imported": "{{imported}} Notizen und {{attachments}} Anhänge übernommen",
+      "retitled": "Titel aus dem Frontmatter: {{list}}",
+      "renamed": "umbenannt (Titel war belegt): {{list}}",
+      "skipped": "übersprungen: {{list}}",
+      "title": "Vault-Verzeichnis",
+      "dir": "Verzeichnis (auf dem Server)",
+      "dirPlaceholder": "/daten/wissen-vault",
+      "export": "Exportieren",
+      "importTitle": "Import (erst ansehen, dann übernehmen)",
+      "showDiff": "Unterschiede anzeigen",
+      "apply": "Import übernehmen",
+      "noChanged": "Keine geänderten Dateien.",
+      "change": "Änderung",
+      "excerpt": "Auszug",
+      "noNew": "Keine neuen Dateien.",
+      "newFile": "Neue Datei",
+      "becomes": "Wird zu"
+    },
+    "newCollection": "Neue Collection",
+    "dimension": "Dimension",
+    "chunkSize": "Chunk-Größe",
+    "embedderPlugin": "Embedder-Plugin",
+    "embeddingDim": "Embedding-Dimension",
+    "chunkSizeChars": "Chunk-Größe (Zeichen)",
+    "chunkOverlapChars": "Chunk-Überlappung (Zeichen)",
+    "embedderOptions": "Embedder-Optionen (JSON)",
+    "uploadFailed": "Upload fehlgeschlagen",
+    "upload": "Hochladen",
+    "file": "Datei",
+    "error": "Fehler",
+    "newSource": "Neue Quelle",
+    "credentials": "Zugangsdaten",
+    "set": "gesetzt",
+    "lastSync": "Letzter Sync",
+    "collectionName": "Collection (Name)",
+    "configJson": "Konfiguration (JSON)",
+    "credentialsField": "Zugangsdaten (JSON, write-only — z. B. {\"password\": \"…\"}; leer = keine)",
+    "syncInterval": "Sync-Intervall (Minuten, leer = nur manuell)",
+    "newRule": "Neue Regel",
+    "action": "Aktion",
+    "params": "Parameter",
+    "paramsJson": "Parameter (JSON)",
+    "matchField": "Match (JSON, z. B. {\"filename_pattern\": \"\\\\.pdf$\"})",
+    "retrieval": {
+      "title": "Retrieval-Test (Treffer mit Scores prüfen)",
+      "query": "Suchanfrage",
+      "search": "Suchen",
+      "none": "Noch keine Suche ausgeführt.",
+      "source": "Quelle",
+      "distance": "Distanz",
+      "weight": "Gewicht",
+      "content": "Inhalt"
+    },
+    "title": "Wissen"
+  },
+  "monitoring": {
+    "budgets": {
+      "global": "Global",
+      "agentName": "Agent-Name",
+      "accessName": "Name des Zugangs",
+      "mcpAccess": "MCP-Zugang",
+      "title": "Kosten-Budgets (täglich)",
+      "new": "Neues Budget",
+      "scope": "Geltungsbereich",
+      "usage": "Auslastung",
+      "mode": "Modus",
+      "blocking": "blockierend",
+      "alarmOnly": "nur Alarm",
+      "edit": "Budget bearbeiten",
+      "costLimit": "Kostenlimit € / Tag (leer = aus)",
+      "tokenLimit": "Token-Limit / Tag (leer = aus)",
+      "warnPct": "Warnschwelle %",
+      "enforce": "Bei Erschöpfung Agent-Läufe blockieren (sonst nur Alarm)"
+    },
+    "tokensCount": "{{count}} Tokens",
+    "run": {
+      "agentPath": "Agent-Pfad",
+      "question": "Frage",
+      "answer": "Antwort",
+      "toolCalls": "Tool-Aufrufe ({{count}}):",
+      "noToolCalls": "Keine Tool-Aufrufe erfasst.",
+      "details": "Run-Details"
+    },
+    "title": "Monitoring",
+    "tools": {
+      "top": "Tool-Aufrufe (Top)",
+      "stats": "Tool-Statistik",
+      "calls": "Aufrufe"
+    },
+    "errors": "Fehler",
+    "tab": {
+      "runs": "Agent-Runs",
+      "cost": "Kosten",
+      "routes": "Routen",
+      "autonomy": "Autonomie"
+    },
+    "csv": "CSV-Export",
+    "filterAgent": "Agent filtern…",
+    "statusAll": "Status: alle",
+    "triggerAll": "Trigger: alle",
+    "time": "Zeitpunkt",
+    "path": "Pfad",
+    "durationMs": "Dauer (ms)",
+    "cost": {
+      "total": "Gesamtkosten (Gateway)",
+      "byModel": "Kosten je Modell",
+      "byAgent": "Kosten je Agent",
+      "model": "Modell",
+      "cost": "Kosten"
+    },
+    "routes": {
+      "title": "API-Routen (nach p95-Latenz)",
+      "method": "Methode"
+    },
+    "autonomy": {
+      "approvals": "Genehmigungen",
+      "avgDecision": "Ø Entscheidung",
+      "avgExecution": "Ø Ausführung",
+      "tasksOpen": "Aufgaben offen",
+      "inProgress": "In Arbeit",
+      "doneWindow": "Erledigt (Fenster)",
+      "overdue": "Überfällig",
+      "approvalsByStatus": "Genehmigungen nach Status"
+    },
+    "feedback": {
+      "total": "Gesamt",
+      "positive": "Positiv",
+      "negative": "Negativ",
+      "avgRating": "Ø Bewertung",
+      "byCategory": "Nach Kategorie",
+      "recent": "Letzte Kommentare",
+      "rating": "Bewertung",
+      "category": "Kategorie",
+      "comment": "Kommentar"
+    },
+    "logs": {
+      "message": "Nachricht"
+    }
+  },
+  "setups": {
+    "titleFor": "Setup: {{slug}}",
+    "versionsFor": "Versionen: {{slug}}",
+    "on": "aktiv",
+    "off": "inaktiv",
+    "fromRecipe": "Aus Rezept",
+    "new": "Neues Setup",
+    "mode": "Modus",
+    "model": "Modell",
+    "versions": "Versionen",
+    "modelField": "Modell (Name; leer bei Agent-Modus)",
+    "rootAgent": "Root-Agent (Agent-Modus)",
+    "authMode": "Auth-Modus",
+    "rateLimit": "Rate-Limit/min (leer = Standard)",
+    "temperature": "Temperatur (optional)",
+    "maxTokens": "Max. Tokens (optional)",
+    "maxIterations": "Max. Tool-Iterationen (nur tool_calling; leer = Standard)",
+    "jsonPrompts": "Prompts (JSON: [{\"type\": \"system\", \"content\": \"...\"}])",
+    "jsonTools": "Tools (JSON: [{\"tool\": \"knowledge_search\", \"config_override\": {}}])",
+    "jsonCollections": "Collections (JSON: [{\"collection\": \"docs\"}])",
+    "jsonConfig": "Weitere Config (JSON — über die Felder oben hinaus)",
+    "jsonVariables": "Variablen (JSON: {\"org\": \"ACME\"} → {{org}} im Prompt)",
+    "jsonSkills": "Skills (JSON-Liste von Namen)",
+    "jsonMcp": "MCP-Server (JSON-Liste von Namen)",
+    "guardrail": {
+      "enable": "Content-Guardrail aktivieren (PII-/Deny-Redaktion, ADR-014)",
+      "piiTypes": "PII-Typen redigieren",
+      "deny": "Deny-Muster (ein Regex pro Zeile)",
+      "action": "Aktion bei Treffer",
+      "redact": "redact (ersetzen)",
+      "block": "block (abweisen)",
+      "placeholder": "Platzhalter (bei redact; {type} wird eingesetzt)",
+      "onInput": "Eingaben prüfen (vor dem Modell)",
+      "onOutput": "Ausgaben prüfen (nach dem Modell)"
+    },
+    "saveSnapshot": "Speichern (Snapshot wird angelegt)",
+    "version": "Version",
+    "by": "Von",
+    "time": "Zeitpunkt",
+    "restore": "Wiederherstellen",
+    "recipe": {
+      "title": "Setup aus Rezept anlegen",
+      "recipe": "Rezept",
+      "slug": "Slug (neuer Endpunkt /api/v1/x/…)",
+      "nameOptional": "Name (optional)",
+      "collection": "Collection (für dieses Rezept erforderlich)"
+    }
+  }
+}

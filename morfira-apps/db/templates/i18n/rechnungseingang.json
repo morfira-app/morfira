@@ -1,0 +1,138 @@
+{
+  "/pages/0/meta/title": {
+    "de": "Rechnungseingang",
+    "en": "Incoming invoices"
+  },
+  "/pages/0/meta/heading": {
+    "de": "Eingangsrechnungen",
+    "en": "Incoming invoices"
+  },
+  "/pages/0/meta/help": {
+    "de": "## Wofür ist diese Seite?\n\nAlle Eingangsrechnungen mit Betrag, Fälligkeit und Bearbeitungsstand.\n\n## Bedienung\n\n- Die **Summenzeile** unter *Brutto* zeigt das Volumen der gefilterten Auswahl.\n- **Grün** = bezahlt, **Gelb** = neu erfasst und noch ungeprüft.\n\n## Belege automatisch einlesen\n\nDiese Vorlage erfasst Rechnungen von Hand. Morfira kann Belege auch **automatisch**\neinlesen: ein Eingangskanal (E-Mail-Postfach, Ordner oder WebDAV) legt das PDF ab,\nund eine Aktion mit den Schritten `load_resource` und `ocr_extract` bzw.\n`ai_vision_extract` füllt die Felder vor. Die Einrichtung ist reine Konfiguration —\ndie passenden Bausteine finden Sie im **Hilfe-Center** unter den Aktions-Schritten.",
+    "en": "## What is this page for?\n\nAll incoming invoices with amount, due date, and processing status.\n\n## Usage\n\n- The **total row** under *Gross* shows the volume of the filtered selection.\n- **Green** = paid, **yellow** = newly captured and not yet checked.\n\n## Reading documents automatically\n\nThis template captures invoices by hand. Morfira can also read documents **automatically**:\nan inbound channel (email mailbox, folder, or WebDAV) stores the PDF,\nand an action with the steps `load_resource` and `ocr_extract` or\n`ai_vision_extract` pre-fills the fields. Setup is pure configuration —\nyou'll find the matching building blocks in the **Help center** under the action steps."
+  },
+  "/pages/0/elements/0/config/columns/0/title": {
+    "de": "Nummer",
+    "en": "Number"
+  },
+  "/pages/0/elements/0/config/columns/1/title": {
+    "de": "Lieferant",
+    "en": "Supplier"
+  },
+  "/pages/0/elements/0/config/columns/2/title": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/pages/0/elements/0/config/columns/3/title": {
+    "de": "Fällig am",
+    "en": "Due on"
+  },
+  "/pages/0/elements/0/config/columns/4/title": {
+    "de": "Netto",
+    "en": "Net"
+  },
+  "/pages/0/elements/0/config/columns/5/title": {
+    "de": "Brutto",
+    "en": "Gross"
+  },
+  "/pages/0/elements/0/config/columns/6/title": {
+    "de": "Kostenstelle",
+    "en": "Cost center"
+  },
+  "/pages/0/elements/0/config/columns/7/title": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/1/meta/title": {
+    "de": "Rechnung erfassen",
+    "en": "Capture invoice"
+  },
+  "/pages/1/meta/heading": {
+    "de": "Rechnung erfassen",
+    "en": "Capture invoice"
+  },
+  "/pages/1/meta/help": {
+    "de": "## Wofür ist diese Seite?\n\nEine Eingangsrechnung von Hand erfassen.\n\n## Hinweise\n\n- Die **Rechnungsnummer** ist der Schlüssel und muss eindeutig sein.\n- **Netto** und **Brutto** bitte als Zahl ohne Währungszeichen.\n- Der Status startet auf *erfasst*; die Prüfung tragen Sie danach nach.",
+    "en": "## What is this page for?\n\nCapture an incoming invoice by hand.\n\n## Notes\n\n- The **invoice number** is the key and must be unique.\n- Please enter **Net** and **Gross** as numbers without currency symbols.\n- The status starts as *captured*; you fill in the check afterwards."
+  },
+  "/pages/1/elements/0/config/successMessage": {
+    "de": "Rechnung erfasst.",
+    "en": "Invoice captured."
+  },
+  "/recordSchemas/0/fields/0/label": {
+    "de": "Rechnungsnummer",
+    "en": "Invoice number"
+  },
+  "/recordSchemas/0/fields/1/label": {
+    "de": "Lieferant",
+    "en": "Supplier"
+  },
+  "/recordSchemas/0/fields/2/label": {
+    "de": "Rechnungsdatum",
+    "en": "Invoice date"
+  },
+  "/recordSchemas/0/fields/3/label": {
+    "de": "Fällig am",
+    "en": "Due on"
+  },
+  "/recordSchemas/0/fields/4/label": {
+    "de": "Netto",
+    "en": "Net"
+  },
+  "/recordSchemas/0/fields/5/label": {
+    "de": "Brutto",
+    "en": "Gross"
+  },
+  "/recordSchemas/0/fields/6/label": {
+    "de": "Kostenstelle",
+    "en": "Cost center"
+  },
+  "/recordSchemas/0/fields/7/label": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/sampleRecords/0/rows/0/lieferant": {
+    "de": "Rohstoff Direkt GmbH",
+    "en": "Rohstoff Direkt GmbH"
+  },
+  "/sampleRecords/0/rows/0/kostenstelle": {
+    "de": "Produktion",
+    "en": "Production"
+  },
+  "/sampleRecords/0/rows/1/lieferant": {
+    "de": "Präzisionsteile Weber",
+    "en": "Präzisionsteile Weber"
+  },
+  "/sampleRecords/0/rows/1/kostenstelle": {
+    "de": "Produktion",
+    "en": "Production"
+  },
+  "/sampleRecords/0/rows/2/lieferant": {
+    "de": "IT-Service Rheinland",
+    "en": "IT-Service Rheinland"
+  },
+  "/sampleRecords/0/rows/3/lieferant": {
+    "de": "Verpackung Süd e.K.",
+    "en": "Verpackung Süd e.K."
+  },
+  "/sampleRecords/0/rows/3/kostenstelle": {
+    "de": "Lager",
+    "en": "Warehouse"
+  },
+  "/sampleRecords/0/rows/4/lieferant": {
+    "de": "Kanzlei Hoffmann & Partner",
+    "en": "Kanzlei Hoffmann & Partner"
+  },
+  "/sampleRecords/0/rows/4/kostenstelle": {
+    "de": "Verwaltung",
+    "en": "Administration"
+  },
+  "/sampleRecords/0/rows/5/lieferant": {
+    "de": "Rohstoff Direkt GmbH",
+    "en": "Rohstoff Direkt GmbH"
+  },
+  "/sampleRecords/0/rows/5/kostenstelle": {
+    "de": "Produktion",
+    "en": "Production"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "filesystem_scan",
+  "version": "0.1.0",
+  "type": "data_source",
+  "module_path": "filesystem_scan",
+  "entrypoint": "FilesystemScan",
+  "config": {},
+  "description": "Verzeichnis-Scan als Datenquelle (inkrementeller Sync: neu/geändert/gelöscht)."
+}

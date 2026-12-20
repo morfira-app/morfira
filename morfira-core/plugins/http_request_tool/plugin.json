@@ -1,0 +1,9 @@
+{
+  "name": "http_request",
+  "version": "0.1.0",
+  "type": "tool",
+  "module_path": "http_request_tool",
+  "entrypoint": "HttpRequestTool",
+  "config": {},
+  "description": "Read-only HTTP-Requests (GET/HEAD) gegen Whitelist-URLs mit SSRF-Schutz."
+}

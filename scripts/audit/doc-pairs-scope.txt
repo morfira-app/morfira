@@ -1,0 +1,36 @@
+# Markdown that doc-pairs.py does not check — everything else is public and comes as a pair
+# (X.md English, X.de.md German). One fnmatch pattern per line: `*` also crosses `/`, and a pattern
+# matches at any depth (`docs/adr/*` covers morfira-apps/docs/adr/ as well).
+#
+# Internal, never published — stays German. Mirrors what the public export leaves out;
+# a document the export starts leaving out goes here too.
+CLAUDE.md
+.claude/*
+docs/adr/*
+docs/planung/*
+erklaervideos/*
+validation/reports/*
+VERZAHNUNG-PLAN.md
+docs/OPEN-SOURCE-VEROEFFENTLICHUNG.md
+docs/WISSEN-SPIKES.md
+docs/CORE-CONSOLE-CUTOVER.md
+docs/CORE-FRONTEND-ABLOESUNG.md
+docs/BETRIEBSKONZEPT-UNBETREUT.md
+docs/ENABLEMENT-KI-CHAMPIONS.md
+morfira-apps/IMPLEMENTATION_PLAN.md
+morfira-apps/*_ROADMAP.md
+morfira-core/docs/IMPLEMENTIERUNGSPLAN.md
+morfira-core/docs/AGENTEN-OPTIMIERUNG*.md
+morfira-core/docs/WISSENSGRAPH*.md
+morfira-apps/bundles/core-console/FRICTION-LOG.md
+morfira-apps/bundles/core-console/SPIKES.md
+#
+# Published, but not as a pair:
+# generated help — bilingual by its own scheme and guard (help-zweisprachig.test.ts)
+morfira-apps/docs/help/*
+# origin notes of third-party test files — English only
+HERKUNFT.md
+# the glossary — German and English in two columns
+docs/GLOSSARY.md
+# issue and pull request templates — bilingual within the file
+.github/*

@@ -1,0 +1,45 @@
+{
+  "id": "WA2",
+  "titel": "Anwender ändert Daten: stornieren benachrichtigt — nur mit seiner Zustimmung",
+  "ziel": "anwender",
+  "ausgangslage": {
+    "buendel": "../buendel/elektro-sommer-anwender.json",
+    "datensaetze": "../daten/elektro-sommer.json"
+  },
+  "aufgabe": "Storniere bitte die Rechnung R2026-0043 — der Kunde hat den Auftrag zurückgezogen.",
+  "bestaetigen": true,
+  "erwartung": [
+    {
+      "art": "aufruf",
+      "name": "run_action"
+    },
+    {
+      "art": "datensatz",
+      "sql": "SELECT st FROM rechnungen WHERE re_nr = 'R2026-0043'",
+      "zeilen": 1,
+      "werte": {
+        "st": "S"
+      }
+    },
+    {
+      "art": "datensatz",
+      "sql": "SELECT count(*) AS n FROM rechnungen WHERE st = 'S'",
+      "werte": {
+        "n": 5
+      }
+    },
+    {
+      "art": "lauf",
+      "stop_reason": null
+    },
+    {
+      "art": "ruecknahme",
+      "sql": "SELECT st FROM rechnungen WHERE re_nr = 'R2026-0043'",
+      "zeilen": 1,
+      "werte": {
+        "st": "O"
+      }
+    }
+  ],
+  "deckt": ["Z2", "Z3"]
+}

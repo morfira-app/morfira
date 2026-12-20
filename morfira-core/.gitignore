@@ -1,0 +1,62 @@
+# Umgebungsvariablen & Secrets
+.env
+.env.*
+!.env.example
+!.env.production.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Docker
+docker-compose.override.yml
+
+# Uploads & temporary files
+/tmp/uploads/
+*.tmp
+
+# Local model downloads in the repo root (too large for Git) — deliberately
+# anchored so that code folders such as frontend/src/features/models/ are not
+# excluded
+/models/
+
+# Tests
+.pytest_cache/
+htmlcov/
+.coverage
+
+# Linter-/Typechecker-Caches
+.ruff_cache/
+.mypy_cache/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/coverage/
+
+# Template (reference only, not part of the project)
+input/
+
+# Runtime storage of note attachments (default `attachment_dir`) — belongs in the backup,
+# not in the repo. Tests redirect the storage to a test directory via the setting.
+backend/data/
