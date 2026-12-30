@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { describe, it, expect, vi } from 'vitest';
 
 vi.mock('../db/pool.js', () => ({
@@ -285,6 +287,62 @@ describe('element action-ref remap (bundle transport of actionId)', () => {
     const a2 = imp['action'] as Record<string, unknown>;
     expect(a2['actionId']).toBe(91);
     expect(a2['_actionName']).toBeUndefined();
+  });
+
+  it('both buttons of the page header round-trip', () => {
+    // The page header (ADR 0482) was missing here: in every app made from the roofing template the button
+    // “Kolonne: 8 Std. Arbeit buchen” called action 7247 — the identifier of the source app (ADR 0639).
+    const cfg = {
+      title: 'Baustelle',
+      primaryAction: { type: 'run_action', label: 'Buchen', actionId: 5, reloadRefs: 'heute' },
+      secondaryAction: { type: 'run_action', label: 'Weg', actionId: 6 },
+    };
+    const exp = elementActionsToNames(cfg, idToName);
+    expect(exp).toEqual({
+      title: 'Baustelle',
+      primaryAction: {
+        type: 'run_action',
+        label: 'Buchen',
+        reloadRefs: 'heute',
+        _actionName: 'Anlegen',
+      },
+      secondaryAction: { type: 'run_action', label: 'Weg', _actionName: 'Löschen' },
+    });
+    const imp = elementActionsToIds(exp, nameToId);
+    expect(imp).toEqual({
+      ...cfg,
+      primaryAction: { ...cfg.primaryAction, actionId: 91 },
+      secondaryAction: { ...cfg.secondaryAction, actionId: 92 },
+    });
+  });
+
+  it('every action field of the element settings round-trips — read from the schema, not from memory', () => {
+    // A new element with an action field is caught here before its button points nowhere after an import.
+    const schema = JSON.parse(
+      readFileSync(
+        fileURLToPath(new URL('../../../../db/schema-export/config-schema.json', import.meta.url)),
+        'utf8'
+      )
+    ) as { fields: { scope: string; field_key: string }[] };
+    const fields = schema.fields.filter(
+      (f) => f.scope.startsWith('element.') && /actionId$/i.test(f.field_key)
+    );
+    expect(fields.length).toBeGreaterThan(10);
+    const lost = fields.filter(({ field_key }) => {
+      const path = field_key.split('.');
+      const cfg = path.reduceRight<unknown>((inner, part) => ({ [part]: inner }), 5) as Record<
+        string,
+        unknown
+      >;
+      const exp = elementActionsToNames(cfg, idToName);
+      const text = JSON.stringify(exp);
+      if (/"\w*actionId":/i.test(text) || !text.includes('Anlegen')) return true;
+      return (
+        JSON.stringify(elementActionsToIds(exp, nameToId)) !==
+        JSON.stringify(cfg).replace('5', '91')
+      );
+    });
+    expect(lost.map((f) => `${f.scope}: ${f.field_key}`)).toEqual([]);
   });
 
   it('record-form submitActionId round-trips', () => {

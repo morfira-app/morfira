@@ -79,6 +79,13 @@ export function felderJeTabelle(
   return aus;
 }
 
+/** The key field per table, `null` for a table without one — for the rule on technical keys (ADR 0639). */
+export function keyFieldsByTable(
+  rows: ReadonlyArray<{ collection: string; key_field?: string | null }>
+): Map<string, string | null> {
+  return new Map(rows.map((r) => [r.collection, r.key_field ? r.key_field : null]));
+}
+
 /** The hints of one page, each with its address — empty when there is nothing to say. */
 export function seitenHinweise(
   slug: string,

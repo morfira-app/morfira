@@ -417,6 +417,18 @@ export function schreibtSql(sql: unknown): boolean {
 }
 
 /**
+ * A defect of a call parameter as a finding (ADR 0641) — the same shape and codes as the findings of a
+ * record, so that the UI writes the same sentence under the same label. `problems` stays the English
+ * list for agents.
+ */
+export interface ActionParamIssue {
+  field: string;
+  label?: string;
+  code: 'unknown_param' | 'required' | 'not_a_number' | 'not_a_boolean' | 'not_a_date';
+  message: string;
+}
+
+/**
  * Checks call parameters against the contract and brings them into the engine's form (text). Without a
  * contract the values only become text. Returns the defects as a list — empty means valid.
  *
@@ -428,37 +440,48 @@ export function checkActionParams(
   contract: ActionParam[] | undefined,
   input: Record<string, unknown>,
   opts: { unknown?: 'reject' | 'ignore' } = {}
-): { params: Record<string, string>; problems: string[] } {
-  const problems: string[] = [];
+): { params: Record<string, string>; problems: string[]; issues: ActionParamIssue[] } {
+  const issues: ActionParamIssue[] = [];
   const params: Record<string, string> = {};
+  const note = (
+    code: ActionParamIssue['code'],
+    p: Pick<ActionParam, 'key' | 'label'>,
+    message: string
+  ): void => {
+    issues.push({ field: p.key, ...(p.label ? { label: p.label } : {}), code, message });
+  };
+  const result = () => ({ params, problems: issues.map((i) => i.message), issues });
   const asText = (v: unknown): string =>
     v === null || v === undefined ? '' : typeof v === 'object' ? JSON.stringify(v) : String(v);
 
   if (!contract || contract.length === 0) {
     for (const [k, v] of Object.entries(input)) params[k] = asText(v);
-    return { params, problems };
+    return result();
   }
   const known = new Map(contract.map((p) => [p.key, p]));
   for (const [k, v] of Object.entries(input)) {
     if (known.has(k)) continue;
     if (opts.unknown === 'ignore') params[k] = asText(v);
-    else problems.push(`unknown parameter "${k}" (declared: ${[...known.keys()].join(', ')})`);
+    else {
+      const declared = [...known.keys()].join(', ');
+      note('unknown_param', { key: k }, `unknown parameter "${k}" (declared: ${declared})`);
+    }
   }
   for (const p of contract) {
     const raw = input[p.key];
     const missing = raw === undefined || raw === null || asText(raw).trim() === '';
     if (missing) {
-      if (p.required) problems.push(`parameter "${p.key}" is required`);
+      if (p.required) note('required', p, `parameter "${p.key}" is required`);
       continue;
     }
     const text = asText(raw).trim();
     if (p.type === 'number' && !Number.isFinite(Number(text.replace(',', '.'))))
-      problems.push(`parameter "${p.key}" must be a number, got "${text}"`);
+      note('not_a_number', p, `parameter "${p.key}" must be a number, got "${text}"`);
     if (p.type === 'boolean' && !['true', 'false'].includes(text.toLowerCase()))
-      problems.push(`parameter "${p.key}" must be true or false, got "${text}"`);
+      note('not_a_boolean', p, `parameter "${p.key}" must be true or false, got "${text}"`);
     if (p.type === 'date' && !/^\d{4}-\d{2}-\d{2}/.test(text))
-      problems.push(`parameter "${p.key}" must be a date (YYYY-MM-DD), got "${text}"`);
+      note('not_a_date', p, `parameter "${p.key}" must be a date (YYYY-MM-DD), got "${text}"`);
     params[p.key] = p.type === 'boolean' ? text.toLowerCase() : text;
   }
-  return { params, problems };
+  return result();
 }

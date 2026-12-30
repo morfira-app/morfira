@@ -1,4 +1,4 @@
-import type { DataModelReason } from '../../elements/table/add-row-check.js';
+import type { DataModelReason } from '@morfira/builder-shared';
 import type { DraftField, SchemaDraft } from './schema-draft.js';
 
 /**

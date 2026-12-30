@@ -153,6 +153,41 @@ grep -q 'Installation complete' "$TMP/english.out"
 is "… with the English success line"  "$?" "0"
 is "… the .env names the language"    "$(grep '^MORFIRA_DEFAULT_LOCALE=' "$TMP/english.env")" "MORFIRA_DEFAULT_LOCALE=en"
 
+echo "== install.sh: Daten einer anderen Installation (Befund L-Inst1) =="
+# Volumes of the fixed project name `morfira` from an earlier or second installation: a new .env with new
+# passwords did not fit them, and the start failed only in apps-migrate. Now the installer stops before
+# the first question and says why. The imitation logs every docker call.
+printf '#!/usr/bin/env bash\necho "$*" >> "%s/docker.log"\ncase "$*" in\n  *"volume ls"*"project=morfira"*) printf "morfira_pgdata\\nmorfira_core_data\\n" ;;\n  *"ps -aq"*"morfira-db"*) echo 0123abcd ;;\nesac\nexit 0\n' "$TMP" > "$FAKE/docker"
+ohne_eingabe PATH="$FAKE:$PATH" ENV_FILE="$TMP/reste.env" INSTALL_HEALTH_TRIES=1 \
+  timeout 60 scripts/install.sh > "$TMP/reste.out" 2>&1 < /dev/null
+is "Reste vorhanden: Fehlercode"        "$?" "1"
+is "… keine .env geschrieben"           "$([[ -e "$TMP/reste.env" ]] && echo da || echo fehlt)" "fehlt"
+grep -q 'Abbruch, nichts geändert' "$TMP/reste.out"
+is "… sagt, dass nichts geändert wurde" "$?" "0"
+is "… nennt die Volumes"                "$(grep -o 'Volumes): .*' "$TMP/reste.out")" "Volumes): morfira_pgdata morfira_core_data"
+is "… nennt den Datenbank-Container"    "$(grep -o 'Datenbank-Container: .*' "$TMP/reste.out")" "Datenbank-Container: morfira-db"
+grep -q 'scripts/upgrade.sh' "$TMP/reste.out"
+is "… nennt den Weg für eine weiter genutzte Installation" "$?" "0"
+grep -q 'compose up\|up -d' "$TMP/docker.log"
+is "… startet nichts"                   "$?" "1"
+ohne_eingabe PATH="$FAKE:$PATH" ENV_FILE="$TMP/reste-en.env" timeout 60 scripts/install.sh --lang en \
+  > "$TMP/reste-en.out" 2>&1 < /dev/null
+grep -q 'aborting, nothing changed' "$TMP/reste-en.out"
+is "… auch auf Englisch"                "$?" "0"
+# Another project name leaves the volumes of `morfira` alone: the check asks for the chosen project.
+: > "$TMP/docker.log"
+ohne_eingabe PATH="$FAKE:$PATH" ENV_FILE="$TMP/zweite.env" COMPOSE_PROJECT_NAME=Zweite INSTALL_HEALTH_TRIES=1 \
+  CORE_SETUP_WAIT_TRIES=1 DB_CONTAINER_NAME=zweite-db timeout 60 scripts/install.sh > "$TMP/zweite.out" 2>&1 < /dev/null
+grep -q 'project=zweite' "$TMP/docker.log"
+is "eigener Projektname: fragt nach diesem Projekt (klein geschrieben)" "$?" "0"
+grep -q 'nichts geändert' "$TMP/zweite.out"
+is "… und bricht wegen morfira nicht ab" "$?" "1"
+# INSTALL_SKIP_UP starts nothing — there the check does not run (the tests above run on machines with an instance).
+: > "$TMP/docker.log"
+ohne_eingabe PATH="$FAKE:$PATH" ENV_FILE="$TMP/skip2.env" INSTALL_SKIP_UP=1 scripts/install.sh > /dev/null 2>&1 < /dev/null
+is "INSTALL_SKIP_UP: ohne Prüfung, .env geschrieben" \
+  "$(grep -c 'volume ls' "$TMP/docker.log")/$([[ -e "$TMP/skip2.env" ]] && echo da)" "0/da"
+
 cd "$ROOT"
 echo "== Ausgaben ohne ADR-Nummern =="
 # The ADRs are not published: an output that refers to

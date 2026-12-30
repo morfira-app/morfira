@@ -1,6 +1,7 @@
-import type { RequestHandler } from 'express';
+import type { Request, RequestHandler } from 'express';
 import { createHash } from 'node:crypto';
 import rateLimit, { ipKeyGenerator, type RateLimitRequestHandler } from 'express-rate-limit';
+import { verifyTokenSignature } from './auth.js';
 
 /**
  * Central factory for the API's rate-limit groups (V5). Instead of one global limiter
@@ -12,18 +13,61 @@ export function createRateLimiter(opts: {
   windowMs?: number;
   max: number;
   message?: string;
+  /** Count the "Blick" (look) service per person in its own budget (`BLICK_JE_MINUTE`, BA20). */
+  blick?: boolean;
 }): RateLimitRequestHandler {
   return rateLimit({
     windowMs: opts.windowMs ?? 60_000,
-    max: opts.max,
+    ...(opts.blick
+      ? {
+          limit: (req: Request) => (blickSchluessel(req) ? BLICK_JE_MINUTE : opts.max),
+          keyGenerator: (req: Request) => blickSchluessel(req) ?? ipKeyGenerator(req.ip ?? ''),
+        }
+      : { max: opts.max }),
     standardHeaders: true,
     legacyHeaders: false,
     message: { code: 'RATE_LIMITED', message: opts.message ?? 'Too many requests' },
   });
 }
 
-/** Public resolve/runtime endpoints — higher budget (incl. the unauthenticated resolve). */
-export const resolveLimiter = (): RateLimitRequestHandler => createRateLimiter({ max: 120 });
+/**
+ * Budget of the "Blick" (look) service per person and minute (BA20). The service loads the SPA
+ * headless from **one** address — every look of every run counted against the 120 of that address,
+ * and two acceptance checks at once (4 pages × desktop and tablet, a page load of the SPA ≈ 15–20
+ * API calls: bootstrap, branding, features, app list, page, its deferred sources …) ran into 429;
+ * the photos showed error pages. 600 carry two such checks of one person with retries to spare.
+ */
+export const BLICK_JE_MINUTE = 600;
+
+/** Per request once: the check costs an HMAC, and limit and key both ask. */
+const blickGeprueft = new WeakMap<Request, string | null>();
+
+/**
+ * The key of a look: `blick:<login>` — only for a token the server signed with the `blick` claim
+ * (`tools-blick.ts`). The signature is checked, never just decoded: a forged or expired token, a
+ * header or anything else counts by address as before. Revocation is left to `requireAuth` — the
+ * claim opens nothing but this budget, and the token lives two minutes.
+ */
+function blickSchluessel(req: Request): string | null {
+  const bekannt = blickGeprueft.get(req);
+  if (bekannt !== undefined) return bekannt;
+  const kopf = req.headers.authorization;
+  const payload = kopf?.startsWith('Bearer ') ? verifyTokenSignature(kopf.slice(7)) : null;
+  const schluessel =
+    payload?.blick === true && typeof payload.username === 'string'
+      ? `blick:${payload.username}`
+      : null;
+  blickGeprueft.set(req, schluessel);
+  return schluessel;
+}
+
+/**
+ * Public resolve/runtime endpoints — higher budget (incl. the unauthenticated resolve). Also the
+ * groups the SPA's page load passes through (bootstrap, branding, features, `/api/apps` …) — hence
+ * the look's own budget here (BA20).
+ */
+export const resolveLimiter = (): RateLimitRequestHandler =>
+  createRateLimiter({ max: 120, blick: true });
 
 /**
  * `/api/apps` with **two** buckets (ADR 0388): reloading page data (`…/resolve`) and everything

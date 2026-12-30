@@ -3,7 +3,6 @@ import {
   resolveStructuredTokenValue,
   resolveTokens,
 } from '@morfira/token-resolver';
-import { sqlTouchesAllRows } from '@morfira/zod-schemas';
 import { assertReadOnly, queryConnector } from '../connectors/index.js';
 import { evaluateCondition } from '../conditions.js';
 import type {
@@ -34,6 +33,7 @@ import { readVarPath } from '../var-path.js';
 import { validateRows } from './validate-ops.js';
 import type { StepContext } from './types.js';
 import { runAuthoredSql } from './authored-session.js';
+import { assertAllRowsConfirmed } from './statement-check.js';
 
 /** Resolve action vars into the token tree before every step so `${vars.*}` is current. */
 function syncVars(ctx: StepContext): void {
@@ -82,11 +82,7 @@ registerStep<WriteStep>('write', async (step, ctx) => {
   });
   // ADR 0220: UPDATE/DELETE without WHERE and TRUNCATE hit every row — only explicitly confirmed.
   // Also in a test run: whoever builds such an action should learn it before the first real run.
-  if (sqlTouchesAllRows(text) && step.allRows !== true) {
-    throw new Error(
-      'This write step changes or deletes ALL rows (UPDATE/DELETE without WHERE, TRUNCATE) — confirm it explicitly (allRows) or add a condition'
-    );
-  }
+  assertAllRowsConfirmed(text, step.allRows);
   // Test run with effect (ADR 0566): write — the run is rolled back anyway.
   if (ctx.dryRun && !ctx.vorschau) return { output: { would: 'write', sql: text, values } };
   const result = await runAuthoredSql(ctx, text, values);

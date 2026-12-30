@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, it, expect } from 'vitest';
-import type { CollectionSchemaRef } from '../features/elements/table/add-row-check.js';
+import type { CollectionSchemaRef } from '@morfira/builder-shared';
 import {
   applyAddRowFix,
   dataModelHref,
@@ -166,6 +166,74 @@ describe('Vorbelegung setzen', () => {
       editable: true,
       scope: 'preset',
       defaultValue: '${sys.TODAY}',
+    });
+  });
+});
+
+describe('Verweis: das Feld heißt anders als seine Spalte (ADR 0641)', () => {
+  const mitKunde: CollectionSchemaRef = {
+    fields: [
+      { name: 'titel', label: 'Titel' },
+      {
+        name: 'kunde',
+        label: 'Kunde',
+        type: 'reference',
+        required: true,
+        reference: { collection: 'kunden', display: 'name' },
+      },
+      { name: 'datum', label: 'Datum', type: 'date', required: true },
+    ],
+  };
+  const label: ColumnLike = { field: 'kunde_label', title: 'Kunde' };
+  const erfasse = (columns: ColumnLike[], field = 'kunde') =>
+    applyAddRowFix(
+      { kind: 'captureOnCreate', field, label: 'Kunde' },
+      ctx(columns, { schema: mitKunde })
+    );
+
+  it('erfasst ihn in der Spalte mit der Bezeichnung und springt dorthin', () => {
+    const effect = erfasse([titel, label]);
+    expect(columnsOf(effect)[1]).toEqual({
+      ...label,
+      edit: { editable: true, inputType: 'reference', scope: 'create', required: true },
+    });
+    expect(effect.kind === 'columns' && effect.focus?.field).toBe('kunde_label');
+  });
+
+  it('legt eine fehlende Spalte unter diesem Namen an — nicht unter dem des Feldes', () => {
+    expect(columnsOf(erfasse([titel]))[1]).toMatchObject({
+      field: 'kunde_label',
+      edit: { inputType: 'reference' },
+    });
+  });
+
+  it('nimmt eine Spalte, die ihn schon beim Ändern erfasst, statt eine zweite anzulegen', () => {
+    const auswahl: ColumnLike = {
+      field: 'kunde',
+      edit: { editable: true, inputType: 'select', scope: 'update' },
+    };
+    const spalten = columnsOf(erfasse([label, auswahl]));
+    expect(spalten).toHaveLength(2);
+    expect(spalten[0]).toEqual(label);
+    expect(spalten[1]?.edit).toEqual({ editable: true, inputType: 'select', required: true });
+  });
+
+  it('belegt über dieselbe Spalte still vor', () => {
+    const effect = applyAddRowFix(
+      { kind: 'setPreset', field: 'kunde', label: 'Kunde' },
+      ctx([titel], { schema: mitKunde })
+    );
+    expect(columnsOf(effect)[1]).toEqual({
+      field: 'kunde_label',
+      title: 'Kunde',
+      visible: false,
+      edit: { editable: true, inputType: 'reference', scope: 'preset' },
+    });
+  });
+
+  it('gibt auch einem Datum seine Eingabeart, wenn die Spalte keine hat', () => {
+    expect(columnsOf(erfasse([{ field: 'datum' }], 'datum'))[0]?.edit).toMatchObject({
+      inputType: 'date',
     });
   });
 });

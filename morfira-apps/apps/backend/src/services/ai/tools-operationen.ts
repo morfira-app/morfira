@@ -20,6 +20,7 @@ import {
 } from '../http-connectors/openapi-katalog.js';
 import { operationKurz, wirkungText } from '../http-connectors/operation-kurz.js';
 import { anfrageSprache, verlangeBestaetigung } from './bestaetigung.js';
+import { kanonisch } from './kanonisch.js';
 import { text } from '../texte/index.js';
 import { reqAppId } from './tools-helfer.js';
 import type { AgentTool } from './tools.js';
@@ -39,20 +40,6 @@ import type { AgentTool } from './tools.js';
  * human switches it on anyway. What would break a step or a data source is rejected by the tool
  * like the administration does (`OPERATION_IN_USE`).
  */
-
-/** JSON with sorted keys — two identical states give the same text (and the same code). */
-function kanonisch(wert: unknown): string {
-  if (Array.isArray(wert)) return `[${wert.map(kanonisch).join(',')}]`;
-  if (wert && typeof wert === 'object') {
-    const o = wert as Record<string, unknown>;
-    return `{${Object.keys(o)
-      .sort()
-      .filter((k) => o[k] !== undefined)
-      .map((k) => `${JSON.stringify(k)}:${kanonisch(o[k])}`)
-      .join(',')}}`;
-  }
-  return JSON.stringify(wert);
-}
 
 /**
  * What a change to the operations causes — for the follow-up question (server text, in the person's

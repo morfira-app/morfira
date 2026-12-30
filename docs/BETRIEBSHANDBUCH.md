@@ -1,4 +1,4 @@
-<!-- translated from BETRIEBSHANDBUCH.de.md, sha256:2dc9b06dd5f6 -->
+<!-- translated from BETRIEBSHANDBUCH.de.md, sha256:b5f527293e39 -->
 **English** · [Deutsch](BETRIEBSHANDBUCH.de.md)
 
 # Operations manual
@@ -76,6 +76,11 @@ The script creates the `.env` with random keys, fetches the signed images of the
 clone does not stand on a released version), starts the bundle and waits until all services
 are healthy. **“Installation complete” appears only then.** Before that it registers the language model and asks it
 once whether it answers; the result is in the output.
+
+**One installation per machine.** If `install.sh` finds data of a Morfira installation already — volumes `morfira_*`
+or the container `morfira-db` —, it stops before the first question and changes nothing. A new `.env` brings new
+passwords that an existing database does not know. The message names both ways: keep using the existing installation
+in its folder (update with `scripts/upgrade.sh`) or remove it after a backup.
 
 `konto-anlegen.sh` creates the first account and asks for the password without showing it. Further accounts are
 created in the administration.

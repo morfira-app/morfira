@@ -162,7 +162,24 @@ describe('deriveColumn', () => {
     expect(deriveColumn(field({ default: '' })).edit).not.toHaveProperty('defaultValue');
   });
 
-  it('lässt eine Beziehung ohne Bearbeiten — die Spalte zeigt das Label, geschrieben würde der Schlüssel', () => {
+  it('lässt eine Beziehung über ihre Spalte auswählen — Pflicht wie im Modell (ADR 0641)', () => {
+    // Until then the column had no `edit`: a generated page never asked for a required customer,
+    // and every new record failed on it (BP1).
+    const col = deriveColumn(
+      field({
+        name: 'kunde',
+        type: 'reference',
+        required: true,
+        reference: { collection: 'kunden', display: 'name' },
+      })
+    );
+    expect(col).toMatchObject({
+      field: 'kunde_label',
+      edit: { editable: true, inputType: 'reference', required: true },
+    });
+  });
+
+  it('lässt eine Beziehung ohne Zieltabelle ohne Eingabe — das Modell ist dort unfertig', () => {
     expect(deriveColumn(field({ name: 'kunde', type: 'reference' })).edit).toBeUndefined();
   });
 

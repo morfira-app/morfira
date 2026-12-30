@@ -15,12 +15,25 @@ export const ZWEI_SPALTEN = '@xs/formular:grid-cols-2';
  * in the dialog at its bottom edge. In a fixed cell (filling, work surface) only the field area scrolls,
  * the bar sits at the bottom anyway. The corners follow the card, otherwise the surface would cover its
  * rounding by one pixel.
+ *
+ * A scroller keeps its own padding free below whatever sticks to it — 16 px in the dialog, 24 px on the
+ * page — and the fields ran on visibly in that strip. The bar therefore extends its surface downwards
+ * (`after:`, as high as the largest of these paddings), and {@link FORM_CLIP} cuts the extension off
+ * where the form ends (ADR 0639).
  */
 export const FORMULAR_LEISTE =
   'sticky bottom-0 z-[1] flex shrink-0 flex-wrap items-center gap-2 border-t border-edge ' +
+  "after:absolute after:inset-x-0 after:top-full after:h-6 after:bg-inherit after:content-[''] " +
   // On a tablet a shadow lifts the bar when it sticks over the fields (mockup).
   'max-lg:shadow-[0_-6px_16px_-6px_rgb(0_0_0/0.12)] ' +
   'bg-[var(--abschnitt-flaeche,var(--surface))] rounded-b-[calc(var(--abschnitt-rundung,6px)-1px)]';
+
+/**
+ * Root of the form: cuts vertically at its edge. `clip`, not `hidden` — `hidden` would make the form a
+ * scroller of its own, and the bar would no longer stick to the page. Focus rings (4 px) need that much
+ * space inside the edge, hence the bottom padding of the bar.
+ */
+export const FORM_CLIP = 'overflow-y-clip';
 
 /** Button of the bar — 36 px as in the mockup, 44 px on a tablet (same rule as the page header). */
 export const KNOPF_G2 =

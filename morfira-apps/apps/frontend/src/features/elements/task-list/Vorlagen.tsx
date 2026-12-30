@@ -5,6 +5,7 @@ import { api, ApiClientError } from '../../../lib/api-client.js';
 import { useConfirm } from '../../shared/ConfirmProvider.js';
 import VorschauBlock, { type VorschauDaten, type VorschauZustand } from './VorschauBlock.js';
 import { useErrorLine } from '../../../lib/use-error-line.js';
+import { useAkzent } from '../akzent.js';
 
 /** A proposal from a foreign agent, as `GET /apps/:appId/proposals` returns it (ADR 0422). */
 export interface VorlageItem {
@@ -63,6 +64,7 @@ export default function Vorlagen({
    */
   nurIds?: readonly number[];
 }) {
+  const akzent = useAkzent();
   const { t } = useTranslation();
   const fehlerZeile = useErrorLine();
   const { locale } = useFormatLocale();
@@ -352,7 +354,7 @@ export default function Vorlagen({
                   void gemeinsamFreigeben(item, gruppen.get(item.gruppe!.schluessel) ?? [])
                 }
                 disabled={busy === item.id}
-                className="px-2 py-1 font-medium rounded bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50"
+                className={`px-2 py-1 font-medium rounded disabled:opacity-50 ${akzent('knopf')}`}
               >
                 {t('element.taskList.proposal.gemeinsam', { anzahl: item.gruppe.anzahl })}
               </button>
@@ -453,7 +455,7 @@ export default function Vorlagen({
               <button
                 onClick={() => void entscheiden(item, 'freigeben')}
                 disabled={busy === item.id}
-                className="px-3 py-1.5 text-xs font-medium rounded bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50"
+                className={`px-3 py-1.5 text-xs font-medium rounded disabled:opacity-50 ${akzent('knopf')}`}
               >
                 {t('element.taskList.proposal.approve')}
               </button>

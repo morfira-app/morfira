@@ -162,6 +162,7 @@ describe('Linter und Leitfaden sprechen dieselben Feldnamen', () => {
   const FELD: Record<string, string[]> = {
     'problems.surfaceAnchorUnknownName': ['urlKey'],
     'problems.surfaceAnchorUnknownTab': ['urlKey'],
+    'problems.surfaceReferenceKeys': ['resolveReferences', '_label', 'reference.display', 'JOIN'],
     'problems.surfaceSelectCodes': ['params.labels', 'In Arbeit'],
     'problems.surfaceSelectWithoutBadge': ['badge', 'params.colors', 'kritisch'],
     'problems.surfaceColumnsWithoutFormat': ['money', 'percent', 'datetime', 'align'],

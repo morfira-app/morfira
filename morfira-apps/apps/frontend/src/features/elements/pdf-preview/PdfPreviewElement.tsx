@@ -5,6 +5,7 @@ import { usePageContext } from '../../page-context/use-page-context.js';
 import { usePageValuesVersion } from '../../page-context/use-element-value.js';
 import type { ElementProps } from '../registry.js';
 import { useErrorLine } from '../../../lib/use-error-line.js';
+import { useAkzent } from '../akzent.js';
 
 interface PdfPreviewConfig {
   reportId?: number;
@@ -29,6 +30,7 @@ interface Artifact {
  * the context, so that the preview reacts reactively to user selection (debounced re-render).
  */
 export default function PdfPreviewElement({ element, appId }: ElementProps) {
+  const akzent = useAkzent();
   const { t } = useTranslation();
   const fehlerZeile = useErrorLine();
   const config = element.config as unknown as PdfPreviewConfig;
@@ -103,7 +105,7 @@ export default function PdfPreviewElement({ element, appId }: ElementProps) {
           <button
             onClick={() => void fetchPdf()}
             disabled={loading}
-            className="px-3 py-1 text-xs bg-blue-600 text-white rounded hover:bg-blue-700 disabled:opacity-50 transition-colors"
+            className={`px-3 py-1 text-xs rounded disabled:opacity-50 transition-colors ${akzent('knopf')}`}
           >
             {loading ? t('element.pdfPreview.loading') : t('element.pdfPreview.load')}
           </button>

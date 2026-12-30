@@ -63,18 +63,10 @@ export type ColumnKey = keyof ColumnDraft;
 /**
  * Input types of the cell editor. Which defaults make sense depends on the type: bounds apply only
  * to numbers, a pattern only to text, option values only to the two choice types. Showing them
- * indiscriminately was misleading — a minimum on a checkbox does nothing.
+ * indiscriminately was misleading — a minimum on a checkbox does nothing. The list is that of the
+ * running table — a type the table knows and the editor does not would be lost on the next save.
  */
-export const EDIT_INPUT_TYPES = [
-  'text',
-  'number',
-  'date',
-  'datetime',
-  'select',
-  'autocomplete',
-  'checkbox',
-  'textarea',
-] as const;
+export { EDIT_INPUT_TYPES } from '@morfira/builder-shared';
 
 /** Input types that let you choose from a list (static values or a source element). */
 export const OPTION_INPUT_TYPES: readonly string[] = ['select', 'autocomplete'];

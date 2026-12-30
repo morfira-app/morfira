@@ -1,0 +1,3782 @@
+{
+  "/pages/0/meta/title": {
+    "de": "Heute im Büro",
+    "en": "Today in the office"
+  },
+  "/pages/0/meta/help": {
+    "de": "Die Startseite für den Morgen im Büro. Die vier Kacheln zeigen, wie viele Kolonnen heute im Einsatz sind, wie viele Pflegetermine bis Sonntag anstehen, wie viele Angebote offen sind und wie viele Rechnungen überfällig sind. Ein Klick auf eine Kachel öffnet darunter den passenden Reiter. „Kolonnen heute“ nennt je Kolonne Vorarbeiter, Baustelle, Zugangshinweis und Stand (auch Hund und Wetterausfall). Im Reiter „Pflege“ lässt sich ein eingeplanter Termin mit „Erledigt“ abschließen; die Kolonne wählt man auf der Seite „Pflegetermine“. Rechnungen über 30 Tage offen stehen rot.",
+    "en": "The start page for the morning in the office. The four tiles show how many crews are out today, how many maintenance visits are due by Sunday, how many quotes are open and how many invoices are overdue. Clicking a tile opens the matching tab below. “Crews today” lists each crew's foreman, site, access note and status (including dog and weather downtime). In the “Maintenance” tab, a scheduled visit can be closed with “Done”; the crew is chosen on the “Maintenance visits” page. Invoices open for more than 30 days are shown in red."
+  },
+  "/pages/0/elements/0/config/title": {
+    "de": "Heute im Büro",
+    "en": "Today in the office"
+  },
+  "/pages/0/elements/0/config/description": {
+    "de": "Wo die Kolonnen heute sind, was an Pflege ansteht, welche Angebote warten und welche Rechnungen überfällig sind.",
+    "en": "Where the crews are today, what maintenance is due, which quotes are waiting and which invoices are overdue."
+  },
+  "/pages/0/elements/0/config/primaryAction/label": {
+    "de": "Wochenplanung öffnen",
+    "en": "Open weekly planning"
+  },
+  "/pages/0/elements/1/config/label": {
+    "de": "Kolonnen im Einsatz",
+    "en": "Crews on site"
+  },
+  "/pages/0/elements/1/config/subtitle": {
+    "de": "von ${row.gesamt} · Wetterausfälle heute: ${row.ausfall}",
+    "en": "of ${row.gesamt} · weather downtimes today: ${row.ausfall}"
+  },
+  "/pages/0/elements/2/config/label": {
+    "de": "Pflege diese Woche",
+    "en": "Maintenance this week"
+  },
+  "/pages/0/elements/2/config/subtitle": {
+    "de": "${row.ueberfaellig} überfällig · ${row.ohne_kolonne} ohne Kolonne",
+    "en": "${row.ueberfaellig} overdue · ${row.ohne_kolonne} without crew"
+  },
+  "/pages/0/elements/3/config/label": {
+    "de": "Offene Angebote",
+    "en": "Open quotes"
+  },
+  "/pages/0/elements/3/config/subtitle": {
+    "de": "${row.verschickt} verschickt, ${row.entwurf} noch Entwurf",
+    "en": "${row.verschickt} sent, ${row.entwurf} still draft"
+  },
+  "/pages/0/elements/4/config/label": {
+    "de": "Überfällige Rechnungen",
+    "en": "Overdue invoices"
+  },
+  "/pages/0/elements/4/config/subtitle": {
+    "de": "${row.ueber30} davon über 30 Tage offen",
+    "en": "${row.ueber30} of them open over 30 days"
+  },
+  "/pages/0/elements/5/config/title": {
+    "de": "Kolonnen heute",
+    "en": "Crews today"
+  },
+  "/pages/0/elements/5/config/columns/0/title": {
+    "de": "Schlüssel",
+    "en": "Key"
+  },
+  "/pages/0/elements/5/config/columns/1/title": {
+    "de": "Kolonne",
+    "en": "Crew"
+  },
+  "/pages/0/elements/5/config/columns/2/title": {
+    "de": "Vorarbeiter",
+    "en": "Foreman"
+  },
+  "/pages/0/elements/5/config/columns/3/title": {
+    "de": "Auftrag",
+    "en": "Job"
+  },
+  "/pages/0/elements/5/config/columns/4/title": {
+    "de": "Baustelle",
+    "en": "Job site"
+  },
+  "/pages/0/elements/5/config/columns/5/title": {
+    "de": "Zugang",
+    "en": "Access"
+  },
+  "/pages/0/elements/5/config/columns/6/title": {
+    "de": "Stand",
+    "en": "Status"
+  },
+  "/pages/0/elements/5/config/options/emptyText": {
+    "de": "Keine Kolonnen angelegt.",
+    "en": "No crews created."
+  },
+  "/pages/0/elements/6/config/title": {
+    "de": "Pflegetermine bis Sonntag",
+    "en": "Maintenance visits until Sunday"
+  },
+  "/pages/0/elements/6/config/columns/0/title": {
+    "de": "Schlüssel",
+    "en": "Key"
+  },
+  "/pages/0/elements/6/config/columns/1/title": {
+    "de": "Überfällig",
+    "en": "Overdue"
+  },
+  "/pages/0/elements/6/config/columns/2/title": {
+    "de": "Heute fällig",
+    "en": "Due today"
+  },
+  "/pages/0/elements/6/config/columns/3/title": {
+    "de": "Termin",
+    "en": "Visit date"
+  },
+  "/pages/0/elements/6/config/columns/4/title": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/pages/0/elements/6/config/columns/5/title": {
+    "de": "Leistung",
+    "en": "Service"
+  },
+  "/pages/0/elements/6/config/columns/6/title": {
+    "de": "Kolonne",
+    "en": "Crew"
+  },
+  "/pages/0/elements/6/config/columns/7/title": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/0/elements/6/config/options/emptyText": {
+    "de": "Diese Woche stehen keine Pflegetermine an.",
+    "en": "No maintenance visits are due this week."
+  },
+  "/pages/0/elements/6/config/options/rowActions/0/label": {
+    "de": "Erledigt",
+    "en": "Done"
+  },
+  "/pages/0/elements/6/config/options/rowActions/0/confirm/text": {
+    "de": "Der Termin wird mit heutigem Datum als erledigt gebucht.",
+    "en": "The visit is marked as done with today's date."
+  },
+  "/pages/0/elements/6/config/options/rowActions/0/confirm/title": {
+    "de": "Pflegetermin erledigt?",
+    "en": "Maintenance visit done?"
+  },
+  "/pages/0/elements/7/config/title": {
+    "de": "Offene Angebote",
+    "en": "Open quotes"
+  },
+  "/pages/0/elements/7/config/columns/0/title": {
+    "de": "Schlüssel",
+    "en": "Key"
+  },
+  "/pages/0/elements/7/config/columns/1/title": {
+    "de": "Angebot",
+    "en": "Quote"
+  },
+  "/pages/0/elements/7/config/columns/2/title": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/pages/0/elements/7/config/columns/3/title": {
+    "de": "Betreff",
+    "en": "Subject"
+  },
+  "/pages/0/elements/7/config/columns/4/title": {
+    "de": "Gültig bis",
+    "en": "Valid until"
+  },
+  "/pages/0/elements/7/config/columns/5/title": {
+    "de": "Brutto",
+    "en": "Gross"
+  },
+  "/pages/0/elements/7/config/columns/6/title": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/0/elements/7/config/options/emptyText": {
+    "de": "Keine offenen Angebote.",
+    "en": "No open quotes."
+  },
+  "/pages/0/elements/8/config/title": {
+    "de": "Überfällige Rechnungen",
+    "en": "Overdue invoices"
+  },
+  "/pages/0/elements/8/config/columns/0/title": {
+    "de": "Schlüssel",
+    "en": "Key"
+  },
+  "/pages/0/elements/8/config/columns/1/title": {
+    "de": "Rechnungsnr.",
+    "en": "Invoice no."
+  },
+  "/pages/0/elements/8/config/columns/2/title": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/pages/0/elements/8/config/columns/3/title": {
+    "de": "Fällig am",
+    "en": "Due on"
+  },
+  "/pages/0/elements/8/config/columns/4/title": {
+    "de": "Brutto",
+    "en": "Gross"
+  },
+  "/pages/0/elements/8/config/columns/5/title": {
+    "de": "Tage offen",
+    "en": "Days open"
+  },
+  "/pages/0/elements/8/config/options/emptyText": {
+    "de": "Keine überfälligen Rechnungen.",
+    "en": "No overdue invoices."
+  },
+  "/pages/0/elements/9/config/tabs/0/label": {
+    "de": "Heute",
+    "en": "Today"
+  },
+  "/pages/0/elements/9/config/tabs/1/label": {
+    "de": "Pflege",
+    "en": "Maintenance"
+  },
+  "/pages/0/elements/9/config/tabs/2/label": {
+    "de": "Angebote",
+    "en": "Quotes"
+  },
+  "/pages/0/elements/9/config/tabs/3/label": {
+    "de": "Rechnungen",
+    "en": "Invoices"
+  },
+  "/pages/1/meta/title": {
+    "de": "Aufträge & Planung",
+    "en": "Jobs & planning"
+  },
+  "/pages/1/meta/help": {
+    "de": "Die Wochenansicht zeigt je Kolonne eine Zeile mit den Aufträgen von Montag bis Freitag; Feiertage sind markiert. „Neuer Auftrag“ oben rechts öffnet ein leeres Formular. Ein Klick auf einen Auftrag öffnet ihn zum Bearbeiten (Objekt, Zeitraum, Kolonne, Status). Ein Klick auf einen freien Tag legt einen neuen Auftrag an, vorbelegt mit Tag und Kolonne. Aufträge lassen sich auch ziehen: auf einen anderen Tag oder in die Zeile einer anderen Kolonne. Ist die Kolonne an einem dieser Tage schon auf einer anderen Baustelle eingeplant, lehnt das System die Änderung ab.",
+    "en": "The weekly view shows one row per crew with the jobs from Monday to Friday; public holidays are marked. “New job” at the top right opens an empty form. Clicking a job opens it for editing (property, period, crew, status). Clicking a free day creates a new job, pre-filled with the day and crew. Jobs can also be dragged to another day or into the row of another crew. If the crew is already scheduled at another site on one of those days, the system rejects the change."
+  },
+  "/pages/1/elements/0/config/title": {
+    "de": "Kolonnenplanung",
+    "en": "Crew planning"
+  },
+  "/pages/1/elements/1/config/fields/0/label": {
+    "de": "Auftrag",
+    "en": "Job"
+  },
+  "/pages/1/elements/1/config/fields/1/label": {
+    "de": "Objekt",
+    "en": "Property"
+  },
+  "/pages/1/elements/1/config/fields/2/label": {
+    "de": "Kolonne",
+    "en": "Crew"
+  },
+  "/pages/1/elements/1/config/fields/3/label": {
+    "de": "Beginn",
+    "en": "Start"
+  },
+  "/pages/1/elements/1/config/fields/4/label": {
+    "de": "Ende",
+    "en": "End"
+  },
+  "/pages/1/elements/1/config/fields/5/label": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/1/elements/1/config/fields/6/label": {
+    "de": "Angebot",
+    "en": "Quote"
+  },
+  "/pages/1/elements/1/config/fields/7/label": {
+    "de": "Bemerkung",
+    "en": "Remarks"
+  },
+  "/pages/1/elements/2/config/title": {
+    "de": "Auftrag",
+    "en": "Job"
+  },
+  "/pages/1/elements/3/config/title": {
+    "de": "Aufträge & Planung",
+    "en": "Jobs & planning"
+  },
+  "/pages/1/elements/3/config/description": {
+    "de": "Wochenplan je Kolonne – Auftrag anklicken zum Bearbeiten, freien Tag anklicken zum Anlegen, Aufträge per Ziehen verschieben.",
+    "en": "Weekly plan per crew – click a job to edit it, click a free day to create one, drag jobs to move them."
+  },
+  "/pages/1/elements/3/config/primaryAction/label": {
+    "de": "Neuer Auftrag",
+    "en": "New job"
+  },
+  "/pages/1/elements/4/config/fields/0/label": {
+    "de": "Auftrag",
+    "en": "Job"
+  },
+  "/pages/1/elements/4/config/fields/1/label": {
+    "de": "Objekt",
+    "en": "Property"
+  },
+  "/pages/1/elements/4/config/fields/2/label": {
+    "de": "Kolonne",
+    "en": "Crew"
+  },
+  "/pages/1/elements/4/config/fields/3/label": {
+    "de": "Beginn",
+    "en": "Start"
+  },
+  "/pages/1/elements/4/config/fields/4/label": {
+    "de": "Ende",
+    "en": "End"
+  },
+  "/pages/1/elements/4/config/fields/5/label": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/1/elements/4/config/fields/6/label": {
+    "de": "Angebot",
+    "en": "Quote"
+  },
+  "/pages/1/elements/4/config/fields/7/label": {
+    "de": "Bemerkung",
+    "en": "Remarks"
+  },
+  "/pages/1/elements/5/config/title": {
+    "de": "Neuer Auftrag",
+    "en": "New job"
+  },
+  "/pages/2/meta/title": {
+    "de": "Pflegetermine",
+    "en": "Maintenance visits"
+  },
+  "/pages/2/meta/help": {
+    "de": "Alle offenen Pflegetermine der nächsten 6 Wochen, der früheste zuerst; überfällige stehen rot. In der Spalte „Kolonne“ eine Kolonne wählen und den Status auf „Eingeplant“ setzen. Ist der Einsatz gemacht, „Erledigt“ tippen. Die Termine selbst entstehen aus den Pflegeverträgen (Knopf „Termine erzeugen“).",
+    "en": "All open maintenance visits for the next 6 weeks, earliest first; overdue ones are shown in red. In the “Crew” column, choose a crew and set the status to “Scheduled”. Once the visit is done, tap “Done”. The visits themselves are generated from the maintenance contracts (“Generate visits” button)."
+  },
+  "/pages/2/elements/0/config/title": {
+    "de": "Fällige Pflegetermine – nächste 6 Wochen",
+    "en": "Due maintenance visits – next 6 weeks"
+  },
+  "/pages/2/elements/0/config/columns/0/title": {
+    "de": "Schlüssel",
+    "en": "Key"
+  },
+  "/pages/2/elements/0/config/columns/1/title": {
+    "de": "Überfällig",
+    "en": "Overdue"
+  },
+  "/pages/2/elements/0/config/columns/2/title": {
+    "de": "Heute fällig",
+    "en": "Due today"
+  },
+  "/pages/2/elements/0/config/columns/3/title": {
+    "de": "Termin",
+    "en": "Visit date"
+  },
+  "/pages/2/elements/0/config/columns/4/title": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/pages/2/elements/0/config/columns/5/title": {
+    "de": "Leistung",
+    "en": "Service"
+  },
+  "/pages/2/elements/0/config/columns/6/title": {
+    "de": "Kolonne",
+    "en": "Crew"
+  },
+  "/pages/2/elements/0/config/columns/7/title": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/2/elements/0/config/options/emptyText": {
+    "de": "Keine offenen Pflegetermine in den nächsten 6 Wochen. Unter „Pflegeverträge“ lassen sie sich erzeugen.",
+    "en": "No open maintenance visits in the next 6 weeks. You can generate them under “Maintenance contracts”."
+  },
+  "/pages/2/elements/0/config/options/rowActions/0/label": {
+    "de": "Erledigt",
+    "en": "Done"
+  },
+  "/pages/2/elements/0/config/options/rowActions/0/confirm/text": {
+    "de": "Der Termin wird mit heutigem Datum als erledigt gebucht.",
+    "en": "The visit is marked as done with today's date."
+  },
+  "/pages/2/elements/0/config/options/rowActions/0/confirm/title": {
+    "de": "Pflegetermin erledigt?",
+    "en": "Maintenance visit done?"
+  },
+  "/pages/2/elements/1/config/title": {
+    "de": "Pflegetermine",
+    "en": "Maintenance visits"
+  },
+  "/pages/2/elements/1/config/description": {
+    "de": "Offene Termine der nächsten 6 Wochen: Kolonne zuweisen, einplanen und als erledigt melden.",
+    "en": "Open visits for the next 6 weeks: assign a crew, schedule and report as done."
+  },
+  "/pages/3/meta/title": {
+    "de": "Angebote",
+    "en": "Quotes"
+  },
+  "/pages/3/meta/help": {
+    "de": "Hier entstehen Angebote. „Neues Angebot“ legt den Kopf an (Kunde, Objekt, Betreff). Zeile anklicken zeigt unten die Positionen: dort direkt in der Tabelle Zeilen ergänzen oder ändern (Leistung oder Material, Menge, Einheit, Einzelpreis, geplante Stunden). Netto, 19 % MwSt., Brutto und die geplanten Stunden rechnet die Liste aus den Positionen. Status: Entwurf → „Verschicken“ → „Angenommen“ oder „Abgelehnt“. Bei einem angenommenen Angebot wählen Sie die Zeile und klicken „Auftrag aus Angebot anlegen“: Betreff, Objekt und Angebot sind vorbelegt, Sie ergänzen Kolonne und Zeitraum.",
+    "en": "Quotes are created here. “New quote” creates the header (customer, property, subject). Clicking a row shows the line items below: add or change lines directly in the table (service or material, quantity, unit, unit price, planned hours). The list calculates net, 19 % VAT, gross and the planned hours from the line items. Status: Draft → “Send” → “Accepted” or “Rejected”. For an accepted quote, select the row and click “Create job from quote”: subject, property and quote are pre-filled, and you add crew and period."
+  },
+  "/pages/3/elements/0/config/title": {
+    "de": "Angebote",
+    "en": "Quotes"
+  },
+  "/pages/3/elements/0/config/description": {
+    "de": "Angebote schreiben, verschicken und bei Zusage direkt in einen Auftrag überführen. Zeile anklicken zeigt unten die Positionen.",
+    "en": "Write quotes, send them and turn them into a job as soon as they are accepted. Clicking a row shows the line items below."
+  },
+  "/pages/3/elements/0/config/primaryAction/label": {
+    "de": "Neues Angebot",
+    "en": "New quote"
+  },
+  "/pages/3/elements/0/config/secondaryAction/label": {
+    "de": "Auftrag aus Angebot anlegen",
+    "en": "Create job from quote"
+  },
+  "/pages/3/elements/1/config/title": {
+    "de": "Alle Angebote",
+    "en": "All quotes"
+  },
+  "/pages/3/elements/1/config/columns/0/title": {
+    "de": "Schlüssel",
+    "en": "Key"
+  },
+  "/pages/3/elements/1/config/columns/1/title": {
+    "de": "Kunde-Key",
+    "en": "Customer key"
+  },
+  "/pages/3/elements/1/config/columns/2/title": {
+    "de": "Objekt-Key",
+    "en": "Property key"
+  },
+  "/pages/3/elements/1/config/columns/3/title": {
+    "de": "Nr.",
+    "en": "No."
+  },
+  "/pages/3/elements/1/config/columns/4/title": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/pages/3/elements/1/config/columns/5/title": {
+    "de": "Betreff",
+    "en": "Subject"
+  },
+  "/pages/3/elements/1/config/columns/6/title": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/3/elements/1/config/columns/7/title": {
+    "de": "Netto",
+    "en": "Net"
+  },
+  "/pages/3/elements/1/config/columns/8/title": {
+    "de": "Brutto",
+    "en": "Gross"
+  },
+  "/pages/3/elements/1/config/columns/9/title": {
+    "de": "Std",
+    "en": "h"
+  },
+  "/pages/3/elements/1/config/options/emptyText": {
+    "de": "Noch kein Angebot. „Neues Angebot“ legt das erste an.",
+    "en": "No quotes yet. “New quote” creates the first one."
+  },
+  "/pages/3/elements/1/config/options/rowActions/0/label": {
+    "de": "Verschicken",
+    "en": "Send"
+  },
+  "/pages/3/elements/1/config/options/rowActions/1/label": {
+    "de": "Angenommen",
+    "en": "Accepted"
+  },
+  "/pages/3/elements/1/config/options/rowActions/2/label": {
+    "de": "Abgelehnt",
+    "en": "Rejected"
+  },
+  "/pages/3/elements/2/config/title": {
+    "de": "Positionen des gewählten Angebots",
+    "en": "Line items of the selected quote"
+  },
+  "/pages/3/elements/2/config/columns/0/title": {
+    "de": "Schlüssel",
+    "en": "Key"
+  },
+  "/pages/3/elements/2/config/columns/1/title": {
+    "de": "Angebot",
+    "en": "Quote"
+  },
+  "/pages/3/elements/2/config/columns/2/title": {
+    "de": "Pos.",
+    "en": "Item"
+  },
+  "/pages/3/elements/2/config/columns/3/title": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "/pages/3/elements/2/config/columns/4/title": {
+    "de": "Bezeichnung",
+    "en": "Name"
+  },
+  "/pages/3/elements/2/config/columns/5/title": {
+    "de": "Menge",
+    "en": "Quantity"
+  },
+  "/pages/3/elements/2/config/columns/6/title": {
+    "de": "Einheit",
+    "en": "Unit"
+  },
+  "/pages/3/elements/2/config/columns/7/title": {
+    "de": "Einzelpreis netto",
+    "en": "Unit price net"
+  },
+  "/pages/3/elements/2/config/columns/8/title": {
+    "de": "Summe netto",
+    "en": "Total net"
+  },
+  "/pages/3/elements/2/config/columns/9/title": {
+    "de": "Geplante Std",
+    "en": "Planned h"
+  },
+  "/pages/3/elements/2/config/options/editing/addRow/label": {
+    "de": "Position hinzufügen",
+    "en": "Add line item"
+  },
+  "/pages/3/elements/2/config/options/emptyText": {
+    "de": "Dieses Angebot hat noch keine Positionen.",
+    "en": "This quote has no line items yet."
+  },
+  "/pages/3/elements/2/config/options/pendingParamsMessage": {
+    "de": "Zeile im Angebot oben anklicken – hier stehen dann die Positionen.",
+    "en": "Click a row in the quote above – its line items appear here."
+  },
+  "/pages/3/elements/4/config/fields/0/label": {
+    "de": "Auftrag",
+    "en": "Job"
+  },
+  "/pages/3/elements/4/config/fields/1/label": {
+    "de": "Angebot",
+    "en": "Quote"
+  },
+  "/pages/3/elements/4/config/fields/2/label": {
+    "de": "Objekt",
+    "en": "Property"
+  },
+  "/pages/3/elements/4/config/fields/3/label": {
+    "de": "Kolonne",
+    "en": "Crew"
+  },
+  "/pages/3/elements/4/config/fields/4/label": {
+    "de": "Beginn",
+    "en": "Start"
+  },
+  "/pages/3/elements/4/config/fields/5/label": {
+    "de": "Ende",
+    "en": "End"
+  },
+  "/pages/3/elements/4/config/fields/6/label": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/3/elements/4/config/fields/7/label": {
+    "de": "Bemerkung",
+    "en": "Remarks"
+  },
+  "/pages/3/elements/5/config/title": {
+    "de": "Neues Angebot",
+    "en": "New quote"
+  },
+  "/pages/3/elements/6/config/title": {
+    "de": "Auftrag aus gewähltem Angebot anlegen",
+    "en": "Create job from selected quote"
+  },
+  "/pages/4/meta/title": {
+    "de": "Rechnungen",
+    "en": "Invoices"
+  },
+  "/pages/4/meta/help": {
+    "de": "Hier laufen alle Rechnungen zusammen. Reiter „Aufträge“: abgeschlossene Aufträge ohne Rechnung – „Rechnung anlegen“ übernimmt die Positionen aus dem Angebot. Reiter „Pflege“: erledigte Pflegeeinsätze je Vertrag – „Rechnung anlegen“ macht daraus eine Rechnung mit einer Position je Einsatz. Im Reiter „Rechnungen“ den Entwurf anklicken, unten die Positionen prüfen (bei Entwürfen änderbar), dann „Rechnung stellen“: Netto, 19 % MwSt. und Brutto werden berechnet, das Fälligkeitsdatum ergibt sich aus dem Zahlungsziel des Kunden und die fortlaufende Rechnungsnummer wird vergeben. Gestellte Rechnungen lassen sich nicht mehr ändern. Ist das Geld da: „Bezahlt“. Rot steht, was länger als 30 Tage offen ist.",
+    "en": "All invoices come together here. “Jobs” tab: completed jobs without an invoice – “Create invoice” takes over the line items from the quote. “Maintenance” tab: completed maintenance visits per contract – “Create invoice” turns them into an invoice with one line item per visit. In the “Invoices” tab, click the draft, check the line items below (editable for drafts), then “Issue invoice”: net, 19 % VAT and gross are calculated, the due date follows from the customer's payment term and the sequential invoice number is assigned. Issued invoices can no longer be changed. Once the money is in: “Paid”. Anything open for more than 30 days is shown in red."
+  },
+  "/pages/4/elements/0/config/title": {
+    "de": "Rechnungen",
+    "en": "Invoices"
+  },
+  "/pages/4/elements/0/config/description": {
+    "de": "Rechnungen aus Aufträgen und Pflegeeinsätzen anlegen, stellen und als bezahlt buchen. Posten, die länger als 30 Tage offen sind, stehen rot.",
+    "en": "Create invoices from jobs and maintenance visits, issue them and mark them as paid. Items open for more than 30 days are shown in red."
+  },
+  "/pages/4/elements/1/config/title": {
+    "de": "Alle Rechnungen",
+    "en": "All invoices"
+  },
+  "/pages/4/elements/1/config/columns/0/title": {
+    "de": "Schlüssel",
+    "en": "Key"
+  },
+  "/pages/4/elements/1/config/columns/1/title": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/4/elements/1/config/columns/2/title": {
+    "de": "Rechnungsnr.",
+    "en": "Invoice no."
+  },
+  "/pages/4/elements/1/config/columns/3/title": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/pages/4/elements/1/config/columns/4/title": {
+    "de": "Fällig am",
+    "en": "Due on"
+  },
+  "/pages/4/elements/1/config/columns/5/title": {
+    "de": "Brutto",
+    "en": "Gross"
+  },
+  "/pages/4/elements/1/config/columns/6/title": {
+    "de": "Tage offen",
+    "en": "Days open"
+  },
+  "/pages/4/elements/1/config/columns/7/title": {
+    "de": "Stand",
+    "en": "Status"
+  },
+  "/pages/4/elements/1/config/options/emptyText": {
+    "de": "Noch keine Rechnungen. Unter „Aufträge“ oder „Pflege“ lässt sich eine anlegen.",
+    "en": "No invoices yet. You can create one under “Jobs” or “Maintenance”."
+  },
+  "/pages/4/elements/1/config/options/rowActions/0/label": {
+    "de": "Rechnung stellen",
+    "en": "Issue invoice"
+  },
+  "/pages/4/elements/1/config/options/rowActions/0/confirm/text": {
+    "de": "Danach vergibt das System die Rechnungsnummer und die Rechnung kann nicht mehr geändert werden.",
+    "en": "After that the system assigns the invoice number and the invoice can no longer be changed."
+  },
+  "/pages/4/elements/1/config/options/rowActions/0/confirm/title": {
+    "de": "Rechnung stellen?",
+    "en": "Issue invoice?"
+  },
+  "/pages/4/elements/1/config/options/rowActions/1/label": {
+    "de": "Bezahlt",
+    "en": "Paid"
+  },
+  "/pages/4/elements/1/config/options/rowActions/1/confirm/text": {
+    "de": "Das heutige Datum wird als Zahldatum eingetragen.",
+    "en": "Today's date is entered as the payment date."
+  },
+  "/pages/4/elements/1/config/options/rowActions/1/confirm/title": {
+    "de": "Als bezahlt buchen?",
+    "en": "Mark as paid?"
+  },
+  "/pages/4/elements/2/config/title": {
+    "de": "Abgeschlossene Aufträge ohne Rechnung",
+    "en": "Completed jobs without an invoice"
+  },
+  "/pages/4/elements/2/config/columns/0/title": {
+    "de": "Schlüssel",
+    "en": "Key"
+  },
+  "/pages/4/elements/2/config/columns/1/title": {
+    "de": "Auftrag-Nr.",
+    "en": "Job no."
+  },
+  "/pages/4/elements/2/config/columns/2/title": {
+    "de": "Auftrag",
+    "en": "Job"
+  },
+  "/pages/4/elements/2/config/columns/3/title": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/pages/4/elements/2/config/columns/4/title": {
+    "de": "Fertig am",
+    "en": "Finished on"
+  },
+  "/pages/4/elements/2/config/columns/5/title": {
+    "de": "Angebot netto",
+    "en": "Quote net"
+  },
+  "/pages/4/elements/2/config/options/emptyText": {
+    "de": "Alle abgeschlossenen Aufträge sind abgerechnet.",
+    "en": "All completed jobs have been invoiced."
+  },
+  "/pages/4/elements/2/config/options/rowActions/0/label": {
+    "de": "Rechnung anlegen",
+    "en": "Create invoice"
+  },
+  "/pages/4/elements/3/config/title": {
+    "de": "Erledigte Pflegeeinsätze ohne Rechnung",
+    "en": "Completed maintenance visits without an invoice"
+  },
+  "/pages/4/elements/3/config/columns/0/title": {
+    "de": "Schlüssel",
+    "en": "Key"
+  },
+  "/pages/4/elements/3/config/columns/1/title": {
+    "de": "Vertrag",
+    "en": "Contract"
+  },
+  "/pages/4/elements/3/config/columns/2/title": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/pages/4/elements/3/config/columns/3/title": {
+    "de": "Leistung",
+    "en": "Service"
+  },
+  "/pages/4/elements/3/config/columns/4/title": {
+    "de": "Einsätze",
+    "en": "Visits"
+  },
+  "/pages/4/elements/3/config/columns/5/title": {
+    "de": "Erster",
+    "en": "First"
+  },
+  "/pages/4/elements/3/config/columns/6/title": {
+    "de": "Letzter",
+    "en": "Last"
+  },
+  "/pages/4/elements/3/config/columns/7/title": {
+    "de": "Netto",
+    "en": "Net"
+  },
+  "/pages/4/elements/3/config/options/emptyText": {
+    "de": "Alle erledigten Pflegeeinsätze sind abgerechnet.",
+    "en": "All completed maintenance visits have been invoiced."
+  },
+  "/pages/4/elements/3/config/options/rowActions/0/label": {
+    "de": "Rechnung anlegen",
+    "en": "Create invoice"
+  },
+  "/pages/4/elements/4/config/title": {
+    "de": "Positionen der gewählten Rechnung",
+    "en": "Line items of the selected invoice"
+  },
+  "/pages/4/elements/4/config/columns/0/title": {
+    "de": "Schlüssel",
+    "en": "Key"
+  },
+  "/pages/4/elements/4/config/columns/1/title": {
+    "de": "Rechnung",
+    "en": "Invoice"
+  },
+  "/pages/4/elements/4/config/columns/2/title": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/4/elements/4/config/columns/3/title": {
+    "de": "Pos.",
+    "en": "Item"
+  },
+  "/pages/4/elements/4/config/columns/4/title": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "/pages/4/elements/4/config/columns/5/title": {
+    "de": "Bezeichnung",
+    "en": "Name"
+  },
+  "/pages/4/elements/4/config/columns/6/title": {
+    "de": "Menge",
+    "en": "Quantity"
+  },
+  "/pages/4/elements/4/config/columns/7/title": {
+    "de": "Einheit",
+    "en": "Unit"
+  },
+  "/pages/4/elements/4/config/columns/8/title": {
+    "de": "Einzelpreis netto",
+    "en": "Unit price net"
+  },
+  "/pages/4/elements/4/config/columns/9/title": {
+    "de": "Summe netto",
+    "en": "Total net"
+  },
+  "/pages/4/elements/4/config/options/editing/addRow/title": {
+    "de": "Neue Position",
+    "en": "New line item"
+  },
+  "/pages/4/elements/4/config/options/emptyText": {
+    "de": "Diese Rechnung hat noch keine Positionen.",
+    "en": "This invoice has no line items yet."
+  },
+  "/pages/4/elements/4/config/options/pendingParamsMessage": {
+    "de": "Rechnung oben anklicken – hier stehen dann ihre Positionen. Bei Entwürfen lassen sie sich ändern und ergänzen.",
+    "en": "Click an invoice above – its line items appear here. For drafts they can be changed and extended."
+  },
+  "/pages/4/elements/5/config/tabs/0/label": {
+    "de": "Rechnungen",
+    "en": "Invoices"
+  },
+  "/pages/4/elements/5/config/tabs/1/label": {
+    "de": "Aufträge",
+    "en": "Jobs"
+  },
+  "/pages/4/elements/5/config/tabs/2/label": {
+    "de": "Pflege",
+    "en": "Maintenance"
+  },
+  "/pages/4/elements/6/config/label": {
+    "de": "Position hinzufügen",
+    "en": "Add line item"
+  },
+  "/pages/5/meta/title": {
+    "de": "Stunden erfassen",
+    "en": "Record hours"
+  },
+  "/pages/5/meta/help": {
+    "de": "Für den Vorarbeiter am Tablet: Auftrag wählen, Datum (heute vorbelegt), Mitarbeiter und Stunden in Viertelstunden eintragen, „Stunden speichern“. Auftrag, Datum und Tätigkeit bleiben stehen – für die nächste Person nur Mitarbeiter und Stunden ändern. Pro Person, Tag und Auftrag ist nur ein Eintrag möglich.",
+    "en": "For the foreman on the tablet: choose the job, enter the date (pre-filled with today), employee and hours in quarter-hour steps, then “Save hours”. Job, date and activity stay in place – for the next person, just change employee and hours. Only one entry is possible per person, day and job."
+  },
+  "/pages/5/elements/0/config/title": {
+    "de": "Stunden eintragen",
+    "en": "Enter hours"
+  },
+  "/pages/5/elements/0/config/fields/0/label": {
+    "de": "Auftrag",
+    "en": "Job"
+  },
+  "/pages/5/elements/0/config/fields/0/helpText": {
+    "de": "Nur geplante und laufende Aufträge.",
+    "en": "Only planned and running jobs."
+  },
+  "/pages/5/elements/0/config/fields/1/label": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/pages/5/elements/0/config/fields/2/label": {
+    "de": "Mitarbeiter",
+    "en": "Employee"
+  },
+  "/pages/5/elements/0/config/fields/2/helpText": {
+    "de": "Nur aktive Vorarbeiter und Gärtner.",
+    "en": "Only active foremen and gardeners."
+  },
+  "/pages/5/elements/0/config/fields/3/label": {
+    "de": "Stunden",
+    "en": "Hours"
+  },
+  "/pages/5/elements/0/config/fields/3/helpText": {
+    "de": "In Viertelstunden, z. B. 7,5",
+    "en": "In quarter-hour steps, e.g. 7.5"
+  },
+  "/pages/5/elements/0/config/fields/4/label": {
+    "de": "Tätigkeit",
+    "en": "Activity"
+  },
+  "/pages/5/elements/0/config/submitLabel": {
+    "de": "Stunden speichern",
+    "en": "Save hours"
+  },
+  "/pages/5/elements/0/config/successMessage": {
+    "de": "Stunden gespeichert. Für die nächste Person nur Mitarbeiter und Stunden ändern.",
+    "en": "Hours saved. For the next person, just change employee and hours."
+  },
+  "/pages/5/elements/1/config/title": {
+    "de": "Stunden erfassen",
+    "en": "Record hours"
+  },
+  "/pages/5/elements/1/config/description": {
+    "de": "Auftrag, Datum, Mitarbeiter und Stunden eintragen – schnell am Tablet auf der Baustelle.",
+    "en": "Enter job, date, employee and hours – quick on the tablet at the site."
+  },
+  "/pages/6/meta/title": {
+    "de": "Stunden je Auftrag",
+    "en": "Hours per job"
+  },
+  "/pages/6/meta/help": {
+    "de": "Je Auftrag stehen die geplanten Stunden (Summe aus dem Angebot) neben den tatsächlich eingetragenen. „Über Plan“ = mehr Stunden als geplant, „Fast ausgeschöpft“ = ab 90 % des Plans. Aufträge ohne Angebot haben keinen Plan. Zeile anklicken zeigt unten die einzelnen Einträge.",
+    "en": "For each job, the planned hours (total from the quote) are shown next to the hours actually entered. “Over plan” = more hours than planned, “Nearly used up” = from 90 % of the plan. Jobs without a quote have no plan. Clicking a row shows the individual entries below."
+  },
+  "/pages/6/elements/0/config/title": {
+    "de": "Geplante gegen tatsächliche Stunden je Auftrag",
+    "en": "Planned vs. actual hours per job"
+  },
+  "/pages/6/elements/0/config/columns/0/title": {
+    "de": "Schlüssel",
+    "en": "Key"
+  },
+  "/pages/6/elements/0/config/columns/1/title": {
+    "de": "Nr.",
+    "en": "No."
+  },
+  "/pages/6/elements/0/config/columns/2/title": {
+    "de": "Auftrag",
+    "en": "Job"
+  },
+  "/pages/6/elements/0/config/columns/3/title": {
+    "de": "Kolonne",
+    "en": "Crew"
+  },
+  "/pages/6/elements/0/config/columns/4/title": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/6/elements/0/config/columns/5/title": {
+    "de": "Geplant (Angebot)",
+    "en": "Planned (quote)"
+  },
+  "/pages/6/elements/0/config/columns/6/title": {
+    "de": "Tatsächlich",
+    "en": "Actual"
+  },
+  "/pages/6/elements/0/config/columns/7/title": {
+    "de": "Abweichung",
+    "en": "Variance"
+  },
+  "/pages/6/elements/0/config/columns/8/title": {
+    "de": "Stand",
+    "en": "Status"
+  },
+  "/pages/6/elements/0/config/options/emptyText": {
+    "de": "Noch keine Aufträge.",
+    "en": "No jobs yet."
+  },
+  "/pages/6/elements/1/config/title": {
+    "de": "Einträge des gewählten Auftrags",
+    "en": "Entries of the selected job"
+  },
+  "/pages/6/elements/1/config/columns/0/title": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/pages/6/elements/1/config/columns/1/title": {
+    "de": "Mitarbeiter",
+    "en": "Employee"
+  },
+  "/pages/6/elements/1/config/columns/2/title": {
+    "de": "Stunden",
+    "en": "Hours"
+  },
+  "/pages/6/elements/1/config/columns/3/title": {
+    "de": "Tätigkeit",
+    "en": "Activity"
+  },
+  "/pages/6/elements/1/config/options/emptyText": {
+    "de": "Für diesen Auftrag sind noch keine Stunden eingetragen.",
+    "en": "No hours have been entered for this job yet."
+  },
+  "/pages/6/elements/1/config/options/pendingParamsMessage": {
+    "de": "Auftrag oben anklicken – hier stehen dann die eingetragenen Stunden.",
+    "en": "Click a job above – the entered hours appear here."
+  },
+  "/pages/6/elements/2/config/title": {
+    "de": "Stunden je Auftrag",
+    "en": "Hours per job"
+  },
+  "/pages/6/elements/2/config/description": {
+    "de": "Geplante gegen tatsächlich eingetragene Stunden – Aufträge über Plan stehen rot.",
+    "en": "Planned vs. actually entered hours – jobs over plan are shown in red."
+  },
+  "/pages/7/meta/title": {
+    "de": "Verbrauch & Nachbestellung",
+    "en": "Consumption & reordering"
+  },
+  "/pages/7/meta/help": {
+    "de": "„Verbrauch buchen“ erfasst Material für einen Auftrag und zieht die Menge sofort vom Lagerbestand ab. Der Reiter „Nachbestellen“ listet alle Artikel unter dem Mindestbestand mit einem Bestellvorschlag (bis zum doppelten Mindestbestand) und den Kosten zum Einkaufspreis. Gebuchten Verbrauch ändert man nicht; eine Korrektur des Bestands erfolgt auf der Seite „Material & Pflanzen“.",
+    "en": "“Book consumption” records material for a job and deducts the quantity from stock immediately. The “Reorder” tab lists all items below minimum stock with a suggested order quantity (up to twice the minimum stock) and the cost at purchase price. Booked consumption is not changed; stock is corrected on the “Materials & plants” page."
+  },
+  "/pages/7/elements/0/config/title": {
+    "de": "Verbrauch & Nachbestellung",
+    "en": "Consumption & reordering"
+  },
+  "/pages/7/elements/0/config/description": {
+    "de": "Materialverbrauch je Auftrag buchen – der Lagerbestand sinkt sofort. Was unter dem Mindestbestand liegt, steht im Reiter „Nachbestellen“.",
+    "en": "Book material consumption per job – stock drops immediately. Anything below minimum stock is listed in the “Reorder” tab."
+  },
+  "/pages/7/elements/0/config/primaryAction/label": {
+    "de": "Verbrauch buchen",
+    "en": "Book consumption"
+  },
+  "/pages/7/elements/1/config/title": {
+    "de": "Unter Mindestbestand",
+    "en": "Below minimum stock"
+  },
+  "/pages/7/elements/1/config/columns/0/title": {
+    "de": "Schlüssel",
+    "en": "Key"
+  },
+  "/pages/7/elements/1/config/columns/1/title": {
+    "de": "Artikelnr.",
+    "en": "Item no."
+  },
+  "/pages/7/elements/1/config/columns/2/title": {
+    "de": "Artikel",
+    "en": "Item"
+  },
+  "/pages/7/elements/1/config/columns/3/title": {
+    "de": "Lieferant",
+    "en": "Supplier"
+  },
+  "/pages/7/elements/1/config/columns/4/title": {
+    "de": "Bestand",
+    "en": "Stock"
+  },
+  "/pages/7/elements/1/config/columns/5/title": {
+    "de": "Mindest",
+    "en": "Minimum"
+  },
+  "/pages/7/elements/1/config/columns/6/title": {
+    "de": "Bestellvorschlag",
+    "en": "Reorder suggestion"
+  },
+  "/pages/7/elements/1/config/columns/7/title": {
+    "de": "Einheit",
+    "en": "Unit"
+  },
+  "/pages/7/elements/1/config/columns/8/title": {
+    "de": "Kosten (EK)",
+    "en": "Cost (purchase)"
+  },
+  "/pages/7/elements/1/config/options/emptyText": {
+    "de": "Alles ausreichend auf Lager.",
+    "en": "Everything sufficiently in stock."
+  },
+  "/pages/7/elements/2/config/title": {
+    "de": "Gebuchter Verbrauch",
+    "en": "Booked consumption"
+  },
+  "/pages/7/elements/2/config/columns/0/title": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/pages/7/elements/2/config/columns/1/title": {
+    "de": "Auftrag-Nr.",
+    "en": "Job no."
+  },
+  "/pages/7/elements/2/config/columns/2/title": {
+    "de": "Auftrag",
+    "en": "Job"
+  },
+  "/pages/7/elements/2/config/columns/3/title": {
+    "de": "Artikel",
+    "en": "Item"
+  },
+  "/pages/7/elements/2/config/columns/4/title": {
+    "de": "Menge",
+    "en": "Quantity"
+  },
+  "/pages/7/elements/2/config/columns/5/title": {
+    "de": "Einheit",
+    "en": "Unit"
+  },
+  "/pages/7/elements/2/config/columns/6/title": {
+    "de": "Erfasst von",
+    "en": "Recorded by"
+  },
+  "/pages/7/elements/2/config/options/emptyText": {
+    "de": "Noch kein Verbrauch gebucht.",
+    "en": "No consumption booked yet."
+  },
+  "/pages/7/elements/3/config/fields/0/label": {
+    "de": "Auftrag",
+    "en": "Job"
+  },
+  "/pages/7/elements/3/config/fields/1/label": {
+    "de": "Artikel",
+    "en": "Item"
+  },
+  "/pages/7/elements/3/config/fields/2/label": {
+    "de": "Menge",
+    "en": "Quantity"
+  },
+  "/pages/7/elements/3/config/fields/3/label": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/pages/7/elements/3/config/fields/4/label": {
+    "de": "Erfasst von",
+    "en": "Recorded by"
+  },
+  "/pages/7/elements/3/config/fields/5/label": {
+    "de": "Bemerkung",
+    "en": "Remarks"
+  },
+  "/pages/7/elements/3/config/submitLabel": {
+    "de": "Verbrauch buchen",
+    "en": "Book consumption"
+  },
+  "/pages/7/elements/3/config/successMessage": {
+    "de": "Verbrauch gebucht, Bestand angepasst.",
+    "en": "Consumption booked, stock adjusted."
+  },
+  "/pages/7/elements/4/config/tabs/0/label": {
+    "de": "Nachbestellen",
+    "en": "Reorder"
+  },
+  "/pages/7/elements/4/config/tabs/1/label": {
+    "de": "Gebuchter Verbrauch",
+    "en": "Booked consumption"
+  },
+  "/pages/7/elements/5/config/title": {
+    "de": "Verbrauch buchen",
+    "en": "Book consumption"
+  },
+  "/pages/8/meta/title": {
+    "de": "Wetterausfälle",
+    "en": "Weather downtime"
+  },
+  "/pages/8/meta/help": {
+    "de": "Hier stehen die Tage, an denen eine Kolonne wegen Regen, Frost, Sturm oder Hitze nicht arbeiten konnte. „Neuer Ausfall“ oben rechts erfasst einen Ausfall mit Datum, Kolonne, Grund und – wenn bekannt – dem betroffenen Auftrag; je Kolonne und Tag gibt es nur einen Eintrag. Der Reiter „Auswertung je Monat“ zählt die Ausfalltage je Monat und Kolonne, aufgeteilt nach Grund.",
+    "en": "This lists the days on which a crew could not work because of rain, frost, storm or heat. “New downtime” at the top right records a downtime with date, crew, reason and – if known – the affected job; there is only one entry per crew and day. The “Monthly summary” tab counts the downtime days per month and crew, split by reason."
+  },
+  "/pages/8/elements/0/config/columns/0/title": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/pages/8/elements/0/config/columns/1/title": {
+    "de": "Kolonne",
+    "en": "Crew"
+  },
+  "/pages/8/elements/0/config/columns/2/title": {
+    "de": "Grund",
+    "en": "Reason"
+  },
+  "/pages/8/elements/0/config/columns/3/title": {
+    "de": "Betroffener Auftrag",
+    "en": "Affected job"
+  },
+  "/pages/8/elements/0/config/columns/4/title": {
+    "de": "Bemerkung",
+    "en": "Remarks"
+  },
+  "/pages/8/elements/0/config/options/emptyText": {
+    "de": "Noch nichts in „Wetterausfälle“ erfasst.",
+    "en": "Nothing recorded in “Weather downtime” yet."
+  },
+  "/pages/8/elements/1/config/title": {
+    "de": "Ausfalltage je Monat und Kolonne",
+    "en": "Downtime days per month and crew"
+  },
+  "/pages/8/elements/1/config/columns/0/title": {
+    "de": "Monat",
+    "en": "Month"
+  },
+  "/pages/8/elements/1/config/columns/1/title": {
+    "de": "Kolonne",
+    "en": "Crew"
+  },
+  "/pages/8/elements/1/config/columns/2/title": {
+    "de": "Ausfalltage",
+    "en": "Downtime days"
+  },
+  "/pages/8/elements/1/config/columns/3/title": {
+    "de": "Regen",
+    "en": "Rain"
+  },
+  "/pages/8/elements/1/config/columns/4/title": {
+    "de": "Frost",
+    "en": "Frost"
+  },
+  "/pages/8/elements/1/config/columns/5/title": {
+    "de": "Sturm",
+    "en": "Storm"
+  },
+  "/pages/8/elements/1/config/columns/6/title": {
+    "de": "Hitze",
+    "en": "Heat"
+  },
+  "/pages/8/elements/1/config/columns/7/title": {
+    "de": "Sonstiges",
+    "en": "Other"
+  },
+  "/pages/8/elements/1/config/options/emptyText": {
+    "de": "Noch keine Wetterausfälle erfasst.",
+    "en": "No weather downtime recorded yet."
+  },
+  "/pages/8/elements/2/config/tabs/0/label": {
+    "de": "Ausfalltage",
+    "en": "Downtime days"
+  },
+  "/pages/8/elements/2/config/tabs/1/label": {
+    "de": "Auswertung je Monat",
+    "en": "Monthly summary"
+  },
+  "/pages/8/elements/3/config/title": {
+    "de": "Wetterausfälle",
+    "en": "Weather downtime"
+  },
+  "/pages/8/elements/3/config/description": {
+    "de": "Tage, an denen eine Kolonne wegen Regen, Frost, Sturm oder Hitze nicht arbeiten konnte – mit Auswertung je Monat.",
+    "en": "Days on which a crew could not work because of rain, frost, storm or heat – with a monthly summary."
+  },
+  "/pages/8/elements/3/config/primaryAction/label": {
+    "de": "Neuer Ausfall",
+    "en": "New downtime"
+  },
+  "/pages/8/elements/4/config/fields/0/label": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/pages/8/elements/4/config/fields/1/label": {
+    "de": "Kolonne",
+    "en": "Crew"
+  },
+  "/pages/8/elements/4/config/fields/2/label": {
+    "de": "Grund",
+    "en": "Reason"
+  },
+  "/pages/8/elements/4/config/fields/3/label": {
+    "de": "Betroffener Auftrag",
+    "en": "Affected job"
+  },
+  "/pages/8/elements/4/config/fields/4/label": {
+    "de": "Bemerkung",
+    "en": "Remarks"
+  },
+  "/pages/8/elements/4/config/successMessage": {
+    "de": "Ausfall gespeichert.",
+    "en": "Downtime saved."
+  },
+  "/pages/8/elements/5/config/title": {
+    "de": "Neuer Ausfall",
+    "en": "New downtime"
+  },
+  "/pages/9/meta/title": {
+    "de": "Kunden",
+    "en": "Customers"
+  },
+  "/pages/9/meta/help": {
+    "de": "Hier pflegen Sie alle Kunden: Privat, Hausverwaltung, Gewerbe und Gemeinde. „Neuer Kunde“ oben rechts öffnet ein Fenster zum Anlegen, Felder in der Tabelle lassen sich direkt ändern. Aus dem Zahlungsziel eines Kunden ergibt sich die Fälligkeit seiner Rechnungen. Die Objekte (Gärten, Anlagen) eines Kunden stehen auf der Seite „Objekte“.",
+    "en": "Maintain all customers here: private, property management, business and municipality. “New customer” at the top right opens a window to create one; fields in the table can be edited directly. The due date of a customer's invoices follows from their payment term. A customer's properties (gardens, grounds) are on the “Properties” page."
+  },
+  "/pages/9/elements/0/config/columns/0/title": {
+    "de": "Kundennr.",
+    "en": "No."
+  },
+  "/pages/9/elements/0/config/columns/1/title": {
+    "de": "Name / Firma",
+    "en": "Name / company"
+  },
+  "/pages/9/elements/0/config/columns/2/title": {
+    "de": "Kundenart",
+    "en": "Type"
+  },
+  "/pages/9/elements/0/config/columns/3/title": {
+    "de": "Ansprechpartner",
+    "en": "Contact person"
+  },
+  "/pages/9/elements/0/config/columns/4/title": {
+    "de": "Straße",
+    "en": "Street"
+  },
+  "/pages/9/elements/0/config/columns/5/title": {
+    "de": "PLZ",
+    "en": "Postal code"
+  },
+  "/pages/9/elements/0/config/columns/6/title": {
+    "de": "Ort",
+    "en": "Location"
+  },
+  "/pages/9/elements/0/config/columns/7/title": {
+    "de": "Telefon",
+    "en": "Phone"
+  },
+  "/pages/9/elements/0/config/columns/8/title": {
+    "de": "E-Mail",
+    "en": "Email"
+  },
+  "/pages/9/elements/0/config/columns/9/title": {
+    "de": "Zahlungsziel",
+    "en": "Payment term"
+  },
+  "/pages/9/elements/0/config/columns/10/title": {
+    "de": "Bemerkung",
+    "en": "Remarks"
+  },
+  "/pages/9/elements/0/config/options/editing/addRow/title": {
+    "de": "Neuer Kunde",
+    "en": "New customer"
+  },
+  "/pages/9/elements/0/config/options/emptyText": {
+    "de": "Noch nichts in „Kunden“ erfasst.",
+    "en": "Nothing recorded in “Customers” yet."
+  },
+  "/pages/9/elements/1/config/title": {
+    "de": "Kunden",
+    "en": "Customers"
+  },
+  "/pages/9/elements/1/config/description": {
+    "de": "Privatkunden, Hausverwaltungen, Gewerbe und Gemeinden mit Kontaktdaten und Zahlungsziel.",
+    "en": "Private customers, property managers, businesses and municipalities with contact details and payment term."
+  },
+  "/pages/9/elements/1/config/primaryAction/label": {
+    "de": "Neuer Kunde",
+    "en": "New customer"
+  },
+  "/pages/10/meta/title": {
+    "de": "Objekte",
+    "en": "Properties"
+  },
+  "/pages/10/meta/help": {
+    "de": "Objekte sind die Orte, an denen wir arbeiten: Gärten, Grundstücke und Anlagen, jeweils einem Kunden zugeordnet. Hier stehen Adresse, Fläche in m² und der Zugangshinweis (Schlüssel, Tor-Code, Hund). Ein Kunde kann mehrere Objekte haben. „Neues Objekt“ oben rechts legt eines an; das Stift-Symbol in der Zeile öffnet es zum Bearbeiten, dort lässt sich auch der Kunde wechseln. Der Hinweis auf einen Hund steht auf der Startseite im Reiter „Kolonnen heute“.",
+    "en": "Properties are the places where we work: gardens, plots and grounds, each assigned to a customer. This shows the address, area in m² and the access note (key, gate code, dog). A customer can have several properties. “New property” at the top right creates one; the pencil icon in the row opens it for editing, where the customer can be changed too. The dog note is shown on the start page in the “Crews today” tab."
+  },
+  "/pages/10/elements/0/config/columns/0/title": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/pages/10/elements/0/config/columns/1/title": {
+    "de": "Objekt",
+    "en": "Property"
+  },
+  "/pages/10/elements/0/config/columns/2/title": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "/pages/10/elements/0/config/columns/3/title": {
+    "de": "Straße",
+    "en": "Street"
+  },
+  "/pages/10/elements/0/config/columns/4/title": {
+    "de": "PLZ",
+    "en": "Postal code"
+  },
+  "/pages/10/elements/0/config/columns/5/title": {
+    "de": "Ort",
+    "en": "Location"
+  },
+  "/pages/10/elements/0/config/columns/6/title": {
+    "de": "Fläche",
+    "en": "Area"
+  },
+  "/pages/10/elements/0/config/columns/7/title": {
+    "de": "Zugangshinweis",
+    "en": "Access note"
+  },
+  "/pages/10/elements/0/config/columns/8/title": {
+    "de": "Hund auf dem Grundstück",
+    "en": "Dog on the property"
+  },
+  "/pages/10/elements/0/config/options/emptyText": {
+    "de": "Noch nichts in „Objekte“ erfasst.",
+    "en": "Nothing recorded in “Properties” yet."
+  },
+  "/pages/10/elements/0/config/options/rowActions/0/label": {
+    "de": "Bearbeiten",
+    "en": "Edit"
+  },
+  "/pages/10/elements/1/config/title": {
+    "de": "Objekte",
+    "en": "Properties"
+  },
+  "/pages/10/elements/1/config/description": {
+    "de": "Gärten, Grundstücke und Anlagen der Kunden mit Adresse, Fläche und Zugangshinweis.",
+    "en": "Customers' gardens, plots and grounds with address, area and access note."
+  },
+  "/pages/10/elements/1/config/primaryAction/label": {
+    "de": "Neues Objekt",
+    "en": "New property"
+  },
+  "/pages/10/elements/2/config/successMessage": {
+    "de": "Objekt gespeichert.",
+    "en": "Property saved."
+  },
+  "/pages/10/elements/3/config/title": {
+    "de": "Objekt",
+    "en": "Property"
+  },
+  "/pages/11/meta/title": {
+    "de": "Mitarbeitende",
+    "en": "Staff"
+  },
+  "/pages/11/meta/help": {
+    "de": "Alle Beschäftigten mit Funktion, Kolonne und Stundensatz. Wer einer Kolonne zugeordnet ist, erscheint in der Stundenerfassung des Vorarbeiters. „Neue Person“ oben rechts legt jemanden an; das Stift-Symbol in der Zeile öffnet den Eintrag zum Bearbeiten, dort lässt sich auch die Kolonne wechseln. Ausgeschiedene Personen auf „nicht aktiv“ setzen, statt sie zu löschen.",
+    "en": "All employees with role, crew and hourly rate. Anyone assigned to a crew appears in the foreman's time entry. “New person” at the top right adds someone; the pencil icon in the row opens the entry for editing, where the crew can be changed too. Set people who have left to “not active” instead of deleting them."
+  },
+  "/pages/11/elements/0/config/columns/0/title": {
+    "de": "Name",
+    "en": "Name"
+  },
+  "/pages/11/elements/0/config/columns/1/title": {
+    "de": "Funktion",
+    "en": "Position"
+  },
+  "/pages/11/elements/0/config/columns/2/title": {
+    "de": "Kolonne",
+    "en": "Crew"
+  },
+  "/pages/11/elements/0/config/columns/3/title": {
+    "de": "Stundensatz",
+    "en": "Hourly rate"
+  },
+  "/pages/11/elements/0/config/columns/4/title": {
+    "de": "Telefon",
+    "en": "Phone"
+  },
+  "/pages/11/elements/0/config/columns/5/title": {
+    "de": "Login",
+    "en": "Login"
+  },
+  "/pages/11/elements/0/config/columns/6/title": {
+    "de": "Aktiv",
+    "en": "Active"
+  },
+  "/pages/11/elements/0/config/options/emptyText": {
+    "de": "Noch nichts in „Mitarbeitende“ erfasst.",
+    "en": "Nothing recorded in “Staff” yet."
+  },
+  "/pages/11/elements/0/config/options/rowActions/0/label": {
+    "de": "Bearbeiten",
+    "en": "Edit"
+  },
+  "/pages/11/elements/1/config/title": {
+    "de": "Mitarbeitende",
+    "en": "Staff"
+  },
+  "/pages/11/elements/1/config/description": {
+    "de": "Alle Beschäftigten mit Funktion, Kolonne und Stundensatz.",
+    "en": "All employees with role, crew and hourly rate."
+  },
+  "/pages/11/elements/1/config/primaryAction/label": {
+    "de": "Neue Person",
+    "en": "New person"
+  },
+  "/pages/11/elements/2/config/successMessage": {
+    "de": "Person gespeichert.",
+    "en": "Person saved."
+  },
+  "/pages/11/elements/3/config/title": {
+    "de": "Person",
+    "en": "Person"
+  },
+  "/pages/12/meta/title": {
+    "de": "Material & Pflanzen",
+    "en": "Materials & plants"
+  },
+  "/pages/12/meta/help": {
+    "de": "Artikel für Material und Pflanzen mit Einheit, Einkaufs- und Verkaufspreis, Lagerbestand und Mindestbestand. Liegt der Bestand unter dem Mindestbestand, muss nachbestellt werden. Den Verbrauch je Auftrag buchen Sie auf der Seite „Verbrauch & Nachbestellung“; er mindert den Bestand sofort.",
+    "en": "Items for materials and plants with unit, purchase and sales price, stock and minimum stock. If stock falls below the minimum stock, it must be reordered. Book the consumption per job on the “Consumption & reordering” page; it reduces stock immediately."
+  },
+  "/pages/12/elements/0/config/columns/0/title": {
+    "de": "Artikelnr.",
+    "en": "Item no."
+  },
+  "/pages/12/elements/0/config/columns/1/title": {
+    "de": "Bezeichnung",
+    "en": "Name"
+  },
+  "/pages/12/elements/0/config/columns/2/title": {
+    "de": "Kategorie",
+    "en": "Category"
+  },
+  "/pages/12/elements/0/config/columns/3/title": {
+    "de": "Einheit",
+    "en": "Unit"
+  },
+  "/pages/12/elements/0/config/columns/4/title": {
+    "de": "Einkaufspreis",
+    "en": "Purchase price"
+  },
+  "/pages/12/elements/0/config/columns/5/title": {
+    "de": "Verkaufspreis",
+    "en": "Sales price"
+  },
+  "/pages/12/elements/0/config/columns/6/title": {
+    "de": "Lagerbestand",
+    "en": "Stock"
+  },
+  "/pages/12/elements/0/config/columns/7/title": {
+    "de": "Mindestbestand",
+    "en": "Minimum stock"
+  },
+  "/pages/12/elements/0/config/columns/8/title": {
+    "de": "Lieferant",
+    "en": "Supplier"
+  },
+  "/pages/12/elements/0/config/options/editing/addRow/title": {
+    "de": "Neuer Artikel",
+    "en": "New item"
+  },
+  "/pages/12/elements/0/config/options/emptyText": {
+    "de": "Noch nichts in „Material & Pflanzen“ erfasst.",
+    "en": "Nothing recorded in “Materials & plants” yet."
+  },
+  "/pages/12/elements/1/config/title": {
+    "de": "Material & Pflanzen",
+    "en": "Materials & plants"
+  },
+  "/pages/12/elements/1/config/description": {
+    "de": "Artikel mit Preisen, Lagerbestand und Mindestbestand für die Nachbestellung.",
+    "en": "Items with prices, stock and minimum stock for reordering."
+  },
+  "/pages/12/elements/1/config/primaryAction/label": {
+    "de": "Neuer Artikel",
+    "en": "New item"
+  },
+  "/pages/13/meta/title": {
+    "de": "Pflegeverträge",
+    "en": "Maintenance contracts"
+  },
+  "/pages/13/meta/help": {
+    "de": "Pflegeverträge mit Leistung, Turnus (z. B. alle 2 Wochen), Saison (Monat von/bis), Pauschale je Einsatz und Standard-Kolonne. „Neuer Vertrag“ oben rechts legt einen Vertrag an, das Stift-Symbol in der Zeile öffnet ihn zum Bearbeiten. Bei aktiven Verträgen erzeugt „Termine erzeugen“ die Einsätze der laufenden Saison ab heute; sie erscheinen auf der Seite „Pflegetermine“. Pausierte oder beendete Verträge erzeugen keine Termine.",
+    "en": "Maintenance contracts with service, interval (e.g. every 2 weeks), season (month from/to), flat fee per visit and default crew. “New contract” at the top right creates a contract, the pencil icon in the row opens it for editing. For active contracts, “Generate visits” creates the visits of the current season from today; they appear on the “Maintenance visits” page. Paused or ended contracts generate no visits."
+  },
+  "/pages/13/elements/0/config/columns/0/title": {
+    "de": "Vertragsnr.",
+    "en": "Contract no."
+  },
+  "/pages/13/elements/0/config/columns/1/title": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/pages/13/elements/0/config/columns/2/title": {
+    "de": "Leistung",
+    "en": "Service"
+  },
+  "/pages/13/elements/0/config/columns/3/title": {
+    "de": "Turnus",
+    "en": "Interval"
+  },
+  "/pages/13/elements/0/config/columns/4/title": {
+    "de": "Pauschale",
+    "en": "Flat fee"
+  },
+  "/pages/13/elements/0/config/columns/5/title": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/13/elements/0/config/options/emptyText": {
+    "de": "Noch nichts in „Pflegeverträge“ erfasst.",
+    "en": "Nothing recorded in “Maintenance contracts” yet."
+  },
+  "/pages/13/elements/0/config/options/rowActions/0/label": {
+    "de": "Bearbeiten",
+    "en": "Edit"
+  },
+  "/pages/13/elements/0/config/options/rowActions/1/label": {
+    "de": "Termine erzeugen",
+    "en": "Generate visits"
+  },
+  "/pages/13/elements/0/config/options/rowActions/1/confirm/text": {
+    "de": "Für ${row.nummer} werden die Termine der laufenden Saison ab heute angelegt.",
+    "en": "The visits of the current season are created for ${row.nummer} from today."
+  },
+  "/pages/13/elements/0/config/options/rowActions/1/confirm/title": {
+    "de": "Pflegetermine erzeugen?",
+    "en": "Generate maintenance visits?"
+  },
+  "/pages/13/elements/1/config/title": {
+    "de": "Pflegeverträge",
+    "en": "Maintenance contracts"
+  },
+  "/pages/13/elements/1/config/description": {
+    "de": "Laufende Pflegeverträge mit Turnus, Saison und Pauschale – daraus entstehen die Pflegetermine.",
+    "en": "Running maintenance contracts with interval, season and flat fee – the maintenance visits are generated from them."
+  },
+  "/pages/13/elements/1/config/primaryAction/label": {
+    "de": "Neuer Vertrag",
+    "en": "New contract"
+  },
+  "/pages/13/elements/2/config/fields/0/label": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/pages/13/elements/2/config/fields/1/label": {
+    "de": "Objekt",
+    "en": "Property"
+  },
+  "/pages/13/elements/2/config/fields/2/label": {
+    "de": "Leistung",
+    "en": "Service"
+  },
+  "/pages/13/elements/2/config/fields/3/label": {
+    "de": "Turnus",
+    "en": "Interval"
+  },
+  "/pages/13/elements/2/config/fields/4/label": {
+    "de": "Saison von (Monat)",
+    "en": "Season from (month)"
+  },
+  "/pages/13/elements/2/config/fields/5/label": {
+    "de": "Saison bis (Monat)",
+    "en": "Season to (month)"
+  },
+  "/pages/13/elements/2/config/fields/6/label": {
+    "de": "Pauschale je Einsatz",
+    "en": "Flat fee per visit"
+  },
+  "/pages/13/elements/2/config/fields/7/label": {
+    "de": "Standard-Kolonne",
+    "en": "Default crew"
+  },
+  "/pages/13/elements/2/config/fields/8/label": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/13/elements/2/config/fields/9/label": {
+    "de": "Bemerkung",
+    "en": "Remarks"
+  },
+  "/pages/13/elements/2/config/successMessage": {
+    "de": "Pflegevertrag gespeichert.",
+    "en": "Maintenance contract saved."
+  },
+  "/pages/13/elements/3/config/title": {
+    "de": "Pflegevertrag",
+    "en": "Maintenance contract"
+  },
+  "/recordSchemas/0/fields/0/label": {
+    "de": "Angebotsnr.",
+    "en": "Quote no."
+  },
+  "/recordSchemas/0/fields/1/label": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/recordSchemas/0/fields/2/label": {
+    "de": "Objekt",
+    "en": "Property"
+  },
+  "/recordSchemas/0/fields/3/label": {
+    "de": "Betreff",
+    "en": "Subject"
+  },
+  "/recordSchemas/0/fields/4/label": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/recordSchemas/0/fields/5/label": {
+    "de": "Gültig bis",
+    "en": "Valid until"
+  },
+  "/recordSchemas/0/fields/6/label": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/recordSchemas/0/fields/7/label": {
+    "de": "Bemerkung",
+    "en": "Remarks"
+  },
+  "/recordSchemas/1/fields/0/label": {
+    "de": "Angebot",
+    "en": "Quote"
+  },
+  "/recordSchemas/1/fields/1/label": {
+    "de": "Pos.",
+    "en": "Item"
+  },
+  "/recordSchemas/1/fields/2/label": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "/recordSchemas/1/fields/3/label": {
+    "de": "Bezeichnung",
+    "en": "Name"
+  },
+  "/recordSchemas/1/fields/4/label": {
+    "de": "Artikel",
+    "en": "Item"
+  },
+  "/recordSchemas/1/fields/5/label": {
+    "de": "Menge",
+    "en": "Quantity"
+  },
+  "/recordSchemas/1/fields/6/label": {
+    "de": "Einheit",
+    "en": "Unit"
+  },
+  "/recordSchemas/1/fields/7/label": {
+    "de": "Einzelpreis (netto)",
+    "en": "Unit price (net)"
+  },
+  "/recordSchemas/1/fields/8/label": {
+    "de": "Geplante Stunden",
+    "en": "Planned hours"
+  },
+  "/recordSchemas/1/fields/8/unit": {
+    "de": "Std",
+    "en": "h"
+  },
+  "/recordSchemas/2/fields/0/label": {
+    "de": "Artikelnr.",
+    "en": "Item no."
+  },
+  "/recordSchemas/2/fields/1/label": {
+    "de": "Bezeichnung",
+    "en": "Name"
+  },
+  "/recordSchemas/2/fields/2/label": {
+    "de": "Kategorie",
+    "en": "Category"
+  },
+  "/recordSchemas/2/fields/3/label": {
+    "de": "Einheit",
+    "en": "Unit"
+  },
+  "/recordSchemas/2/fields/4/label": {
+    "de": "Einkaufspreis",
+    "en": "Purchase price"
+  },
+  "/recordSchemas/2/fields/5/label": {
+    "de": "Verkaufspreis",
+    "en": "Sales price"
+  },
+  "/recordSchemas/2/fields/6/label": {
+    "de": "Lagerbestand",
+    "en": "Stock"
+  },
+  "/recordSchemas/2/fields/7/label": {
+    "de": "Mindestbestand",
+    "en": "Minimum stock"
+  },
+  "/recordSchemas/2/fields/8/label": {
+    "de": "Lieferant",
+    "en": "Supplier"
+  },
+  "/recordSchemas/3/fields/0/label": {
+    "de": "Auftragsnr.",
+    "en": "Job no."
+  },
+  "/recordSchemas/3/fields/1/label": {
+    "de": "Auftrag",
+    "en": "Job"
+  },
+  "/recordSchemas/3/fields/2/label": {
+    "de": "Angebot",
+    "en": "Quote"
+  },
+  "/recordSchemas/3/fields/3/label": {
+    "de": "Objekt",
+    "en": "Property"
+  },
+  "/recordSchemas/3/fields/4/label": {
+    "de": "Beginn",
+    "en": "Start"
+  },
+  "/recordSchemas/3/fields/5/label": {
+    "de": "Ende",
+    "en": "End"
+  },
+  "/recordSchemas/3/fields/6/label": {
+    "de": "Kolonne",
+    "en": "Crew"
+  },
+  "/recordSchemas/3/fields/7/label": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/recordSchemas/3/fields/8/label": {
+    "de": "Bemerkung",
+    "en": "Remarks"
+  },
+  "/recordSchemas/4/fields/0/label": {
+    "de": "Kolonne",
+    "en": "Crew"
+  },
+  "/recordSchemas/4/fields/1/label": {
+    "de": "Fahrzeug",
+    "en": "Vehicle"
+  },
+  "/recordSchemas/4/fields/2/label": {
+    "de": "Bemerkung",
+    "en": "Remarks"
+  },
+  "/recordSchemas/5/fields/0/label": {
+    "de": "Kundennr.",
+    "en": "Customer no."
+  },
+  "/recordSchemas/5/fields/1/label": {
+    "de": "Name / Firma",
+    "en": "Name / company"
+  },
+  "/recordSchemas/5/fields/2/label": {
+    "de": "Kundenart",
+    "en": "Customer type"
+  },
+  "/recordSchemas/5/fields/3/label": {
+    "de": "Ansprechpartner",
+    "en": "Contact person"
+  },
+  "/recordSchemas/5/fields/4/label": {
+    "de": "Straße",
+    "en": "Street"
+  },
+  "/recordSchemas/5/fields/5/label": {
+    "de": "PLZ",
+    "en": "Postal code"
+  },
+  "/recordSchemas/5/fields/6/label": {
+    "de": "Ort",
+    "en": "Location"
+  },
+  "/recordSchemas/5/fields/7/label": {
+    "de": "Telefon",
+    "en": "Phone"
+  },
+  "/recordSchemas/5/fields/8/label": {
+    "de": "E-Mail",
+    "en": "Email"
+  },
+  "/recordSchemas/5/fields/9/label": {
+    "de": "Zahlungsziel",
+    "en": "Payment term"
+  },
+  "/recordSchemas/5/fields/9/unit": {
+    "de": "Tage",
+    "en": "Days"
+  },
+  "/recordSchemas/5/fields/10/label": {
+    "de": "Bemerkung",
+    "en": "Remarks"
+  },
+  "/recordSchemas/6/fields/0/label": {
+    "de": "Auftrag",
+    "en": "Job"
+  },
+  "/recordSchemas/6/fields/1/label": {
+    "de": "Artikel",
+    "en": "Item"
+  },
+  "/recordSchemas/6/fields/2/label": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/recordSchemas/6/fields/3/label": {
+    "de": "Menge",
+    "en": "Quantity"
+  },
+  "/recordSchemas/6/fields/4/label": {
+    "de": "Erfasst von",
+    "en": "Recorded by"
+  },
+  "/recordSchemas/6/fields/5/label": {
+    "de": "Bemerkung",
+    "en": "Remarks"
+  },
+  "/recordSchemas/7/fields/0/label": {
+    "de": "Name",
+    "en": "Name"
+  },
+  "/recordSchemas/7/fields/1/label": {
+    "de": "Funktion",
+    "en": "Position"
+  },
+  "/recordSchemas/7/fields/2/label": {
+    "de": "Kolonne",
+    "en": "Crew"
+  },
+  "/recordSchemas/7/fields/3/label": {
+    "de": "Stundensatz",
+    "en": "Hourly rate"
+  },
+  "/recordSchemas/7/fields/4/label": {
+    "de": "Telefon",
+    "en": "Phone"
+  },
+  "/recordSchemas/7/fields/5/label": {
+    "de": "Login",
+    "en": "Login"
+  },
+  "/recordSchemas/7/fields/6/label": {
+    "de": "Aktiv",
+    "en": "Active"
+  },
+  "/recordSchemas/8/fields/0/label": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/recordSchemas/8/fields/1/label": {
+    "de": "Objekt",
+    "en": "Property"
+  },
+  "/recordSchemas/8/fields/2/label": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "/recordSchemas/8/fields/3/label": {
+    "de": "Straße",
+    "en": "Street"
+  },
+  "/recordSchemas/8/fields/4/label": {
+    "de": "PLZ",
+    "en": "Postal code"
+  },
+  "/recordSchemas/8/fields/5/label": {
+    "de": "Ort",
+    "en": "Location"
+  },
+  "/recordSchemas/8/fields/6/label": {
+    "de": "Fläche",
+    "en": "Area"
+  },
+  "/recordSchemas/8/fields/7/label": {
+    "de": "Zugangshinweis",
+    "en": "Access note"
+  },
+  "/recordSchemas/8/fields/8/label": {
+    "de": "Hund auf dem Grundstück",
+    "en": "Dog on the property"
+  },
+  "/recordSchemas/9/fields/0/label": {
+    "de": "Pflegevertrag",
+    "en": "Maintenance contract"
+  },
+  "/recordSchemas/9/fields/1/label": {
+    "de": "Termin",
+    "en": "Visit date"
+  },
+  "/recordSchemas/9/fields/2/label": {
+    "de": "Kolonne",
+    "en": "Crew"
+  },
+  "/recordSchemas/9/fields/3/label": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/recordSchemas/9/fields/4/label": {
+    "de": "Erledigt am",
+    "en": "Completed on"
+  },
+  "/recordSchemas/9/fields/5/label": {
+    "de": "Rechnung",
+    "en": "Invoice"
+  },
+  "/recordSchemas/9/fields/6/label": {
+    "de": "Bemerkung",
+    "en": "Remarks"
+  },
+  "/recordSchemas/10/fields/0/label": {
+    "de": "Vertragsnr.",
+    "en": "Contract no."
+  },
+  "/recordSchemas/10/fields/1/label": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/recordSchemas/10/fields/2/label": {
+    "de": "Objekt",
+    "en": "Property"
+  },
+  "/recordSchemas/10/fields/3/label": {
+    "de": "Leistung",
+    "en": "Service"
+  },
+  "/recordSchemas/10/fields/4/label": {
+    "de": "Turnus",
+    "en": "Interval"
+  },
+  "/recordSchemas/10/fields/5/label": {
+    "de": "Saison von (Monat)",
+    "en": "Season from (month)"
+  },
+  "/recordSchemas/10/fields/6/label": {
+    "de": "Saison bis (Monat)",
+    "en": "Season to (month)"
+  },
+  "/recordSchemas/10/fields/7/label": {
+    "de": "Pauschale je Einsatz",
+    "en": "Flat fee per visit"
+  },
+  "/recordSchemas/10/fields/8/label": {
+    "de": "Standard-Kolonne",
+    "en": "Default crew"
+  },
+  "/recordSchemas/10/fields/9/label": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/recordSchemas/10/fields/10/label": {
+    "de": "Bemerkung",
+    "en": "Remarks"
+  },
+  "/recordSchemas/11/fields/0/label": {
+    "de": "Rechnungsnr.",
+    "en": "Invoice no."
+  },
+  "/recordSchemas/11/fields/1/label": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/recordSchemas/11/fields/2/label": {
+    "de": "Auftrag",
+    "en": "Job"
+  },
+  "/recordSchemas/11/fields/3/label": {
+    "de": "Rechnungsart",
+    "en": "Invoice type"
+  },
+  "/recordSchemas/11/fields/4/label": {
+    "de": "Rechnungsdatum",
+    "en": "Invoice date"
+  },
+  "/recordSchemas/11/fields/5/label": {
+    "de": "Fällig am",
+    "en": "Due on"
+  },
+  "/recordSchemas/11/fields/6/label": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/recordSchemas/11/fields/7/label": {
+    "de": "Netto",
+    "en": "Net"
+  },
+  "/recordSchemas/11/fields/8/label": {
+    "de": "MwSt. 19 %",
+    "en": "VAT 19 %"
+  },
+  "/recordSchemas/11/fields/9/label": {
+    "de": "Brutto",
+    "en": "Gross"
+  },
+  "/recordSchemas/11/fields/10/label": {
+    "de": "Bezahlt am",
+    "en": "Paid on"
+  },
+  "/recordSchemas/11/fields/11/label": {
+    "de": "Bemerkung",
+    "en": "Remarks"
+  },
+  "/recordSchemas/12/fields/0/label": {
+    "de": "Rechnung",
+    "en": "Invoice"
+  },
+  "/recordSchemas/12/fields/1/label": {
+    "de": "Pos.",
+    "en": "Item"
+  },
+  "/recordSchemas/12/fields/2/label": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "/recordSchemas/12/fields/3/label": {
+    "de": "Bezeichnung",
+    "en": "Name"
+  },
+  "/recordSchemas/12/fields/4/label": {
+    "de": "Menge",
+    "en": "Quantity"
+  },
+  "/recordSchemas/12/fields/5/label": {
+    "de": "Einheit",
+    "en": "Unit"
+  },
+  "/recordSchemas/12/fields/6/label": {
+    "de": "Einzelpreis (netto)",
+    "en": "Unit price (net)"
+  },
+  "/recordSchemas/12/fields/7/label": {
+    "de": "Pflegetermin",
+    "en": "Maintenance visit"
+  },
+  "/recordSchemas/12/fields/8/label": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/recordSchemas/13/fields/0/label": {
+    "de": "Auftrag",
+    "en": "Job"
+  },
+  "/recordSchemas/13/fields/1/label": {
+    "de": "Mitarbeiter",
+    "en": "Employee"
+  },
+  "/recordSchemas/13/fields/2/label": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/recordSchemas/13/fields/3/label": {
+    "de": "Stunden",
+    "en": "Hours"
+  },
+  "/recordSchemas/13/fields/3/unit": {
+    "de": "Std",
+    "en": "h"
+  },
+  "/recordSchemas/13/fields/4/label": {
+    "de": "Tätigkeit",
+    "en": "Activity"
+  },
+  "/recordSchemas/14/fields/0/label": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/recordSchemas/14/fields/1/label": {
+    "de": "Kolonne",
+    "en": "Crew"
+  },
+  "/recordSchemas/14/fields/2/label": {
+    "de": "Grund",
+    "en": "Reason"
+  },
+  "/recordSchemas/14/fields/3/label": {
+    "de": "Betroffener Auftrag",
+    "en": "Affected job"
+  },
+  "/recordSchemas/14/fields/4/label": {
+    "de": "Bemerkung",
+    "en": "Remarks"
+  },
+  "/sampleRecords/0/rows/0/name": {
+    "de": "Familie Brandt",
+    "en": "Brandt family"
+  },
+  "/sampleRecords/0/rows/0/ansprechpartner": {
+    "de": "Sandra Brandt",
+    "en": "Sandra Brandt"
+  },
+  "/sampleRecords/0/rows/0/strasse": {
+    "de": "Lindenweg 4",
+    "en": "Lindenweg 4"
+  },
+  "/sampleRecords/0/rows/0/ort": {
+    "de": "Hohenfelde",
+    "en": "Hohenfelde"
+  },
+  "/sampleRecords/0/rows/1/name": {
+    "de": "Dr. Oswald Kemper",
+    "en": "Dr. Oswald Kemper"
+  },
+  "/sampleRecords/0/rows/1/strasse": {
+    "de": "Am Mühlenteich 12",
+    "en": "Am Mühlenteich 12"
+  },
+  "/sampleRecords/0/rows/1/ort": {
+    "de": "Hohenfelde",
+    "en": "Hohenfelde"
+  },
+  "/sampleRecords/0/rows/2/name": {
+    "de": "Ingrid Sommer",
+    "en": "Ingrid Sommer"
+  },
+  "/sampleRecords/0/rows/2/strasse": {
+    "de": "Rosenstraße 31",
+    "en": "Rosenstraße 31"
+  },
+  "/sampleRecords/0/rows/2/ort": {
+    "de": "Bergheim",
+    "en": "Bergheim"
+  },
+  "/sampleRecords/0/rows/3/name": {
+    "de": "Familie Yilmaz",
+    "en": "Yilmaz family"
+  },
+  "/sampleRecords/0/rows/3/strasse": {
+    "de": "Birkenallee 9",
+    "en": "Birkenallee 9"
+  },
+  "/sampleRecords/0/rows/3/ort": {
+    "de": "Hohenfelde",
+    "en": "Hohenfelde"
+  },
+  "/sampleRecords/0/rows/4/name": {
+    "de": "Thomas Reuter",
+    "en": "Thomas Reuter"
+  },
+  "/sampleRecords/0/rows/4/strasse": {
+    "de": "Kastanienring 22",
+    "en": "Kastanienring 22"
+  },
+  "/sampleRecords/0/rows/4/ort": {
+    "de": "Bergheim",
+    "en": "Bergheim"
+  },
+  "/sampleRecords/0/rows/5/name": {
+    "de": "Helga Neumann",
+    "en": "Helga Neumann"
+  },
+  "/sampleRecords/0/rows/5/strasse": {
+    "de": "Gartenstraße 7",
+    "en": "Gartenstraße 7"
+  },
+  "/sampleRecords/0/rows/5/ort": {
+    "de": "Hohenfelde",
+    "en": "Hohenfelde"
+  },
+  "/sampleRecords/0/rows/5/bemerkung": {
+    "de": "Zahlt per Überweisung, ältere Dame – bitte vorher anrufen",
+    "en": "Pays by bank transfer, elderly lady – please call beforehand"
+  },
+  "/sampleRecords/0/rows/6/name": {
+    "de": "Ehepaar Lorenz",
+    "en": "Mr. and Mrs. Lorenz"
+  },
+  "/sampleRecords/0/rows/6/strasse": {
+    "de": "Feldweg 3",
+    "en": "Feldweg 3"
+  },
+  "/sampleRecords/0/rows/6/ort": {
+    "de": "Eschbach",
+    "en": "Eschbach"
+  },
+  "/sampleRecords/0/rows/7/name": {
+    "de": "Markus Vogel",
+    "en": "Markus Vogel"
+  },
+  "/sampleRecords/0/rows/7/strasse": {
+    "de": "Hofstraße 18",
+    "en": "Hofstraße 18"
+  },
+  "/sampleRecords/0/rows/7/ort": {
+    "de": "Bergheim",
+    "en": "Bergheim"
+  },
+  "/sampleRecords/0/rows/8/name": {
+    "de": "Dr. Annette Busch",
+    "en": "Dr. Annette Busch"
+  },
+  "/sampleRecords/0/rows/8/strasse": {
+    "de": "Waldblick 2",
+    "en": "Waldblick 2"
+  },
+  "/sampleRecords/0/rows/8/ort": {
+    "de": "Eschbach",
+    "en": "Eschbach"
+  },
+  "/sampleRecords/0/rows/9/name": {
+    "de": "Familie Petersen",
+    "en": "Petersen family"
+  },
+  "/sampleRecords/0/rows/9/strasse": {
+    "de": "Dorfstraße 45",
+    "en": "Dorfstraße 45"
+  },
+  "/sampleRecords/0/rows/9/ort": {
+    "de": "Hohenfelde",
+    "en": "Hohenfelde"
+  },
+  "/sampleRecords/0/rows/10/name": {
+    "de": "Klaus Hartmann",
+    "en": "Klaus Hartmann"
+  },
+  "/sampleRecords/0/rows/10/strasse": {
+    "de": "Ulmenweg 16",
+    "en": "Ulmenweg 16"
+  },
+  "/sampleRecords/0/rows/10/ort": {
+    "de": "Bergheim",
+    "en": "Bergheim"
+  },
+  "/sampleRecords/0/rows/11/name": {
+    "de": "Sabine Köhler",
+    "en": "Sabine Köhler"
+  },
+  "/sampleRecords/0/rows/11/strasse": {
+    "de": "Schulstraße 5",
+    "en": "Schulstraße 5"
+  },
+  "/sampleRecords/0/rows/11/ort": {
+    "de": "Hohenfelde",
+    "en": "Hohenfelde"
+  },
+  "/sampleRecords/0/rows/12/name": {
+    "de": "Familie Demir",
+    "en": "Demir family"
+  },
+  "/sampleRecords/0/rows/12/strasse": {
+    "de": "Eichenkamp 11",
+    "en": "Eichenkamp 11"
+  },
+  "/sampleRecords/0/rows/12/ort": {
+    "de": "Eschbach",
+    "en": "Eschbach"
+  },
+  "/sampleRecords/0/rows/13/name": {
+    "de": "Jürgen Stark",
+    "en": "Jürgen Stark"
+  },
+  "/sampleRecords/0/rows/13/strasse": {
+    "de": "Seestraße 27",
+    "en": "Seestraße 27"
+  },
+  "/sampleRecords/0/rows/13/ort": {
+    "de": "Bergheim",
+    "en": "Bergheim"
+  },
+  "/sampleRecords/0/rows/14/name": {
+    "de": "Monika Franke",
+    "en": "Monika Franke"
+  },
+  "/sampleRecords/0/rows/14/strasse": {
+    "de": "Tannenweg 8",
+    "en": "Tannenweg 8"
+  },
+  "/sampleRecords/0/rows/14/ort": {
+    "de": "Hohenfelde",
+    "en": "Hohenfelde"
+  },
+  "/sampleRecords/0/rows/15/name": {
+    "de": "Hausverwaltung Nordstern GmbH",
+    "en": "Hausverwaltung Nordstern GmbH"
+  },
+  "/sampleRecords/0/rows/15/ansprechpartner": {
+    "de": "Frau Jansen",
+    "en": "Ms. Jansen"
+  },
+  "/sampleRecords/0/rows/15/strasse": {
+    "de": "Marktplatz 3",
+    "en": "Marktplatz 3"
+  },
+  "/sampleRecords/0/rows/15/ort": {
+    "de": "Hohenfelde",
+    "en": "Hohenfelde"
+  },
+  "/sampleRecords/0/rows/16/name": {
+    "de": "WohnService Hohenfelde",
+    "en": "WohnService Hohenfelde"
+  },
+  "/sampleRecords/0/rows/16/ansprechpartner": {
+    "de": "Herr Bergmann",
+    "en": "Mr. Bergmann"
+  },
+  "/sampleRecords/0/rows/16/strasse": {
+    "de": "Bahnhofstraße 14",
+    "en": "Bahnhofstraße 14"
+  },
+  "/sampleRecords/0/rows/16/ort": {
+    "de": "Hohenfelde",
+    "en": "Hohenfelde"
+  },
+  "/sampleRecords/0/rows/17/name": {
+    "de": "Immobilien Krüger & Sohn",
+    "en": "Immobilien Krüger & Sohn"
+  },
+  "/sampleRecords/0/rows/17/ansprechpartner": {
+    "de": "Herr Krüger jun.",
+    "en": "Mr. Krüger Jr."
+  },
+  "/sampleRecords/0/rows/17/strasse": {
+    "de": "Hauptstraße 40",
+    "en": "Hauptstraße 40"
+  },
+  "/sampleRecords/0/rows/17/ort": {
+    "de": "Bergheim",
+    "en": "Bergheim"
+  },
+  "/sampleRecords/0/rows/18/name": {
+    "de": "Hausverwaltung Dreyer",
+    "en": "Hausverwaltung Dreyer"
+  },
+  "/sampleRecords/0/rows/18/ansprechpartner": {
+    "de": "Frau Dreyer",
+    "en": "Ms. Dreyer"
+  },
+  "/sampleRecords/0/rows/18/strasse": {
+    "de": "Lange Reihe 6",
+    "en": "Lange Reihe 6"
+  },
+  "/sampleRecords/0/rows/18/ort": {
+    "de": "Bergheim",
+    "en": "Bergheim"
+  },
+  "/sampleRecords/0/rows/19/name": {
+    "de": "GWG Wohnungsgenossenschaft",
+    "en": "GWG Wohnungsgenossenschaft"
+  },
+  "/sampleRecords/0/rows/19/ansprechpartner": {
+    "de": "Herr Otto (Technik)",
+    "en": "Mr. Otto (technical)"
+  },
+  "/sampleRecords/0/rows/19/strasse": {
+    "de": "Genossenschaftsweg 1",
+    "en": "Genossenschaftsweg 1"
+  },
+  "/sampleRecords/0/rows/19/ort": {
+    "de": "Hohenfelde",
+    "en": "Hohenfelde"
+  },
+  "/sampleRecords/0/rows/20/name": {
+    "de": "Verwaltung Seeblick",
+    "en": "Verwaltung Seeblick"
+  },
+  "/sampleRecords/0/rows/20/ansprechpartner": {
+    "de": "Frau Winkler",
+    "en": "Ms. Winkler"
+  },
+  "/sampleRecords/0/rows/20/strasse": {
+    "de": "Uferpromenade 2",
+    "en": "Uferpromenade 2"
+  },
+  "/sampleRecords/0/rows/20/ort": {
+    "de": "Eschbach",
+    "en": "Eschbach"
+  },
+  "/sampleRecords/0/rows/21/name": {
+    "de": "Autohaus Lindner",
+    "en": "Autohaus Lindner"
+  },
+  "/sampleRecords/0/rows/21/ansprechpartner": {
+    "de": "Herr Lindner",
+    "en": "Mr. Lindner"
+  },
+  "/sampleRecords/0/rows/21/strasse": {
+    "de": "Industrieweg 20",
+    "en": "Industrieweg 20"
+  },
+  "/sampleRecords/0/rows/21/ort": {
+    "de": "Bergheim",
+    "en": "Bergheim"
+  },
+  "/sampleRecords/0/rows/22/name": {
+    "de": "Steuerkanzlei Moll & Partner",
+    "en": "Steuerkanzlei Moll & Partner"
+  },
+  "/sampleRecords/0/rows/22/ansprechpartner": {
+    "de": "Frau Moll",
+    "en": "Ms. Moll"
+  },
+  "/sampleRecords/0/rows/22/strasse": {
+    "de": "Marktplatz 9",
+    "en": "Marktplatz 9"
+  },
+  "/sampleRecords/0/rows/22/ort": {
+    "de": "Hohenfelde",
+    "en": "Hohenfelde"
+  },
+  "/sampleRecords/0/rows/23/name": {
+    "de": "Gemeinde Hohenfelde",
+    "en": "Gemeinde Hohenfelde"
+  },
+  "/sampleRecords/0/rows/23/ansprechpartner": {
+    "de": "Bauhof, Herr Ahrens",
+    "en": "Municipal depot, Mr. Ahrens"
+  },
+  "/sampleRecords/0/rows/23/strasse": {
+    "de": "Rathausplatz 1",
+    "en": "Rathausplatz 1"
+  },
+  "/sampleRecords/0/rows/23/ort": {
+    "de": "Hohenfelde",
+    "en": "Hohenfelde"
+  },
+  "/sampleRecords/0/rows/23/bemerkung": {
+    "de": "Rechnung mit Leitweg-ID, Vergabe nach Rahmenvertrag",
+    "en": "Invoice with routing ID (Leitweg-ID), awarded under framework agreement"
+  },
+  "/sampleRecords/0/rows/24/name": {
+    "de": "Stadt Bergheim – Grünflächenamt",
+    "en": "Stadt Bergheim – Grünflächenamt"
+  },
+  "/sampleRecords/0/rows/24/ansprechpartner": {
+    "de": "Frau Teichmann",
+    "en": "Ms. Teichmann"
+  },
+  "/sampleRecords/0/rows/24/strasse": {
+    "de": "Am Rathaus 2",
+    "en": "Am Rathaus 2"
+  },
+  "/sampleRecords/0/rows/24/ort": {
+    "de": "Bergheim",
+    "en": "Bergheim"
+  },
+  "/sampleRecords/1/rows/0/bezeichnung": {
+    "de": "Garten Lindenweg 4",
+    "en": "Garden Lindenweg 4"
+  },
+  "/sampleRecords/1/rows/0/strasse": {
+    "de": "Lindenweg 4",
+    "en": "Lindenweg 4"
+  },
+  "/sampleRecords/1/rows/0/ort": {
+    "de": "Hohenfelde",
+    "en": "Hohenfelde"
+  },
+  "/sampleRecords/1/rows/0/zugang": {
+    "de": "Seitentor, Code 4711",
+    "en": "Side gate, code 4711"
+  },
+  "/sampleRecords/1/rows/1/bezeichnung": {
+    "de": "Ferienhaus-Grundstück Seeblick",
+    "en": "Holiday home plot Seeblick"
+  },
+  "/sampleRecords/1/rows/1/strasse": {
+    "de": "Uferweg 12",
+    "en": "Uferweg 12"
+  },
+  "/sampleRecords/1/rows/1/ort": {
+    "de": "Eschbach",
+    "en": "Eschbach"
+  },
+  "/sampleRecords/1/rows/1/zugang": {
+    "de": "Schlüssel im Briefkasten-Tresor",
+    "en": "Key in mailbox safe"
+  },
+  "/sampleRecords/1/rows/2/bezeichnung": {
+    "de": "Garten Am Mühlenteich 12",
+    "en": "Garden Am Mühlenteich 12"
+  },
+  "/sampleRecords/1/rows/2/strasse": {
+    "de": "Am Mühlenteich 12",
+    "en": "Am Mühlenteich 12"
+  },
+  "/sampleRecords/1/rows/2/ort": {
+    "de": "Hohenfelde",
+    "en": "Hohenfelde"
+  },
+  "/sampleRecords/1/rows/2/zugang": {
+    "de": "Tor offen, Klingel nicht nötig",
+    "en": "Gate open, no need to ring"
+  },
+  "/sampleRecords/1/rows/3/bezeichnung": {
+    "de": "Teichanlage Am Mühlenteich",
+    "en": "Pond area Am Mühlenteich"
+  },
+  "/sampleRecords/1/rows/3/strasse": {
+    "de": "Am Mühlenteich 12",
+    "en": "Am Mühlenteich 12"
+  },
+  "/sampleRecords/1/rows/3/ort": {
+    "de": "Hohenfelde",
+    "en": "Hohenfelde"
+  },
+  "/sampleRecords/1/rows/3/zugang": {
+    "de": "Zugang nur über Garten",
+    "en": "Access only through the garden"
+  },
+  "/sampleRecords/1/rows/4/bezeichnung": {
+    "de": "Vorgarten Rosenstraße 31",
+    "en": "Front garden Rosenstraße 31"
+  },
+  "/sampleRecords/1/rows/4/strasse": {
+    "de": "Rosenstraße 31",
+    "en": "Rosenstraße 31"
+  },
+  "/sampleRecords/1/rows/4/ort": {
+    "de": "Bergheim",
+    "en": "Bergheim"
+  },
+  "/sampleRecords/1/rows/4/zugang": {
+    "de": "Frau Sommer ist meist da",
+    "en": "Ms. Sommer is usually home"
+  },
+  "/sampleRecords/1/rows/5/bezeichnung": {
+    "de": "Garten Birkenallee 9",
+    "en": "Garden Birkenallee 9"
+  },
+  "/sampleRecords/1/rows/5/strasse": {
+    "de": "Birkenallee 9",
+    "en": "Birkenallee 9"
+  },
+  "/sampleRecords/1/rows/5/ort": {
+    "de": "Hohenfelde",
+    "en": "Hohenfelde"
+  },
+  "/sampleRecords/1/rows/5/zugang": {
+    "de": "Schlüssel beim Nachbarn Nr. 11",
+    "en": "Key with neighbor at no. 11"
+  },
+  "/sampleRecords/1/rows/6/bezeichnung": {
+    "de": "Garten Kastanienring 22",
+    "en": "Garden Kastanienring 22"
+  },
+  "/sampleRecords/1/rows/6/strasse": {
+    "de": "Kastanienring 22",
+    "en": "Kastanienring 22"
+  },
+  "/sampleRecords/1/rows/6/ort": {
+    "de": "Bergheim",
+    "en": "Bergheim"
+  },
+  "/sampleRecords/1/rows/6/zugang": {
+    "de": "Tor-Code 1958",
+    "en": "Gate code 1958"
+  },
+  "/sampleRecords/1/rows/7/bezeichnung": {
+    "de": "Garten Gartenstraße 7",
+    "en": "Garden Gartenstraße 7"
+  },
+  "/sampleRecords/1/rows/7/strasse": {
+    "de": "Gartenstraße 7",
+    "en": "Gartenstraße 7"
+  },
+  "/sampleRecords/1/rows/7/ort": {
+    "de": "Hohenfelde",
+    "en": "Hohenfelde"
+  },
+  "/sampleRecords/1/rows/7/zugang": {
+    "de": "Vorher anrufen",
+    "en": "Call beforehand"
+  },
+  "/sampleRecords/1/rows/8/bezeichnung": {
+    "de": "Garten Feldweg 3",
+    "en": "Garden Feldweg 3"
+  },
+  "/sampleRecords/1/rows/8/strasse": {
+    "de": "Feldweg 3",
+    "en": "Feldweg 3"
+  },
+  "/sampleRecords/1/rows/8/ort": {
+    "de": "Eschbach",
+    "en": "Eschbach"
+  },
+  "/sampleRecords/1/rows/8/zugang": {
+    "de": "Zufahrt über Hofeinfahrt",
+    "en": "Access via courtyard driveway"
+  },
+  "/sampleRecords/1/rows/9/bezeichnung": {
+    "de": "Garten Hofstraße 18",
+    "en": "Garden Hofstraße 18"
+  },
+  "/sampleRecords/1/rows/9/strasse": {
+    "de": "Hofstraße 18",
+    "en": "Hofstraße 18"
+  },
+  "/sampleRecords/1/rows/9/ort": {
+    "de": "Bergheim",
+    "en": "Bergheim"
+  },
+  "/sampleRecords/1/rows/9/zugang": {
+    "de": "Schlüssel übergeben",
+    "en": "Key handed over"
+  },
+  "/sampleRecords/1/rows/10/bezeichnung": {
+    "de": "Hanggarten Waldblick 2",
+    "en": "Slope garden Waldblick 2"
+  },
+  "/sampleRecords/1/rows/10/strasse": {
+    "de": "Waldblick 2",
+    "en": "Waldblick 2"
+  },
+  "/sampleRecords/1/rows/10/ort": {
+    "de": "Eschbach",
+    "en": "Eschbach"
+  },
+  "/sampleRecords/1/rows/10/zugang": {
+    "de": "Tor-Code 2580",
+    "en": "Gate code 2580"
+  },
+  "/sampleRecords/1/rows/11/bezeichnung": {
+    "de": "Garten Dorfstraße 45",
+    "en": "Garden Dorfstraße 45"
+  },
+  "/sampleRecords/1/rows/11/strasse": {
+    "de": "Dorfstraße 45",
+    "en": "Dorfstraße 45"
+  },
+  "/sampleRecords/1/rows/11/ort": {
+    "de": "Hohenfelde",
+    "en": "Hohenfelde"
+  },
+  "/sampleRecords/1/rows/11/zugang": {
+    "de": "Klingeln, Familie meist ab 16 Uhr",
+    "en": "Ring the bell, family usually home from 4 pm"
+  },
+  "/sampleRecords/1/rows/12/bezeichnung": {
+    "de": "Garten Ulmenweg 16",
+    "en": "Garden Ulmenweg 16"
+  },
+  "/sampleRecords/1/rows/12/strasse": {
+    "de": "Ulmenweg 16",
+    "en": "Ulmenweg 16"
+  },
+  "/sampleRecords/1/rows/12/ort": {
+    "de": "Bergheim",
+    "en": "Bergheim"
+  },
+  "/sampleRecords/1/rows/12/zugang": {
+    "de": "Seitenzugang offen",
+    "en": "Side access open"
+  },
+  "/sampleRecords/1/rows/13/bezeichnung": {
+    "de": "Garten Schulstraße 5",
+    "en": "Garden Schulstraße 5"
+  },
+  "/sampleRecords/1/rows/13/strasse": {
+    "de": "Schulstraße 5",
+    "en": "Schulstraße 5"
+  },
+  "/sampleRecords/1/rows/13/ort": {
+    "de": "Hohenfelde",
+    "en": "Hohenfelde"
+  },
+  "/sampleRecords/1/rows/13/zugang": {
+    "de": "Schlüsselbox, Code 3344",
+    "en": "Key box, code 3344"
+  },
+  "/sampleRecords/1/rows/14/bezeichnung": {
+    "de": "Garten Eichenkamp 11",
+    "en": "Garden Eichenkamp 11"
+  },
+  "/sampleRecords/1/rows/14/strasse": {
+    "de": "Eichenkamp 11",
+    "en": "Eichenkamp 11"
+  },
+  "/sampleRecords/1/rows/14/ort": {
+    "de": "Eschbach",
+    "en": "Eschbach"
+  },
+  "/sampleRecords/1/rows/14/zugang": {
+    "de": "Tor-Code 7070",
+    "en": "Gate code 7070"
+  },
+  "/sampleRecords/1/rows/15/bezeichnung": {
+    "de": "Garten Seestraße 27",
+    "en": "Garden Seestraße 27"
+  },
+  "/sampleRecords/1/rows/15/strasse": {
+    "de": "Seestraße 27",
+    "en": "Seestraße 27"
+  },
+  "/sampleRecords/1/rows/15/ort": {
+    "de": "Bergheim",
+    "en": "Bergheim"
+  },
+  "/sampleRecords/1/rows/15/zugang": {
+    "de": "Zugang jederzeit",
+    "en": "Access at any time"
+  },
+  "/sampleRecords/1/rows/16/bezeichnung": {
+    "de": "Garten Tannenweg 8",
+    "en": "Garden Tannenweg 8"
+  },
+  "/sampleRecords/1/rows/16/strasse": {
+    "de": "Tannenweg 8",
+    "en": "Tannenweg 8"
+  },
+  "/sampleRecords/1/rows/16/ort": {
+    "de": "Hohenfelde",
+    "en": "Hohenfelde"
+  },
+  "/sampleRecords/1/rows/16/zugang": {
+    "de": "Schlüssel im Blumentopf links",
+    "en": "Key in flower pot on the left"
+  },
+  "/sampleRecords/1/rows/17/bezeichnung": {
+    "de": "Wohnanlage Marktplatz 3–5",
+    "en": "Residential complex Marktplatz 3–5"
+  },
+  "/sampleRecords/1/rows/17/strasse": {
+    "de": "Marktplatz 3",
+    "en": "Marktplatz 3"
+  },
+  "/sampleRecords/1/rows/17/ort": {
+    "de": "Hohenfelde",
+    "en": "Hohenfelde"
+  },
+  "/sampleRecords/1/rows/17/zugang": {
+    "de": "Hausmeister Tel. 0171 555 0900",
+    "en": "Caretaker phone 0171 555 0900"
+  },
+  "/sampleRecords/1/rows/18/bezeichnung": {
+    "de": "Wohnanlage Lange Wiese",
+    "en": "Residential complex Lange Wiese"
+  },
+  "/sampleRecords/1/rows/18/strasse": {
+    "de": "Lange Wiese 8",
+    "en": "Lange Wiese 8"
+  },
+  "/sampleRecords/1/rows/18/ort": {
+    "de": "Hohenfelde",
+    "en": "Hohenfelde"
+  },
+  "/sampleRecords/1/rows/18/zugang": {
+    "de": "Tor mit Funköffner, Code 1234#",
+    "en": "Gate with remote opener, code 1234#"
+  },
+  "/sampleRecords/1/rows/19/bezeichnung": {
+    "de": "Mehrfamilienhaus Kirchgasse 2",
+    "en": "Apartment building Kirchgasse 2"
+  },
+  "/sampleRecords/1/rows/19/strasse": {
+    "de": "Kirchgasse 2",
+    "en": "Kirchgasse 2"
+  },
+  "/sampleRecords/1/rows/19/ort": {
+    "de": "Hohenfelde",
+    "en": "Hohenfelde"
+  },
+  "/sampleRecords/1/rows/19/zugang": {
+    "de": "Hofzugang offen",
+    "en": "Courtyard access open"
+  },
+  "/sampleRecords/1/rows/20/bezeichnung": {
+    "de": "Wohnanlage Bahnhofstraße 14–18",
+    "en": "Residential complex Bahnhofstraße 14–18"
+  },
+  "/sampleRecords/1/rows/20/strasse": {
+    "de": "Bahnhofstraße 14",
+    "en": "Bahnhofstraße 14"
+  },
+  "/sampleRecords/1/rows/20/ort": {
+    "de": "Hohenfelde",
+    "en": "Hohenfelde"
+  },
+  "/sampleRecords/1/rows/20/zugang": {
+    "de": "Schlüssel im Büro abholen",
+    "en": "Collect key at the office"
+  },
+  "/sampleRecords/1/rows/21/bezeichnung": {
+    "de": "Reihenhaus-Zeile Ahornweg",
+    "en": "Row houses Ahornweg"
+  },
+  "/sampleRecords/1/rows/21/strasse": {
+    "de": "Ahornweg 1-9",
+    "en": "Ahornweg 1-9"
+  },
+  "/sampleRecords/1/rows/21/ort": {
+    "de": "Hohenfelde",
+    "en": "Hohenfelde"
+  },
+  "/sampleRecords/1/rows/21/zugang": {
+    "de": "Zugang über Fußweg, Hunde in Nr. 5",
+    "en": "Access via footpath, dogs at no. 5"
+  },
+  "/sampleRecords/1/rows/22/bezeichnung": {
+    "de": "Wohnhaus Hauptstraße 40",
+    "en": "Residential building Hauptstraße 40"
+  },
+  "/sampleRecords/1/rows/22/strasse": {
+    "de": "Hauptstraße 40",
+    "en": "Hauptstraße 40"
+  },
+  "/sampleRecords/1/rows/22/ort": {
+    "de": "Bergheim",
+    "en": "Bergheim"
+  },
+  "/sampleRecords/1/rows/22/zugang": {
+    "de": "Hofzufahrt, Tor-Code 5566",
+    "en": "Courtyard driveway, gate code 5566"
+  },
+  "/sampleRecords/1/rows/23/bezeichnung": {
+    "de": "Wohnanlage Mühlenstraße",
+    "en": "Residential complex Mühlenstraße"
+  },
+  "/sampleRecords/1/rows/23/strasse": {
+    "de": "Mühlenstraße 6–10",
+    "en": "Mühlenstraße 6–10"
+  },
+  "/sampleRecords/1/rows/23/ort": {
+    "de": "Bergheim",
+    "en": "Bergheim"
+  },
+  "/sampleRecords/1/rows/24/bezeichnung": {
+    "de": "Stadtvilla Lange Reihe 6",
+    "en": "Townhouse Lange Reihe 6"
+  },
+  "/sampleRecords/1/rows/24/strasse": {
+    "de": "Lange Reihe 6",
+    "en": "Lange Reihe 6"
+  },
+  "/sampleRecords/1/rows/24/ort": {
+    "de": "Bergheim",
+    "en": "Bergheim"
+  },
+  "/sampleRecords/1/rows/24/zugang": {
+    "de": "Frau Dreyer vorab informieren",
+    "en": "Inform Ms. Dreyer in advance"
+  },
+  "/sampleRecords/1/rows/25/bezeichnung": {
+    "de": "Wohnanlage Gartenhof",
+    "en": "Residential complex Gartenhof"
+  },
+  "/sampleRecords/1/rows/25/strasse": {
+    "de": "Gartenhof 1–4",
+    "en": "Gartenhof 1–4"
+  },
+  "/sampleRecords/1/rows/25/ort": {
+    "de": "Bergheim",
+    "en": "Bergheim"
+  },
+  "/sampleRecords/1/rows/25/zugang": {
+    "de": "Tor-Code 8080",
+    "en": "Gate code 8080"
+  },
+  "/sampleRecords/1/rows/26/bezeichnung": {
+    "de": "Siedlung Genossenschaftsweg Nord",
+    "en": "Estate Genossenschaftsweg North"
+  },
+  "/sampleRecords/1/rows/26/strasse": {
+    "de": "Genossenschaftsweg 1–12",
+    "en": "Genossenschaftsweg 1–12"
+  },
+  "/sampleRecords/1/rows/26/ort": {
+    "de": "Hohenfelde",
+    "en": "Hohenfelde"
+  },
+  "/sampleRecords/1/rows/26/zugang": {
+    "de": "Frei zugänglich",
+    "en": "Freely accessible"
+  },
+  "/sampleRecords/1/rows/27/bezeichnung": {
+    "de": "Siedlung Genossenschaftsweg Süd",
+    "en": "Estate Genossenschaftsweg South"
+  },
+  "/sampleRecords/1/rows/27/strasse": {
+    "de": "Genossenschaftsweg 14–26",
+    "en": "Genossenschaftsweg 14–26"
+  },
+  "/sampleRecords/1/rows/27/ort": {
+    "de": "Hohenfelde",
+    "en": "Hohenfelde"
+  },
+  "/sampleRecords/1/rows/27/zugang": {
+    "de": "Frei zugänglich",
+    "en": "Freely accessible"
+  },
+  "/sampleRecords/1/rows/28/bezeichnung": {
+    "de": "Spielplatz Genossenschaftsweg",
+    "en": "Playground Genossenschaftsweg"
+  },
+  "/sampleRecords/1/rows/28/strasse": {
+    "de": "Genossenschaftsweg 30",
+    "en": "Genossenschaftsweg 30"
+  },
+  "/sampleRecords/1/rows/28/ort": {
+    "de": "Hohenfelde",
+    "en": "Hohenfelde"
+  },
+  "/sampleRecords/1/rows/28/zugang": {
+    "de": "Frei zugänglich",
+    "en": "Freely accessible"
+  },
+  "/sampleRecords/1/rows/29/bezeichnung": {
+    "de": "Wohnanlage Uferpromenade 2",
+    "en": "Residential complex Uferpromenade 2"
+  },
+  "/sampleRecords/1/rows/29/strasse": {
+    "de": "Uferpromenade 2",
+    "en": "Uferpromenade 2"
+  },
+  "/sampleRecords/1/rows/29/ort": {
+    "de": "Eschbach",
+    "en": "Eschbach"
+  },
+  "/sampleRecords/1/rows/29/zugang": {
+    "de": "Tiefgarage, Tor-Code 6000",
+    "en": "Underground garage, gate code 6000"
+  },
+  "/sampleRecords/1/rows/30/bezeichnung": {
+    "de": "Außenanlage Autohaus Lindner",
+    "en": "Grounds of Autohaus Lindner"
+  },
+  "/sampleRecords/1/rows/30/strasse": {
+    "de": "Industrieweg 20",
+    "en": "Industrieweg 20"
+  },
+  "/sampleRecords/1/rows/30/ort": {
+    "de": "Bergheim",
+    "en": "Bergheim"
+  },
+  "/sampleRecords/1/rows/30/zugang": {
+    "de": "Werktags 7–18 Uhr offen",
+    "en": "Open weekdays 7 am–6 pm"
+  },
+  "/sampleRecords/1/rows/31/bezeichnung": {
+    "de": "Innenhof Kanzlei Moll",
+    "en": "Courtyard of Kanzlei Moll"
+  },
+  "/sampleRecords/1/rows/31/strasse": {
+    "de": "Marktplatz 9",
+    "en": "Marktplatz 9"
+  },
+  "/sampleRecords/1/rows/31/ort": {
+    "de": "Hohenfelde",
+    "en": "Hohenfelde"
+  },
+  "/sampleRecords/1/rows/31/zugang": {
+    "de": "Durchfahrt Marktplatz, Hof hinten",
+    "en": "Passage from Marktplatz, courtyard at the back"
+  },
+  "/sampleRecords/1/rows/32/bezeichnung": {
+    "de": "Rathauspark Hohenfelde",
+    "en": "Town hall park Hohenfelde"
+  },
+  "/sampleRecords/1/rows/32/strasse": {
+    "de": "Rathausplatz 1",
+    "en": "Rathausplatz 1"
+  },
+  "/sampleRecords/1/rows/32/ort": {
+    "de": "Hohenfelde",
+    "en": "Hohenfelde"
+  },
+  "/sampleRecords/1/rows/32/zugang": {
+    "de": "Öffentlich, Abstimmung mit Bauhof",
+    "en": "Public, coordinate with municipal depot"
+  },
+  "/sampleRecords/1/rows/33/bezeichnung": {
+    "de": "Friedhof-Randstreifen Hohenfelde",
+    "en": "Cemetery border strip Hohenfelde"
+  },
+  "/sampleRecords/1/rows/33/strasse": {
+    "de": "Friedhofsweg",
+    "en": "Friedhofsweg"
+  },
+  "/sampleRecords/1/rows/33/ort": {
+    "de": "Hohenfelde",
+    "en": "Hohenfelde"
+  },
+  "/sampleRecords/1/rows/33/zugang": {
+    "de": "Tor mit Bauhof-Schlüssel",
+    "en": "Gate with municipal depot key"
+  },
+  "/sampleRecords/1/rows/34/bezeichnung": {
+    "de": "Kita-Gelände Bergheim",
+    "en": "Daycare grounds Bergheim"
+  },
+  "/sampleRecords/1/rows/34/strasse": {
+    "de": "Schulallee 3",
+    "en": "Schulallee 3"
+  },
+  "/sampleRecords/1/rows/34/ort": {
+    "de": "Bergheim",
+    "en": "Bergheim"
+  },
+  "/sampleRecords/1/rows/34/zugang": {
+    "de": "Anmeldung im Sekretariat",
+    "en": "Register at the school office"
+  },
+  "/sampleRecords/2/rows/0/titel": {
+    "de": "Pflasterterrasse 28 m²",
+    "en": "Paved terrace 28 m²"
+  },
+  "/sampleRecords/2/rows/1/titel": {
+    "de": "Rollrasen und Staudenbeete",
+    "en": "Turf and perennial beds"
+  },
+  "/sampleRecords/2/rows/2/titel": {
+    "de": "Natursteinmauer Feldweg",
+    "en": "Natural stone wall Feldweg"
+  },
+  "/sampleRecords/2/rows/2/bemerkung": {
+    "de": "Kunde hat günstigeren Anbieter gewählt.",
+    "en": "Customer chose a cheaper provider."
+  },
+  "/sampleRecords/2/rows/3/titel": {
+    "de": "Neuanlage Vorgarten",
+    "en": "New front garden"
+  },
+  "/sampleRecords/2/rows/4/titel": {
+    "de": "Gartenteich Neuanlage",
+    "en": "New garden pond"
+  },
+  "/sampleRecords/2/rows/5/titel": {
+    "de": "Bepflanzung Außenanlage Autohaus",
+    "en": "Planting grounds of car dealership"
+  },
+  "/sampleRecords/2/rows/5/bemerkung": {
+    "de": "Budget für dieses Jahr aufgebraucht.",
+    "en": "This year's budget is used up."
+  },
+  "/sampleRecords/2/rows/6/titel": {
+    "de": "Terrasse Birkenallee",
+    "en": "Terrace Birkenallee"
+  },
+  "/sampleRecords/2/rows/7/titel": {
+    "de": "Heckenrückschnitt und Neupflanzung",
+    "en": "Hedge trimming and replanting"
+  },
+  "/sampleRecords/2/rows/8/titel": {
+    "de": "Pflasterweg und Beeteinfassung",
+    "en": "Paved path and bed edging"
+  },
+  "/sampleRecords/2/rows/9/titel": {
+    "de": "Staudenbeete Reihenhaus-Zeile",
+    "en": "Perennial beds row houses"
+  },
+  "/sampleRecords/2/rows/10/titel": {
+    "de": "Terrassenbelag Eichenkamp",
+    "en": "Terrace paving Eichenkamp"
+  },
+  "/sampleRecords/2/rows/11/titel": {
+    "de": "Gartenneugestaltung Gartenstraße",
+    "en": "Garden redesign Gartenstraße"
+  },
+  "/sampleRecords/3/rows/0/bezeichnung": {
+    "de": "Kirschlorbeer 80-100 cm",
+    "en": "Cherry laurel 80-100 cm"
+  },
+  "/sampleRecords/3/rows/0/lieferant": {
+    "de": "Baumschule Evers",
+    "en": "Baumschule Evers"
+  },
+  "/sampleRecords/3/rows/1/bezeichnung": {
+    "de": "Hainbuche Heister, Wurzelware",
+    "en": "Hornbeam standard, bare-root"
+  },
+  "/sampleRecords/3/rows/1/lieferant": {
+    "de": "Baumschule Evers",
+    "en": "Baumschule Evers"
+  },
+  "/sampleRecords/3/rows/2/bezeichnung": {
+    "de": "Liguster 60-80 cm",
+    "en": "Privet 60-80 cm"
+  },
+  "/sampleRecords/3/rows/2/lieferant": {
+    "de": "Baumschule Evers",
+    "en": "Baumschule Evers"
+  },
+  "/sampleRecords/3/rows/3/bezeichnung": {
+    "de": "Eibe 60-80 cm",
+    "en": "Yew 60-80 cm"
+  },
+  "/sampleRecords/3/rows/3/lieferant": {
+    "de": "Baumschule Evers",
+    "en": "Baumschule Evers"
+  },
+  "/sampleRecords/3/rows/4/bezeichnung": {
+    "de": "Zierkirsche Hochstamm",
+    "en": "Ornamental cherry standard tree"
+  },
+  "/sampleRecords/3/rows/4/lieferant": {
+    "de": "Baumschule Evers",
+    "en": "Baumschule Evers"
+  },
+  "/sampleRecords/3/rows/5/bezeichnung": {
+    "de": "Betonpflaster grau 20x10x8",
+    "en": "Concrete paver gray 20x10x8"
+  },
+  "/sampleRecords/3/rows/5/lieferant": {
+    "de": "Baustoff Nord",
+    "en": "Baustoff Nord"
+  },
+  "/sampleRecords/3/rows/6/bezeichnung": {
+    "de": "Granitpflaster Kleinstein",
+    "en": "Granite setts, small"
+  },
+  "/sampleRecords/3/rows/6/lieferant": {
+    "de": "Natursteinwerk Rieck",
+    "en": "Natursteinwerk Rieck"
+  },
+  "/sampleRecords/3/rows/7/bezeichnung": {
+    "de": "Rasenkantenstein 100x20x5",
+    "en": "Lawn edging stone 100x20x5"
+  },
+  "/sampleRecords/3/rows/7/lieferant": {
+    "de": "Baustoff Nord",
+    "en": "Baustoff Nord"
+  },
+  "/sampleRecords/3/rows/8/bezeichnung": {
+    "de": "Gabionenstein Granit 8-16",
+    "en": "Gabion stone granite 8-16"
+  },
+  "/sampleRecords/3/rows/8/lieferant": {
+    "de": "Natursteinwerk Rieck",
+    "en": "Natursteinwerk Rieck"
+  },
+  "/sampleRecords/3/rows/9/bezeichnung": {
+    "de": "Betonpalisade 12x12x50",
+    "en": "Concrete palisade 12x12x50"
+  },
+  "/sampleRecords/3/rows/9/lieferant": {
+    "de": "Baustoff Nord",
+    "en": "Baustoff Nord"
+  },
+  "/sampleRecords/3/rows/10/bezeichnung": {
+    "de": "Mauerwinkelstein L 40",
+    "en": "Retaining wall L-stone 40"
+  },
+  "/sampleRecords/3/rows/10/lieferant": {
+    "de": "Baustoff Nord",
+    "en": "Baustoff Nord"
+  },
+  "/sampleRecords/3/rows/11/bezeichnung": {
+    "de": "Rollrasen Strapazierrasen",
+    "en": "Turf, heavy-duty"
+  },
+  "/sampleRecords/3/rows/11/lieferant": {
+    "de": "Rasenfarm Nord",
+    "en": "Rasenfarm Nord"
+  },
+  "/sampleRecords/3/rows/12/bezeichnung": {
+    "de": "Rasensaat Schattenrasen",
+    "en": "Lawn seed, shade mix"
+  },
+  "/sampleRecords/3/rows/12/lieferant": {
+    "de": "Saatgut Brandt",
+    "en": "Saatgut Brandt"
+  },
+  "/sampleRecords/3/rows/13/bezeichnung": {
+    "de": "Rasendünger 25 kg",
+    "en": "Lawn fertilizer 25 kg"
+  },
+  "/sampleRecords/3/rows/13/lieferant": {
+    "de": "Saatgut Brandt",
+    "en": "Saatgut Brandt"
+  },
+  "/sampleRecords/3/rows/14/bezeichnung": {
+    "de": "Rasensaat Universal",
+    "en": "Lawn seed, all-purpose"
+  },
+  "/sampleRecords/3/rows/14/lieferant": {
+    "de": "Saatgut Brandt",
+    "en": "Saatgut Brandt"
+  },
+  "/sampleRecords/3/rows/15/bezeichnung": {
+    "de": "Splitt 2/5",
+    "en": "Chippings 2/5"
+  },
+  "/sampleRecords/3/rows/15/lieferant": {
+    "de": "Kieswerk Eschbach",
+    "en": "Kieswerk Eschbach"
+  },
+  "/sampleRecords/3/rows/16/bezeichnung": {
+    "de": "Brechsand 0/2",
+    "en": "Crushed sand 0/2"
+  },
+  "/sampleRecords/3/rows/16/lieferant": {
+    "de": "Kieswerk Eschbach",
+    "en": "Kieswerk Eschbach"
+  },
+  "/sampleRecords/3/rows/17/bezeichnung": {
+    "de": "Schotter 0/32 Tragschicht",
+    "en": "Crushed stone 0/32 base layer"
+  },
+  "/sampleRecords/3/rows/17/lieferant": {
+    "de": "Kieswerk Eschbach",
+    "en": "Kieswerk Eschbach"
+  },
+  "/sampleRecords/3/rows/18/bezeichnung": {
+    "de": "Mutterboden gesiebt",
+    "en": "Topsoil, screened"
+  },
+  "/sampleRecords/3/rows/18/lieferant": {
+    "de": "Erdenwerk Hohenfelde",
+    "en": "Erdenwerk Hohenfelde"
+  },
+  "/sampleRecords/3/rows/19/bezeichnung": {
+    "de": "Rindenmulch",
+    "en": "Bark mulch"
+  },
+  "/sampleRecords/3/rows/19/lieferant": {
+    "de": "Erdenwerk Hohenfelde",
+    "en": "Erdenwerk Hohenfelde"
+  },
+  "/sampleRecords/3/rows/20/bezeichnung": {
+    "de": "Kompost gesiebt",
+    "en": "Compost, screened"
+  },
+  "/sampleRecords/3/rows/20/lieferant": {
+    "de": "Erdenwerk Hohenfelde",
+    "en": "Erdenwerk Hohenfelde"
+  },
+  "/sampleRecords/3/rows/21/bezeichnung": {
+    "de": "Drainagekies 8/16",
+    "en": "Drainage gravel 8/16"
+  },
+  "/sampleRecords/3/rows/21/lieferant": {
+    "de": "Kieswerk Eschbach",
+    "en": "Kieswerk Eschbach"
+  },
+  "/sampleRecords/3/rows/22/bezeichnung": {
+    "de": "Lavendel 'Hidcote'",
+    "en": "Lavender 'Hidcote'"
+  },
+  "/sampleRecords/3/rows/22/lieferant": {
+    "de": "Staudengärtnerei Moor",
+    "en": "Staudengärtnerei Moor"
+  },
+  "/sampleRecords/3/rows/23/bezeichnung": {
+    "de": "Funkie (Hosta) gemischt",
+    "en": "Hosta, mixed"
+  },
+  "/sampleRecords/3/rows/23/lieferant": {
+    "de": "Staudengärtnerei Moor",
+    "en": "Staudengärtnerei Moor"
+  },
+  "/sampleRecords/3/rows/24/bezeichnung": {
+    "de": "Storchschnabel 'Rozanne'",
+    "en": "Cranesbill 'Rozanne'"
+  },
+  "/sampleRecords/3/rows/24/lieferant": {
+    "de": "Staudengärtnerei Moor",
+    "en": "Staudengärtnerei Moor"
+  },
+  "/sampleRecords/3/rows/25/bezeichnung": {
+    "de": "Lampenputzergras",
+    "en": "Fountain grass"
+  },
+  "/sampleRecords/3/rows/25/lieferant": {
+    "de": "Staudengärtnerei Moor",
+    "en": "Staudengärtnerei Moor"
+  },
+  "/sampleRecords/3/rows/26/bezeichnung": {
+    "de": "Teichfolie EPDM 1,0 mm",
+    "en": "Pond liner EPDM 1.0 mm"
+  },
+  "/sampleRecords/3/rows/26/lieferant": {
+    "de": "Teichbedarf Wagner",
+    "en": "Teichbedarf Wagner"
+  },
+  "/sampleRecords/3/rows/27/bezeichnung": {
+    "de": "Teichschutzvlies 300 g",
+    "en": "Pond protection fleece 300 g"
+  },
+  "/sampleRecords/3/rows/27/lieferant": {
+    "de": "Teichbedarf Wagner",
+    "en": "Teichbedarf Wagner"
+  },
+  "/sampleRecords/3/rows/28/bezeichnung": {
+    "de": "Unkrautvlies 50 g",
+    "en": "Weed fleece 50 g"
+  },
+  "/sampleRecords/3/rows/28/lieferant": {
+    "de": "Baustoff Nord",
+    "en": "Baustoff Nord"
+  },
+  "/sampleRecords/3/rows/29/bezeichnung": {
+    "de": "Hornspäne 5 kg",
+    "en": "Horn shavings 5 kg"
+  },
+  "/sampleRecords/3/rows/29/lieferant": {
+    "de": "Saatgut Brandt",
+    "en": "Saatgut Brandt"
+  },
+  "/sampleRecords/4/rows/0/bezeichnung": {
+    "de": "Unterbau und Pflastern",
+    "en": "Sub-base and paving"
+  },
+  "/sampleRecords/4/rows/1/bezeichnung": {
+    "de": "Heckenpflanzen Hainbuche",
+    "en": "Hornbeam hedge plants"
+  },
+  "/sampleRecords/4/rows/2/bezeichnung": {
+    "de": "Pflanzarbeiten",
+    "en": "Planting work"
+  },
+  "/sampleRecords/4/rows/3/bezeichnung": {
+    "de": "Hecken- und Staudenpflanzen",
+    "en": "Hedge and perennial plants"
+  },
+  "/sampleRecords/4/rows/5/bezeichnung": {
+    "de": "Gehölze",
+    "en": "Shrubs and trees"
+  },
+  "/sampleRecords/4/rows/6/bezeichnung": {
+    "de": "Entsorgung Schnittgut",
+    "en": "Disposal of cuttings"
+  },
+  "/sampleRecords/4/rows/7/bezeichnung": {
+    "de": "Bodenarbeiten Vorgarten",
+    "en": "Soil work front garden"
+  },
+  "/sampleRecords/4/rows/8/bezeichnung": {
+    "de": "Betonpflaster grau",
+    "en": "Concrete paver gray"
+  },
+  "/sampleRecords/4/rows/9/bezeichnung": {
+    "de": "Beete vorbereiten",
+    "en": "Prepare beds"
+  },
+  "/sampleRecords/4/rows/10/bezeichnung": {
+    "de": "Pflanzen und Mulchen",
+    "en": "Planting and mulching"
+  },
+  "/sampleRecords/4/rows/11/bezeichnung": {
+    "de": "Teichgrube ausheben",
+    "en": "Excavate pond pit"
+  },
+  "/sampleRecords/4/rows/12/bezeichnung": {
+    "de": "Mutterboden",
+    "en": "Topsoil"
+  },
+  "/sampleRecords/4/rows/13/bezeichnung": {
+    "de": "Natursteinpflaster",
+    "en": "Natural stone paving"
+  },
+  "/sampleRecords/4/rows/14/bezeichnung": {
+    "de": "Terrassenplatten",
+    "en": "Terrace slabs"
+  },
+  "/sampleRecords/4/rows/15/bezeichnung": {
+    "de": "Pflastern und Verfugen",
+    "en": "Paving and grouting"
+  },
+  "/sampleRecords/4/rows/16/bezeichnung": {
+    "de": "Mutterboden",
+    "en": "Topsoil"
+  },
+  "/sampleRecords/4/rows/17/bezeichnung": {
+    "de": "Teichfolie und Vlies",
+    "en": "Pond liner and fleece"
+  },
+  "/sampleRecords/4/rows/18/bezeichnung": {
+    "de": "Planung und Erdarbeiten",
+    "en": "Planning and earthworks"
+  },
+  "/sampleRecords/4/rows/19/bezeichnung": {
+    "de": "Rollrasen",
+    "en": "Turf"
+  },
+  "/sampleRecords/4/rows/20/bezeichnung": {
+    "de": "Pflasterweg anlegen",
+    "en": "Lay paved path"
+  },
+  "/sampleRecords/4/rows/21/bezeichnung": {
+    "de": "Terrassenbelag verlegen",
+    "en": "Lay terrace paving"
+  },
+  "/sampleRecords/4/rows/22/bezeichnung": {
+    "de": "Natursteine",
+    "en": "Natural stones"
+  },
+  "/sampleRecords/4/rows/23/bezeichnung": {
+    "de": "Bodenvorbereitung",
+    "en": "Soil preparation"
+  },
+  "/sampleRecords/4/rows/24/bezeichnung": {
+    "de": "Erdarbeiten und Planum",
+    "en": "Earthworks and grading"
+  },
+  "/sampleRecords/4/rows/25/bezeichnung": {
+    "de": "Randsteine",
+    "en": "Curbstones"
+  },
+  "/sampleRecords/4/rows/26/bezeichnung": {
+    "de": "Heckenrückschnitt",
+    "en": "Hedge trimming"
+  },
+  "/sampleRecords/4/rows/27/bezeichnung": {
+    "de": "Pflastersteine",
+    "en": "Paving stones"
+  },
+  "/sampleRecords/4/rows/28/bezeichnung": {
+    "de": "Splitt für Tragschicht",
+    "en": "Chippings for base layer"
+  },
+  "/sampleRecords/4/rows/29/bezeichnung": {
+    "de": "Stauden im Topf",
+    "en": "Potted perennials"
+  },
+  "/sampleRecords/4/rows/30/bezeichnung": {
+    "de": "Natursteinmauer setzen",
+    "en": "Build natural stone wall"
+  },
+  "/sampleRecords/4/rows/31/bezeichnung": {
+    "de": "Bepflanzung und Ufergestaltung",
+    "en": "Planting and pond edge design"
+  },
+  "/sampleRecords/5/rows/0/fahrzeug": {
+    "de": "Transporter mit Mähtechnik",
+    "en": "Van with mowing equipment"
+  },
+  "/sampleRecords/5/rows/0/bemerkung": {
+    "de": "Schwerpunkt Gartenpflege",
+    "en": "Focus on garden maintenance"
+  },
+  "/sampleRecords/5/rows/1/fahrzeug": {
+    "de": "Pritsche + Anhänger",
+    "en": "Flatbed + trailer"
+  },
+  "/sampleRecords/5/rows/1/bemerkung": {
+    "de": "Schwerpunkt Pflaster und Mauern",
+    "en": "Focus on paving and walls"
+  },
+  "/sampleRecords/5/rows/2/fahrzeug": {
+    "de": "Kipper mit Kran",
+    "en": "Tipper with crane"
+  },
+  "/sampleRecords/5/rows/2/bemerkung": {
+    "de": "Schwerpunkt Teich, Bepflanzung, Rasen",
+    "en": "Focus on ponds, planting, lawns"
+  },
+  "/sampleRecords/6/rows/0/titel": {
+    "de": "Pflasterterrasse Lindenweg",
+    "en": "Paved terrace Lindenweg"
+  },
+  "/sampleRecords/6/rows/1/titel": {
+    "de": "Rollrasen und Beete Kastanienring",
+    "en": "Turf and beds Kastanienring"
+  },
+  "/sampleRecords/6/rows/2/titel": {
+    "de": "Gabionenmauer Marktplatz",
+    "en": "Gabion wall Marktplatz"
+  },
+  "/sampleRecords/6/rows/3/titel": {
+    "de": "Gartenteich Neuanlage Mühlenteich",
+    "en": "New garden pond Mühlenteich"
+  },
+  "/sampleRecords/6/rows/4/titel": {
+    "de": "Neuanlage Vorgarten Rosenstraße",
+    "en": "New front garden Rosenstraße"
+  },
+  "/sampleRecords/6/rows/5/titel": {
+    "de": "Wegebau Lange Wiese",
+    "en": "Path construction Lange Wiese"
+  },
+  "/sampleRecords/6/rows/6/titel": {
+    "de": "Staudenbeete Rathauspark",
+    "en": "Perennial beds town hall park"
+  },
+  "/sampleRecords/6/rows/7/titel": {
+    "de": "Heckenpflanzung Kita Bergheim",
+    "en": "Hedge planting daycare Bergheim"
+  },
+  "/sampleRecords/6/rows/8/titel": {
+    "de": "Hangbepflanzung Waldblick",
+    "en": "Slope planting Waldblick"
+  },
+  "/sampleRecords/6/rows/9/titel": {
+    "de": "Terrasse Birkenallee",
+    "en": "Terrace Birkenallee"
+  },
+  "/sampleRecords/7/rows/0/name": {
+    "de": "Bernd Kowalski",
+    "en": "Bernd Kowalski"
+  },
+  "/sampleRecords/7/rows/1/name": {
+    "de": "Carola Albrecht",
+    "en": "Carola Albrecht"
+  },
+  "/sampleRecords/7/rows/2/name": {
+    "de": "Mario Petzold",
+    "en": "Mario Petzold"
+  },
+  "/sampleRecords/7/rows/3/name": {
+    "de": "Jana Hoffmann",
+    "en": "Jana Hoffmann"
+  },
+  "/sampleRecords/7/rows/4/name": {
+    "de": "Paul Stegmann",
+    "en": "Paul Stegmann"
+  },
+  "/sampleRecords/7/rows/5/name": {
+    "de": "Lukas Wendt",
+    "en": "Lukas Wendt"
+  },
+  "/sampleRecords/7/rows/6/name": {
+    "de": "Petra Voss",
+    "en": "Petra Voss"
+  },
+  "/sampleRecords/7/rows/7/name": {
+    "de": "Ole Jensen",
+    "en": "Ole Jensen"
+  },
+  "/sampleRecords/7/rows/8/name": {
+    "de": "Tim Fischer",
+    "en": "Tim Fischer"
+  },
+  "/sampleRecords/7/rows/9/name": {
+    "de": "Emre Kaya",
+    "en": "Emre Kaya"
+  },
+  "/sampleRecords/7/rows/10/name": {
+    "de": "Nils Carstens",
+    "en": "Nils Carstens"
+  },
+  "/sampleRecords/7/rows/11/name": {
+    "de": "Stefan Ruhland",
+    "en": "Stefan Ruhland"
+  },
+  "/sampleRecords/7/rows/12/name": {
+    "de": "Dirk Meinert",
+    "en": "Dirk Meinert"
+  },
+  "/sampleRecords/7/rows/13/name": {
+    "de": "Holger Brandes",
+    "en": "Holger Brandes"
+  },
+  "/sampleRecords/8/rows/3/bemerkung": {
+    "de": "Restbestand knapp",
+    "en": "Remaining stock low"
+  },
+  "/sampleRecords/9/rows/0/leistung": {
+    "de": "Rasen mähen und Kanten stechen",
+    "en": "Mow lawn and cut edges"
+  },
+  "/sampleRecords/9/rows/1/leistung": {
+    "de": "Rasen mähen",
+    "en": "Mow lawn"
+  },
+  "/sampleRecords/9/rows/2/leistung": {
+    "de": "Heckenschnitt",
+    "en": "Hedge trimming"
+  },
+  "/sampleRecords/9/rows/3/leistung": {
+    "de": "Grünflächenpflege Wohnanlage",
+    "en": "Green space maintenance residential complex"
+  },
+  "/sampleRecords/9/rows/4/leistung": {
+    "de": "Laub- und Wegepflege",
+    "en": "Leaf and path maintenance"
+  },
+  "/sampleRecords/9/rows/5/leistung": {
+    "de": "Pflege Rathauspark",
+    "en": "Town hall park maintenance"
+  },
+  "/sampleRecords/9/rows/6/leistung": {
+    "de": "Rasen mähen",
+    "en": "Mow lawn"
+  },
+  "/sampleRecords/9/rows/6/bemerkung": {
+    "de": "Kunde im Winterurlaub, Wiederaufnahme im April.",
+    "en": "Customer on winter holiday, resuming in April."
+  },
+  "/sampleRecords/9/rows/7/leistung": {
+    "de": "Pflege Außenanlage Autohaus",
+    "en": "Grounds maintenance car dealership"
+  },
+  "/sampleRecords/10/rows/0/bemerkung": {
+    "de": "Pflegevertrag PV-0006, 2 Einsätze",
+    "en": "Maintenance contract PV-0006, 2 visits"
+  },
+  "/sampleRecords/10/rows/2/bemerkung": {
+    "de": "Pflegevertrag PV-0004, 3 Einsätze",
+    "en": "Maintenance contract PV-0004, 3 visits"
+  },
+  "/sampleRecords/10/rows/3/bemerkung": {
+    "de": "Pflegevertrag PV-0005, 4 Einsätze",
+    "en": "Maintenance contract PV-0005, 4 visits"
+  },
+  "/sampleRecords/10/rows/5/bemerkung": {
+    "de": "Abschlagsrechnung",
+    "en": "Interim invoice"
+  },
+  "/sampleRecords/10/rows/6/bemerkung": {
+    "de": "Abschlagsrechnung",
+    "en": "Interim invoice"
+  },
+  "/sampleRecords/10/rows/7/bemerkung": {
+    "de": "Pflegevertrag PV-0008",
+    "en": "Maintenance contract PV-0008"
+  },
+  "/sampleRecords/11/rows/9/bemerkung": {
+    "de": "Termin noch ohne Kolonne – überfällig.",
+    "en": "Visit still without crew – overdue."
+  },
+  "/sampleRecords/12/rows/0/bezeichnung": {
+    "de": "Gabionenkörbe",
+    "en": "Gabion baskets"
+  },
+  "/sampleRecords/12/rows/1/bezeichnung": {
+    "de": "Rollrasen",
+    "en": "Turf"
+  },
+  "/sampleRecords/12/rows/2/bezeichnung": {
+    "de": "Gabionenmauer (Abschlag)",
+    "en": "Gabion wall (interim)"
+  },
+  "/sampleRecords/12/rows/3/bezeichnung": {
+    "de": "Pflasterarbeiten Terrasse",
+    "en": "Paving work terrace"
+  },
+  "/sampleRecords/12/rows/4/bezeichnung": {
+    "de": "Pflege Außenanlage Autohaus",
+    "en": "Grounds maintenance car dealership"
+  },
+  "/sampleRecords/12/rows/5/bezeichnung": {
+    "de": "Grünflächenpflege Wohnanlage, 3 Einsätze",
+    "en": "Green space maintenance residential complex, 3 visits"
+  },
+  "/sampleRecords/12/rows/6/bezeichnung": {
+    "de": "Laub- und Wegepflege, 4 Einsätze",
+    "en": "Leaf and path maintenance, 4 visits"
+  },
+  "/sampleRecords/12/rows/7/bezeichnung": {
+    "de": "Teichfolie, Pumpe, Filter",
+    "en": "Pond liner, pump, filter"
+  },
+  "/sampleRecords/12/rows/8/bezeichnung": {
+    "de": "Pflege Rathauspark, 2 Einsätze",
+    "en": "Town hall park maintenance, 2 visits"
+  },
+  "/sampleRecords/12/rows/9/bezeichnung": {
+    "de": "Pflastersteine Granit grau",
+    "en": "Paving stones granite gray"
+  },
+  "/sampleRecords/12/rows/10/bezeichnung": {
+    "de": "Teichbau (Abschlag)",
+    "en": "Pond construction (interim)"
+  },
+  "/sampleRecords/12/rows/11/bezeichnung": {
+    "de": "Rollrasen verlegen, Beete anlegen",
+    "en": "Lay turf, create beds"
+  },
+  "/sampleRecords/13/rows/0/taetigkeit": {
+    "de": "Kanten setzen, Fugen",
+    "en": "Set edges, joints"
+  },
+  "/sampleRecords/13/rows/1/taetigkeit": {
+    "de": "Beete bepflanzen",
+    "en": "Plant beds"
+  },
+  "/sampleRecords/13/rows/2/taetigkeit": {
+    "de": "Rollrasen verlegen",
+    "en": "Lay turf"
+  },
+  "/sampleRecords/13/rows/3/taetigkeit": {
+    "de": "Pflaster verlegen",
+    "en": "Lay paving"
+  },
+  "/sampleRecords/13/rows/4/taetigkeit": {
+    "de": "Pflanzen setzen",
+    "en": "Set plants"
+  },
+  "/sampleRecords/13/rows/5/taetigkeit": {
+    "de": "Bodenarbeiten",
+    "en": "Soil work"
+  },
+  "/sampleRecords/13/rows/6/taetigkeit": {
+    "de": "Gabionen befüllen",
+    "en": "Fill gabions"
+  },
+  "/sampleRecords/13/rows/7/taetigkeit": {
+    "de": "Aufräumen, Abnahme",
+    "en": "Tidy up, acceptance"
+  },
+  "/sampleRecords/13/rows/8/taetigkeit": {
+    "de": "Aufräumen",
+    "en": "Tidy up"
+  },
+  "/sampleRecords/13/rows/9/taetigkeit": {
+    "de": "Kiesschicht",
+    "en": "Gravel layer"
+  },
+  "/sampleRecords/13/rows/10/taetigkeit": {
+    "de": "Bodenarbeiten",
+    "en": "Soil work"
+  },
+  "/sampleRecords/13/rows/11/taetigkeit": {
+    "de": "Splittbett",
+    "en": "Chippings bed"
+  },
+  "/sampleRecords/13/rows/12/taetigkeit": {
+    "de": "Aushub, Abtransport",
+    "en": "Excavation, removal"
+  },
+  "/sampleRecords/13/rows/13/taetigkeit": {
+    "de": "Planum und Unterbau",
+    "en": "Grading and sub-base"
+  },
+  "/sampleRecords/13/rows/14/taetigkeit": {
+    "de": "Mulchen",
+    "en": "Mulching"
+  },
+  "/sampleRecords/13/rows/15/taetigkeit": {
+    "de": "Fundament, Gabionen stellen",
+    "en": "Foundation, set gabions"
+  },
+  "/sampleRecords/13/rows/16/taetigkeit": {
+    "de": "Vlies und Folie verlegen",
+    "en": "Lay fleece and liner"
+  },
+  "/sampleRecords/13/rows/17/taetigkeit": {
+    "de": "Aushub Teichgrube",
+    "en": "Excavate pond pit"
+  },
+  "/sampleRecords/13/rows/18/taetigkeit": {
+    "de": "Bodenarbeiten",
+    "en": "Soil work"
+  },
+  "/sampleRecords/13/rows/19/taetigkeit": {
+    "de": "Pflanzen setzen",
+    "en": "Set plants"
+  },
+  "/sampleRecords/13/rows/20/taetigkeit": {
+    "de": "Aushub Teichgrube",
+    "en": "Excavate pond pit"
+  },
+  "/sampleRecords/13/rows/21/taetigkeit": {
+    "de": "Planum und Unterbau",
+    "en": "Grading and sub-base"
+  },
+  "/sampleRecords/13/rows/22/taetigkeit": {
+    "de": "Gabionen befüllen",
+    "en": "Fill gabions"
+  },
+  "/sampleRecords/13/rows/23/taetigkeit": {
+    "de": "Vlies und Folie verlegen",
+    "en": "Lay fleece and liner"
+  },
+  "/sampleRecords/13/rows/24/taetigkeit": {
+    "de": "Rollrasen verlegen",
+    "en": "Lay turf"
+  },
+  "/sampleRecords/13/rows/25/taetigkeit": {
+    "de": "Material fahren",
+    "en": "Transport material"
+  },
+  "/sampleRecords/13/rows/26/taetigkeit": {
+    "de": "Pflaster verlegen",
+    "en": "Lay paving"
+  },
+  "/sampleRecords/13/rows/27/taetigkeit": {
+    "de": "Aushub Teichgrube",
+    "en": "Excavate pond pit"
+  },
+  "/sampleRecords/14/rows/0/bemerkung": {
+    "de": "Dauerregen, Pflegeeinsätze verschoben",
+    "en": "Continuous rain, maintenance visits postponed"
+  },
+  "/sampleRecords/14/rows/1/bemerkung": {
+    "de": "Boden gefroren, kein Pflanzen möglich",
+    "en": "Ground frozen, planting not possible"
+  },
+  "/sampleRecords/14/rows/2/bemerkung": {
+    "de": "Sturmwarnung, Gabionenmauer gesichert",
+    "en": "Storm warning, gabion wall secured"
+  },
+  "/sampleRecords/14/rows/3/bemerkung": {
+    "de": "Teichgrube vollgelaufen, Arbeit nicht möglich",
+    "en": "Pond pit flooded, work not possible"
+  }
+}

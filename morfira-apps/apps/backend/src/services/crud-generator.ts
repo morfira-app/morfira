@@ -15,9 +15,9 @@
  *   selection it edits and deletes (selection as data source, ADR 0072).
  */
 
-import { vorgabeRangfolge, type RangSpalte } from '@morfira/builder-shared';
+import { showsReferenceLabel, vorgabeRangfolge, type RangSpalte } from '@morfira/builder-shared';
 import type { CrudForm, RecordField } from '@morfira/zod-schemas';
-import { deriveColumns, showsReferenceLabel } from './records/column-derive.js';
+import { deriveColumns } from './records/column-derive.js';
 import { betriebsSprache, text } from './texte/index.js';
 
 /**

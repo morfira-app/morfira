@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { api } from '../../../lib/api-client.js';
 import { usePageContext } from '../../page-context/use-page-context.js';
 import type { ElementProps } from '../registry.js';
+import { useAkzent } from '../akzent.js';
 
 interface SavedViewsConfig {
   viewKey?: string;
@@ -38,6 +39,7 @@ function toQuery(params: Record<string, unknown>): string {
  * query string, so the page re-resolves with that filter state. Views are private or shared.
  */
 export default function SavedViewsElement({ element }: ElementProps) {
+  const akzent = useAkzent();
   const cfg = element.config as unknown as SavedViewsConfig;
   const { t } = useTranslation();
   const ctx = usePageContext();
@@ -158,7 +160,7 @@ export default function SavedViewsElement({ element }: ElementProps) {
             type="button"
             disabled={!name.trim() || saveMutation.isPending}
             onClick={() => saveMutation.mutate()}
-            className="self-start text-xs px-3 py-1.5 rounded-lg bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50"
+            className={`self-start text-xs px-3 py-1.5 rounded-lg disabled:opacity-50 ${akzent('knopf')}`}
           >
             {t('savedViews.save')}
           </button>

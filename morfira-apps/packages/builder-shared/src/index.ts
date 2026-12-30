@@ -78,8 +78,17 @@
  * - `vorlagen-texte`: the texts of a shipped template in two languages (Mehrsprachigkeit AP5d) — overlay
  *   per template for the seed script and the guard, flattening of data model and sample rows on
  *   instantiation.
+ * - `template-content`: what an app from a template contains, in the language of the person who creates it
+ *   (ADR 0640) — one table per language, applied to every place where a value or a text of the app stands.
  * - `formular-aufbau`: how a `record-form` places its fields (ADR 0485) — the form draws
  *   accordingly, `layout_page` computes the height with it (ADR 0491).
+ * - `column-edit`: the edit rule of a table column (`columns[].edit`) and how a field of the data model is
+ *   entered (ADR 0641) — table, page generator, editor and the checks read the same one.
+ * - `add-row-plan`: what the create form of a table asks for — the columns plus the required fields the
+ *   configuration leaves out (ADR 0641); `add-row-check` says it to the builder in the editor (ADR 0258).
+ * - `form-fields`: the field list of a `record-form`, completed from the data model (ADR 0641).
+ * - `create-problems`: ways to create or change a record that can never work (ADR 0641) — “Problems” panel,
+ *   `check_app` and self-repair.
  * - `ton`: the tones critical/warning/good/info/neutral (ADR 0484) — colors light and dark, tone from
  *   thresholds, tone on the tab counter; tile, badge, row format and guard read the same table.
  */
@@ -116,6 +125,7 @@ export * from './icon-names.js';
 export * from './menue-icons.js';
 export * from './calendar-range.js';
 export * from './calendar-problems.js';
+export * from './zeilen-format.js';
 export * from './invoice-problems.js';
 export * from './formel.js';
 export * from './formel-sql.js';
@@ -130,5 +140,12 @@ export * from './abschnittskarte.js';
 export * from './ton.js';
 export * from './oberflaechen-hinweise.js';
 export * from './sichtbare-texte.js';
+export * from './template-content.js';
 export * from './vorlagen-texte.js';
 export * from './relative-datum.js';
+export * from './tabellen-builtins.js';
+export * from './column-edit.js';
+export * from './add-row-plan.js';
+export * from './add-row-check.js';
+export * from './form-fields.js';
+export * from './create-problems.js';

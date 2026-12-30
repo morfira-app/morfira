@@ -15,10 +15,25 @@ vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string) => key, i18n: { language: 'de' } }),
 }));
 
+const getMock = vi.fn();
+vi.mock('../../../lib/api-client.js', () => ({
+  api: { get: getMock, post: vi.fn() },
+  ApiClientError: class extends Error {},
+}));
+vi.mock('@tanstack/react-router', async (original) => ({
+  ...(await original<object>()),
+  useNavigate: () => vi.fn(),
+  useParams: () => ({ appSlug: 'elektro' }),
+}));
+
 const { AKZENT_ROLLEN, PRIMAER_KNOPF, akzentKlasse, akzentStelle } = await import('../akzent.js');
 const { OptikGenerationBereich } = await import('../../shell/optik-generation.js');
 const { PageContextProvider } = await import('../../page-context/PageContextProvider.js');
 const { default: LinkElement } = await import('../link/LinkElement.js');
+const { default: WorkflowTriggerElement } =
+  await import('../workflow-trigger/WorkflowTriggerElement.js');
+const { default: TaskListElement } = await import('../task-list/TaskListElement.js');
+const { ConfirmProvider } = await import('../../shared/ConfirmProvider.js');
 const { formatCell } = await import('../table/formatters.js');
 const { diagrammFarben } = await import('../chart/ChartElement.js');
 
@@ -97,18 +112,41 @@ describe('Akzent-Rollen (akzent.ts)', () => {
   });
 });
 
+/**
+ * The classes that apply on the desktop — without the tablet variants (`max-lg:`, `pointer-coarse:`) that
+ * make the link a finger target (BA13). They are what has to stay literally as before.
+ */
+const amDesktop = (klasse: string) =>
+  klasse
+    .split(' ')
+    .filter((k) => !k.startsWith('max-lg:') && !k.startsWith('pointer-coarse:'))
+    .join(' ');
+
 describe('Verweis-Element', () => {
   it('ohne Anbieter (Verwaltung, Bestand): exakt die bisherigen Klassen', () => {
     const knopf = zeige(verweis('button'), null).querySelector('a')!;
-    expect(knopf.className).toBe(
+    expect(amDesktop(knopf.className)).toBe(
       'inline-flex items-center px-4 py-2 rounded-lg text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 transition-colors'
     );
   });
 
   it('Generation 1: Knopf und Schrift blau wie bisher', () => {
-    expect(zeige(verweis('link'), 1).querySelector('a')!.className).toBe(
+    expect(amDesktop(zeige(verweis('link'), 1).querySelector('a')!.className)).toBe(
       'text-sm text-blue-600 dark:text-blue-400 hover:underline'
     );
+  });
+
+  it('am Tablet ein Fingerziel von 44 px — als Text und als Knopf (BA13)', () => {
+    const text = zeige(verweis('link'), 1).querySelector('a')!.className.split(' ');
+    for (const k of ['inline-flex', 'min-h-11', 'min-w-11', 'items-center']) {
+      expect(text).toContain(`max-lg:${k}`);
+      expect(text).toContain(`pointer-coarse:${k}`);
+    }
+    act(() => root!.unmount());
+    root = undefined;
+    const knopf = zeige(verweis('button'), 1).querySelector('a')!.className.split(' ');
+    expect(knopf).toContain('max-lg:min-h-11');
+    expect(knopf).toContain('pointer-coarse:min-h-11');
   });
 
   it('Generation 2: Knopf im Akzent, Schrift im Akzent als Schrift', () => {
@@ -160,5 +198,78 @@ describe('Diagramm-Farben', () => {
   it('ausdrücklich gesetzte Farben gewinnen in jeder Generation', () => {
     expect(diagrammFarben(['#ff0000'], 2)).toEqual(['#ff0000']);
     expect(diagrammFarben(['#ff0000'], 1)).toEqual(['#ff0000']);
+  });
+});
+
+/**
+ * Finding BP29: in an amber app the button “Angebotsprüfung starten” and the one that opens a task stood
+ * in fixed blue next to amber ones. Checked on the two elements of that page; that no element carries a
+ * blue button of its own any more is held by `akzent-ohne-blau.test.ts`.
+ */
+describe('Knöpfe der Workflow-Elemente (BP29)', () => {
+  const mitRueckfrage = (kind: ReactElement) => createElement(ConfirmProvider, null as never, kind);
+  const starter = () =>
+    mitRueckfrage(
+      createElement(WorkflowTriggerElement, {
+        element: {
+          id: 2,
+          ref_name: 'starten',
+          element_type: 'workflow-trigger',
+          config: { workflowId: 16, buttonLabel: 'Prüfung starten' },
+        } as unknown as PageElement,
+        initialData: [],
+        appId: 1,
+        pageId: 1,
+      } as never)
+    );
+  const knopf = (div: HTMLElement, text: string) =>
+    [...div.querySelectorAll('button')].find((b) => b.textContent?.includes(text))!;
+
+  it('Workflow starten: Bestand wörtlich die bisherigen Klassen, ab Generation 2 der Akzent', () => {
+    const vorher =
+      'px-3 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 transition-colors';
+    for (const generation of [null, 1]) {
+      const klassen = knopf(zeige(starter(), generation), 'Prüfung starten').className;
+      expect(klassen.split(' ').sort()).toEqual(vorher.split(' ').sort());
+      act(() => root!.unmount());
+      root = undefined;
+    }
+    const neu = knopf(zeige(starter(), 2), 'Prüfung starten').className;
+    expect(neu).toContain(PRIMAER_KNOPF);
+    expect(neu).not.toMatch(/blue-/);
+  });
+
+  it('Aufgabe öffnen: im Bestand blau, ab Generation 2 der Akzent', async () => {
+    getMock.mockImplementation((url: string) =>
+      Promise.resolve({
+        data: url.includes('/tasks?')
+          ? [{ id: 7, runId: 12, type: 'task', title: 'Angebot prüfen', pageSlug: 'pruefen' }]
+          : [],
+      })
+    );
+    const liste = () =>
+      mitRueckfrage(
+        createElement(TaskListElement, {
+          element: {
+            id: 3,
+            ref_name: 'aufgaben',
+            element_type: 'task-list',
+            config: { pageSlug: 'pruefen', autoRefresh: false },
+          } as unknown as PageElement,
+          initialData: [],
+          appId: 1,
+          pageId: 1,
+        } as never)
+      );
+    for (const [generation, klasse] of [
+      [1, 'bg-blue-600'],
+      [2, PRIMAER_KNOPF],
+    ] as const) {
+      const div = zeige(liste(), generation);
+      await act(async () => {});
+      expect(knopf(div, 'element.taskList.open').className).toContain(klasse);
+      act(() => root!.unmount());
+      root = undefined;
+    }
   });
 });

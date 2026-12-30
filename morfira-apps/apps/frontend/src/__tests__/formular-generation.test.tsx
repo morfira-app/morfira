@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { describe, it, expect, vi, beforeAll, afterEach } from 'vitest';
 import { createElement, act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
@@ -11,7 +13,8 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
  *    button, no bar, no marking of missing fields (E2: without a choice not a pixel).
  * 2. **Generation 2:** field area with container query (two columns), long fields across the full
  *    width, unit at the right in the field instead of in the label, save in the bar with message,
- *    missing required field framed in red and focused, groups as a named group.
+ *    missing required field framed in red and focused, groups as a named group. Below the stuck bar no
+ *    field shows through (ADR 0639).
  * 3. **Explicit new settings take effect in every generation:** `layout: 'auto'`, `groups`,
  *    `fields[].suffix`.
  */
@@ -196,6 +199,29 @@ describe('Generation 2 — Aufbau, Einheit, Leiste', () => {
       name.dispatchEvent(new Event('input', { bubbles: true }));
     });
     expect(name.hasAttribute('aria-invalid')).toBe(false);
+  });
+
+  it('unter der haftenden Leiste scheint kein Feld durch (ADR 0639)', async () => {
+    const form = formular(await rendere({}, 2));
+    // `clip` only: `hidden` or `auto` would make the form a scroller, and the bar would no longer
+    // stick to the page.
+    expect(form.className).toContain('overflow-y-clip');
+    expect(form.className).not.toMatch(/\boverflow(-y)?-(hidden|auto|scroll)\b/);
+    const bar = form.querySelector('[data-formular-leiste]')!.className;
+    expect(bar).toContain('after:top-full');
+    expect(bar).toContain('after:bg-inherit');
+    // A scroller keeps its padding free below the bar: the extension covers the largest of them.
+    const height = Number(/after:h-(\d+)/.exec(bar)?.[1]);
+    for (const [file, pattern] of [
+      ['../features/shell/AppShell.tsx', /className="flex-1 overflow-auto p-(\d+)"/],
+      ['../features/public/PublicAppView.tsx', /<main className="flex-1 p-(\d+) overflow-auto"/],
+      ['../features/elements/dialog/DialogElement.tsx', /overflow-y-auto p-(\d+)`/],
+    ] as const) {
+      const source = readFileSync(fileURLToPath(new URL(file, import.meta.url)), 'utf8');
+      const padding = Number(pattern.exec(source)?.[1]);
+      expect(padding, `${file}: padding of the scroller not found`).toBeGreaterThan(0);
+      expect(height, file).toBeGreaterThanOrEqual(padding);
+    }
   });
 
   it('ausdrückliche eine Spalte bleibt eine Spalte', async () => {

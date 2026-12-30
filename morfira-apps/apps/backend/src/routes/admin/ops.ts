@@ -31,9 +31,8 @@ import {
   appBundleSchema,
   aiChatSchema,
   createTemplateSchema,
-  templateShareSchema,
   buildTemplateShare,
-  verifyTemplateShare,
+  readTemplateFile,
   getMonitoringOverview,
   getRunDetail,
   parseRange,
@@ -66,7 +65,7 @@ import {
   getFactoryState,
   resetPagesToFactory,
 } from '../../services/factory-state.js';
-import type { AppBundle, AiChatInput, CreateTemplateInput, TemplateShare } from './shared.js';
+import type { AppBundle, AiChatInput, CreateTemplateInput } from './shared.js';
 import {
   BESTANDTEILE_IN_DER_VERWALTUNG,
   appearanceSchema,
@@ -90,6 +89,9 @@ import { exportAppToDir, importAppFromDir, gitPush, gitPull } from '../../servic
 import { buildTemplatePreview } from '../../services/template-preview.js';
 import { freiesAppKuerzel } from '../../services/app-kuerzel.js';
 import { buildImportPreview, type ImportOrigin } from '../../services/import-vertrauen.js';
+import { droppedSampleValues } from '../../services/beispieldaten.js';
+import { instanzHeute } from '../../services/records/demo-daten.js';
+import { config } from '../../config.js';
 import { exportAppPackage, importAppPackage } from '../../services/app-package.js';
 import { receiveToTempFile } from '../../services/upload-temp.js';
 import { logger } from '../../logger.js';
@@ -180,16 +182,48 @@ opsRouter.get('/app-templates/:id/share', async (req, res) => {
   const bundle = templateBundleSchema.parse(row.bundle);
   const share = buildTemplateShare(
     { name: row.name, description: row.description, category: row.category },
-    bundle
+    bundle,
+    config.suiteVersion
   );
   res.json({ data: share });
 });
 
-// POST /api/admin/app-templates/import — import a shared template file into the library (N6)
-opsRouter.post('/app-templates/import', validateBody(templateShareSchema), async (req, res) => {
-  const share = req.body as TemplateShare;
-  const problem = verifyTemplateShare(share);
-  if (problem) throw new AppError(422, 'BAD_REQUEST', problem);
+/**
+ * POST /api/admin/app-templates/import/preview — what a template file brings along, before it goes
+ * into the library (ADR 0638); creates nothing.
+ *
+ * A route of its own and not the preview of an app bundle: a template may name its data model in two
+ * languages, which the strict app schema rejects — every shipped template shared as a file failed
+ * there. The bundle takes the way of the instantiation (`vorlageAlsAppBuendel`), so the preview shows
+ * the app as this person would get it. On top come the version of the file, the settings this version
+ * does not know, and the sample values that do not fit.
+ */
+opsRouter.post('/app-templates/import/preview', async (req, res) => {
+  const { share, version, unknownSettings } = readTemplateFile(req.body, config.suiteVersion);
+  const locale = resolveLocale(req);
+  const bundle = await vorlageAlsAppBuendel(share.bundle, () => locale);
+  const preview = buildImportPreview(bundle, 'file', await loadGlobalSecretKeys(), locale);
+  res.json({
+    data: {
+      ...preview,
+      deactivations: [
+        ...preview.deactivations,
+        ...droppedSampleValues(bundle, await instanzHeute()),
+      ],
+      // The library takes any number of templates of one name, and creating an app from it picks a free
+      // short name — an app that already has it is no obstacle here.
+      slugTaken: false,
+      template: { name: share.name, category: share.category },
+      version,
+      unknownSettings,
+    },
+  });
+});
+
+// POST /api/admin/app-templates/import — import a shared template file into the library (N6). Read by
+// the same function as the preview (ADR 0638): checksum over the file as it is, then the schema.
+opsRouter.post('/app-templates/import', async (req, res) => {
+  const { share, version, unknownSettings } = readTemplateFile(req.body, config.suiteVersion);
   const result = await pool.query<{ id: number }>(
     `INSERT INTO app.app_template (name, description, category, bundle, created_by)
      VALUES ($1, $2, $3, $4, $5) RETURNING id`,
@@ -207,9 +241,14 @@ opsRouter.post('/app-templates/import', validateBody(templateShareSchema), async
     action: 'import',
     objectType: 'app_template',
     objectId: id,
-    after: { name: share.name, category: share.category },
+    after: {
+      name: share.name,
+      category: share.category,
+      version: version.file,
+      ...(unknownSettings.length > 0 ? { unknownSettings } : {}),
+    },
   });
-  res.status(201).json({ data: { id, name: share.name } });
+  res.status(201).json({ data: { id, name: share.name, version, unknownSettings } });
 });
 
 // POST /api/admin/app-templates/:id/instantiate?slug= — create a new app from the template

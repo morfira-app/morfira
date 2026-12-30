@@ -1,16 +1,33 @@
-import { useEffect, useReducer } from 'react';
+import { useEffect, useReducer, useRef } from 'react';
 import type { ElementValue } from '@morfira/types';
 import { usePageContext } from './use-page-context.js';
-import type { ElementOverride } from './page-context-state.js';
+import type { ElementOverride, Unsubscribe } from './page-context-state.js';
 
 /**
- * Re-render trigger backed by the context's global change channel. Returns the counter value:
+ * Re-render trigger backed by a change channel of the context. Returns the counter value:
  * anyone who does not read the values directly but **memoizes** something derived from them needs
  * a value for the dependency list — a re-render alone does not recompute a `useMemo`.
+ *
+ * **It also catches up on what changed before it listened (ADR 0639).** A component reads the tree
+ * while rendering, but subscribes only in its effect. An element further up registers in *its*
+ * effect, which runs first — that change reached nobody. A detail table therefore kept the first
+ * row of the list above it as its "selection" after a fresh page load and offered "new row" although
+ * nothing was selected; the draft could not be saved. Hence the counter of the channel is compared
+ * with the one from the first render.
+ *
+ * Without a channel (`null`) nothing is subscribed.
  */
-function useRerender(subscribe: (cb: () => void) => () => void): number {
+export function useRerender(
+  subscribe: ((cb: () => void) => Unsubscribe) | null,
+  channelVersion: (() => number) | null
+): number {
   const [version, force] = useReducer((n: number) => n + 1, 0);
-  useEffect(() => subscribe(force), [subscribe, force]);
+  const atFirstRender = useRef(channelVersion?.() ?? 0);
+  useEffect(() => {
+    if (!subscribe || !channelVersion) return;
+    if (channelVersion() !== atFirstRender.current) force();
+    return subscribe(force);
+  }, [subscribe, channelVersion, force]);
   return version;
 }
 
@@ -18,11 +35,15 @@ function useRerender(subscribe: (cb: () => void) => () => void): number {
 export function useElementValue(refName: string | null): ElementValue | undefined {
   const ctx = usePageContext();
   const [, force] = useReducer((n: number) => n + 1, 0);
+  const value = refName ? ctx.getTree().page.elements[refName] : undefined;
+  const atFirstRender = useRef(value);
   useEffect(() => {
     if (!refName) return;
+    // Registered between render and effect — same gap as in `useRerender`.
+    if (ctx.getTree().page.elements[refName] !== atFirstRender.current) force();
     return ctx.subscribe(refName, force);
   }, [ctx, refName]);
-  return refName ? ctx.getTree().page.elements[refName] : undefined;
+  return value;
 }
 
 /**
@@ -34,7 +55,7 @@ export function useElementValue(refName: string | null): ElementValue | undefine
  */
 export function usePageValuesVersion(): number {
   const ctx = usePageContext();
-  return useRerender(ctx.subscribeAny);
+  return useRerender(ctx.subscribeAny, ctx.valuesVersion);
 }
 
 /**
@@ -50,6 +71,6 @@ export function useResolvedTemplate(template: string, encode?: (value: string) =
 /** Reactively read the rule-driven presentation override for an element. */
 export function useElementOverride(refName: string | null): ElementOverride | undefined {
   const ctx = usePageContext();
-  useRerender(ctx.subscribeOverrides);
+  useRerender(ctx.subscribeOverrides, ctx.overridesVersion);
   return refName ? ctx.getOverride(refName) : undefined;
 }

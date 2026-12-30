@@ -219,6 +219,7 @@ src/
     │                     #   (meta: Bedeutung, Kombinationen, Festschreiben/Aufbewahrung, nur anhängen, Regeln,
     │                     #   Statusketten; keepProtection, keepFachregeln), regeln.ts (ADR 0405: Regeln am Datensatz
     │                     #   → CHECK über builder-shared/formel-sql, Vorab-Zählung; ADR 0406: Trigger morfira_ablauf),
+    │                     #   geerbte-regeln.ts (ADR 0642: geerbte Regeln, deren Feld der neue Stand nicht kennt),
     │                     #   ddl.ts (DDL-Dienst, ADR 0212: Schema speichern = Struktur ändern auf ddlPool,
     │                     #   confirmLoss/409, Bündel atomar, dropCollection, renameCollection, ensure*CollectionTables;
     │                     #   Schutz-Trigger angleichen, Lockern/Struktur/Löschen bei Geschütztem ablehnen — ADR 0320),
@@ -288,6 +289,8 @@ src/
     │                     #   insertSampleRecords: Vorlagen-Beispieldaten lösen $date/$datetime gegen den Instanz-Tag auf
     │                     #   und werden als Demo-Datensätze markiert (ADR 0401)
     ├── import-vertrauen.ts # „Import = inaktiv" (ADR 0174): was ein Datei-Import deaktiviert anlegt + die Import-Vorschau
+    ├── template-share.ts # Vorlagen-Datei schreiben/lesen: Version, Prüfsumme, unbekannte Einstellungen (ADR 0043, 0638)
+    ├── beispieldaten.ts # welche Beispielwerte einer Vorlage zu ihren Tabellen passen — für Import und Vorschau (ADR 0638)
     ├── app-package.ts   # App MIT Daten als ZIP (ADR 0241): exportAppPackage() (Cursor, Momentaufnahme)/
     │                     #   importAppPackage() (neue App, Daten in einer Transaktion, Verweise nachgetragen)/loadOrder()
     ├── upload-temp.ts   # receiveToTempFile(): großen Anfragekörper als Strom in eine temporäre Datei (Grenze → 413)
@@ -362,7 +365,9 @@ src/
     │                     #   Plugin-Service, ADR 0032/AL6), steps-documents.ts (load_resource/ocr_extract/
     │                     #   ai_vision_extract → Scan-Verarbeitung via services/ai/document-extract.ts, ADR 0033),
     │                     #   steps-e-invoice.ts (e_invoice → services/e-invoice/, XML oder ZUGFeRD als Artefakt, ADR 0315/0318; e_invoice_read, ADR 0319),
-    │                     #   log-Step in steps.ts, step-types.ts, types.ts
+    │                     #   log-Step in steps.ts, step-types.ts, types.ts;
+    │                     #   statement-check.ts (ADR 0641: PREPARE je query-/write-Schritt als Schreibrolle der App, führt nichts aus),
+    │                     #   authored-error.ts (ADR 0641: abgelehntes SQL → Befund des Datenmodells mit Feldbeschriftung)
     ├── connectors/      # Externe Datenquellen (Phase 9): service.ts (queryConnector/testConnector),
     │                     #   registry.ts (registerDriver/getDriver), guards.ts (assertReadOnly,
     │                     #   connectorPoolKey), drivers/{postgres,mysql,mssql,remote}.ts + sql-placeholders.ts
@@ -422,7 +427,8 @@ src/
     │                     #   der Verwaltung, sendet über runHttpStep, ADR 0440) und services/schritt-fehler.ts
     │                     #   (SchrittFehler: neutrale Meldung, Art + Teile, Gegenstelle nur in den Teilen;
     │                     #   gespeichert als error_info — Mig. 258) mit schritt-fehler-sicht.ts (fehlerFuer:
-    │                     #   Gegenstelle nur für Admins angehängt; ohne AppError, damit die Diagnose sie lädt).
+    │                     #   Gegenstelle nur für Admins angehängt; ohne AppError, damit die Diagnose sie lädt);
+    │                     #   services/database-error.ts gibt Fehlern der Datenbank dieselben Teile (ADR 0641).
     │                     #   Von der `api`-Datenquelle (data-source.ts) via httpConnectorId genutzt — auch
     │                     #   mit einer lesenden Operation (data-sources/sources/api-operation.ts, ADR 0443).
     ├── intake/          # Dokument-Intake-Provider-Seam (ADR 0038 + 0040, Mig. 075+077): registry.ts
@@ -688,6 +694,8 @@ src/
                          #     nach deriveActionRisk, Löschen/Seiteneffekt nur mit Code, nur im Datenlauf;
                          #     ADR 0390: $date/$datetime-Ausdrücke, shift_demo_dates mit Code; ADR 0446:
                          #     Stufe mit dem Connector von jetzt, Grenze „nur lesende Operationen“),
+                         #   kanonisch.ts (ADR 0642: JSON mit sortierten Schlüsseln, Grundlage der Bestätigungscodes),
+                         #   neu-definieren.ts (PUR, ADR 0642: define_collection behält Ungenanntes, nennt Weggefallenes),
                          #   tools-connector-lesen.ts (ADR 0446: read_connector_operation — lesende
                          #     Operationen eines Connectors; assertKeinFreierPfad für test_data_source),
                          #   tools-rechte.ts (ADR 0333: list_access, set_page_roles, save_role — keine Personen);
@@ -711,6 +719,8 @@ src/
                          #   layout-befunde.ts (ADR 0391: Design-Linter-Befunde + Gegenvorschlag in der
                          #     Antwort von layout_page), design-meldung.ts (deutsche Reparatur-Texte je
                          #     Design-Befund, geteilt von builder-validate und layout-befunde),
+                         #   action-sql-findings.ts (ADR 0641: SQL-Befunde der Aktionen für check_app und
+                         #     als sqlProblems in der Antwort von create_action/update_action),
                          #   page-archetypes.ts (Seiten-Muster als Registry-Daten für layout_page),
                          #   theme-presets.ts (kuratierte Theme-Paletten als Daten für set_app_theme, ADR 0007/0016),
                          #   agent.ts (Builder-Tool-Loop),
@@ -751,6 +761,8 @@ src/
 │   │                           #   `code`, nicht ueber die englische Servermeldung; Correlation-Id
 │   │                           #   nur, wo der Nutzer selbst nichts tun kann. Anzeige:
 │   │                           #   features/admin/ErrorNotice.tsx
+│   ├── record-issue-text.ts    # PUR: ein Befund des Datenmodells als Satz, für Formular, Zelle und
+│   │                           #   Lauf-Meldung (ADR 0641)
 │   ├── i18n.ts                 # i18next-Init (Sprachen aus dem Manifest, ADR 0026); der Erkenner merkt nichts
 │   ├── locale-preferences.ts   # PUR: welche Sprache gilt — chooseLocale/applyLocalePreferences (ADR 0589)
 │   ├── format-locale.ts        # Formatieren mit Sprache plus Region (en + DE → en-DE) und Instanz-Währung:
@@ -930,6 +942,7 @@ src/
     │                           #   table/DataTable.tsx = zentraler Tabellen-Baustein (App + Admin, siehe Architektur);
     │                           #   table/CardList.tsx = Darstellung „Als Karten“ der Tabelle (options.cards, ADR 0392):
     │                           #   rendert die Zellen + Aktionszelle der Tabelle als Karten, keine eigene Datenwelt;
+    │                           #   table/RowToggle.tsx = Aufklapp-Pfeil einer Zeile, füllt die Zelle (ADR 0636);
     │                           #   EmptyState.tsx = sprechender Leerzustand der Datenelemente: unterscheidet
     │                           #   „keine Datenquelle konfiguriert" (Bauzustand — es wurde nie etwas angefragt)
     │                           #   von „Quelle lieferte nichts"; fuer Admins ein Knopf in den Page-Builder
@@ -957,7 +970,8 @@ src/
     │                           #   (Namen aus builder-shared/icon-names.ts, ADR 0286). Genutzt von AppSwitcherModes + AppFormModal.
     ├── page-context/           # PageContextProvider, page-context-state (ref-pub/sub + overrides + bus),
     │                           #   use-page-context, use-element-value (reaktive Hooks),
-    │                           #   event-bus (TypedEventBus), flow-store (sessionStorage flow-Scope)
+    │                           #   event-bus (TypedEventBus; `receive` hält ein Ereignis, bis sein Empfänger
+    │                           #   geladen ist, ADR 0641), flow-store (sessionStorage flow-Scope)
     ├── page-viewer/            # Runtime renderer — PageRenderer, ElementRenderer, LayoutGrid,
     │   │                       #   dependency-graph + collect-token-refs, UiRulesEngine, ElementWrapper,
     │   │                       #   PageEventBridge (Bus→Aktion); hooks/ (use-page-data, use-breakpoint…; UI-Regeln kommen mit dem Seiten-Load, ADR 0178)
@@ -1275,11 +1289,16 @@ app_template                             # wiederverwendbare App-Vorlage (Export
                                          #   Migration über `seed-templates.mjs --nur`, Wächter vorlage-rechnungen-handwerk.test.ts);
                                          #   Migration 240 (ADR 0401) „Dorfladen" und „Architekturbüro" — aus den gepflegten Demo-Apps
                                          #   erzeugt (db/templates/dorfladen.mjs, architekturbuero.mjs: Export + Beispieldaten mit
-                                         #   relativen Daten, nicht von Hand ändern), Wächter vorlagen-aus-demo-apps.test.ts;
+                                         #   relativen Daten), Migration 333 (ADR 0634) ebenso „Dachdeckerei", „Elektrohandwerk" und
+                                         #   „Garten- und Landschaftsbau"; seit ADR 0639 ist bei diesen fünf die Datei die Quelle —
+                                         #   korrigieren, nicht neu erzeugen. bundle-checks.mjs = was nicht mitreisen darf (Aktions-Nummern,
+                                         #   Probe-Datensätze), Wächter vorlagen-aus-demo-apps.test.ts;
                                          #   QUELLE der Sammlung ist db/templates/ (Liste katalog.mjs mit lesbaren JS-Literalen, Generator
                                          #   seed-templates.mjs), NICHT die .sql — die Migration ist das erzeugte Artefakt. Englisch liegt
                                          #   daneben als Overlay db/templates/i18n/<slug>.json (Mig. 317, Mehrsprachigkeit AP5d, ADR 0026;
-                                         #   Werkzeug vorlagen-texte.mjs extract|merge, Wächter vorlagen-zweisprachig*.test.ts).
+                                         #   Werkzeug vorlagen-texte.mjs extract|merge, Wächter vorlagen-zweisprachig*.test.ts) und, für
+                                         #   Auswahlwerte, Meldungen und Wörter in Abfragen, als Tabelle db/templates/i18n/content/<slug>.json
+                                         #   (Mig. 338, ADR 0640; Wächter template-content-*.test.ts); shipped.mjs setzt alles zusammen.
                                          #   Wächter: app-templates-seed*.test.ts (Schema) und
                                          #   seed-template-configs.test.ts (Element-Configs gegen die echten Renderer-Vokabulare))
 element_type_manifest                    # Runtime-Element-Typ (abgeleitet von Kern-Typ, G7, Migration 025)

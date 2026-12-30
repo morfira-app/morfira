@@ -14,8 +14,17 @@ export interface BlickErgebnis {
   apiFehler: string[];
   fuellend: string[];
   quellenFehler: Array<{ ref: string; art: string; detail?: string }>;
+  /** The page's own request failed (`status`) or never came (`null`) — BA8; missing for older services. */
+  seiteNichtGeladen?: { status: number | null };
   roh: {
-    elemente: Array<{ ref: string; hoehe: number; leerUnten: number; innenVerdeckt: number }>;
+    elemente: Array<{
+      ref: string;
+      hoehe: number;
+      leerUnten: number;
+      innenVerdeckt: number;
+      /** It waits for a selection and shows no data yet; missing for services before the addendum to ADR 0637. */
+      wartet?: true;
+    }>;
     seitenHoehe: number;
     fensterHoehe: number;
     kleineZiele: KleinesZiel[];
@@ -36,8 +45,10 @@ export interface Angeschnitten {
   name: string;
   breite: number;
   sichtbar: number;
-  grund: 'scrollt' | 'abgeschnitten' | 'text';
-  wo: 'zeile' | 'kopf' | 'sonst';
+  /** `hoehe` (ADR 0637): cut off at the top or bottom — `breite` and `sichtbar` are then heights. */
+  grund: 'scrollt' | 'abgeschnitten' | 'text' | 'hoehe';
+  /** `termin`: a bar in the calendar. */
+  wo: 'zeile' | 'kopf' | 'sonst' | 'termin';
   ref?: string;
 }
 
@@ -74,9 +85,16 @@ export interface BlickBefund {
     | 'quelle_gescheitert'
     | 'konsolenfehler'
     | 'api_fehler'
-    | 'nicht_fertig';
+    | 'nicht_fertig'
+    | 'seite_nicht_geladen';
   ref?: string;
   text: string;
+  /**
+   * Reported, not fed back (ADR 0636): the platform was busy or failed (429, 5xx), an element still waits
+   * for a selection, a calendar bar shortens its title — nothing in the page needs changing, a repair
+   * round would only make the model rebuild.
+   */
+  nurHinweis?: true;
 }
 
 /**
@@ -89,6 +107,25 @@ const LEER_AB = 68;
 
 export function bewerteBlick(e: BlickErgebnis, ansicht: Ansicht): BlickBefund[] {
   const befunde: BlickBefund[] = [];
+  // First (BA8): without its page data the rest was measured on an error state, not on the page.
+  // Before, a 429 on the page request left nothing but a line among the API errors, and a page whose
+  // sources had failed passed the acceptance.
+  if (e.seiteNichtGeladen) {
+    const { status } = e.seiteNichtGeladen;
+    befunde.push({
+      art: 'seite_nicht_geladen',
+      text:
+        status === null
+          ? 'The page data was never requested — the app did not get as far as this page (wrong path, no access to the app, or the app shell failed); the measurements below are not of your page.'
+          : `The page data could not be loaded (HTTP ${status}) — the measurements below are of an error state, not of your page. ` +
+            (status === 429 || status >= 500
+              ? 'The platform was busy or failed; nothing in the page needs changing for this, look again.'
+              : 'Check that the page exists, is active and that its roles let this user open it.'),
+      ...(status !== null && (status === 429 || status >= 500)
+        ? { nurHinweis: true as const }
+        : {}),
+    });
+  }
   if (!e.bereit) {
     befunde.push({
       art: 'nicht_fertig',
@@ -102,7 +139,15 @@ export function bewerteBlick(e: BlickErgebnis, ansicht: Ansicht): BlickBefund[] 
       befunde.push({
         art: 'leerflaeche',
         ref: el.ref,
-        text: `${el.ref}: ${el.leerUnten}px empty below its content (cell ${el.hoehe}px) — the slot is taller than the element needs; re-run layout_page or move it into a section with partners.`,
+        // Run 1378 ff. (BA37): three turns of re-arranging against an area that fills on the first tap.
+        ...(el.wartet
+          ? {
+              text: `${el.ref}: ${el.leerUnten}px empty (cell ${el.hoehe}px) — it waits for a selection and shows no data yet; the area fills once the user picks something. Do not re-arrange the page for this.`,
+              nurHinweis: true as const,
+            }
+          : {
+              text: `${el.ref}: ${el.leerUnten}px empty below its content (cell ${el.hoehe}px) — the slot is taller than the element needs; re-run layout_page or move it into a section with partners.`,
+            }),
       });
     }
     if (el.innenVerdeckt > 0) {
@@ -144,7 +189,14 @@ export function bewerteBlick(e: BlickErgebnis, ansicht: Ansicht): BlickBefund[] 
     });
   }
   if (e.apiFehler.length > 0) {
-    befunde.push({ art: 'api_fehler', text: `Failed API calls: ${e.apiFehler.join(', ')}` });
+    // Only busy or failing platform (429, 5xx) is no reason for a repair round (ADR 0636); a 4xx of the
+    // page's own calls (missing action, no access) is the page's.
+    const nurPlattform = e.apiFehler.every((f) => /^(429|5\d\d)\b/.test(f));
+    befunde.push({
+      art: 'api_fehler',
+      text: `Failed API calls: ${e.apiFehler.join(', ')}`,
+      ...(nurPlattform ? { nurHinweis: true as const } : {}),
+    });
   }
   return befunde;
 }
@@ -206,14 +258,18 @@ function kleineZiele(ziele: KleinesZiel[]): BlickBefund[] {
 function angeschnitteneKnoepfe(liste: Angeschnitten[]): BlickBefund[] {
   const out: BlickBefund[] = [];
   const mitRef = liste.filter((a) => a.ref !== undefined);
+  // A label cut inside its button (`text`) names only itself: the button is visible in full, both
+  // widths are the button's — “149 of 149px visible” contradicted the finding (BA39).
   const beispiel = (g: Angeschnitten[]) =>
     g
       .slice(0, 3)
-      .map((a) => `"${a.name}" ${a.sichtbar} of ${a.breite}px visible`)
+      .map((a) =>
+        a.grund === 'text' ? `"${a.name}"` : `"${a.name}" ${a.sichtbar} of ${a.breite}px visible`
+      )
       .join(', ');
   for (const ref of [...new Set(mitRef.map((a) => a.ref!))]) {
     const eigene = mitRef.filter((a) => a.ref === ref);
-    const seitlich = eigene.filter((a) => a.grund !== 'text');
+    const seitlich = eigene.filter((a) => a.grund !== 'text' && a.grund !== 'hoehe');
     if (seitlich.length > 0) {
       const inZeilen = seitlich.some((a) => a.wo === 'zeile');
       out.push({
@@ -229,7 +285,24 @@ function angeschnitteneKnoepfe(liste: Angeschnitten[]): BlickBefund[] {
             : 'Give the element more width or move the buttons into their own section.'),
       });
     }
-    const text = eigene.filter((a) => a.grund === 'text');
+    const hoehe = eigene.filter((a) => a.grund === 'hoehe');
+    if (hoehe.length > 0) {
+      out.push({
+        art: 'angeschnitten',
+        ref,
+        text: `${ref}: ${hoehe.length} button(s) cut off at the top or bottom (e.g. ${beispiel(hoehe)}) — the slot is lower than the button: size: "lg" (48px) fits one grid row, "xl" (64px) does not unless the row grows; shorten a label that wraps.`,
+      });
+    }
+    const termine = eigene.filter((a) => a.grund === 'text' && a.wo === 'termin');
+    if (termine.length > 0) {
+      out.push({
+        art: 'angeschnitten',
+        ref,
+        text: `${ref}: ${termine.length} appointment title(s) shortened in the calendar (e.g. ${beispiel(termine)}) — usual at the width of a day, the full title is in the tooltip; on a page used by finger, touch: true on the calendar lets them wrap.`,
+        nurHinweis: true,
+      });
+    }
+    const text = eigene.filter((a) => a.grund === 'text' && a.wo !== 'termin');
     if (text.length > 0) {
       out.push({
         art: 'angeschnitten',
@@ -271,15 +344,44 @@ function eingeklappteSpalten(liste: Eingeklappt[]): BlickBefund[] {
       return {
         art: 'spalten_eingeklappt' as const,
         ref: t.ref,
-        text: `${t.ref}: ${t.verborgen.length} column(s) only in the detail row (${verborgen}); visible: ${daten.join(', ')}.`,
+        text: `${t.ref}: ${t.verborgen.length} column(s) only in the detail row (${verborgen}); visible: ${daten.join(', ')}. Collapsing is intended, the rest is one tap away. The column that says who or what a row is about (customer, name, title) must stay visible, before amounts and dates. Only if exactly that column is hidden, give it a lower responsivePriority than those, and a width if its values are long — once; more columns will not fit.`,
       };
     });
 }
 
-/** The text for the model: one line per finding, or explicitly “nothing found”. */
+/**
+ * What the platform only reports but does not feed back: form fields have no height option
+ * (ADR 0397), and "not finished" is a caveat of the measurement, not a defect of the page. A round
+ * for that would only make the model rebuild without improving anything (ADR 0391).
+ */
+// `spalten_eingeklappt` (ADR 0501): columns in the detail row, but data stays visible — the
+// note says so, a round for it would only cause rebuilding.
+const NUR_HINWEIS = new Set<BlickBefund['art']>([
+  'kleines_feld',
+  'nicht_fertig',
+  'spalten_eingeklappt',
+]);
+/** A finding to report but not to feed back — by its kind, or marked so (a busy platform, ADR 0636). */
+export const nurHinweis = (b: BlickBefund): boolean =>
+  b.nurHinweis === true || NUR_HINWEIS.has(b.art);
+
+/**
+ * The text for the model: one line per finding, or explicitly “nothing found”. Notes stand apart from
+ * findings (ADR 0637): in one list with them, collapsed columns read like a defect, and two of three runs
+ * spent up to five turns on them.
+ */
 export function blickText(pfad: string, ansicht: Ansicht, e: BlickErgebnis): string {
   const befunde = bewerteBlick(e, ansicht);
   const kopf = `${pfad} (${ansicht}, ${e.roh.seitenHoehe}px tall, viewport ${e.roh.fensterHoehe}px):`;
   if (befunde.length === 0) return `${kopf} nothing found.`;
-  return [kopf, ...befunde.map((b) => `- ${b.text}`)].join('\n');
+  const zeilen = (l: BlickBefund[]) => l.map((b) => `- ${b.text}`);
+  const maengel = befunde.filter((b) => !nurHinweis(b));
+  const hinweise = befunde.filter(nurHinweis);
+  return [
+    kopf,
+    ...zeilen(maengel),
+    ...(hinweise.length > 0
+      ? ['Notes, not defects — do not rebuild the page for these:', ...zeilen(hinweise)]
+      : []),
+  ].join('\n');
 }

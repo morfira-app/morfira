@@ -127,7 +127,7 @@ export function FactoryStatePanel({ apps, appId, onAppChange }: Props) {
         return;
       }
       const ok = await confirm({
-        text: t('manageApps.versionRestoreLoss', { list: formatSchemaLosses(losses) }),
+        text: t('manageApps.versionRestoreLoss', { list: formatSchemaLosses(losses, t) }),
         confirmLabel: t('manageApps.versionRestoreLossConfirm'),
       });
       if (ok) resetMutation.mutate({ ...v, confirmLoss: true });

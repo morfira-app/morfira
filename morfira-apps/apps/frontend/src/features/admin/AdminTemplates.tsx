@@ -9,11 +9,12 @@ import { kundenApps } from '../shared/anwender-apps.js';
 import { useConfirm } from '../shared/ConfirmProvider.js';
 import DataTable, { type DataTableColumn } from '../elements/table/DataTable.js';
 import AdminPageShell from './AdminPageShell.js';
+import { slugify } from './CreatePageModal.js';
 import {
-  formatImportPreview,
   formatImportResult,
+  formatTemplateImportPreview,
   type ImportDeactivation,
-  type ImportPreview,
+  type TemplateImportPreview,
 } from './import-preview.js';
 
 interface TemplateRow {
@@ -102,7 +103,7 @@ export function AdminTemplates() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `morfira-template-${r.name.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}.json`;
+      a.download = `morfira-template-${slugify(r.name)}.json`;
       a.click();
       URL.revokeObjectURL(url);
     } catch (e) {
@@ -121,24 +122,25 @@ export function AdminTemplates() {
     e.target.value = '';
     if (!file) return;
     setError(null);
-    let envelope: { bundle?: unknown };
+    let envelope: unknown;
     try {
-      envelope = JSON.parse(await file.text()) as { bundle?: unknown };
+      envelope = JSON.parse(await file.text());
     } catch {
       setError(t('templates.importInvalid'));
       return;
     }
-    // A template file is an app bundle in an envelope — before taking it into the library,
-    // show what it brings along (ADR 0174). Instantiation creates trust-relevant things
-    // deactivated anyway; the preview says so already here.
+    // Before a file goes into the library, show what it brings along (ADR 0174). Instantiation
+    // creates trust-relevant things deactivated anyway; the preview says so already here. The whole
+    // file goes to a preview of its own (ADR 0638): it checks the checksum, names the version that
+    // wrote the file, and reads bilingual templates — the app preview rejected every one of them.
     try {
-      const preview = await api.post<{ data: ImportPreview }>(
-        '/api/admin/apps/import/preview',
-        envelope.bundle ?? {}
+      const preview = await api.post<{ data: TemplateImportPreview }>(
+        '/api/admin/app-templates/import/preview',
+        envelope
       );
       const ok = await confirm({
-        title: t('importPreview.title', { name: preview.data.application.name }),
-        text: formatImportPreview(preview.data, t),
+        title: t('templates.importConfirmTitle', { name: preview.data.template.name }),
+        text: formatTemplateImportPreview(preview.data, t),
         confirmLabel: t('importPreview.confirm'),
         tone: 'neutral',
         // What a bundle brings along must have been read (second round N1/N3).

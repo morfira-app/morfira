@@ -15,7 +15,12 @@ import { pool } from '../../db/pool.js';
 import { autorSetzenSql, autorWert } from './daten-lauf.js';
 import { buildRangeCondition, buildRecordWhere, type RecordRangeFilter } from './record-query.js';
 import type { RecordFieldIssue } from './record-schema.js';
-import { RecordRowError, RecordValidationError, validateAndCoerce } from './record-schema.js';
+import {
+  RecordRowError,
+  RecordValidationError,
+  labelIssues,
+  validateAndCoerce,
+} from './record-schema.js';
 import { coerceLocalValue, type SourceFormats } from './locale-coerce.js';
 import {
   columnIdent,
@@ -896,7 +901,10 @@ export async function assertUnique(
     if ((res.rowCount ?? 0) > 0) {
       throw new RecordValidationError(
         [`${field.name}: '${String(value)}' must be unique`],
-        [{ field: field.name, code: 'unique', message: `${field.name}: must be unique` }]
+        labelIssues(
+          [{ field: field.name, code: 'unique', message: `${field.name}: must be unique` }],
+          schema.fields
+        )
       );
     }
   }

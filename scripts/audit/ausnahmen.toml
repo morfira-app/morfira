@@ -34,10 +34,16 @@ grund = """Nur über minio 8.0.7 im Baum, dort nur in listenBucketNotification (
 bis   = 2027-06-30
 
 [[ausnahme]]
-paket = "glob"
-ids   = ["GHSA-c6wh-w8c3-cv3g"]
-grund = """Nur über exceljs 4.4.0 → archiver 5 im Baum (archiver.glob/directory). exceljs nutzt archiver nur mit append() für Puffer, nie glob — die ignore-Muster werden nicht ausgewertet. Fix ist glob 14 mit neuer Schnittstelle; exceljs hat keine neuere Version."""
+paket = "litellm"
+ids   = ["GHSA-237m-2qxv-ww7c"]
+grund = """Betrifft den semantischen Cache des LiteLLM-Proxys (Antworten eines anderen Mandanten über virtuelle Schlüssel). Der Core nutzt litellm als Bibliothek, ohne Proxy, virtuelle Schlüssel und ohne Cache. Behoben ab 1.101.0; das bringt boto3/botocore als feste Abhängigkeit mit (siehe GHSA-7hp6-4w63-5g45)."""
 bis   = 2027-06-30
+
+[[ausnahme]]
+paket = "pillow"
+ids   = ["GHSA-rr9w-vmjp-9cg9"]
+grund = """Absturz in ImageMath (Division von INT32_MIN durch -1). pillow kommt nur über python-pptx in den Baum, der Core importiert es nicht und ruft ImageMath nirgends auf. Noch keine behobene Version (Meldung vom 2026-12-22, betroffen bis 13.0.0); kurze Frist, um sie nachzuziehen."""
+bis   = 2027-03-31
 
 [werkzeug]
 # Do not go into the product: recordings of the explainer videos, browser harness of the validation.

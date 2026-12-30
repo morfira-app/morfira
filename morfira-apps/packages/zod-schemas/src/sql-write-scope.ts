@@ -97,6 +97,18 @@ export function sqlStatementScopes(sql: string): SqlStatementScope[] {
   return topLevelWords(sql).map(scopeOf);
 }
 
+/**
+ * Does the text create a table that a later statement can read — `CREATE …` or `SELECT … INTO`? For
+ * whoever judges a statement without running the ones before it (ADR 0641).
+ */
+export function sqlCreatesTable(sql: string): boolean {
+  return topLevelWords(sql).some(
+    (words) =>
+      words[0] === 'CREATE' ||
+      (words.find((w) => STATEMENT_KEYWORDS.has(w)) === 'SELECT' && words.includes('INTO'))
+  );
+}
+
 /** Does any statement of the text hit all rows of its table? */
 export function sqlTouchesAllRows(sql: string): boolean {
   return sqlStatementScopes(sql).some((s) => s.allRows);

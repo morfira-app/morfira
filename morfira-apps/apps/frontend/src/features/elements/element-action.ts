@@ -1,11 +1,12 @@
 import i18n from 'i18next';
 import { istSchrittFehler, schrittFehlerSatz } from '../shared/schritt-fehler-satz.js';
 import type { ElementValue } from '@morfira/types';
-import { api } from '../../lib/api-client.js';
+import { api, ApiClientError } from '../../lib/api-client.js';
 import { noteTrace } from '../../stores/page-trace.js';
 import type { PageContextState } from '../page-context/page-context-state.js';
 import { fokussiereElement } from '../page-viewer/fokus.js';
 import { springeZuAnker } from '../page-viewer/seiten-anker.js';
+import { useNotificationsStore } from '../notifications/notifications-store.js';
 import { splitRefs } from './split-refs.js';
 import { apiErrorLine } from '../../lib/api-error-text.js';
 
@@ -178,6 +179,11 @@ export interface ElementActionDeps {
    * result the element displays itself. A failure still reports.
    */
   quiet?: boolean;
+  /**
+   * The element shows a failure itself — under the cell, in the form, in its status line. Without it
+   * the page does (ADR 0641): the default is the visible one, so that a new caller cannot forget it.
+   */
+  showsFailure?: boolean;
 }
 
 /** Navigates to an already resolved address — path or pure parameters (`?x=1`, ADR 0132). */
@@ -417,6 +423,27 @@ export async function runElementServerActionDetailed(
   } catch (err) {
     const error = err instanceof Error ? err : new Error('Action request failed');
     ctx.bus.emit('action:failed', { actionId: actionRef, error });
+    if (!deps.showsFailure) reportRequestFailure(err);
     return { ok: false, error: apiErrorLine(err, i18n.t.bind(i18n)) };
   }
+}
+
+/**
+ * Says that a click had no effect (ADR 0641). A run that fails reports itself over the event stream; a
+ * request the server refuses **before** the run — missing right, missing value, too many calls — has no
+ * run, and until then nobody told the person.
+ *
+ * Only a refusal is certain. Without an answer, or with a server error, the action may well have run:
+ * then the message says so, because repeating it could book something twice.
+ */
+function reportRequestFailure(err: unknown): void {
+  const status = err instanceof ApiClientError ? err.status : 0;
+  if (status === 401) return; // The session is over — the login page follows.
+  const refused = status >= 400 && status < 500;
+  useNotificationsStore.getState().reportFailure({
+    title: i18n.t(refused ? 'notifications.actionRefused' : 'notifications.actionUnclear'),
+    detail: refused
+      ? apiErrorLine(err, i18n.t.bind(i18n))
+      : i18n.t('notifications.actionUnclearHint'),
+  });
 }

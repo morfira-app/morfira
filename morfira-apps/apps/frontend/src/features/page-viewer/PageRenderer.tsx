@@ -688,7 +688,9 @@ export function PageRenderer({
   };
 
   return (
-    <PageContextProvider initialContext={initialContext}>
+    // One context per page: a page from the cache follows without a loading state in between, and
+    // then a click that still waits for its receiver would open a window over there (ADR 0641).
+    <PageContextProvider key={page.page.id} initialContext={initialContext}>
       <SeitenKopfKontext.Provider value={seitenKopfWert}>
         <ReloadContext.Provider
           value={{

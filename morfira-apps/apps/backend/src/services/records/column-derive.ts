@@ -1,6 +1,10 @@
-import { formatAusFeld } from '@morfira/builder-shared';
+import {
+  columnFieldOf,
+  editFromField,
+  formatAusFeld,
+  type DerivedEdit,
+} from '@morfira/builder-shared';
 import type { RecordField } from '@morfira/zod-schemas';
-import { LABEL_SUFFIX } from './reference-lookups.js';
 
 /**
  * Derive table columns from the collection schema (ADR 0080, building block B4).
@@ -18,25 +22,6 @@ import { LABEL_SUFFIX } from './reference-lookups.js';
  * configuration applies; a later schema change does not overwrite it.
  */
 
-/**
- * The edit default of a column — **in the shape the table reads** (`EditConfigDef`,
- * `elements/table/table-edit.ts`): `editable` and `inputType`.
- *
- * Until 2026-10 this was `{ type: 'number' }`, and the CRUD generator put `editable` on the
- * column instead of in `edit`. The runtime read neither: derived columns were never
- * editable, inline edit of a generated page never worked (ADR 0200).
- */
-export interface DerivedEdit {
-  editable: true;
-  inputType: 'text' | 'number' | 'date' | 'datetime' | 'select' | 'checkbox';
-  required?: true;
-  options?: string[];
-  /** The key field is set on creation and never changed afterwards. */
-  scope?: 'create';
-  /** The data model's simple default as a prefill of the create form. */
-  defaultValue?: string;
-}
-
 /** The derived draft of a column — the same shape the column editor saves. */
 export interface DerivedColumn {
   field: string;
@@ -53,61 +38,6 @@ export interface DerivedColumn {
 /** What counts beyond the individual field: which field is the key. */
 export interface DeriveContext {
   keyField?: string | undefined;
-}
-
-/** A default of the model that can be prefilled as text — objects and lists cannot. */
-function presetOf(value: unknown): string | undefined {
-  if (typeof value === 'string') return value === '' ? undefined : value;
-  if (typeof value === 'number' || typeof value === 'boolean') return String(value);
-  return undefined;
-}
-
-/**
- * The edit default from the field. No return means: this column cannot honestly be edited
- * this way — a relation shows its label, the key would have to be written.
- */
-function deriveEdit(field: RecordField, ctx: DeriveContext): DerivedEdit | undefined {
-  // An auto value is assigned by the database (ADR 0259): no input on creation, and a number once
-  // assigned is not changed in the cell.
-  if (field.auto) return undefined;
-  let inputType: DerivedEdit['inputType'];
-  let options: string[] | undefined;
-  switch (field.type) {
-    case 'number':
-      inputType = 'number';
-      break;
-    case 'boolean':
-      inputType = 'checkbox';
-      break;
-    case 'date':
-      inputType = 'date';
-      break;
-    case 'datetime':
-      // Own input type: edited via `date`, the point in time would silently lose its time of day.
-      inputType = 'datetime';
-      break;
-    case 'select':
-      options = field.options ?? [];
-      // A choice field without values is incomplete in the model — free text instead of an empty list.
-      inputType = options.length > 0 ? 'select' : 'text';
-      break;
-    case 'reference':
-      return undefined;
-    default:
-      inputType = 'text';
-  }
-  const preset = presetOf(field.default);
-  return {
-    editable: true,
-    inputType,
-    // A checkbox is never “empty” — required there would only produce an error message with no way out.
-    ...(field.required && field.type !== 'boolean' ? { required: true as const } : {}),
-    ...(inputType === 'select' && options && options.length > 0 ? { options } : {}),
-    ...(ctx.keyField !== undefined && ctx.keyField === field.name
-      ? { scope: 'create' as const }
-      : {}),
-    ...(preset !== undefined ? { defaultValue: preset } : {}),
-  };
 }
 
 /**
@@ -129,11 +59,12 @@ function displayOf(field: RecordField): Pick<DerivedColumn, 'formatter' | 'align
  * a `select` its choice values from the schema, a `boolean` the yes/no filter (ADR 0076).
  * Numbers are right-aligned because they can be compared that way; yes/no, date, point in time, number and
  * choice get their display format (ADR 0262, 0389, 0477). Plus what saving needs: input type, required, key only
- * on creation, prefill (ADR 0200).
+ * on creation, prefill (ADR 0200) — the rule for that is `editFromField` in `@morfira/builder-shared`,
+ * the create window applies the same one (ADR 0641).
  */
 export function deriveColumn(field: RecordField, ctx: DeriveContext = {}): DerivedColumn {
   const base: DerivedColumn = { field: field.name, title: field.label ?? field.name };
-  const edit = deriveEdit(field, ctx);
+  const edit = editFromField(field, ctx);
   const withEdit = (col: DerivedColumn): DerivedColumn => (edit ? { ...col, edit } : col);
 
   switch (field.type) {
@@ -157,20 +88,13 @@ export function deriveColumn(field: RecordField, ctx: DeriveContext = {}): Deriv
       // The relation shows its label, not the foreign key — the resolution is handled by the
       // data source (`resolveReferences`), here it only says which column is meant. Without a
       // display field the resolution creates no `_label` (reference-lookups.ts); then it stays with the
-      // key, instead of a column that is always empty (finding D16).
-      return showsReferenceLabel(field)
-        ? { ...base, field: `${field.name}${LABEL_SUFFIX}`, filter: { type: 'text' } }
-        : { ...base, filter: { type: 'text' } };
+      // key, instead of a column that is always empty (finding D16). What is entered is the record of the
+      // target table (`inputType: 'reference'`, ADR 0641) — until then a generated page did not ask
+      // for a required relation at all, and every new record failed on it.
+      return withEdit({ ...base, field: columnFieldOf(field), filter: { type: 'text' } });
     default:
       return withEdit({ ...base, filter: { type: 'text' } });
   }
-}
-
-/** Does this field's column show the resolved label (`<feld>_label`) instead of the field value? */
-export function showsReferenceLabel(field: RecordField): boolean {
-  return (
-    field.type === 'reference' && Boolean(field.reference?.collection && field.reference.display)
-  );
 }
 
 /** All fields of a schema as columns — in the order of the data model. */

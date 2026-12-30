@@ -137,6 +137,43 @@ describe('Absage im Formular', () => {
   });
 });
 
+describe('Das Datenmodell lehnt ab, was die Aktion des Formulars schreibt (ADR 0641)', () => {
+  it('zeigt den Befund mit der Beschriftung — ohne Rohtext und ohne „Die Aktion ist fehlgeschlagen“', async () => {
+    postMock.mockResolvedValue({
+      data: {
+        status: 'error',
+        error: 'the combination of ma, datum already exists',
+        errorInfo: {
+          art: 'record',
+          teile: {},
+          issues: [
+            { field: 'ma', label: 'Mitarbeiter', code: 'required', message: 'ma: required' },
+          ],
+        },
+      },
+    });
+    const c = rendere();
+    await absenden(c);
+    expect(c.textContent).toContain('errors.code.VALIDATION_FAILED.message');
+    expect(c.textContent).toContain('Mitarbeiter: ');
+    expect(c.textContent).not.toMatch(/combination|errors\.generic|recordForm\.saved/);
+  });
+
+  it('übersetzt auch jeden anderen Schrittfehler, statt den Text des Servers zu zeigen', async () => {
+    postMock.mockResolvedValue({
+      data: {
+        status: 'error',
+        error: 'the database rejected the statement (SQLSTATE 42883)',
+        errorInfo: { art: 'database', teile: { state: '42883' } },
+      },
+    });
+    const c = rendere();
+    await absenden(c);
+    expect(c.textContent).toContain('stepFail.database');
+    expect(c.textContent).not.toContain('SQLSTATE');
+  });
+});
+
 describe('Absage als Lauf-Toast', () => {
   it('der Store hält sie als `rejected` mit der Meldung', () => {
     const nachher = reduceSse(

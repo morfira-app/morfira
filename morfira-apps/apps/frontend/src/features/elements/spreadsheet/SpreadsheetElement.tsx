@@ -63,6 +63,7 @@ import {
   type CellRange,
   type NavKey,
 } from './selection.js';
+import { useAkzent } from '../akzent.js';
 
 interface SheetConfig {
   name?: string;
@@ -1128,6 +1129,7 @@ function ToolbarButton({
   active?: boolean;
   ariaLabel?: string;
 }) {
+  const akzent = useAkzent();
   return (
     <button
       type="button"
@@ -1138,7 +1140,7 @@ function ToolbarButton({
       className={[
         'px-2 py-0.5 rounded text-xs font-medium disabled:opacity-50',
         primary
-          ? 'bg-blue-600 text-white hover:bg-blue-700'
+          ? akzent('knopf')
           : active
             ? 'bg-blue-100 dark:bg-blue-900/40 text-content'
             : 'text-content-muted hover:text-content hover:bg-surface',

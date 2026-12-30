@@ -1,6 +1,9 @@
 import type { TFunction } from 'i18next';
 
 import { ApiClientError } from './api-client.js';
+import { recordIssueLine, type RecordIssue } from './record-issue-text.js';
+
+export { recordIssueText, type RecordIssue } from './record-issue-text.js';
 
 /**
  * Turn an error into a **statement**: what went wrong, what can be done about it, and — if
@@ -91,33 +94,6 @@ const EMPTY_MESSAGES = new Set([
   '',
 ]);
 
-/** A field finding of the record store, as it travels in `details.record.issues`. */
-export interface RecordIssue {
-  field?: string;
-  code?: string;
-  message?: string;
-  /** The allowed values of a selection list (ADR 0266). */
-  allowed?: string[];
-  /** The violated value limit (ADR 0300) — the sentence names it. */
-  bound?: string;
-}
-
-/**
- * The translated sentence for a finding — without a code, the English API text. A rule on the record
- * (code `rule`, ADR 0405) shows its message: it is the admin's text, like a field description,
- * and stands there as they wrote it. The key `rule` is only the fallback without a message.
- * Likewise a rule across several rows (`group_rule`, ADR 0412), when the server found it
- * (`bound` = its name): before, it said “Eine Regel über mehrere Zeilen ist verletzt” (a rule across
- * several rows is violated), and the owner of the GaLaBau demo had to find out herself that the crew was already booked (GL7).
- */
-export function recordIssueText(issue: RecordIssue, t: TFunction): string {
-  if (issue.code === 'rule' && issue.message) return issue.message;
-  if (issue.code === 'group_rule' && issue.bound && issue.message) return issue.message;
-  const key = `errors.recordIssue.${issue.code ?? ''}`;
-  const translated = issue.code ? t(key, { bound: issue.bound ?? '' }) : '';
-  return translated && translated !== key ? translated : (issue.message ?? '');
-}
-
 /**
  * The field findings of a failed write, **structured** — for UIs that do more
  * than show a sentence (the table cell offers the allowed values to click on).
@@ -164,16 +140,8 @@ function extractIssues(details: unknown, t: TFunction): string[] {
     };
     const prefix = typeof number === 'number' ? t('errors.recordNumber', { number }) : '';
     for (const issue of recordIssues ?? []) {
-      const text = recordIssueText(issue, t);
-      if (!text) continue;
-      const field = issue.field ? `${issue.field}: ` : '';
-      // What applies instead belongs to the information (ADR 0266) — “not in the selection list” alone
-      // leaves one guessing what is in it.
-      const allowed =
-        issue.allowed && issue.allowed.length > 0
-          ? ` ${t('errors.recordIssue.allowed', { values: issue.allowed.join(', ') })}`
-          : '';
-      out.push(prefix ? `${prefix} ${field}${text}${allowed}` : `${field}${text}${allowed}`);
+      const line = recordIssueLine(issue, t);
+      if (line) out.push(prefix ? `${prefix} ${line}` : line);
     }
   }
 

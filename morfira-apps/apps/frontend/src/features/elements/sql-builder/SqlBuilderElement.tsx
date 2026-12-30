@@ -8,12 +8,14 @@ import { buildSql } from '../../sql/build-sql.js';
 import { builderDialect } from '../../sql/dialect.js';
 import { useSchema } from '../../sql/use-schema.js';
 import { useSqlRunner } from '../../sql/use-sql-runner.js';
+import { useAkzent } from '../akzent.js';
 
 /**
  * Runtime element: graphical multi-table SQL builder. Produces read-only SQL and runs it via the
  * RBAC-gated query route. The dialect controls the SQL generation (LIMIT vs. TOP, quoting).
  */
 export default function SqlBuilderElement({ element, appId }: ElementProps) {
+  const akzent = useAkzent();
   const { t } = useTranslation();
   const config = element.config as unknown as SqlBuilderConfig;
   const [model, setModel] = useState<SqlQueryModel>(config.model ?? emptyQueryModel());
@@ -46,7 +48,7 @@ export default function SqlBuilderElement({ element, appId }: ElementProps) {
       <button
         onClick={execute}
         disabled={isRunning || !query.trim()}
-        className="px-3 py-1 text-xs bg-blue-600 text-white rounded hover:bg-blue-700 disabled:opacity-50 transition-colors"
+        className={`px-3 py-1 text-xs rounded disabled:opacity-50 transition-colors ${akzent('knopf')}`}
       >
         {isRunning ? t('sql.running') : t('sql.run')}
       </button>

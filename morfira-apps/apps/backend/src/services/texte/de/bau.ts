@@ -64,6 +64,12 @@ export const BAU = {
   'bau.seiteLoeschen': 'Seite „{{titel}}“ (/{{slug}}) endgültig löschen',
   'bau.seiteLoeschenUnterseiten':
     'Seite „{{titel}}“ (/{{slug}}) samt {{n}} Unterseite(n) endgültig löschen',
+  'bau.elementeLoeschen': '{{n}} Elemente löschen: {{liste}}',
+  'bau.elementEintrag': '{{typ}} #{{id}} auf Seite #{{seite}}',
+  'bau.elementEintragRef': '{{typ}} #{{id}} („{{ref}}“) auf Seite #{{seite}}',
+  'bau.seitenLoeschen': '{{n}} Seiten endgültig löschen: {{liste}}',
+  'bau.seiteEintrag': '„{{titel}}“ (/{{slug}})',
+  'bau.seiteEintragUnterseiten': '„{{titel}}“ (/{{slug}}) samt {{n}} Unterseite(n)',
   'bau.variableEntfernen': 'App-Variable {{key}} entfernen',
   'bau.aktionEinschalten':
     'Aktion „{{name}}“ (#{{id}}) einschalten — sie läuft ohne Klick eines Menschen ({{von}}) und {{wirkung}}. Die Läufe verantwortest du.',
@@ -125,4 +131,5 @@ export const BAU = {
   'bau.befundKonsolenfehler': 'Fehler in der Browser-Konsole',
   'bau.befundApiFehler': 'fehlgeschlagener API-Aufruf',
   'bau.befundNichtFertig': 'Seite meldete nicht „fertig“ (Messung evtl. unvollständig)',
+  'bau.befundSeiteNichtGeladen': 'Seite nicht geladen (Messung zeigt einen Fehlerzustand)',
 } as const;

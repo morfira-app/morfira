@@ -6,6 +6,7 @@ import { useResolvedTemplate } from '../../page-context/use-element-value.js';
 import ElementChild from '../ElementChild.js';
 import { FlaechenBereich } from '../abschnitt.js';
 import { fachKinder, kindSpans, stapelFach } from '../fach-raster.js';
+import { useAkzent } from '../akzent.js';
 
 interface StepDef {
   label: string;
@@ -28,6 +29,7 @@ function StepLabel({ label }: { label: string }) {
  * the submit action reads them.
  */
 export default function WizardElement({ element, appId, pageId }: ElementProps) {
+  const akzent = useAkzent();
   const cfg = element.config as unknown as WizardConfig;
   const { t } = useTranslation();
   const reload = useReloadContext();
@@ -107,7 +109,7 @@ export default function WizardElement({ element, appId, pageId }: ElementProps) 
           <button
             type="button"
             onClick={() => setIdx((c) => Math.min(steps.length - 1, c + 1))}
-            className="px-3 py-1 text-xs bg-blue-500 text-white rounded hover:bg-blue-600"
+            className={`px-3 py-1 text-xs rounded ${akzent('knopfHell')}`}
           >
             {t('wizard.next')}
           </button>

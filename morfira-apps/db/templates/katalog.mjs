@@ -5,18 +5,25 @@
  *
  * Each entry: `name` (German — the migrations find their row by it, the gallery translates it via
  * `templates.catalog.<slug>`), `slug` (the same key: name in lowercase, umlauts spelled out, other
- * characters as `-`; it also names the translation overlay `i18n/<slug>.json`), `description`, `bundle`.
+ * characters as `-`; it also names the translation files `i18n/<slug>.json` and
+ * `i18n/content/<slug>.json`), `description`, `bundle`.
  *
- * The bundles here are German. Their translation is not part of the source: it lives in
- * `i18n/<slug>.json` as `{ "<json pointer>": { "de": "…", "en": "…" } }` and is laid over the bundle
- * with `applyTemplateOverlay` from `@morfira/builder-shared` (Mehrsprachigkeit AP5d, ADR 0026).
- * `dorfladen.mjs` and `architekturbuero.mjs` are regenerated from live apps and would lose anything
- * written into them; a regenerated text whose German changed is refused instead of shipped stale.
+ * The bundles here are German. Their translation is not part of the source — some of them are
+ * regenerated from live apps and would lose anything written into them. It lives in two files, and
+ * `shipped.mjs` puts the three together:
+ * - `i18n/<slug>.json` — the texts of pages, data model and sample rows, as
+ *   `{ "<json pointer>": { "de": "…", "en": "…" } }`, laid over the bundle as `$i18n` nodes
+ *   (Mehrsprachigkeit AP5d, ADR 0026). A text whose German changed is refused instead of shipped stale.
+ * - `i18n/content/<slug>.json` — what the app compares, stores and says, as `{ "<German>": "<English>" }`
+ *   (ADR 0640): the bundle carries it as a table, applied when an app is created.
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { discover } from './discover-app.mjs';
 import { architekturbuero } from './architekturbuero.mjs';
 import { dorfladen } from './dorfladen.mjs';
+import { dachdeckerei } from './dachdeckerei.mjs';
+import { elektroHandwerk } from './elektro-handwerk.mjs';
+import { galabau } from './galabau.mjs';
 import { handwerkRechnungen } from './handwerk-rechnungen.mjs';
 
 const lay = (items, gridCols = 12) => ({
@@ -1215,6 +1222,11 @@ export const TEMPLATES = [
   // (ADR 0493): sample data with dates relative to the day of creation.
   { name: 'Dorfladen', slug: 'dorfladen', description: 'Sortiment und Lieferanten, Wareneingang mit MHD-Kontrolle je Charge, Abschriften, Bestellvorschlag, HACCP-Kühlprotokoll und Vorbestellungen mit Abholliste für die Theke am Tablet. Mit Beispieldaten aus zwei Wochen Ladenbetrieb.', bundle: dorfladen },
   { name: 'Architekturbüro', slug: 'architekturbuero', description: 'Projekte mit Leistungsphasen nach HOAI, Honorarübersicht und Abschlagsrechnungen, Planliste mit Index und Versand, Termine und Fristen, Mängel und Zeiterfassung — der Wochenstart zeigt, was ansteht. Mit Beispieldaten aus einem Büro mit acht Mitarbeitenden.', bundle: architekturbuero },
+  // From the demo apps Dachdecker, Elektro and GaLaBau after their polishing runs (ADR 0634): look
+  // generation 2, sample data relative to the day of creation.
+  { name: 'Dachdeckerei', slug: 'dachdeckerei', description: 'Kunden und Objekte, Aufträge mit Positionen, Einsatzplanung der Kolonnen, Baustellenbericht am Tablet mit Zeiten, Material und Zusatzarbeiten, Rechnungen mit §35a-Lohnanteil, Geräte, Wartungsverträge und Zeitkonten. Mit Beispieldaten aus einem Betrieb mit acht Mitarbeitenden.', bundle: dachdeckerei },
+  { name: 'Elektrohandwerk', slug: 'elektrohandwerk', description: 'Aufträge mit Stundenzettel, Materialstamm und Verbrauch, Aufmaß und Rechnung, Störungsdienst und Prüfgeräte mit Prüffristen (DGUV V3) — die Startseite zeigt Termine, Störungen und fällige Prüfungen des Tages. Mit Beispieldaten aus einem Betrieb mit sechs Mitarbeitenden.', bundle: elektroHandwerk },
+  { name: 'Garten- und Landschaftsbau', slug: 'garten-und-landschaftsbau', description: 'Kunden und Objekte, Angebote mit Positionen, Aufträge und Kolonnen, Pflegeverträge mit erzeugten Pflegeterminen, Stunden, Material, Wetterausfälle und Rechnungen aus Auftrag oder Pflegeeinsätzen. Mit Beispieldaten aus einem Betrieb mit drei Kolonnen.', bundle: galabau },
 ];
 
 /** Where the translation of a template lies. */
@@ -1224,4 +1236,16 @@ export const overlayPath = (slug) => new URL(`./i18n/${slug}.json`, import.meta.
 export function readOverlay(slug) {
   const file = overlayPath(slug);
   return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
+}
+
+/** Where the content of a template lies in English (ADR 0640). */
+export const contentPath = (slug) => new URL(`./i18n/content/${slug}.json`, import.meta.url);
+
+/**
+ * The content of a template in English — select values, messages of its actions, words in its queries:
+ * `{ "<German>": "<English>" }`. `null` for a template that has none yet; its values stay German.
+ */
+export function readContent(slug) {
+  const file = contentPath(slug);
+  return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null;
 }

@@ -1,6 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../../../lib/api-client.js';
 
+/** The same object on every render — the table's filter choices are memoized on it. */
+const NO_VALUES: Record<string, string[]> = {};
+
 /**
  * Value pool of the `select` filters of a server-loaded table (S3).
  *
@@ -44,5 +47,5 @@ export function useServerFilterValues(opts: {
     placeholderData: (prev) => prev,
   });
 
-  return query.data?.data.values ?? {};
+  return query.data?.data.values ?? NO_VALUES;
 }

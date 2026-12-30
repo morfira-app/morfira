@@ -24,7 +24,7 @@ const {
   wirkungSatz,
 } = await import('../services/ai/agenten-automatik.js');
 const { AGENT_TOOLS } = await import('../services/ai/tools.js');
-const { bestaetigungsCode, verlangeBestaetigung } = await import('../services/ai/bestaetigung.js');
+const { verlangeBestaetigung } = await import('../services/ai/bestaetigung.js');
 const { runWithCostBearer } = await import('../services/ai/cost-bearer.js');
 
 const CONNECTOR = {
@@ -308,12 +308,7 @@ describe('Rückfrage mit Code — im Browser ja, über MCP ehrlich „nur ein Me
     ) as { executed: boolean; confirmationRequired: boolean };
     expect(offen).toMatchObject({ executed: false, confirmationRequired: true });
     expect(update).toBeNull();
-    const code = bestaetigungsCode(
-      { username: 'admin' },
-      1,
-      'update_workflow',
-      `9\n${JSON.stringify({})}\n${JSON.stringify(config)}`
-    );
+    const { code } = (ctx.confirmations as Array<{ code: string }>)[0]!;
     await runWithCostBearer(
       { bearer: 'admin', verantwortlich: 'admin', ausfuehrend: 'bau-assistent' },
       () =>

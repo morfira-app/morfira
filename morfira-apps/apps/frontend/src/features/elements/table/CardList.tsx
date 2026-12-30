@@ -239,35 +239,44 @@ export default function CardList({
         </div>
       )}
       {filterCols.length > 0 && (
-        <div
-          className="mb-2 grid shrink-0 gap-2"
-          style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 11rem), 1fr))' }}
-          data-testid="table-card-filters"
-        >
-          {filterCols.map((c) => {
-            const column = table.getColumn(c.id);
-            if (!column) return null;
-            return (
-              <label key={c.id} className="flex min-w-0 flex-col gap-0.5 text-xs">
-                <span className="text-gray-500 dark:text-gray-400">{c.header}</span>
-                <HeaderFilter
-                  column={column}
-                  filter={filterOf(c)!}
-                  selectValues={filterValues(c, data, i18n.language)}
-                  inputClassName={`${CARD_FILTER_CLS} ${akzent('fokusFilter')}`}
-                />
-              </label>
-            );
-          })}
-          {columnFilters.length > 0 && (
-            <button
-              type="button"
-              onClick={() => table.resetColumnFilters()}
-              className="min-h-11 self-end rounded border border-gray-200 px-3 text-sm text-gray-600 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-700"
-            >
-              {t('table.filterReset')}
-            </button>
-          )}
+        <div className="@container mb-2 shrink-0">
+          <div
+            className="grid gap-2"
+            style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 11rem), 1fr))' }}
+            data-testid="table-card-filters"
+          >
+            {filterCols.map((c) => {
+              const column = table.getColumn(c.id);
+              if (!column) return null;
+              const filter = filterOf(c)!;
+              // From … to with dates needs two columns as soon as there are two (2 × 11rem + gap).
+              const wide = filter.type === 'date' || filter.type === 'datetime';
+              return (
+                <label
+                  key={c.id}
+                  className={`flex min-w-0 flex-col gap-0.5 text-xs ${wide ? '@min-[22.5rem]:col-span-2' : ''}`.trimEnd()}
+                >
+                  <span className="text-gray-500 dark:text-gray-400">{c.header}</span>
+                  <HeaderFilter
+                    column={column}
+                    filter={filter}
+                    selectValues={filterValues(c, data, i18n.language)}
+                    inputClassName={`${CARD_FILTER_CLS} ${akzent('fokusFilter')}`}
+                    wrapRange
+                  />
+                </label>
+              );
+            })}
+            {columnFilters.length > 0 && (
+              <button
+                type="button"
+                onClick={() => table.resetColumnFilters()}
+                className="min-h-11 self-end rounded border border-gray-200 px-3 text-sm text-gray-600 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-700"
+              >
+                {t('table.filterReset')}
+              </button>
+            )}
+          </div>
         </div>
       )}
       <div className="min-h-0 flex-1 overflow-auto">
@@ -368,7 +377,9 @@ export default function CardList({
           <button
             type="button"
             onClick={() => setShown(shown + (step ?? shown))}
-            className="mt-3 w-full rounded border border-gray-200 px-3 py-2 text-sm text-gray-600 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-700"
+            data-testid="cards-more"
+            // 38 px on the desktop; on the tablet a 44 px target (finding BA13).
+            className="mt-3 w-full rounded border border-gray-200 px-3 py-2 text-sm text-gray-600 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-700 max-lg:min-h-11 pointer-coarse:min-h-11"
           >
             {t('table.cardsMore', { count: sorted.length - shown })}
           </button>

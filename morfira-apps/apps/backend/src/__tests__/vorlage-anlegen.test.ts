@@ -3,8 +3,9 @@ import { appBundleSchema, templateBundleSchema } from '@morfira/zod-schemas';
 
 /**
  * An app from a bilingual template (Mehrsprachigkeit AP5d, ADR 0026): data model and sample rows in
- * the language of the person who creates the app, pages bilingual, select values as they are — and
- * never an `$i18n` node in a table schema or a record.
+ * the language of the person who creates the app, pages bilingual — and never an `$i18n` node in a table
+ * schema or a record. With a table for its content (ADR 0640) values and messages follow as well; without
+ * one they stay as they are.
  */
 
 const clientQuery = vi.fn();
@@ -131,6 +132,65 @@ describe('vorlageAlsAppBuendel', () => {
   it('an $i18n label passes only as a template — a plain app bundle stays strict', () => {
     expect(templateBundleSchema.safeParse(VORLAGE).success).toBe(true);
     expect(appBundleSchema.safeParse(VORLAGE).success).toBe(false);
+  });
+});
+
+describe('vorlageAlsAppBuendel with a table for the content (ADR 0640)', () => {
+  const MIT_INHALT = {
+    ...VORLAGE,
+    pages: [
+      {
+        slug: 'liste',
+        meta: { title: de_en('Kontakte', 'Contacts') },
+        elements: [
+          {
+            element_type: 'table',
+            ref_name: 'liste',
+            config: {
+              columns: [{ field: 'typ', formatter: { params: { colors: { Kunde: 'gut' } } } }],
+            },
+            data_source: { type: 'sql', query: "SELECT * FROM kontakte WHERE typ = 'Kunde'" },
+          },
+        ],
+      },
+    ],
+    translations: {
+      from: 'de',
+      to: { en: { Kontaktverwaltung: 'Contacts', Kunde: 'Customer', Lieferant: 'Supplier' } },
+    },
+  };
+
+  it('stores, filters and colors the same word', async () => {
+    const bundle = await vorlageAlsAppBuendel(MIT_INHALT, () => 'en');
+    expect(bundle.application.name).toBe('Contacts');
+    expect(bundle.recordSchemas![0]!.fields[2]!.options).toEqual(['Customer', 'Supplier']);
+    expect(bundle.sampleRecords![0]!.rows[0]!['typ']).toBe('Customer');
+    const table = bundle.pages[0]!.elements[0]!;
+    expect(table.data_source).toMatchObject({
+      query: "SELECT * FROM kontakte WHERE typ = 'Customer'",
+    });
+    expect(table.config).toMatchObject({
+      columns: [{ field: 'typ', formatter: { params: { colors: { Customer: 'gut' } } } }],
+    });
+  });
+
+  it('the app carries no table: neither in the language of the template nor in another one', async () => {
+    for (const language of ['de', 'en', 'fr']) {
+      const bundle = await vorlageAlsAppBuendel(MIT_INHALT, () => language);
+      expect(bundle, language).not.toHaveProperty('translations');
+    }
+    const german = await vorlageAlsAppBuendel(MIT_INHALT, () => 'fr');
+    expect(german.recordSchemas![0]!.fields[2]!.options).toEqual(['Kunde', 'Lieferant']);
+  });
+
+  it('a plain app bundle drops the table instead of keeping it as a setting', () => {
+    const app = appBundleSchema.parse({ ...MIT_INHALT, recordSchemas: [], sampleRecords: [] });
+    expect(app).not.toHaveProperty('translations');
+  });
+
+  it('a table that is no table of words is refused', () => {
+    const broken = { ...MIT_INHALT, translations: { from: 'de', to: { en: { Kunde: 7 } } } };
+    expect(templateBundleSchema.safeParse(broken).success).toBe(false);
   });
 });
 

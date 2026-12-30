@@ -30,6 +30,8 @@ export interface FeldSicht {
   max?: number | string;
   maxLength?: number;
   auto?: Record<string, unknown>;
+  /** Default value of a new record — without it a re-definition removed it unseen (ADR 0642). */
+  default?: unknown;
   // Meaning (ADR 0245) — maintained by people, for the AI the key to abbreviations and metrics.
   description?: string;
   synonyms?: string[];
@@ -86,6 +88,8 @@ export function feldSicht(fields: unknown): FeldSicht[] {
         if (typeof v === 'number' || typeof v === 'string') sicht[k] = v;
       }
       if (typeof f['maxLength'] === 'number') sicht.maxLength = f['maxLength'];
+      if (f['default'] !== undefined && f['default'] !== null && f['default'] !== '')
+        sicht.default = f['default'];
       const ref = f['reference'] as { collection?: unknown; display?: unknown } | undefined;
       if (ref && typeof ref.collection === 'string') {
         sicht.reference = {

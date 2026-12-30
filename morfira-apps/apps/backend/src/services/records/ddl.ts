@@ -65,6 +65,7 @@ import {
   regelConstraint,
   syncAblauf,
 } from './regeln.js';
+import { haltloseRegeln, haltloseRegelnFehler, ohneRegeln } from './geerbte-regeln.js';
 import {
   addZaehlregeln,
   assertZaehlregelnGueltig,
@@ -565,6 +566,12 @@ export interface ApplySchemaOptions {
    */
   protection?: 'keep' | 'replace';
   /**
+   * An inherited rule the new state has no field for (ADR 0642): `reject` (default) refuses and names
+   * it — whoever removes a field decides about its rule. `drop` lets it go **as a loss**, so only with
+   * `confirmLoss`: the return to a whole older state, which cannot know the rule.
+   */
+  haltloseRegeln?: 'reject' | 'drop';
+  /**
    * Reading per field with a type change (new field name, ADR 0267). Without it the recommended one — the one with
    * the fewest losses, the same one the preview names.
    */
@@ -583,6 +590,8 @@ interface AppliedChange extends ApplySchemaResult {
   changes: SchemaChange[];
   /** Snapshot before the loss (ADR 0232). */
   snapshotId?: number;
+  /** Rules that went because the new state has no field for them (ADR 0642). */
+  rulesRemoved?: string[];
 }
 
 /** A schema as a log value: fields complete — the diff does not name every change. */
@@ -624,6 +633,7 @@ async function auditStructureChange(
       ...(applied.lostValues > 0 ? { lostValues: applied.lostValues } : {}),
       ...(opts.dependentQueries ? { dependentQueries: opts.dependentQueries } : {}),
       ...(applied.snapshotId !== undefined ? { snapshotId: applied.snapshotId } : {}),
+      ...(applied.rulesRemoved ? { rulesRemoved: applied.rulesRemoved } : {}),
     },
   });
 }
@@ -632,16 +642,28 @@ async function auditStructureChange(
 export interface SchemaLoss {
   /** Set only if several collections are reconciled at once (bundle). */
   collection?: string;
+  /** The field — or the name of the rule, for the kinds `rule_removed`, `transition_removed`, `group_rule_removed`. */
   field: string;
   kind: string;
+  /** Values that would be lost; 0 for a rule. */
   values: number;
 }
+
+/** A loss that is a rule, not values (ADR 0642). */
+const REGEL_VERLUSTE: ReadonlySet<string> = new Set([
+  'rule_removed',
+  'transition_removed',
+  'group_rule_removed',
+]);
 
 export class SchemaLossError extends RecordValidationError {
   constructor(public readonly losses: SchemaLoss[]) {
     super(
       losses.map((l) => {
         const name = l.collection ? `${l.collection}.${l.field}` : l.field;
+        if (REGEL_VERLUSTE.has(l.kind)) {
+          return `${name}: this rule reads a field that is missing or different in the new state and would be removed — confirm to proceed`;
+        }
         return l.kind === 'field_removed'
           ? `${name}: removing the field deletes ${l.values} value(s) — confirm to proceed`
           : `${name}: ${l.values} value(s) do not fit the new type and would be emptied — confirm to proceed`;
@@ -713,6 +735,8 @@ export async function applyCollectionSchemas(
     savedQueries?: SavedQueryInput[];
     /** Protection (ADR 0320): a bundle is a whole state (`replace`), a DDL script is not (`keep`). */
     protection?: 'keep' | 'replace';
+    /** Inherited rules without a field (ADR 0642): a whole state lets them go as a loss (`drop`). */
+    haltloseRegeln?: 'reject' | 'drop';
   } & ({ measureOnly: true } | { measureOnly?: false; actor: DdlActor })
 ): Promise<void> {
   const applied: Array<{
@@ -739,6 +763,7 @@ export async function applyCollectionSchemas(
           // A bundle is a whole state — including its meaning (ADR 0245).
           meanings: 'replace',
           protection: opts.protection ?? 'keep',
+          ...(opts.haltloseRegeln ? { haltloseRegeln: opts.haltloseRegeln } : {}),
           confirmLoss: opts.confirmLoss === true,
           ...(opts.measureOnly ? {} : { snapshotBy: opts.actor.username }),
         });
@@ -746,7 +771,11 @@ export async function applyCollectionSchemas(
       } catch (err) {
         // A loss is a JS error before any ALTER of this collection — the transaction stays
         // usable, the remaining collections are still counted.
-        if (!(err instanceof SchemaLossError)) throw err;
+        if (!(err instanceof SchemaLossError)) {
+          // Which table — the caller has a whole list and nothing in the finding says it.
+          if (err instanceof RecordValidationError) err.collection = collection;
+          throw err;
+        }
         losses.push(...err.losses.map((l) => ({ ...l, collection })));
       }
     }
@@ -811,7 +840,14 @@ async function applyOnClient(
   // Rules, status chains, “append only” (ADR 0405/0406): what a path does not name stays — also with
   // `protection: 'replace'`. Then the formulas against the fields: a rule on a removed or
   // misspelled field fails here with its name, not later as an SQL error.
+  const genannt = schema;
   schema = keepFachregeln(before ?? {}, schema, opts.renames ?? []);
+  // An inherited rule can read a field the new state does not have (ADR 0642).
+  const haltlos = await haltloseRegeln(db, appId, genannt, schema);
+  if (haltlos.length > 0) {
+    if (opts.haltloseRegeln !== 'drop') throw haltloseRegelnFehler(haltlos);
+    schema = ohneRegeln(schema, haltlos);
+  }
   // Row access (ADR 0625): likewise — a path that does not name it keeps it, with renamed fields.
   schema = keepRowAccess(before?.rowAccess, schema, opts.renames ?? []);
   await assertZeilenregel(db, appId, collection, schema, before);
@@ -904,7 +940,14 @@ async function applyOnClient(
         losses.push({ field: c.field, kind: 'type_changed', values: outcome.lost });
     }
   }
-  if (losses.length > 0 && !opts.confirmLoss) throw new SchemaLossError(losses);
+  const regelVerluste: SchemaLoss[] = haltlos.map((h) => ({
+    field: h.name,
+    kind: h.kind,
+    values: 0,
+  }));
+  if (losses.length + regelVerluste.length > 0 && !opts.confirmLoss) {
+    throw new SchemaLossError([...losses, ...regelVerluste]);
+  }
   const lostValues = losses.reduce((sum, l) => sum + l.values, 0);
 
   // 1a) Confirmed loss: first back up the whole table, then change — in this transaction
@@ -1190,6 +1233,7 @@ async function applyOnClient(
     before,
     changes,
     ...(snapshotId !== undefined ? { snapshotId } : {}),
+    ...(haltlos.length > 0 ? { rulesRemoved: haltlos.map((h) => h.name) } : {}),
   };
 }
 

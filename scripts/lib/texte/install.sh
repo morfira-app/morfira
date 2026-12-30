@@ -25,6 +25,24 @@ suite_text install.option_unbekannt \
 suite_text install.env_existiert \
   "✗ %s existiert bereits — Abbruch (Schutz vor Secret-Verlust)." \
   "✗ %s already exists — aborting (protects the existing secrets)."
+suite_text install.reste_titel \
+  "✗ Auf diesem Rechner liegen schon Daten einer Morfira-Installation (Docker-Projekt „%s“) — Abbruch, nichts geändert." \
+  "✗ This machine already holds data of a Morfira installation (Docker project “%s”) — aborting, nothing changed."
+suite_text install.reste_volumes \
+  "  Datenbereiche (Volumes): %s" \
+  "  Data volumes: %s"
+suite_text install.reste_container \
+  "  Datenbank-Container: %s" \
+  "  Database container: %s"
+suite_text install.reste_warum \
+  "  Eine neue Installation erzeugt neue Passwörter. Die vorhandene Datenbank kennt sie nicht — der Start würde scheitern." \
+  "  A new installation creates new passwords. The existing database does not know them — the start would fail."
+suite_text install.reste_weiterarbeiten \
+  "  • Ist es eine Installation, die Sie weiter nutzen: in ihrem Ordner weiterarbeiten, aktualisieren mit scripts/upgrade.sh." \
+  "  • If it is an installation you keep using: carry on in its folder and update with scripts/upgrade.sh."
+suite_text install.reste_loeschen \
+  "  • Ist es ein Überbleibsel, das weg darf: erst sichern (scripts/backup.sh in ihrem Ordner), dann\n      docker compose -p %s down -v; docker rm -f %s; docker volume rm %s\n    Das löscht ALLE Daten darin. Danach scripts/install.sh erneut aufrufen." \
+  "  • If it is a leftover that may go: back it up first (scripts/backup.sh in its folder), then\n      docker compose -p %s down -v; docker rm -f %s; docker volume rm %s\n    This deletes ALL data in them. Then run scripts/install.sh again."
 suite_text install.titel \
   "== Morfira — Produktions-Installation ==" \
   "== Morfira — production installation =="

@@ -65,6 +65,8 @@ export const ACTION_STEP_SPECS: Record<string, HelpSpec> = {
     tips: [
       'Nur SELECT — für Schreibzugriffe `write` oder `upsert_record` nutzen.',
       'Niemals Werte in den SQL-String einsetzen; immer `${…}`-Token verwenden (injektionssicher).',
+      "Ein Platzhalter mitten in einem Text in Anführungszeichen wird **nicht** ersetzt, und der Schritt bricht ab — verketten: `'%' || ${params.suche} || '%'`. Füllt der Platzhalter die Anführungszeichen ganz aus, ist das in Ordnung.",
+      '„Probleme“ im Editor und `check_app` lassen die Datenbank das SQL von `query` und `write` lesen, **ohne es auszuführen**: Unbekannte Spalten, unbekannte Funktionen und unpassende Typen stehen dort, bevor jemand den Knopf drückt (ADR 0641). Ob ein Wert zur Laufzeit passt, zeigt erst der Testlauf.',
     ],
     related: [
       'write – schreibende SQL',
@@ -104,6 +106,7 @@ export const ACTION_STEP_SPECS: Record<string, HelpSpec> = {
     ],
     tips: [
       'Für App-eigene Daten besser `upsert_record`/`delete_record` (Record-Store) statt roher SQL.',
+      'Der Testlauf führt `write` nicht aus. Ein Fehler im SQL steht deshalb unter „Probleme“ — die Datenbank liest die Anweisung dort, ohne sie auszuführen (siehe `query`).',
     ],
     related: ['query – lesen', 'upsert_record – Record-Store schreiben'],
   },

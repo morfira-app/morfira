@@ -208,9 +208,13 @@ describe('Befund 2: Vorschau vor dem Import', () => {
   });
 
   it('beide Import-Wege holen die Vorschau und fragen, bevor sie importieren', () => {
-    for (const datei of ['AdminAppsList.tsx', 'AdminTemplates.tsx']) {
+    // A template file has a preview of its own (ADR 0638): the app preview rejects bilingual templates.
+    for (const [datei, adresse] of [
+      ['AdminAppsList.tsx', '/api/admin/apps/import/preview'],
+      ['AdminTemplates.tsx', '/api/admin/app-templates/import/preview'],
+    ] as const) {
       const src = readFileSync(resolve(process.cwd(), 'src/features/admin', datei), 'utf8');
-      const vorschau = src.indexOf("'/api/admin/apps/import/preview'");
+      const vorschau = src.indexOf(`'${adresse}'`);
       const frage = src.indexOf('await confirm(', vorschau);
       const import_ = src.indexOf('importMutation.mutate(', frage);
       expect(vorschau, `${datei}: keine Vorschau`).toBeGreaterThan(0);

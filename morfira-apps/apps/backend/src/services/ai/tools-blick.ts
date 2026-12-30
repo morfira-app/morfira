@@ -21,6 +21,7 @@ import { AppError } from '../../middleware/error-handler.js';
 import { assertPluginUrl } from '../actions/url-guard.js';
 import { guardedFetch, readBodyText } from '../http-fetch.js';
 import {
+  nurHinweis,
   blickText,
   bewerteBlick,
   type Ansicht,
@@ -153,7 +154,9 @@ export async function blickAufSeite(
   const row = res.rows[0];
   if (!row) throw new AppError(404, 'NOT_FOUND', `no active page "${slug}" in app ${appId}`);
   const pfad = `/${row.app_slug}/${row.page_slug}`;
-  const token = signToken({ ...sitzung }, TOKEN_SEKUNDEN);
+  // `blick` opens nothing — it only lets the rate limiter count the look's page loads per person
+  // instead of against the service's one address (BA20, `middleware/rate-limit.ts`).
+  const token = signToken({ ...sitzung, blick: true }, TOKEN_SEKUNDEN);
   const teile: BlickTeil[] = [];
   for (const ansicht of ansichten) {
     const ergebnis = await einBlick(config.blickUrl, pfad, token, ansicht, fotos.includes(ansicht));
@@ -173,7 +176,7 @@ const lookAtPage: AgentTool = {
     name: 'look_at_page',
     description:
       'LOOK at a page as it renders in a browser, as the user who started this run, and get what is visibly wrong: empty space below elements, lists that scroll inside while the page scrolls too (double scrolling), content cut off behind an inner scroll edge, words broken mid-word, failed data sources, browser console and API errors — and on tablet touch targets under 44px. ' +
-      'Call it ONCE after you built or re-laid out a page (after layout_page), fix what it reports, and call it once more to confirm. "nothing found" means the page renders clean — do not call it again "to be sure". ' +
+      'Call it ONCE after you built or re-laid out a page (after layout_page), fix what it reports, and call it once more to confirm. "nothing found" or only lines under "Notes" mean the page renders clean — do not call it again "to be sure". ' +
       'Where the privacy settings allow it, a scaled-down screenshot per viewport is attached: check it against the listed points and fix what you see; otherwise "screenshots.reason" says why there is none. Read-only.',
     input_schema: {
       type: 'object',
@@ -255,7 +258,8 @@ const lookAtPage: AgentTool = {
       .join(' ');
     return JSON.stringify({
       available: true,
-      findings: blick.teile.reduce((n, t) => n + t.befunde.length, 0),
+      // Defects only (ADR 0637): counted together, a page with nothing but notes read as faulty.
+      findings: blick.teile.reduce((n, t) => n + t.befunde.filter((b) => !nurHinweis(b)).length, 0),
       report: blick.teile.map((t) => blickText(blick.pfad, t.ansicht, t.ergebnis)).join('\n\n'),
       // With image: which views; without: the reason in one sentence (E4 — "the answer says so").
       screenshots:

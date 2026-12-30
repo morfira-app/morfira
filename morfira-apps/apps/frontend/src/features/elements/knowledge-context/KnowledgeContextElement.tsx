@@ -8,6 +8,7 @@ import { useResolvedTemplate } from '../../page-context/use-element-value.js';
 import type { ElementProps } from '../registry.js';
 import { useFormatLocale } from '../../../lib/format-locale.js';
 import { apiErrorLine } from '../../../lib/api-error-text.js';
+import { useAkzent } from '../akzent.js';
 import i18n from 'i18next';
 
 interface KnowledgeContextConfig {
@@ -49,6 +50,7 @@ const LEVELS: Level[] = ['record', 'field', 'table'];
  * note to the context and opens it in the Knowledge app for writing.
  */
 export default function KnowledgeContextElement({ element, initialData, appId }: ElementProps) {
+  const akzent = useAkzent();
   const cfg = element.config as unknown as KnowledgeContextConfig;
   const { t } = useTranslation();
   const collection = (cfg.collection ?? '').trim();
@@ -162,7 +164,7 @@ export default function KnowledgeContextElement({ element, initialData, appId }:
             <button
               type="submit"
               disabled={!newTitle.trim() || create.isPending}
-              className="text-xs px-2 py-1 rounded bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50"
+              className={`text-xs px-2 py-1 rounded disabled:opacity-50 ${akzent('knopf')}`}
             >
               {t('knowledgeContext.createSubmit')}
             </button>

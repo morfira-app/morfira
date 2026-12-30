@@ -1,70 +1,47 @@
+import {
+  isCreateField,
+  isPresetField,
+  writtenField,
+  type AddRowInput,
+  type EditConfigDef,
+  type OptionsSourceDef,
+  type SchemaFieldRef,
+} from '@morfira/builder-shared';
+
 /**
  * Inline editing for the `table` element (T4) — pure parts. The table never writes
  * itself: a cell save / new row runs a configured action (write step, transactional,
  * audited, RBAC-gated server-side) with the values below as action params.
- */
-/**
- * When an editable column permits input. Creating and changing are not the same operation:
- * a document number is set on create and never again, an edit note the
- * other way around. Without this distinction you had to decide on one of the two.
  *
- * `preset` (ADR 0258) means: **no** input, neither on create nor on change — on create
- * the prefill silently travels along (`${user.USERNAME}`, `${sys.TODAY}`). Until then a
- * prefill on a non-editable column counted as capture in the create check, but was never sent
- * at runtime: the check was green, and every create failed anyway.
+ * The edit rule of a column and its scopes live in `@morfira/builder-shared` (ADR 0641): the page
+ * generator, the create check and `check_app` read the same one. Here is what only the browser needs.
  */
-export type EditScope = 'always' | 'create' | 'update' | 'preset';
+export {
+  isCellEditable,
+  isCreateField,
+  isPresetField,
+  writtenField,
+} from '@morfira/builder-shared';
+export type { EditConfigDef, OptionsSourceDef } from '@morfira/builder-shared';
 
-export interface EditConfigDef {
-  editable?: boolean;
-  inputType?:
-    | 'text'
-    | 'number'
-    | 'date'
-    | 'datetime'
-    | 'select'
-    | 'autocomplete'
-    | 'checkbox'
-    | 'textarea';
-  required?: boolean;
-  min?: number;
-  max?: number;
-  /** Regex the (string) value must fully match. */
-  pattern?: string;
-  /** select only: static option values (label = value). */
-  options?: string[];
-  /**
-   * select only (T4): dynamic options sourced from another page element's value
-   * (its resolved rows). Reactive — options follow the source element's reloads.
-   */
-  optionsSource?: OptionsSourceDef;
-  /** Prefill on create; token-capable (`${user.NAME}`, `${sys.TODAY}`). Never on change. */
-  defaultValue?: string;
-  /** Hint in the empty input field. */
-  placeholder?: string;
-  /** Where the column permits input (default: everywhere). */
-  scope?: EditScope;
+/** Target table and display field of a relation. */
+export interface ReferenceTarget {
+  collection: string;
+  display?: string;
 }
 
-// Deliberately **no** type predicate (`edit is EditConfigDef`), although it would have freed the call sites from a
-// `!`: the statement holds only in one direction. A `false` does not mean “no
-// EditConfigDef” — it means “one that has no business here” (`scope: 'update'`). TypeScript
-// would derive `undefined` from it in the else branch and silently let wrong code through; exactly that
-// was noticed while building the create check. Whoever needs the narrowing checks `edit &&` before it.
-
-/** Does this column allow changing an existing row? */
-export function isCellEditable(edit: EditConfigDef | undefined): boolean {
-  return edit?.editable === true && edit.scope !== 'create' && edit.scope !== 'preset';
+/**
+ * The edit rule as the running table uses it. The target of a relation is never configured on the
+ * column — it is in the data model and is added when the table has loaded it
+ * ({@link withSchemaReferences}).
+ */
+export interface RuntimeEdit extends EditConfigDef {
+  reference?: ReferenceTarget;
 }
 
-/** Does this column belong in the create form (window, draft row)? */
-export function isCreateField(edit: EditConfigDef | undefined): boolean {
-  return edit?.editable === true && edit.scope !== 'update' && edit.scope !== 'preset';
-}
-
-/** Does this column silently set its prefill on create, without anyone entering anything? */
-export function isPresetField(edit: EditConfigDef | undefined): boolean {
-  return edit?.editable === true && edit.scope === 'preset';
+/** One input of the create form, ready to be drawn. */
+export interface AddRowField extends AddRowInput {
+  edit: RuntimeEdit;
 }
 
 /**
@@ -108,20 +85,31 @@ export function ereignisVorbelegung(
 /**
  * The silent prefills on create (`scope: 'preset'`): per column the resolved
  * `defaultValue`, resolved **on submit** — `${sys.NOW}` means the time of saving,
- * not that of opening. An entered value wins; the caller lays it on top.
+ * not that of opening. An entered value wins; the caller lays it on top. Named by the field the
+ * column writes: for a relation that is the key, not the label it shows (ADR 0641).
  */
 export function presetCreateValues(
   columns: ReadonlyArray<{ field: string; edit?: EditConfigDef }>,
-  resolve: (template: string) => string
+  resolve: (template: string) => string,
+  fields?: readonly SchemaFieldRef[]
 ): Record<string, string> {
   const values: Record<string, string> = {};
   for (const col of columns) {
     if (!isPresetField(col.edit)) continue;
     const preset = col.edit?.defaultValue;
     if (preset === undefined || preset === '') continue;
-    values[col.field] = resolve(preset);
+    values[writtenField(col, fields)] = resolve(preset);
   }
   return values;
+}
+
+/** Is the value chosen from a list? A `<select>` needs a background of its own to stay readable. */
+export function isSelectLike(edit: EditConfigDef): boolean {
+  return (
+    edit.inputType === 'select' ||
+    edit.inputType === 'autocomplete' ||
+    edit.inputType === 'reference'
+  );
 }
 
 /**
@@ -161,6 +149,30 @@ export function withSchemaOptions<C extends { field: string; edit?: EditConfigDe
   });
 }
 
+/**
+ * Gives every relation its target from the data model (ADR 0641): column configuration and create
+ * form only say “this is a relation”. Without a data model the target stays missing — the choice
+ * then offers only the value that is there. Unchanged columns come back as they are, so that
+ * downstream memos do not recalculate.
+ */
+export function withSchemaReferences<C extends { field: string; edit?: RuntimeEdit }>(
+  columns: readonly C[],
+  fields: readonly SchemaFieldRef[] | undefined
+): readonly C[] {
+  if (!fields || !columns.some((c) => c.edit?.inputType === 'reference')) return columns;
+  return columns.map((c) => {
+    if (c.edit?.inputType !== 'reference') return c;
+    const name = writtenField(c, fields);
+    const target = fields.find((f) => f.name === name)?.reference;
+    if (!target?.collection) return c;
+    const reference: ReferenceTarget = {
+      collection: target.collection,
+      ...(target.display ? { display: target.display } : {}),
+    };
+    return { ...c, edit: { ...c.edit, reference } };
+  });
+}
+
 /** Two digits with a leading zero — for the parts of a local point in time. */
 const zwei = (n: number) => String(n).padStart(2, '0');
 
@@ -194,15 +206,6 @@ export function fromDatetimeLocal(local: string): string {
     `T${zwei(d.getHours())}:${zwei(d.getMinutes())}:${zwei(d.getSeconds())}` +
     `${versatz < 0 ? '-' : '+'}${zwei(Math.floor(abs / 60))}:${zwei(abs % 60)}`
   );
-}
-
-export interface OptionsSourceDef {
-  /** Ref name of the element whose value (row array) supplies the options. */
-  ref: string;
-  /** Row field used as the option value. */
-  valueField: string;
-  /** Row field used as the option label; falls back to the value. */
-  labelField?: string;
 }
 
 export interface SelectOption {

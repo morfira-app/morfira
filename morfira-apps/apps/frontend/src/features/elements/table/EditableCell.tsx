@@ -2,7 +2,12 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next';
 import type { CellEditSession } from './cell-edit-session.js';
 import { describeCellSaveError, type CellSaveProblem } from './cell-save-problem.js';
-import { validateEditValue, type EditConfigDef, type SaveOutcome } from './table-edit.js';
+import {
+  isSelectLike,
+  validateEditValue,
+  type RuntimeEdit,
+  type SaveOutcome,
+} from './table-edit.js';
 import CellSaveError from './CellSaveError.js';
 import EditInput from './EditInput.js';
 
@@ -18,19 +23,25 @@ import EditInput from './EditInput.js';
  * (ADR 0266) — instead of just “Speichern fehlgeschlagen” (saving failed).
  */
 export default function EditableCell({
+  appId,
   display,
   field,
   value,
+  valueLabel,
   edit,
   onSave,
   session,
 }: {
+  appId: number;
   /** Formatted read view of the cell. */
   display: ReactNode;
-  /** Field name of the column — assigns the findings of the server to this cell. */
+  /** The field the cell writes — assigns the findings of the server to this cell. */
   field: string;
+  /** The stored value of that field; for a relation the key, while `display` shows its label. */
   value: unknown;
-  edit: EditConfigDef;
+  /** Relation only: the label of the current value. */
+  valueLabel?: string;
+  edit: RuntimeEdit;
   /** Persists the new value; the outcome carries the error when it failed. */
   onSave: (newValue: string) => Promise<SaveOutcome>;
   /** The edit session of the table — it keeps at most one cell open. */
@@ -124,17 +135,17 @@ export default function EditableCell({
       : 'border-blue-300 dark:border-blue-800 focus:ring-blue-400'
   }`;
 
-  const selectLike = edit.inputType === 'select' || edit.inputType === 'autocomplete';
-
   return (
     <span className="block" onDoubleClick={(e) => e.stopPropagation()}>
       <EditInput
+        appId={appId}
         edit={edit}
         value={draft}
+        {...(valueLabel !== undefined && draft === String(value ?? '') ? { valueLabel } : {})}
         onChange={setDraft}
         onCommit={(v) => void save(v)}
         onCancel={cancel}
-        className={selectLike ? `${inputCls} bg-white dark:bg-gray-800` : inputCls}
+        className={isSelectLike(edit) ? `${inputCls} bg-white dark:bg-gray-800` : inputCls}
         disabled={saving}
         autoFocus
         {...(edit.placeholder !== undefined ? { placeholder: edit.placeholder } : {})}

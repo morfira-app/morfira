@@ -149,14 +149,15 @@ export async function assertVertragErfuellt(
   } catch {
     return; // a broken config fails in the engine with its own message
   }
-  const { problems } = checkActionParams(vertrag, params, { unknown: 'ignore' });
+  const { problems, issues } = checkActionParams(vertrag, params, { unknown: 'ignore' });
   if (problems.length > 0) {
+    // The findings travel in the shape of a rejected record (ADR 0641): the page names the field by its
+    // label and says what is wrong in the person's language.
     throw new AppError(
       400,
       'VALIDATION_ERROR',
-      `The parameters do not match the action's contract: ${problems.join('; ')}`
-    ).withMessageKey('serverErrors.seitenAktionen.paramsMismatch', {
-      problems: problems.join('; '),
-    });
+      `The parameters do not match the action's contract: ${problems.join('; ')}`,
+      { record: { issues } }
+    ).withMessageKey('serverErrors.seitenAktionen.paramsMismatch');
   }
 }

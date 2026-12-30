@@ -7,6 +7,9 @@ import { useNotificationsStore } from './notifications-store.js';
 import { stehtFest, toastTon } from './toast-ton.js';
 import { schrittFehlerSatz } from '../shared/schritt-fehler-satz.js';
 
+const TOAST_CLS =
+  'flex max-w-sm items-start gap-2 rounded-lg border border-gray-100 bg-white px-4 py-2.5 text-sm shadow-lg dark:border-gray-700 dark:bg-gray-800';
+
 /**
  * Live action-run feedback driven by SSE `action:progress`/`action:completed`/`action:failed`.
  * Running toasts persist; finished ones auto-dismiss shortly after.
@@ -16,6 +19,9 @@ import { schrittFehlerSatz } from '../shared/schritt-fehler-satz.js';
  * way on. The run itself knows everything — step, output, error —, but from here one could not
  * get there. That is why a failed toast **stays** until it is clicked away: an error that
  * disappears by itself is an error that nobody read.
+ *
+ * The same place shows what failed **without** a run (ADR 0641): a request the server refused, or one
+ * without an answer. There is no run to look at — only the reason.
  */
 export function RunProgressToasts({
   onBelegt,
@@ -32,6 +38,8 @@ export function RunProgressToasts({
   const navigate = useNavigate();
   const runs = useNotificationsStore((s) => s.runs);
   const dismissRun = useNotificationsStore((s) => s.dismissRun);
+  const failures = useNotificationsStore((s) => s.failures);
+  const dismissFailure = useNotificationsStore((s) => s.dismissFailure);
   // The run is in the instance's monitoring — for admins only (`/api/admin/*`). A non-admin
   // landed via the button in an endless "Laden…" (loading) with a 403 in the background; there is
   // no way to the run that he may see. The message itself (what went wrong) he still gets.
@@ -46,15 +54,15 @@ export function RunProgressToasts({
 
   const entries = Object.values(runs);
   const stapel = useRef<HTMLDivElement>(null);
-  const stehend = entries.some(stehtFest);
+  const stehend = entries.some(stehtFest) || failures.length > 0;
   // Measure after drawing: the height depends on the text of the message.
   useLayoutEffect(() => {
     const hoehe = stehend && stapel.current ? stapel.current.getBoundingClientRect().height : 0;
     onBelegt?.(hoehe > 0 ? Math.ceil(hoehe) + 16 : 0);
-  }, [runs, stehend, onBelegt]);
+  }, [runs, failures, stehend, onBelegt]);
   useEffect(() => () => onBelegt?.(0), [onBelegt]);
 
-  if (entries.length === 0) return null;
+  if (entries.length === 0 && failures.length === 0) return null;
 
   // The monitoring lives outside any app (ADR 0434) — the button now leads there also outside an
   // app; before, it silently did nothing there.
@@ -74,10 +82,7 @@ export function RunProgressToasts({
       {entries.map((r) => {
         const { ton, bleibt } = toastTon(r);
         return (
-          <div
-            key={r.runId}
-            className="flex max-w-sm items-start gap-2 rounded-lg border border-gray-100 bg-white px-4 py-2.5 text-sm shadow-lg dark:border-gray-700 dark:bg-gray-800"
-          >
+          <div key={r.runId} className={TOAST_CLS}>
             {ton === 'laeuft' && (
               <Loader2 size={16} className="mt-0.5 shrink-0 animate-spin text-blue-500" />
             )}
@@ -130,6 +135,26 @@ export function RunProgressToasts({
           </div>
         );
       })}
+      {failures.map((f) => (
+        <div key={`${f.title}\u0000${f.detail ?? ''}`} role="alert" className={TOAST_CLS}>
+          <XCircle size={16} className="mt-0.5 shrink-0 text-red-500 dark:text-red-400" />
+          <div className="min-w-0 text-gray-700 dark:text-gray-200">
+            <span>{f.title}</span>
+            {f.detail && (
+              <span className="mt-0.5 block break-words text-xs text-red-600 dark:text-red-400">
+                {f.detail}
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={() => dismissFailure(f)}
+              className="mt-1 block text-xs text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300"
+            >
+              {t('common.close')}
+            </button>
+          </div>
+        </div>
+      ))}
     </div>
   );
 }

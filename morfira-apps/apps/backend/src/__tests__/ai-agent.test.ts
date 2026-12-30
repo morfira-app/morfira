@@ -354,6 +354,31 @@ describe('agent tool surface (security)', () => {
     expect(out.variables).toEqual(['API_KEY']);
   });
 
+  // ADR 0635: a help text over 600 characters came back cut, and no tool returned the rest — the
+  // assistant asked the user for the help of its own app. `fullHelp` names the pages to return whole.
+  it('get_app_overview liefert die Hilfe der genannten Seiten ganz, sonst gekürzt mit Wegweiser', async () => {
+    const lang = 'Satz. '.repeat(200).trim();
+    queryMock
+      .mockResolvedValueOnce({ rows: [{ id: 1, slug: 'demo', name: 'Demo' }], rowCount: 1 })
+      .mockResolvedValueOnce({
+        rows: [
+          { id: 10, slug: 'rechnungen', title: 'Rechnungen', help: lang },
+          { id: 11, slug: 'kunden', title: 'Kunden', help: lang },
+        ],
+        rowCount: 2,
+      })
+      .mockResolvedValue({ rows: [], rowCount: 0 });
+    const ov = AGENT_TOOLS.find((t) => t.definition.name === 'get_app_overview')!;
+    const out = JSON.parse(
+      await ov.handler({ fullHelp: ['rechnungen'] }, { appId: 1, username: 'admin' })
+    ) as { pages: Array<{ slug: string; help?: string }> };
+    const hilfe = Object.fromEntries(out.pages.map((p) => [p.slug, p.help]));
+    expect(hilfe['rechnungen']).toBe(lang);
+    expect(hilfe['kunden']).toMatch(
+      /… \[truncated, 1199 characters — fullHelp: \["kunden"\] returns it whole\]$/
+    );
+  });
+
   it('get_config_help returns schema fields AND the curated help doc (ADR 0060)', async () => {
     queryMock
       .mockResolvedValueOnce({
@@ -639,6 +664,9 @@ describe('agent tool surface (security)', () => {
       if (/INSERT INTO\s+app\.application_page_element/.test(sql))
         return { rows: [{ id: 51 }], rowCount: 1 };
       if (/FROM app\.application_page\b/.test(sql)) return { rows: [{ id: 7 }], rowCount: 1 };
+      // The action the row action points to exists (BA19 checks it).
+      if (/FROM app\.application_action/.test(sql))
+        return { rows: [{ id: 7, name: 'Freigeben' }], rowCount: 1 };
       if (/count/i.test(sql)) return { rows: [{ n: '0' }], rowCount: 1 };
       return { rows: [], rowCount: 1 };
     });
@@ -812,10 +840,65 @@ describe('agent tool surface (security)', () => {
       },
       { appId: 1, username: 'admin' }
     );
-    const def = JSON.parse((queryMock.mock.calls[2]![1] as unknown[])[2] as string) as {
+    // Found by the statement, not by position: a list of plain names reads the data model first (ADR 0641).
+    const upsert = queryMock.mock.calls.find((c) =>
+      /ON CONFLICT \(page_id, breakpoint\)/.test(String(c[0]))
+    )!;
+    const def = JSON.parse((upsert[1] as unknown[])[2] as string) as {
       items: Array<{ elementId: number; h: number }>;
     };
     expect(def.items.find((i) => i.elementId === 2)!.h).toBe(3);
+  });
+
+  it('layout_page rechnet mit, was das Formular aus dem Datenmodell ergänzt (ADR 0641)', async () => {
+    // The list names two of four fields; the form asks for the two required ones as well.
+    const modell = ['kunde', 'datum', 'grund', 'ort'].map((name) => ({
+      name,
+      type: 'text',
+      required: true,
+      maxLength: 40,
+    }));
+    const hoehe = async (config: Record<string, unknown>) => {
+      queryMock.mockReset();
+      queryMock.mockImplementation((sql: string) => {
+        if (/FROM app\.application_page_element/.test(sql)) {
+          return Promise.resolve({
+            rows: [
+              { id: 2, element_type: 'record-form', config: { collection: 'besuche', ...config } },
+            ],
+            rowCount: 1,
+          });
+        }
+        if (/application_record_schema/.test(sql)) {
+          return Promise.resolve({
+            rows: [{ db_schema: 'app_x', collection: 'besuche', fields: modell }],
+            rowCount: 1,
+          });
+        }
+        if (/FROM app\.application_page/.test(sql)) {
+          return Promise.resolve({ rows: [{ id: 7, slug: 'erfassen', theme: {} }], rowCount: 1 });
+        }
+        return Promise.resolve({ rows: [], rowCount: 1 });
+      });
+      const lp = AGENT_TOOLS.find((t) => t.definition.name === 'layout_page')!;
+      await lp.handler(
+        { pageId: 7, sections: [{ kind: 'form', elementIds: [2] }] },
+        { appId: 1, username: 'admin' }
+      );
+      const upsert = queryMock.mock.calls.find((c) =>
+        /ON CONFLICT \(page_id, breakpoint\)/.test(String(c[0]))
+      )!;
+      return (
+        JSON.parse((upsert[1] as unknown[])[2] as string) as {
+          items: Array<{ elementId: number; h: number }>;
+        }
+      ).items.find((i) => i.elementId === 2)!.h;
+    };
+    const zeilen = (n: number) =>
+      formularZeilenbedarf(modell.slice(0, n), 1, { rowHeight: 60, gap: 8 });
+    expect(await hoehe({ fields: ['kunde', 'datum'] })).toBe(zeilen(4));
+    // With an own action nobody adds anything — the form keeps exactly its two fields.
+    expect(await hoehe({ fields: ['kunde', 'datum'], submitActionId: 5 })).toBe(zeilen(2));
   });
 
   it('layout_page rechnet ein Formular ohne layout ab Generation 2 zu zweit (ADR 0485/0491)', async () => {
@@ -2257,9 +2340,9 @@ describe('maintenance tools (ADR 0085)', () => {
   it('delete_element cleans the layouts and names now-broken references', async () => {
     queryMock.mockImplementation((sql: unknown) => {
       const s = String(sql);
-      if (s.includes('WHERE e.id = $1')) {
+      if (s.includes('WHERE e.id = ANY')) {
         return Promise.resolve({
-          rows: [{ page_id: 10, element_type: 'kpi', ref_name: 'umsatz' }],
+          rows: [{ id: 4, page_id: 10, element_type: 'kpi', ref_name: 'umsatz' }],
           rowCount: 1,
         });
       }
@@ -2273,6 +2356,11 @@ describe('maintenance tools (ADR 0085)', () => {
         return Promise.resolve({ rows: [{ id: 12, name: 'Zeigt Umsatz' }], rowCount: 1 });
       }
       return Promise.resolve({ rows: [], rowCount: 0 });
+    });
+    // Deleting and cleaning up the layouts run in one transaction (BA21).
+    (mockedPool.connect as ReturnType<typeof vi.fn>).mockResolvedValue({
+      query: queryMock,
+      release: vi.fn(),
     });
     const de = AGENT_TOOLS.find((t) => t.definition.name === 'delete_element')!;
 
@@ -2300,8 +2388,8 @@ describe('maintenance tools (ADR 0085)', () => {
 
     // Without the human's consent: nothing deleted, nothing logged (ADR 0169).
     queryMock
-      .mockResolvedValueOnce({ rows: [{ slug: 'alt', title: 'Alt' }], rowCount: 1 })
-      .mockResolvedValueOnce({ rows: [{ count: '2' }], rowCount: 1 });
+      .mockResolvedValueOnce({ rows: [{ id: 3, slug: 'alt', title: 'Alt' }], rowCount: 1 })
+      .mockResolvedValueOnce({ rows: [{ parent_id: 3, count: '2' }], rowCount: 1 });
     const warte = JSON.parse(
       await dp.handler({ pageId: 3, confirm: true }, { appId: 7, username: 'a' })
     ) as { executed: boolean };
@@ -2312,8 +2400,8 @@ describe('maintenance tools (ADR 0085)', () => {
     queryMock.mockReset();
 
     queryMock
-      .mockResolvedValueOnce({ rows: [{ slug: 'alt', title: 'Alt' }], rowCount: 1 })
-      .mockResolvedValueOnce({ rows: [{ count: '2' }], rowCount: 1 })
+      .mockResolvedValueOnce({ rows: [{ id: 3, slug: 'alt', title: 'Alt' }], rowCount: 1 })
+      .mockResolvedValueOnce({ rows: [{ parent_id: 3, count: '2' }], rowCount: 1 })
       .mockResolvedValue({ rows: [], rowCount: 0 });
     const out = JSON.parse(await dp.handler({ pageId: 3 }, bestaetigt('delete_page', '3'))) as {
       deleted: boolean;
@@ -2492,6 +2580,46 @@ describe('maintenance tools (ADR 0085)', () => {
     await expect(
       gt.handler({ templateId: 4, pageSlug: 'fehlt' }, { appId: null, username: 'a' })
     ).rejects.toThrow(/no page/);
+  });
+
+  it('get_app_template shows the app as it would be created for this person (ADR 0640)', async () => {
+    const template = {
+      morfiraExport: 1,
+      application: { slug: 'vorlage', name: 'Vorlage' },
+      pages: [
+        {
+          slug: 'uebersicht',
+          meta: { title: 'Übersicht' },
+          elements: [
+            {
+              element_type: 'table',
+              ref_name: 'liste',
+              config: {},
+              data_source: {
+                type: 'record',
+                collection: 'auftraege',
+                filters: { status: 'Offen' },
+              },
+            },
+          ],
+        },
+      ],
+      translations: { from: 'de', to: { en: { Offen: 'Open' } } },
+    };
+    queryMock.mockImplementation(async (sql: string, params?: unknown[]) =>
+      String(sql).includes('app.user_preference')
+        ? { rows: params?.[0] === 'anna' ? [{ locale: 'en' }] : [] }
+        : { rows: [{ name: 'Vorlage', description: null, category: 'demo', bundle: template }] }
+    );
+    const gt = AGENT_TOOLS.find((t) => t.definition.name === 'get_app_template')!;
+    const filterFor = async (username: string) =>
+      (
+        JSON.parse(
+          await gt.handler({ templateId: 4, pageSlug: 'uebersicht' }, { appId: null, username })
+        ) as { page: { elements: { dataSource: { filters: unknown } }[] } }
+      ).page.elements[0]!.dataSource.filters;
+    expect(await filterFor('anna')).toEqual({ status: 'Open' });
+    expect(await filterFor('ben')).toEqual({ status: 'Offen' });
   });
 
   it('scaffold_from_template validates the bundle and creates a NEW app via importApp', async () => {
@@ -3114,7 +3242,8 @@ describe('Oberflächen-Hinweise in check_app (ADR 0486)', () => {
     surfaceNote?: string;
     totalProblems: number;
   };
-  function appMock(generation?: number) {
+  /** `customerKey`: “zweite” also shows the reference `kunde`; the value is the key field of `kunden`. */
+  function appMock(generation?: number, customerKey?: string | null) {
     validateBuiltAppMock.mockResolvedValue([]);
     queryMock.mockImplementation((sql: unknown) => {
       const q = String(sql);
@@ -3150,7 +3279,13 @@ describe('Oberflächen-Hinweise in check_app (ADR 0486)', () => {
             page_id: 10,
             element_type: 'table',
             ref_name: 'zweite',
-            config: { columns: [{ field: 'titel' }], options: { emptyText: 'Leer.' } },
+            config: {
+              columns: [
+                { field: 'titel' },
+                ...(customerKey !== undefined ? [{ field: 'kunde', title: 'Kunde' }] : []),
+              ],
+              options: { emptyText: 'Leer.' },
+            },
             data_source: { type: 'record', collection: 'auftraege' },
           },
           {
@@ -3183,8 +3318,24 @@ describe('Oberflächen-Hinweise in check_app (ADR 0486)', () => {
             fields: [
               { name: 'status', type: 'select', options: ['offen', 'in_arbeit'] },
               { name: 'titel', type: 'text' },
+              {
+                name: 'kunde',
+                type: 'reference',
+                reference: { collection: 'kunden', display: 'name' },
+              },
             ],
+            key_field: null,
           },
+          ...(customerKey !== undefined
+            ? [
+                {
+                  collection: 'kunden',
+                  fields: [{ name: 'name', type: 'text' }],
+                  // As Postgres returns it — only if the query asks for the column.
+                  ...(q.includes('key_field') ? { key_field: customerKey } : {}),
+                },
+              ]
+            : []),
         ]);
       if (q.includes('SELECT meta, db_schema FROM app.application WHERE id'))
         return rows([
@@ -3242,6 +3393,26 @@ describe('Oberflächen-Hinweise in check_app (ADR 0486)', () => {
       'problems.designNoHeader',
     ]);
     expect(out.totalProblems).toBe(1);
+  });
+
+  it('meldet einen Verweis, der als technischer Schlüssel in der Spalte steht (ADR 0639)', async () => {
+    appMock(undefined, null);
+    const rule = (await checkApp()).surface?.rules.find(
+      (r) => r.messageKey === 'problems.surfaceReferenceKeys'
+    );
+    expect(rule).toMatchObject({ count: 1, guide: 'design.feinschliff #1' });
+    expect(rule?.at).toEqual([
+      {
+        page: 'auftraege',
+        elementId: 3,
+        messageParams: { element: 'zweite', count: 1, columns: 'Kunde' },
+      },
+    ]);
+    // With a key field the reference holds the customer number — people read that.
+    appMock(undefined, 'kundennummer');
+    expect((await checkApp()).surface?.rules.map((r) => r.messageKey)).not.toContain(
+      'problems.surfaceReferenceKeys'
+    );
   });
 
   it('beschränkt die Seiten-Hinweise auf die genannten Seiten', async () => {

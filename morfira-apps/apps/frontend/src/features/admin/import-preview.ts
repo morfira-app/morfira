@@ -21,28 +21,77 @@ export type ImportDeactivationReason =
   | 'operations'
   | 'unknown_icon'
   // A row rule (ADR 0630): the installation has no separate database roles — the table arrives open.
-  | 'no_role_separation';
+  | 'no_role_separation'
+  // The agent opt-in over MCP (ADR 0635): arrives switched off, the operator decides.
+  | 'agent_opt_in'
+  // A sample row of a template that breaks a rule of its table (ADR 0635): left out.
+  | 'breaks_rule'
+  // A sample row whose key an earlier row already has (ADR 0638): the first one stays.
+  | 'duplicate_key'
+  // A value of the sample data that does not fit its table (ADR 0638): the row arrives without it.
+  | 'unknown_field'
+  | 'invalid_value';
 
 /**
  * `page_icon` (ADR 0496): a page with an unknown menu icon arrives without an icon — it is not
  * “switched on”, which is why it appears under its own heading ({@link teileAbschaltungen}).
  */
 export interface ImportDeactivation {
-  kind: 'js_function' | 'http_connector' | 'sql_connector' | 'page_icon' | 'row_rule';
+  kind:
+    | 'js_function'
+    | 'http_connector'
+    | 'sql_connector'
+    | 'page_icon'
+    | 'row_rule'
+    | 'agent_tools'
+    | 'sample_row'
+    | 'sample_value';
   name: string;
   reasons: ImportDeactivationReason[];
   icon?: string;
+  /** `sample_row`: what the table said (the rule's message); `sample_value`: the field rule (English). */
+  detail?: string;
+  /** `sample_value`: in how many rows the value was dropped, and one of them. */
+  count?: number;
+  example?: string;
 }
 
-/** Disabled things (to switch on) and removed menu icons (just to know) kept apart (pure). */
+/** Kinds that only inform — there is nothing to switch on. */
+const NUR_ZUR_KENNTNIS = new Set<ImportDeactivation['kind']>([
+  'page_icon',
+  'sample_row',
+  'sample_value',
+]);
+
+/**
+ * Disabled things (to switch on) kept apart from what is just to know: removed menu icons, left-out
+ * sample rows (a broken rule, a key used twice) and dropped sample values (pure).
+ */
 export function teileAbschaltungen(alle: ImportDeactivation[]): {
   abgeschaltet: ImportDeactivation[];
   icons: ImportDeactivation[];
+  beispiele: ImportDeactivation[];
+  doppelte: ImportDeactivation[];
+  werte: ImportDeactivation[];
 } {
+  const zeilen = alle.filter((d) => d.kind === 'sample_row');
   return {
-    abgeschaltet: alle.filter((d) => d.kind !== 'page_icon'),
+    abgeschaltet: alle.filter((d) => !NUR_ZUR_KENNTNIS.has(d.kind)),
     icons: alle.filter((d) => d.kind === 'page_icon'),
+    beispiele: zeilen.filter((d) => !d.reasons.includes('duplicate_key')),
+    doppelte: zeilen.filter((d) => d.reasons.includes('duplicate_key')),
+    werte: alle.filter((d) => d.kind === 'sample_value'),
   };
+}
+
+/** One dropped sample value: field, number of rows, an example and why (pure). */
+function wertZeile(d: ImportDeactivation, t: TFunction): string {
+  return t('importPreview.sampleValueLine', {
+    feld: d.name,
+    anzahl: d.count ?? 1,
+    beispiel: d.example ?? '',
+    grund: d.reasons.map((r) => t(`importPreview.reason.${r}`)).join(', '),
+  });
 }
 
 /** One row per page whose icon the import removes (pure). */
@@ -100,6 +149,22 @@ export interface ImportPreview {
     usesInstanceSecret: boolean;
   }>;
   deactivations: ImportDeactivation[];
+}
+
+/**
+ * Preview of a template file — `POST /api/admin/app-templates/import/preview` (ADR 0638): the preview
+ * of the app that would arise from it, plus what the file says about its version.
+ */
+export interface TemplateImportPreview extends ImportPreview {
+  template: { name: string; category: string };
+  version: {
+    /** What the file says; `null` if it says nothing (written by v0.9.0 or earlier). */
+    file: string | null;
+    here: string;
+    relation: 'same' | 'newer' | 'older' | 'unknown';
+  };
+  /** Settings the file carries and this version does not know — they are left out. */
+  unknownSettings: Array<{ path: string; count: number; example?: string }>;
 }
 
 /** Shorten long lists — the prompt should stay readable, the count is still right. */
@@ -243,7 +308,7 @@ export function formatImportPreview(p: ImportPreview, t: TFunction): string {
     out.push(...liste(p.jsFunctions, t));
   }
 
-  const { abgeschaltet, icons } = teileAbschaltungen(p.deactivations);
+  const { abgeschaltet, icons, werte } = teileAbschaltungen(p.deactivations);
   if (abgeschaltet.length > 0) {
     out.push('', t('importPreview.deactivated'));
     out.push(
@@ -257,6 +322,46 @@ export function formatImportPreview(p: ImportPreview, t: TFunction): string {
     out.push('', t('importPreview.unknownIcons', { count: icons.length }));
     out.push(...liste(icons.map(iconZeile), t));
   }
+  if (werte.length > 0) {
+    out.push('', t('importPreview.sampleValues'));
+    out.push(
+      ...liste(
+        werte.map((d) => wertZeile(d, t)),
+        t
+      )
+    );
+  }
+  return out.join('\n');
+}
+
+/** The sentence about the version of a template file — always there, a warning only if it is newer (pure). */
+export function versionszeile(v: TemplateImportPreview['version'], t: TFunction): string {
+  if (v.file === null) return t('importPreview.version.missing');
+  return t(`importPreview.version.${v.relation}`, { file: v.file, here: v.here });
+}
+
+/**
+ * The text of the question before a template file goes into the library (ADR 0638). The version comes
+ * first: whether the file is newer decides how the rest is to be read.
+ */
+export function formatTemplateImportPreview(p: TemplateImportPreview, t: TFunction): string {
+  const out = [versionszeile(p.version, t)];
+  if (p.unknownSettings.length > 0) {
+    out.push('', t('importPreview.unknownSettings'));
+    out.push(
+      ...liste(
+        p.unknownSettings.map((u) =>
+          t(u.example ? 'importPreview.unknownSettingAt' : 'importPreview.unknownSetting', {
+            pfad: u.path,
+            anzahl: u.count,
+            ort: u.example ?? '',
+          })
+        ),
+        t
+      )
+    );
+  }
+  out.push('', formatImportPreview(p, t));
   return out.join('\n');
 }
 
@@ -275,7 +380,7 @@ export function formatImportResult(
   schemaRewrite?: ImportSchemaRewrite
 ): string {
   const zeilen: string[] = [];
-  const { abgeschaltet, icons } = teileAbschaltungen(deactivated);
+  const { abgeschaltet, icons, beispiele, doppelte, werte } = teileAbschaltungen(deactivated);
   if (abgeschaltet.length > 0) {
     zeilen.push(
       t('importPreview.resultDeactivated', { count: abgeschaltet.length }),
@@ -287,6 +392,21 @@ export function formatImportResult(
       t('importPreview.resultUnknownIcons', { count: icons.length }),
       ...icons.map((d) => `• ${iconZeile(d)}`)
     );
+  }
+  if (beispiele.length > 0) {
+    zeilen.push(
+      t('importPreview.resultSkippedSamples', { count: beispiele.length }),
+      ...beispiele.map((d) => `• ${d.name}${d.detail ? `: ${d.detail}` : ''}`)
+    );
+  }
+  if (doppelte.length > 0) {
+    zeilen.push(
+      t('importPreview.resultDuplicateSamples', { count: doppelte.length }),
+      ...doppelte.map((d) => `• ${d.name}${d.detail ? `: ${d.detail}` : ''}`)
+    );
+  }
+  if (werte.length > 0) {
+    zeilen.push(t('importPreview.resultSampleValues'), ...werte.map((d) => `• ${wertZeile(d, t)}`));
   }
   // Successful rewrites need no notice; one that could not be proven still points
   // to the source app and fails on first load — the importer must know that beforehand.

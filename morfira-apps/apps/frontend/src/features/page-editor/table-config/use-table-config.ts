@@ -3,8 +3,9 @@ import { useQuery } from '@tanstack/react-query';
 import type {
   CheckedColumn,
   CollectionSchemaRef,
+  RowPersonRule,
   SchemaFieldRef,
-} from '../../elements/table/add-row-check.js';
+} from '@morfira/builder-shared';
 import { tableWriteCollection } from '../../elements/table/builtin-actions.js';
 import { api } from '../../../lib/api-client.js';
 import { useEditorStore } from '../editor-store.js';
@@ -131,6 +132,7 @@ export function useCollectionSchema(): CollectionSchemaRef | undefined {
   return {
     fields: found.fields ?? [],
     ...(found.keyField ? { keyField: found.keyField } : {}),
+    ...(found.rowAccess ? { rowAccess: found.rowAccess } : {}),
   };
 }
 
@@ -142,6 +144,8 @@ export interface StoredCollectionSchema {
   collection: string;
   fields?: SchemaFieldRef[];
   keyField?: string;
+  /** Who sees and changes which rows (ADR 0625). */
+  rowAccess?: RowPersonRule;
   ownerAppName?: string;
   access?: 'read' | 'write';
   /** Per field the derived column (`deriveColumn`, ADR 0080/0200). */

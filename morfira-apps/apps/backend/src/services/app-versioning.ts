@@ -9,6 +9,7 @@ import {
 } from './app-transfer.js';
 import type { ImportDeactivation } from './import-vertrauen.js';
 import type { ErhaltBericht } from './stand-erhalten.js';
+import { RecordValidationError } from './records/record-schema.js';
 
 /**
  * The origin of a version lives **in the snapshot** (`_herkunft`), not in a new column: no
@@ -30,7 +31,7 @@ export function herkunftVon(snapshot: unknown, description: string | null): Buen
   if (h === 'fremd' || h === 'werk') return h;
   return description === FREMD_BESCHREIBUNG_ALT ? 'fremd' : 'eigen';
 }
-import { applyCollectionSchemas } from './records/ddl.js';
+import { applyCollectionSchemas, SchemaLossError } from './records/ddl.js';
 
 /**
  * App-wide versioning (table `application_version`, migration 057). Unlike the
@@ -102,6 +103,38 @@ export async function listAppVersions(appId: number): Promise<AppVersionListEntr
 }
 
 /**
+ * Why a version cannot come back, readable (ADR 0642). The return adapts the tables to the version, and
+ * today's data can be against it: a field that was required then is empty now, a value then unique occurs
+ * twice, a row rule reads a field the version lacks. That was a 500 without a reason. A loss to confirm
+ * already has its own answer and passes through. Protected rows get a sentence of their own: the general
+ * one promises “once the retention period has ended”, which never happens for an append-only table, and
+ * does not say which table is meant.
+ */
+function rueckkehrAblehnung(err: unknown): unknown {
+  if (!(err instanceof RecordValidationError) || err instanceof SchemaLossError) return err;
+  const table = err.collection ?? '';
+  const schutz = err.issues.find((i) => i.code === 'protected_rows');
+  if (schutz) {
+    return new AppError(
+      409,
+      'RECORD_PROTECTED',
+      `This version would change protected records of table '${table}': ${err.message}`,
+      {
+        reason: 'protected_rows',
+        collection: table,
+        ...(schutz.field ? { field: schutz.field } : {}),
+      }
+    ).withMessageKey('serverErrors.versions.protectedRows', { table, n: schutz.bound ?? '' });
+  }
+  return new AppError(
+    409,
+    'CONFLICT',
+    `This version does not fit the data of table '${table}': ${err.message}`,
+    { reason: 'version_mismatch', collection: table, record: { issues: err.issues } }
+  ).withMessageKey('serverErrors.versions.doesNotFit', { table });
+}
+
+/**
  * Restore the app's configuration to a saved version. Optionally snapshots the **current** state
  * first (as a safety version titled `keepTitle`) so a restore is never one-way; the localized title
  * comes from the caller (UI), mirroring the i18n boundary. Returns the restored version number.
@@ -135,13 +168,18 @@ export async function restoreAppVersion(
   const found = row.rows[0];
   if (!found) throw new AppError(404, 'NOT_FOUND', 'Version not found');
 
-  // If the return costs values (ADR 0212), that is settled before the backup version — otherwise a
-  // rejection would leave a backup without a return behind.
-  if (!confirmLoss) {
+  // If the return costs values (ADR 0212) or does not fit today's data, that is settled before the
+  // backup version — otherwise a rejection would leave a backup without a return behind. Also with
+  // `confirmLoss`: a confirmed loss can still meet a protected row (ADR 0642).
+  try {
     await applyCollectionSchemas(appId, bundleSchemas(found.snapshot), {
       measureOnly: true,
       protection: 'replace',
+      haltloseRegeln: 'drop',
+      confirmLoss,
     });
+  } catch (err) {
+    throw rueckkehrAblehnung(err);
   }
 
   let safetyVersion: number | undefined;

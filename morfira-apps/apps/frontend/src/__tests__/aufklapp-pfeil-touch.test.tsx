@@ -1,12 +1,18 @@
 import { describe, it, expect, vi, beforeAll, afterAll, afterEach } from 'vitest';
 import { createElement, act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import type { DataTableColumn } from '../features/elements/table/DataTable.js';
+import { readFileSync, readdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+import type { DataTableColumn, DataTableProps } from '../features/elements/table/DataTable.js';
 
 /**
  * Demo finding EL14: with `options.responsive` narrow tables fold columns into a detail row.
  * Its arrow measured 13 × 20 px on the tablet although `touch` was set — like the paging arrows before EL11.
  * With `touch` it is now 44 px, and the lead column reserves 48 instead of 32 px for it.
+ *
+ * Without `touch` it stayed 15 × 20 px (finding BA44): 13–21 % of its column reacted, a tap beside it did
+ * nothing — and it is the only way to the folded columns. The button now covers the cell. It ends at the
+ * row: a fixed 44 px target would open the neighbor in a compact table.
  */
 
 vi.mock('react-i18next', () => ({
@@ -61,7 +67,7 @@ afterEach(() => {
   root = null;
 });
 
-function pfeil(touch: boolean) {
+function pfeil(touch: boolean, extra: Partial<DataTableProps<Zeile>> = {}) {
   container = document.createElement('div');
   document.body.appendChild(container);
   root = createRoot(container);
@@ -74,23 +80,77 @@ function pfeil(touch: boolean) {
         responsive: true,
         layoutMode: 'fitColumns',
         touch,
+        ...extra,
       })
     )
   );
   return container.querySelector('[data-testid="table-row-toggle"]') as HTMLButtonElement | null;
 }
 
+/** The visible arrow: it stands beside the button, which only is the target. */
+const zeichen = (knopf: HTMLElement) => knopf.nextElementSibling as HTMLElement;
+
 describe('Aufklapp-Pfeil der Detailzeile mit options.touch (EL14)', () => {
   it('ist mit touch fingergroß — und bleibt ohne touch klein', () => {
     const gross = pfeil(true);
     expect(gross).not.toBeNull();
-    expect(gross!.className).toContain('min-h-11');
-    expect(gross!.className).toContain('min-w-11');
+    // The glyph reserves the row height; the button lies over the whole cell.
+    expect(zeichen(gross!).className).toContain('min-h-11');
+    expect(zeichen(gross!).className).toContain('min-w-11');
     act(() => root!.unmount());
     container!.remove();
     const klein = pfeil(false);
     expect(klein).not.toBeNull();
-    expect(klein!.className).not.toContain('min-h-11');
+    expect(zeichen(klein!).className).not.toContain('min-h-11');
+  });
+
+  it('BA44: der Knopf füllt seine Zelle und endet an der Zeile', () => {
+    for (const touch of [false, true]) {
+      const knopf = pfeil(touch)!;
+      const klassen = knopf.className.split(' ');
+      // Top and bottom of the cell are the row — no fixed height that would reach into the neighbor.
+      expect(klassen).toEqual(
+        expect.arrayContaining(['absolute', 'inset-y-0', 'left-0', 'w-full'])
+      );
+      expect(knopf.className).not.toMatch(/(^|[\s:])(min-)?h-/);
+      expect(knopf.closest('td')!.className.split(' ')).toContain('relative');
+      act(() => root!.unmount());
+      container!.remove();
+    }
+  });
+
+  it('BA44: am Tablet reicht er über den freien Rand der nächsten Zelle — nicht über ein Kästchen', () => {
+    const rand = 'w-[calc(100%+var(--table-cell-px,0.75rem))]';
+    const allein = pfeil(false)!.className.split(' ');
+    expect(allein).toEqual(expect.arrayContaining([`max-lg:${rand}`, `pointer-coarse:${rand}`]));
+    act(() => root!.unmount());
+    container!.remove();
+    expect(pfeil(false, { selectable: 'multi' })!.className).not.toContain('calc(');
+  });
+
+  it('BA44: ein Tipp klappt auf und zu, sagt den Zustand an und wählt die Zeile nicht', () => {
+    const zeileGewaehlt = vi.fn();
+    const knopf = pfeil(false, { onRowClick: zeileGewaehlt })!;
+    expect(knopf.getAttribute('aria-expanded')).toBe('false');
+    expect(container!.textContent).not.toContain('Mehmet Yildiz');
+    act(() => knopf.click());
+    expect(knopf.getAttribute('aria-expanded')).toBe('true');
+    expect(container!.textContent).toContain('Mehmet Yildiz');
+    act(() => knopf.click());
+    expect(knopf.getAttribute('aria-expanded')).toBe('false');
+    expect(zeileGewaehlt).not.toHaveBeenCalled();
+  });
+
+  it('BA44: Es gibt genau einen Aufklapp-Pfeil — auch die Detailfelder nutzen ihn', () => {
+    // `detailFields` drew its own copy, which knew neither `touch` nor the larger target.
+    const ordner = resolve(process.cwd(), 'src/features/elements/table');
+    const mitPfeil = readdirSync(ordner).filter(
+      (f) =>
+        f.endsWith('.tsx') &&
+        readFileSync(resolve(ordner, f), 'utf8').includes('table.toggleDetail')
+    );
+    expect(mitPfeil).toEqual(['RowToggle.tsx']);
+    expect(readFileSync(resolve(ordner, 'TableElement.tsx'), 'utf8')).toContain('<RowToggle');
   });
 
   it('„Aus dem Inhalt“: klappt nach den gemessenen Breiten ein, nicht nach pauschal 150 px', () => {

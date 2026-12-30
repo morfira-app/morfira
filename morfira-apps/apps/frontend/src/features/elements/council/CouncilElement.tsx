@@ -12,6 +12,7 @@ import { aiErrorText, type AiBudgetNotice as Notice } from '../ai-budget.js';
 import AiBudgetNotice from '../AiBudgetNotice.js';
 import AiMarkdown from '../../shared/AiMarkdown.js';
 import KiHinweis from '../../shared/KiHinweis.js';
+import { useAkzent } from '../akzent.js';
 
 interface CouncilConfig {
   label?: string;
@@ -120,6 +121,7 @@ function PointList({ title, points }: { title: string; points: string[] }) {
  * needs minutes, that is the difference between “working” and “hanging”.
  */
 export default function CouncilElement({ element, appId, pageId }: ElementProps) {
+  const akzent = useAkzent();
   const { t } = useTranslation();
   const config = element.config as CouncilConfig;
   const ctx = usePageContext();
@@ -192,7 +194,7 @@ export default function CouncilElement({ element, appId, pageId }: ElementProps)
           type="button"
           onClick={ask}
           disabled={busy}
-          className="rounded bg-blue-600 px-3 py-1.5 text-sm text-white hover:bg-blue-700 disabled:opacity-50"
+          className={`rounded px-3 py-1.5 text-sm disabled:opacity-50 ${akzent('knopf')}`}
         >
           {busy ? t('council.running') : (config.buttonLabel ?? t('council.ask'))}
         </button>

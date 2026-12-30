@@ -60,6 +60,62 @@ describe('findBuildIssues', () => {
     expect(mitRegel.filter((i) => i.message.includes('openEvent'))).toEqual([]);
   });
 
+  it('meldet, was nie speichern kann, als Reparatur-Auftrag mit dem Weg (ADR 0641)', () => {
+    const seite = {
+      slug: 'rechnungen',
+      elements: [
+        {
+          element_type: 'table',
+          ref_name: 'liste',
+          config: {
+            columns: [
+              { field: 'kunde_label', title: 'Kunde', edit: { editable: true } },
+              { field: 'betrag', edit: { editable: true, inputType: 'number' } },
+            ],
+            options: { editing: { addRow: { builtin: 'record_create' } } },
+          },
+          data_source: { type: 'record', collection: 'rechnungen' },
+        },
+        {
+          element_type: 'record-form',
+          ref_name: 'formular',
+          // A required field is missing (`kunde`) — the form asks for it by itself, that is no order.
+          config: { collection: 'rechnungen', fields: ['betrag', 'notiz'] },
+        },
+      ],
+    };
+    const recordSchemas = [
+      {
+        collection: 'rechnungen',
+        fields: [
+          {
+            name: 'kunde',
+            type: 'reference',
+            required: true,
+            reference: { collection: 'kunden', display: 'name' },
+          },
+          { name: 'betrag', type: 'number' },
+        ],
+      },
+    ];
+    const issues = findBuildIssues({
+      ...bundle([seite] as unknown as AppBundle['pages']),
+      recordSchemas,
+    } as AppBundle).filter((i) => i.kind === 'create');
+    expect(issues.map((i) => i.messageKey)).toEqual([
+      'problems.editFieldUnknown',
+      'problems.formFieldUnknown',
+    ]);
+    expect(issues[0]!.message).toContain('edit.inputType to "reference"');
+    expect(issues[1]!.message).toContain('"notiz"');
+    // Without a data model nobody knows what the server will reject.
+    expect(
+      findBuildIssues(bundle([seite] as unknown as AppBundle['pages'])).filter(
+        (i) => i.kind === 'create'
+      )
+    ).toEqual([]);
+  });
+
   it('flags an empty page', () => {
     const issues = findBuildIssues(bundle([{ slug: 'home', elements: [] }]));
     expect(issues).toHaveLength(1);

@@ -19,6 +19,8 @@ import { getRecordFieldType, type CoerceResult } from './field-types/index.js';
 export interface RecordFieldIssue {
   /** Missing for findings of the whole record (still in use, foreign check condition). */
   field?: string;
+  /** What the data model calls the field (ADR 0641) — a person reads “Mitarbeiter”, not `ma_id`. */
+  label?: string;
   code?: string;
   message: string;
   /** The allowed values of a closed list — the information what applies instead. */
@@ -29,8 +31,35 @@ export interface RecordFieldIssue {
   fields?: string[];
 }
 
+/**
+ * Names the fields of the findings as the data model labels them. The sentence about a unique
+ * combination lists its fields itself (`bound`) — there the labels go into it; `fields` keeps the
+ * names for whoever computes with them.
+ */
+export function labelIssues(
+  issues: readonly RecordFieldIssue[],
+  fields: readonly { name: string; label?: string | undefined }[]
+): RecordFieldIssue[] {
+  const labels = new Map(
+    fields.flatMap((f) => (f.label?.trim() ? [[f.name, f.label.trim()] as const] : []))
+  );
+  return issues.map((issue) => {
+    const label = issue.field === undefined ? undefined : labels.get(issue.field);
+    return {
+      ...issue,
+      ...(label !== undefined ? { label } : {}),
+      ...(issue.code === 'unique_combination' && issue.fields
+        ? { bound: issue.fields.map((name) => labels.get(name) ?? name).join(', ') }
+        : {}),
+    };
+  });
+}
+
 /** Validation error with the list of all field problems (→ AppError(400) at the write boundary). */
 export class RecordValidationError extends Error {
+  /** The table, when several are reconciled at once (bundle) and the finding does not say which (ADR 0642). */
+  collection?: string;
+
   constructor(
     public readonly errors: string[],
     public readonly issues: RecordFieldIssue[] = []
@@ -138,6 +167,8 @@ export function validateAndCoerce(
     result[field.name] = coerced.value;
   }
 
-  if (errors.length > 0) throw new RecordValidationError(errors, issues);
+  if (errors.length > 0) {
+    throw new RecordValidationError(errors, labelIssues(issues, schema.fields));
+  }
   return result;
 }

@@ -68,8 +68,11 @@ import { VORLAGEN_TOOLS } from './tools-vorlagen.js';
 import { indexKopf } from '../http-connectors/openapi-katalog.js';
 import { rechteUebersicht } from '../seitenrecht/rechte.js';
 import { capJson, reqAppId } from './tools-helfer.js';
+import { actionSqlFindings, savedActionSql } from './action-sql-findings.js';
 import { anfrageSprache, verlangeBestaetigung, type Bestaetigungsanfrage } from './bestaetigung.js';
 import { verlangeFreiePostBestaetigung } from './quell-bestaetigung.js';
+import { kanonisch } from './kanonisch.js';
+import { behalteUngenanntes, weggefallen, type TabelleVorher } from './neu-definieren.js';
 import { assertPollTriggerResolvable, pollTriggerProblems } from '../workflows/abfrage/verweise.js';
 import { writeVersionSnapshot } from '../config-versioning.js';
 import {
@@ -80,11 +83,13 @@ import {
 import {
   datenmodellHinweise,
   felderJeTabelle,
+  keyFieldsByTable,
   gruppiereOberflaeche,
   OBERFLAECHE_NOTE,
   seitenHinweise,
 } from './oberflaechen-hinweis.js';
 import {
+  collectionModels,
   collectPageProblems,
   collectFlowProblems,
   collectSelfLockingWrites,
@@ -106,6 +111,7 @@ import {
   huellenPfadeKorrigieren,
   containerZeilenbedarf,
   aufgabeZeilenbedarf,
+  formFieldsOnCreate,
   formularArt,
   formularZeilenbedarf,
   formularZeilenbedarfAuto,
@@ -115,8 +121,11 @@ import {
   type DesignLayouts,
   type KnownCollection,
   type PageProblemElement,
+  type SchemaFieldRef,
   configHinweisText,
   unbekannteConfigFelder,
+  pruefeTabellenAktionen,
+  TABELLEN_BUILTINS,
   taskFieldsOf,
   type TaskField,
   type TaskNode,
@@ -158,7 +167,6 @@ import {
   collectionSchemaIssues,
   recordFieldSchema,
   inferSchemaRequestSchema,
-  templateBundleSchema,
   actionNodeSchema,
   reportBlockSchema,
   reportConfigSchema,
@@ -452,6 +460,67 @@ async function assertHttpConnectorExists(
 }
 
 /**
+ * Checks the row and header actions of a table **before** they are saved (finding BA19).
+ *
+ * The assistant invented a bulk-delete key for `headerActions`; the build tool saved it, and the
+ * button never appeared — the browser offers only registered standard actions. Same "silently
+ * wrong" as with the connector id above, same answer: reject and name what is valid
+ * (`TABELLEN_BUILTINS`, the one list shared with the browser) — for `actionId` the existing actions
+ * with name and id.
+ */
+async function assertTabellenAktionen(
+  elementType: string,
+  config: Record<string, unknown> | null | undefined,
+  appId: number
+): Promise<void> {
+  if (elementType !== 'table') return;
+  const { probleme, actionIds } = pruefeTabellenAktionen(config?.['options']);
+  const erstes = probleme[0];
+  if (erstes) {
+    const wo = `options.${erstes.liste}[${erstes.index}]`;
+    if (erstes.art === 'action_id_ungueltig') {
+      throw new AppError(
+        400,
+        'VALIDATION_ERROR',
+        `${wo}.actionId must be the numeric id of an action of this app, got ${JSON.stringify(erstes.actionId)}. Call list_actions for the ids.`
+      );
+    }
+    const gueltig = erstes.erlaubt.join(', ');
+    throw new AppError(
+      400,
+      'VALIDATION_ERROR',
+      erstes.art === 'builtin_unbekannt'
+        ? `${wo}.builtin "${erstes.builtin}" is not a standard table action. Valid in ${erstes.liste}: ${gueltig}. Do not invent builtins — for other logic use an actionId (list_actions / create_action).`
+        : `${wo}.builtin "${erstes.builtin}" does not belong in ${erstes.liste} (it is offered at: ${(TABELLEN_BUILTINS[erstes.builtin] ?? []).join(', ')}). Valid in ${erstes.liste}: ${gueltig}.` +
+            (erstes.liste === 'headerActions'
+              ? ' Bulk delete of the selected rows: { "type": "run_action", "builtin": "record_delete_selected", "bulk": true }.'
+              : '')
+    );
+  }
+  if (actionIds.length === 0) return;
+  const res = await pool.query<{ id: number; name: string }>(
+    'SELECT id, name FROM app.application_action WHERE app_id = $1 ORDER BY id',
+    [appId]
+  );
+  const vorhanden = new Set(res.rows.map((r) => r.id));
+  const fehlend = actionIds.filter((id) => !vorhanden.has(id));
+  if (fehlend.length === 0) return;
+  const liste =
+    res.rows.length > 0
+      ? res.rows
+          .slice(0, 10)
+          .map((r) => `${r.name} (${r.id})`)
+          .join(', ') + (res.rows.length > 10 ? ', …' : '')
+      : 'none';
+  throw new AppError(
+    400,
+    'VALIDATION_ERROR',
+    `Table action actionId ${fehlend.join(', ')} does not exist in this app. Existing actions: ${liste}. ` +
+      'Call list_actions for the full list — never guess ids.'
+  );
+}
+
+/**
  * Resolves the one name mix-up that arises from the **task text** (ADR 0129).
  *
  * A task says "filtered on `record_key = …`" — and the agent writes `filter`. The field is
@@ -520,14 +589,20 @@ function menueIconAusEingabe(input: Record<string, unknown>): string {
 const RASTER = { rowHeight: 60, gap: 8 };
 
 /**
- * Height per `record-form` of the page from its fields (EL7): expressly configured fields, otherwise
- * the table's schema without auto fields — the way the create form appears. When editing, auto fields
+ * Height per `record-form` of the page from its fields (EL7): the ones the create form shows
+ * (`formFieldsOnCreate`, ADR 0641) — configured and completed from the table's schema, otherwise the
+ * whole schema, in both cases without auto fields. When editing, auto fields
  * are added; then the form scrolls inside, instead of every entry
  * form carrying an empty area. Without a table or schema it stays with the default.
  */
 async function formularHoehen(
   appId: number,
-  rows: ReadonlyArray<{ id: number; element_type: string; config: unknown }>,
+  rows: ReadonlyArray<{
+    id: number;
+    element_type: string;
+    config: unknown;
+    data_source?: unknown;
+  }>,
   seitenSlug?: string,
   generation = 1
 ): Promise<Map<number, number>> {
@@ -540,28 +615,20 @@ async function formularHoehen(
     }
     if (r.element_type !== 'record-form') continue;
     const c = (r.config ?? {}) as Record<string, unknown>;
-    type Feld = { name?: string; type?: string; auto?: unknown };
-    let felder: Feld[] | null = Array.isArray(c['fields']) ? (c['fields'] as Feld[]) : null;
-    if ((felder === null || felder.length === 0) && typeof c['collection'] === 'string') {
-      const schema = await loadCollectionSchema(pool, appId, c['collection']).catch(() => null);
-      felder = schema ? (schema.fields as Feld[]) : null;
-    }
-    if (!felder || felder.length === 0) continue;
-    const sichtbar = felder.filter((f) => f.auto === undefined || f.auto === null);
+    const schema =
+      typeof c['collection'] === 'string' && c['collection'] !== ''
+        ? await loadCollectionSchema(pool, appId, c['collection']).catch(() => null)
+        : null;
+    const sichtbar = formFieldsOnCreate<SchemaFieldRef>(c, r.data_source, schema ?? undefined).map(
+      (f) => ({ ...f, type: f.type ?? '' })
+    );
+    if (sichtbar.length === 0) continue;
     const titel = typeof c['title'] === 'string' && c['title'].trim() !== '';
     // The same rule as the form (ADR 0485/0491): without `layout`, from generation 2 on it is by itself
     // two-column — up to here the height calculated every form without `grid` as single-column.
     const art = formularArt(c['layout'], generation);
     if (art === 'auto') {
-      out.set(
-        r.id,
-        formularZeilenbedarfAuto(
-          sichtbar.map((f) => ({ ...f, name: String(f.name ?? ''), type: String(f.type ?? '') })),
-          c['groups'],
-          RASTER,
-          titel
-        )
-      );
+      out.set(r.id, formularZeilenbedarfAuto(sichtbar, c['groups'], RASTER, titel));
       continue;
     }
     const spalten = art === 'raster' ? Number(c['gridCols'] ?? 2) || 2 : 1;
@@ -1086,7 +1153,55 @@ async function replaceVariableSet(
 const CONFIRMATION_NOTE =
   "Needs the HUMAN's confirmation: the first call deletes nothing — the server appends a " +
   "confirmation request with a code to your reply; only when the user's NEXT message quotes that " +
-  "code does calling this tool again execute it. You cannot confirm on the user's behalf.";
+  'code does calling this tool again execute it (with the SAME input — the code covers exactly ' +
+  'that set). Several pending codes may be quoted together in one message. You cannot confirm ' +
+  "on the user's behalf.";
+
+/** At most this many objects per delete call — the request must stay readable for the human. */
+const MAX_LOESCH_IDS = 25;
+
+/**
+ * The ids of a delete call, sorted and without duplicates: `<feld>` alone, the list `<feld>s`, or
+ * both together (BA21). Before, every element cost its own code — eight codes for one tidy-up.
+ */
+function loeschIds(input: Record<string, unknown>, feld: 'elementId' | 'pageId'): number[] {
+  const listenFeld = `${feld}s`;
+  const ganz = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v) && v > 0;
+  const ids: number[] = [];
+  const einzeln = input[feld];
+  if (einzeln !== undefined && einzeln !== null) {
+    if (!ganz(einzeln)) throw new AppError(400, 'BAD_REQUEST', `${feld} must be a number`);
+    ids.push(einzeln);
+  }
+  const liste = input[listenFeld];
+  if (liste !== undefined && liste !== null) {
+    if (
+      !Array.isArray(liste) ||
+      liste.length === 0 ||
+      liste.length > MAX_LOESCH_IDS ||
+      !liste.every(ganz)
+    ) {
+      throw new AppError(
+        400,
+        'BAD_REQUEST',
+        `${listenFeld} must be an array of 1–${MAX_LOESCH_IDS} numeric ids`
+      );
+    }
+    ids.push(...liste);
+  }
+  if (ids.length === 0) {
+    throw new AppError(
+      400,
+      'BAD_REQUEST',
+      `${feld} (number) or ${listenFeld} (array of numbers) is required`
+    );
+  }
+  const eindeutig = [...new Set(ids)].sort((a, b) => a - b);
+  if (eindeutig.length > MAX_LOESCH_IDS) {
+    throw new AppError(400, 'BAD_REQUEST', `At most ${MAX_LOESCH_IDS} ids per call`);
+  }
+  return eindeutig;
+}
 
 /** Input schema of the parameter contract for create_action/update_action (ADR 0252). */
 const ACTION_CONTRACT_PROPS = {
@@ -1435,6 +1550,8 @@ export const AGENT_TOOLS: AgentTool[] = [
         ]),
         appId
       );
+      // Standard actions and action ids of a table must exist (BA19) — else the button never shows.
+      await assertTabellenAktionen(elementType, eingabeConfig, appId);
       // A free source that sends via POST only with the human (second round N4).
       const postOffen = verlangeFreiePostBestaetigung(ctx, appId, 'add_element', [
         dataSourceNorm,
@@ -1551,7 +1668,7 @@ export const AGENT_TOOLS: AgentTool[] = [
   {
     definition: {
       name: 'layout_page',
-      description: `Arrange ALL elements of a page into a clean, responsive layout by describing its STRUCTURE — never coordinates. Pass \`sections\` in visual order (top to bottom), each { kind, elementIds }. Kinds: "page-header" (top section for the page-header element — layout_page always moves that element here), "kpi-row" (metric tiles packed side by side; a metric-group takes the whole row), "filter-bar" (compact input row), "split" (2-3 equal columns side by side, e.g. a chart pair), "main" (primary content — when the NEXT section is "side", both render as an 8+4 split with the detail column on the right), "side" (detail column, only directly after main — 4 of 12 columns: a record-form, detail card or history fits; a table/board/calendar is too wide and is placed full-width below the split, the result says so), "form" (centered column), "full" (full-width stack), "lists" (several lists stacked full-width, EACH AS TALL AS ITS ROWS: an empty list stays small, a full one grows up to about twelve rows and then scrolls inside; options.pageSize 5–10 each; only on scrolling pages — but prefer ONE tabs element in "full" with a count per tab; stack lists only when they must be read together). Children of a container (dialog/card: listed in its config.children; tabs: config.tabs[].children; wizard: config.steps[].children) do NOT belong here — the container places them; listing one is an error. Elements you leave out are appended in a "full" section at the bottom (the response says which) — so you do NOT have to enumerate the whole page perfectly; the tool replaces the layout for desktop, tablet AND mobile atomically (tablet/mobile derive automatically: tiles 2 per row, side drops under main, mobile stacks everything). The response lists \`designProblems\` — the same design linter check_app runs, each with a \`fix\` in section terms; empty means the layout is clean, do not re-layout it to be sure. Name the \`archetype\` (page type) you are building and follow its pattern:\n${PAGE_ARCHETYPES.map(
+      description: `Arrange ALL elements of a page into a clean, responsive layout by describing its STRUCTURE — never coordinates. Pass \`sections\` in visual order (top to bottom), each { kind, elementIds }. Kinds: "page-header" (top section for the page-header element — layout_page always moves that element here), "kpi-row" (metric tiles packed side by side; a metric-group takes the whole row), "filter-bar" (compact input row), "split" (2-3 equal columns side by side, e.g. a chart pair), "main" (primary content — when the NEXT section is "side", both render as an 8+4 split with the detail column on the right), "side" (detail column, only directly after main — 4 of 12 columns: a record-form, detail card or history fits; a table/board/calendar is too wide and is placed full-width below the split, the result says so), "form" (centered column; on the tablet full width when a full-width list stands on the page), "full" (full-width stack, a form in it takes the full width too), "lists" (several lists stacked full-width, EACH AS TALL AS ITS ROWS: an empty list stays small, a full one grows up to about twelve rows and then scrolls inside; options.pageSize 5–10 each; only on scrolling pages — but prefer ONE tabs element in "full" with a count per tab; stack lists only when they must be read together). Children of a container (dialog/card: listed in its config.children; tabs: config.tabs[].children; wizard: config.steps[].children) do NOT belong here — the container places them; listing one is an error. Elements you leave out are appended in a "full" section at the bottom (the response says which) — so you do NOT have to enumerate the whole page perfectly; the tool replaces the layout for desktop, tablet AND mobile atomically (tablet/mobile derive automatically: tiles 2 per row, side drops under main, mobile stacks everything). The response lists \`designProblems\` — the same design linter check_app runs, each with a \`fix\` in section terms; empty means the layout is clean, do not re-layout it to be sure. Name the \`archetype\` (page type) you are building and follow its pattern:\n${PAGE_ARCHETYPES.map(
         (a) =>
           `- "${a.key}": ${a.hint} [sections ${a.sections.join(' → ')}${a.fill ? `; fill: ${a.fill}` : '; scrolls'}${a.fit ? `; fit: "${a.fit}"` : ''}]`
       ).join(
@@ -1644,8 +1761,9 @@ export const AGENT_TOOLS: AgentTool[] = [
         element_type: string;
         ref_name: string | null;
         config: Record<string, unknown> | null;
+        data_source: unknown;
       }>(
-        'SELECT id, element_type, ref_name, config FROM app.application_page_element WHERE page_id = $1 AND is_active = true',
+        'SELECT id, element_type, ref_name, config, data_source FROM app.application_page_element WHERE page_id = $1 AND is_active = true',
         [pageId]
       );
 
@@ -1953,6 +2071,7 @@ export const AGENT_TOOLS: AgentTool[] = [
             }
           : {}),
         ...pfadHinweis(pfadBerichtigt),
+        ...(await savedActionSql(appId, parsed.data)),
       });
     },
   },
@@ -2123,10 +2242,26 @@ export const AGENT_TOOLS: AgentTool[] = [
       name: 'get_app_overview',
       description:
         'Get a compact, COMPREHENSIVE overview of the current app in ONE call: its metadata incl. the **app description** (read it — it often defines codes, units and business terms such as how a metric is computed), pages (with description, end-user help and the elements on each), data collections (record counts + declared fields with label, select options and reference targets), **savedQueries** (named views you can SELECT from by name in query_database — prefer them when one matches the question, they encode the agreed calculation), actions, the global workflows that touch it (with description), database connectors, **httpConnectors (with the id you need for dataSource.httpConnectorId)**, variable keys and reports. Call this FIRST to understand what already exists before creating or changing anything.',
-      input_schema: { type: 'object', properties: { appId: { type: 'number' } } },
+      input_schema: {
+        type: 'object',
+        properties: {
+          appId: { type: 'number' },
+          fullHelp: {
+            type: 'array',
+            items: { type: 'string' },
+            description:
+              'Page slugs whose end-user help comes back WHOLE — otherwise help is cut at 600 characters (marked "[truncated …]"). Use it before rewriting a help text.',
+          },
+        },
+      },
     },
     handler: async (input, ctx) => {
       const appId = reqAppId(input, ctx);
+      // The whole help of the named pages (ADR 0635): before, a help text over 600 characters was
+      // only ever seen cut, and the assistant had to ask the user for the rest of its own app.
+      const ganzeHilfe = new Set(
+        Array.isArray(input['fullHelp']) ? input['fullHelp'].map((x) => String(x)) : []
+      );
       const [
         appRes,
         pagesRes,
@@ -2274,7 +2409,13 @@ export const AGENT_TOOLS: AgentTool[] = [
         },
         pages: pagesRes.rows.map((p) => {
           const beschreibung = gekuerzt(localizedText(p['description']), 300);
-          const hilfe = gekuerzt(localizedText(p['help']), 600);
+          const hilfeText = localizedText(p['help']);
+          const hilfe = ganzeHilfe.has(String(p['slug']))
+            ? hilfeText.trim() || undefined
+            : gekuerzt(hilfeText, 600)?.replace(
+                /\[truncated, (\d+) characters\]$/,
+                `[truncated, $1 characters — fullHelp: ["${String(p['slug'])}"] returns it whole]`
+              );
           return {
             id: p['id'],
             slug: p['slug'],
@@ -2459,7 +2600,7 @@ export const AGENT_TOOLS: AgentTool[] = [
     definition: {
       name: 'define_collection',
       description:
-        'Declare the typed SCHEMA of a data collection — the app\'s data model. (Field MEANINGS — description, synonyms, valueMeanings, sensitivity — are maintained by a human in the data-model editor; they are kept as they are and cannot be set here. `unit` is the exception: set it on number fields — "€", "%", "Stunden", "km" — and forms show it in the field while table columns derive money/percent/number formats from it; omitted, a field keeps its unit.) Call this BEFORE building a record-form or a table on a new collection: without a schema the record store accepts anything, the server validates nothing, and the auto-CRUD generator cannot run. Fields are [{ name, type, label?, required?, unique?, default?, options?, auto?, min?, max?, maxLength?, unit? }] with type one of text|number|boolean|date|datetime|select|reference ("select" needs "options": the allowed values; "reference" links to a record of another collection and needs "reference": { "collection": "<target>", "display"?: "<target field shown to people, e.g. name>" } — the stored value is the record_key of the target record). `auto` makes the database assign the value on create — a running number: { "kind": "sequence", "format"?: "R-{YYYY}-{0000}" (text fields only; {YYYY}/{YY}/{MM} and exactly one {0…0}), "reset"?: "never"|"yearly"|"monthly", "start"?: 1, "gapless"?: false, "assignOn"?: { "field": "status", "values": ["gestellt"] } } — assignOn = assign only when that field takes one of the values (a draft stays without number; not for the keyField); never send a value for such a field yourself, and keep `auto` when re-defining (describe_collection shows it). Value LIMITS are enforced by the database on every write path: `min`/`max` for number (a number, e.g. a percentage 0–100), date ("YYYY-MM-DD") and datetime (ISO timestamp); `maxLength` for text (characters). Use them instead of validating in pages or actions; existing records outside new limits make the call fail with their count. `keyField` promotes one data field to the record\'s natural key (e.g. an invoice number) — omit it and records get a generated uuid key. Field NAMES are identifiers: lowercase, no spaces, no dashes (e.g. "kunden_nr") because they appear in tokens like "${row.kunden_nr}"; put the human wording in `label`. This REPLACES the collection\'s whole schema (including uniqueGroups) — when changing an existing one, call describe_collection first and pass the COMPLETE field list and uniqueGroups, or the omitted fields lose their typing (existing records are never touched by this call). `lock` and `retention` are the exception: omitted, they stay as they are; while records are locked or kept they can only be tightened. BUSINESS RULES belong here too, not in pages or actions — the database enforces them on every write path (forms, actions, imports, you): `rules` for conditional required fields and cross-field checks (a date calculates in whole days: "erste_behandlung <= ausgestellt_am + 28" — no helper field for a deadline), `transitions` for a status chain, `appendOnly` for logs that must never change, `groupRules` for rules across ROWS (only once, never overlapping, at most n — e.g. a therapist never booked twice, a prescription billed only once). Like lock, omitted `rules`/`transitions`/`appendOnly`/`groupRules` stay as they are; pass `rules: []`, `transitions: {}` or `groupRules: []` to remove them. Validated write tool (audit-logged).',
+        'Declare the typed SCHEMA of a data collection — the app\'s data model. (Field MEANINGS — description, synonyms, valueMeanings, sensitivity — are maintained by a human in the data-model editor; they are kept as they are and cannot be set here. `unit` is the exception: set it on number fields — "€", "%", "Stunden", "km" — and forms show it in the field while table columns derive money/percent/number formats from it; omitted, a field keeps its unit.) Call this BEFORE building a record-form or a table on a new collection: without a schema the record store accepts anything, the server validates nothing, and the auto-CRUD generator cannot run. Fields are [{ name, type, label?, required?, unique?, default?, options?, auto?, min?, max?, maxLength?, unit? }] with type one of text|number|boolean|date|datetime|select|reference ("select" needs "options": the allowed values; "reference" links to a record of another collection and needs "reference": { "collection": "<target>", "display"?: "<target field shown to people, e.g. name>" } — the stored value is the record_key of the target record). `auto` makes the database assign the value on create — a running number: { "kind": "sequence", "format"?: "R-{YYYY}-{0000}" (text fields only; {YYYY}/{YY}/{MM} and exactly one {0…0}), "reset"?: "never"|"yearly"|"monthly", "start"?: 1, "gapless"?: false, "assignOn"?: { "field": "status", "values": ["gestellt"] } } — assignOn = assign only when that field takes one of the values (a draft stays without number; not for the keyField); never send a value for such a field yourself, and keep `auto` when re-defining (describe_collection shows it). Value LIMITS are enforced by the database on every write path: `min`/`max` for number (a number, e.g. a percentage 0–100), date ("YYYY-MM-DD") and datetime (ISO timestamp); `maxLength` for text (characters). Use them instead of validating in pages or actions; existing records outside new limits make the call fail with their count. `keyField` promotes one data field to the record\'s natural key (e.g. an invoice number) — omit it and records get a generated uuid key. Field NAMES are identifiers: lowercase, no spaces, no dashes (e.g. "kunden_nr") because they appear in tokens like "${row.kunden_nr}"; put the human wording in `label`. This REPLACES the collection\'s field list — when changing an existing one, call describe_collection first and pass ALL fields with everything it shows for them (label, required, unique, options, min/max …), or the omitted ones are gone. Omitted `default`, `keyField` and `uniqueGroups` stay as they are; remove them explicitly with `default: null`, `keyField: ""`, `uniqueGroups: []`. The result lists under `removed` what the table no longer has: read it, and repair or report what the user did not ask for. `lock` and `retention` also stay when omitted; while records are locked or kept they can only be tightened. BUSINESS RULES belong here too, not in pages or actions — the database enforces them on every write path (forms, actions, imports, you): `rules` for conditional required fields and cross-field checks (a date calculates in whole days: "erste_behandlung <= ausgestellt_am + 28" — no helper field for a deadline), `transitions` for a status chain, `appendOnly` for logs that must never change, `groupRules` for rules across ROWS (only once, never overlapping, at most n — e.g. a therapist never booked twice, a prescription billed only once). Like lock, omitted `rules`/`transitions`/`appendOnly`/`groupRules` stay as they are; pass `rules: []`, `transitions: {}` or `groupRules: []` to remove them. Validated write tool (audit-logged).',
       input_schema: {
         type: 'object',
         properties: {
@@ -2476,12 +2617,13 @@ export const AGENT_TOOLS: AgentTool[] = [
           },
           keyField: {
             type: 'string',
-            description: 'Optional: name of the field serving as the natural record key',
+            description:
+              'Optional: name of the field serving as the natural record key. Omitted on an existing table, it stays as it is; "" removes it.',
           },
           uniqueGroups: {
             type: 'array',
             description:
-              'Optional: combinations of fields that may occur only once together, e.g. [{ "fields": ["mitarbeiter", "datum", "auftrag"] }] = one time entry per employee, day and job. Empty values count as equal. A single unique field stays "unique": true on the field. Existing duplicates make the call fail with their count.',
+              'Optional: combinations of fields that may occur only once together, e.g. [{ "fields": ["mitarbeiter", "datum", "auftrag"] }] = one time entry per employee, day and job. Empty values count as equal. Omitted, the existing ones stay; [] removes them. A single unique field stays "unique": true on the field. Existing duplicates make the call fail with their count.',
             items: { type: 'object' },
           },
           lock: {
@@ -2547,7 +2689,8 @@ export const AGENT_TOOLS: AgentTool[] = [
         ...(typeof input['keyField'] === 'string' && input['keyField']
           ? { keyField: input['keyField'] }
           : {}),
-        // Unique combinations (ADR 0302) — like everything here the call replaces them entirely.
+        // Unique combinations (ADR 0302): named, they replace the previous ones entirely; if missing, those
+        // stay (`behalteUngenanntes`, ADR 0642).
         ...(Array.isArray(input['uniqueGroups']) ? { uniqueGroups: input['uniqueGroups'] } : {}),
         // Lock/retention (ADR 0320): if missing, the DDL service keeps the previous ones
         // (`protection: 'keep'`) — the assistant can set protection but never remove it.
@@ -2588,19 +2731,41 @@ export const AGENT_TOOLS: AgentTool[] = [
       // Semantic checks from the same source as the draft editor (`collectionSchemaIssues`)
       // — what is shown red there is rejected here. Since ADR 0211 an unclean field name
       // is part of it (it becomes a column name, O4); warnings stay advisory. Before any DB access.
-      const blocking = collectionSchemaIssues(ohneBedeutung(parsed.data)).filter(
-        (i) => i.severity === 'error'
-      );
-      if (blocking.length > 0) {
-        throw new AppError(400, 'BAD_REQUEST', blocking.map((i) => i.message).join(' '));
-      }
+      const pruefe = (s: CollectionSchemaInput) => {
+        const blocking = collectionSchemaIssues(ohneBedeutung(s)).filter(
+          (i) => i.severity === 'error'
+        );
+        if (blocking.length > 0) {
+          throw new AppError(400, 'BAD_REQUEST', blocking.map((i) => i.message).join(' '));
+        }
+      };
+      pruefe(parsed.data);
 
-      const before = await pool.query<{ fields: unknown }>(
-        'SELECT fields FROM app.application_record_schema WHERE app_id = $1 AND collection = $2',
+      const before = await pool.query<{
+        fields: unknown;
+        key_field?: string | null;
+        meta?: CollectionMetaRaw;
+      }>(
+        'SELECT fields, key_field, meta FROM app.application_record_schema WHERE app_id = $1 AND collection = $2',
         [appId, collection]
       );
       const previous = before.rows[0];
-      const schema = bedeutungVomAssistenten(parsed.data, previous?.fields);
+      const gruppenVorher = collectionMetaFields(previous?.meta).uniqueGroups;
+      const vorher: TabelleVorher | null = previous
+        ? {
+            fields: Array.isArray(previous.fields)
+              ? (previous.fields as TabelleVorher['fields'])
+              : [],
+            ...(previous.key_field ? { keyField: previous.key_field } : {}),
+            ...(gruppenVorher ? { uniqueGroups: gruppenVorher } : {}),
+          }
+        : null;
+      // What the call does not name stays (ADR 0642): default, index, key field, unique combinations.
+      const { schema: vollstaendig, kept } = behalteUngenanntes(parsed.data, input, vorher);
+      // Kept and new have to fit together — e.g. a key field that is to get its number only later.
+      if (kept.length > 0) pruefe(vollstaendig);
+      const schema = bedeutungVomAssistenten(vollstaendig, previous?.fields);
+      const removed = weggefallen(vorher, schema);
 
       // Saving the schema = creating or changing the table (ADR 0212). Without `confirmLoss`: an agent
       // never silently removes values — if it fails on that, it is told the number.
@@ -2621,6 +2786,15 @@ export const AGENT_TOOLS: AgentTool[] = [
         saved: true,
         collection,
         replacedExisting: Boolean(previous),
+        ...(kept.length > 0 ? { keptAlthoughOmitted: kept } : {}),
+        // Named instead of silent (ADR 0642): the last text before the next turn is where it is read.
+        ...(removed.length > 0
+          ? {
+              removed,
+              removedNote:
+                'The table had this before and has it no longer. If the user did not ask for that, call define_collection again WITH it; otherwise tell the user.',
+            }
+          : {}),
         fields: schema.fields.map((f) => f.name),
         ...(schema.keyField ? { keyField: schema.keyField } : {}),
         ...(schema.rules ? { rules: schema.rules.map((r) => r.name) } : {}),
@@ -2945,6 +3119,8 @@ export const AGENT_TOOLS: AgentTool[] = [
           appId
         );
       }
+      // Table actions (BA19): only the lists this patch sets — they replace the old ones whole.
+      await assertTabellenAktionen(before.element_type, patch, appId);
       // Check the **merged** config: a patch that sets `children` must be noticed even if
       // the rest comes from existing data.
       assertValidElementConfig(zusammengefuehrt as Record<string, unknown>);
@@ -4365,7 +4541,7 @@ export const AGENT_TOOLS: AgentTool[] = [
     definition: {
       name: 'check_app',
       description:
-        "Validate the WHOLE app: the structural self-repair checks (bundle schema, empty pages, dangling ${page.elements.<ref>} refs) PLUS the same builder linters the editor's problems panel runs — per page: dead/duplicate refs, config-field conflicts (conflictsWith/requires), record-writing elements on schemaless collections; per action: broken graph edges, unreachable steps, schema-invalid nodes, writes without a prior approval, connector_call steps whose connector, operation or required parameter is missing; per report: schema-invalid blocks; plus the DESIGN linter (narrow wide elements, orphan half-width, uneven rows, missing header, too many widths, vertical gaps, unaligned KPI row, missing mobile layout — fix via layout_page). Plus PAGE-RIGHT hints (`access`: unknown role names on a page, start pages a role cannot see — warnings; pages every member sees although the app has roles — info; fix via set_page_roles / save_role). Plus MENU-ICON hints (`menu`, info, not counted): when some menu pages carry an icon, every other menu page without a valid one — fix via set_navigation icon, or showInMenu: false for a page reached only by link. Plus SURFACE hints (`surface`, info, not counted), grouped by rule, most important first — each rule with ONE `fix`, its places (`at`) and its point in the finishing checklist `design.feinschliff` (`guide`): tab anchors that select no tab, select codes and state columns without badge, money/percent/date columns without format, lists without emptyText, delete as the only row action, tile rows without a click target, collection pages of links, more than eight always-visible columns, free tile colours, fixed chart colours; and DATA-MODEL hints (`dataModel`): select fields storing codes. Problem entries carry an i18n messageKey (problems.*) plus messageParams — read the params for the specifics. Call it before you finish a build — then work through surface, dataModel and menu — and when the user reports a broken page. Pass `pages` (slugs) to check only the pages you work on. Problems on OTHER pages are information for the user — report them, do not change those pages unless the user asked (someone else may be editing them). Read-only.",
+        "Validate the WHOLE app: the structural self-repair checks (bundle schema, empty pages, dangling ${page.elements.<ref>} refs) PLUS the same builder linters the editor's problems panel runs — per page: dead/duplicate refs, config-field conflicts (conflictsWith/requires), record-writing elements on schemaless collections, create windows and forms that can never save (no write target, no input, a field the table does not have); per action: broken graph edges, unreachable steps, schema-invalid nodes, writes without a prior approval, connector_call steps whose connector, operation or required parameter is missing, SQL of query/write steps the database rejects on every run (unknown column or function, wrong types, ${…} inside a quoted text; nothing is executed); per report: schema-invalid blocks; plus the DESIGN linter (narrow wide elements, orphan half-width, uneven rows, missing header, too many widths, vertical gaps, unaligned KPI row, missing mobile layout — fix via layout_page). Plus PAGE-RIGHT hints (`access`: unknown role names on a page, start pages a role cannot see — warnings; pages every member sees although the app has roles — info; fix via set_page_roles / save_role). Plus MENU-ICON hints (`menu`, info, not counted): when some menu pages carry an icon, every other menu page without a valid one — fix via set_navigation icon, or showInMenu: false for a page reached only by link. Plus SURFACE hints (`surface`, info, not counted), grouped by rule, most important first — each rule with ONE `fix`, its places (`at`) and its point in the finishing checklist `design.feinschliff` (`guide`): tab anchors that select no tab, select codes and state columns without badge, money/percent/date columns without format, lists without emptyText, delete as the only row action, tile rows without a click target, collection pages of links, more than eight always-visible columns, free tile colours, fixed chart colours; and DATA-MODEL hints (`dataModel`): select fields storing codes. Problem entries carry an i18n messageKey (problems.*) plus messageParams — read the params for the specifics. Call it before you finish a build — then work through surface, dataModel and menu — and when the user reports a broken page. Pass `pages` (slugs) to check only the pages you work on. Problems on OTHER pages are information for the user — report them, do not change those pages unless the user asked (someone else may be editing them). Read-only.",
       input_schema: {
         type: 'object',
         properties: {
@@ -4425,8 +4601,12 @@ export const AGENT_TOOLS: AgentTool[] = [
         listCollectionTables(pool, appId).then((ts) => ({
           rows: ts.map((t) => ({ collection: t.collection })),
         })),
-        pool.query<{ collection: string; fields: Array<{ name?: string }> }>(
-          'SELECT collection, fields FROM app.application_record_schema WHERE app_id = $1',
+        pool.query<{
+          collection: string;
+          fields: Array<{ name?: string }>;
+          key_field: string | null;
+        }>(
+          'SELECT collection, fields, key_field FROM app.application_record_schema WHERE app_id = $1',
           [appId]
         ),
         pool.query<{ id: number; name: string; config: unknown }>(
@@ -4456,6 +4636,9 @@ export const AGENT_TOOLS: AgentTool[] = [
       const generation = optikGeneration(appBild);
       // The data model with types, selection values and units — the surface's field rules (ADR 0486).
       const felder = felderJeTabelle(colSchemaRes.rows ?? []);
+      const keyFields = keyFieldsByTable(colSchemaRes.rows ?? []);
+      // The same models for windows and forms whose save can never succeed (ADR 0641).
+      const models = collectionModels(colSchemaRes.rows ?? []);
 
       // Collections: declared field names; collections with records but without a schema → fields [].
       const collections = new Map<string, string[]>();
@@ -4514,6 +4697,7 @@ export const AGENT_TOOLS: AgentTool[] = [
             {
               generation,
               felder,
+              keyFields,
               dbSchema: metaRes.rows?.[0]?.db_schema ?? null,
               uiRules: seitenRegeln,
             }
@@ -4524,7 +4708,8 @@ export const AGENT_TOOLS: AgentTool[] = [
               elements,
               knownCollections,
               schemaByType,
-              (uiRulesRes?.rows ?? []).filter((r) => r.page_id === page.id).map((r) => r.rule)
+              (uiRulesRes?.rows ?? []).filter((r) => r.page_id === page.id).map((r) => r.rule),
+              models
             ),
             // Design linter (stage A, ADR 0089) — the same rules as panel and self-repair.
             ...collectDesignProblems(
@@ -4569,6 +4754,11 @@ export const AGENT_TOOLS: AgentTool[] = [
       const connectorBefunde = await Promise.all(
         actionsRes.rows.map((a) => connectorCallProblems(a.config, () => appId))
       );
+      // The SQL of the steps, read by the database without running it (ADR 0641).
+      const actionSql = await actionSqlFindings(
+        appId,
+        actionsRes.rows.map((a) => [a.id, a.config] as const)
+      );
       // The note "ohne Freigabe" (without approval) distinguishes reading operations (ADR 0446).
       const connectorLookup = await connectorCallLookupFuerApp(appId);
       const actions = actionsRes.rows
@@ -4582,6 +4772,7 @@ export const AGENT_TOOLS: AgentTool[] = [
             ...collectSelfLockingWrites(shape),
             ...(connectorBefunde[i] ?? []),
             ...collectHttpRequestOverrideProblems(a.config),
+            ...(actionSql.problems.get(a.id) ?? []),
           ];
           return { id: a.id, name: a.name, problems };
         })
@@ -4679,6 +4870,7 @@ export const AGENT_TOOLS: AgentTool[] = [
         structure: strukturImUmfang,
         pages,
         actions,
+        ...(actionSql.note ? { actionSqlNote: actionSql.note } : {}),
         reports,
         appearance,
         ...(access.length ? { access } : {}),
@@ -4933,7 +5125,7 @@ export const AGENT_TOOLS: AgentTool[] = [
             const offen = verlangeBestaetigung(ctx, {
               werkzeug: 'update_action',
               appId,
-              ziel: `${actionId}\n${JSON.stringify(nextConfig)}`,
+              ziel: `${actionId}\n${kanonisch(nextConfig)}`,
               wort: 'AKTIVIEREN',
               ...(einschalten ? {} : { tat: NEUE_SCHRITTE_TAT }),
               beschreibung: text(
@@ -4996,6 +5188,7 @@ export const AGENT_TOOLS: AgentTool[] = [
         stepsReplaced: steps !== null,
         ...(vertrag.params ? { paramsReplaced: true } : {}),
         ...pfadHinweis(graph?.pfadBerichtigt ?? []),
+        ...(graph ? await savedActionSql(appId, nextConfig) : {}),
       });
     },
   },
@@ -5157,7 +5350,7 @@ export const AGENT_TOOLS: AgentTool[] = [
           const offen = verlangeBestaetigung(ctx, {
             werkzeug: 'update_workflow',
             appId: ctx.appId ?? 0,
-            ziel: `${workflowId}\n${JSON.stringify(before.trigger_config)}\n${JSON.stringify(nextConfig)}`,
+            ziel: `${workflowId}\n${kanonisch(before.trigger_config)}\n${kanonisch(nextConfig)}`,
             wort: 'AKTIVIEREN',
             beschreibung,
             ...(einschalten ? {} : { tat: NEUE_SCHRITTE_TAT }),
@@ -5306,90 +5499,136 @@ export const AGENT_TOOLS: AgentTool[] = [
     definition: {
       name: 'delete_element',
       description:
-        'Remove ONE element from a page (hard delete; the element also leaves the page layouts). ' +
+        'Remove elements from a page (hard delete; they also leave the page layouts). ONE element: elementId; SEVERAL: elementIds (up to 25, also across pages) in ONE call — the human then confirms the whole set with ONE code, so never delete a list element by element. ' +
         CONFIRMATION_NOTE +
-        ' The build checkpoint covers this — the user can revert the whole run. If other configs referenced the element by ref, the result lists them as now-broken. App-scoped, audit-logged.',
+        ' The build checkpoint covers this — the user can revert the whole run. If other configs referenced a deleted element by ref, the result lists them as now-broken. App-scoped, audit-logged.',
       input_schema: {
         type: 'object',
-        properties: { appId: { type: 'number' }, elementId: { type: 'number' } },
-        required: ['elementId'],
+        properties: {
+          appId: { type: 'number' },
+          elementId: { type: 'number' },
+          elementIds: {
+            type: 'array',
+            items: { type: 'number' },
+            description: `Several elements at once (1–${MAX_LOESCH_IDS}); one confirmation covers exactly this set.`,
+          },
+        },
       },
     },
     handler: async (input, ctx) => {
       const appId = reqAppId(input, ctx);
-      const elementId =
-        typeof input['elementId'] === 'number' ? (input['elementId'] as number) : NaN;
-      if (!Number.isInteger(elementId)) {
-        throw new AppError(400, 'BAD_REQUEST', 'elementId (number) is required');
-      }
+      const ids = loeschIds(input, 'elementId');
       const cur = await pool.query<{
+        id: number;
         page_id: number;
         element_type: string;
         ref_name: string | null;
       }>(
-        `SELECT e.page_id, e.element_type, e.ref_name
+        `SELECT e.id, e.page_id, e.element_type, e.ref_name
            FROM app.application_page_element e
            JOIN app.application_page p ON p.id = e.page_id
-          WHERE e.id = $1 AND p.app_id = $2`,
-        [elementId, appId]
+          WHERE e.id = ANY($1::int[]) AND p.app_id = $2
+          ORDER BY e.id`,
+        [ids, appId]
       );
-      const before = cur.rows[0];
-      if (!before) throw new AppError(404, 'NOT_FOUND', 'Element not found in this app');
+      const elemente = cur.rows;
+      // All or nothing: one foreign or missing id rejects the whole set before anything is asked.
+      const fehlend = ids.filter((id) => !elemente.some((e) => e.id === id));
+      if (fehlend.length > 0) {
+        throw new AppError(
+          404,
+          'NOT_FOUND',
+          ids.length === 1
+            ? 'Element not found in this app'
+            : `Element(s) ${fehlend.join(', ')} not found in this app — nothing deleted`
+        );
+      }
+      const sprache = anfrageSprache(ctx);
+      const nenne = (e: (typeof elemente)[number], einzeln: boolean): string =>
+        text(
+          sprache,
+          einzeln
+            ? e.ref_name
+              ? 'bau.elementLoeschenRef'
+              : 'bau.elementLoeschen'
+            : e.ref_name
+              ? 'bau.elementEintragRef'
+              : 'bau.elementEintrag',
+          { typ: e.element_type, id: e.id, ref: e.ref_name ?? '', seite: e.page_id }
+        );
+      // One code for exactly this set (BA21): the target is the sorted id list, so a changed set
+      // has a different code — and the request names every element it covers.
       const offen = verlangeBestaetigung(ctx, {
         werkzeug: 'delete_element',
         appId,
-        ziel: String(elementId),
-        beschreibung: text(
-          anfrageSprache(ctx),
-          before.ref_name ? 'bau.elementLoeschenRef' : 'bau.elementLoeschen',
-          {
-            typ: before.element_type,
-            id: elementId,
-            ref: before.ref_name ?? '',
-            seite: before.page_id,
-          }
-        ),
+        ziel: ids.join(','),
+        beschreibung:
+          elemente.length === 1
+            ? nenne(elemente[0]!, true)
+            : text(sprache, 'bau.elementeLoeschen', {
+                n: elemente.length,
+                liste: elemente.map((e) => nenne(e, false)).join('; '),
+              }),
       });
       if (offen) return offen;
 
       // Log before deleting — the entry is afterwards the only evidence (as with the
       // page deletion of the admin endpoint).
-      await audit({
-        appId,
-        username: ctx.username,
-        runId: ctx.runId ?? null,
-        action: 'delete',
-        objectType: 'application_page_element',
-        objectId: elementId,
-        before: { type: before.element_type, refName: before.ref_name, pageId: before.page_id },
-      });
-      await pool.query('DELETE FROM app.application_page_element WHERE id = $1', [elementId]);
-
-      // Remove the element's layout entries from all breakpoints — a slot without an element
-      // would otherwise stay as a hole in the saved layout.
-      const layouts = await pool.query<{
-        id: number;
-        layout: { items?: Array<{ elementId: number }> };
-      }>('SELECT id, layout FROM app.application_page_layout WHERE page_id = $1', [before.page_id]);
-      for (const row of layouts.rows) {
-        const items = Array.isArray(row.layout?.items) ? row.layout.items : [];
-        const kept = items.filter((it) => it.elementId !== elementId);
-        if (kept.length !== items.length) {
-          await pool.query('UPDATE app.application_page_layout SET layout = $1 WHERE id = $2', [
-            JSON.stringify({ ...row.layout, items: kept }),
-            row.id,
-          ]);
+      for (const e of elemente) {
+        await audit({
+          appId,
+          username: ctx.username,
+          runId: ctx.runId ?? null,
+          action: 'delete',
+          objectType: 'application_page_element',
+          objectId: e.id,
+          before: { type: e.element_type, refName: e.ref_name, pageId: e.page_id },
+        });
+      }
+      const seiten = [...new Set(elemente.map((e) => e.page_id))];
+      const client = await pool.connect();
+      try {
+        await client.query('BEGIN');
+        await client.query('DELETE FROM app.application_page_element WHERE id = ANY($1::int[])', [
+          ids,
+        ]);
+        // Remove the elements' layout entries from all breakpoints — a slot without an element
+        // would otherwise stay as a hole in the saved layout.
+        const layouts = await client.query<{
+          id: number;
+          layout: { items?: Array<{ elementId: number }> };
+        }>('SELECT id, layout FROM app.application_page_layout WHERE page_id = ANY($1::int[])', [
+          seiten,
+        ]);
+        for (const row of layouts.rows) {
+          const items = Array.isArray(row.layout?.items) ? row.layout.items : [];
+          const kept = items.filter((it) => !ids.includes(it.elementId));
+          if (kept.length !== items.length) {
+            await client.query('UPDATE app.application_page_layout SET layout = $1 WHERE id = $2', [
+              JSON.stringify({ ...row.layout, items: kept }),
+              row.id,
+            ]);
+          }
         }
+        await client.query('COMMIT');
+      } catch (err) {
+        await client.query('ROLLBACK');
+        throw err;
+      } finally {
+        client.release();
       }
 
-      // References to the deleted element's ref are now dead — name them instead of concealing them.
-      const brokenRefs = before.ref_name ? await findUsages(appId, 'element', before.ref_name) : [];
+      // References to the deleted elements' refs are now dead — name them instead of concealing them.
+      const refs = elemente.map((e) => e.ref_name).filter((r): r is string => !!r);
+      const brokenRefs = (
+        await Promise.all(refs.map((r) => findUsages(appId, 'element', r)))
+      ).flat();
       return JSON.stringify({
         deleted: true,
-        elementId,
+        ...(ids.length === 1 ? { elementId: ids[0] } : { elementIds: ids }),
         ...(brokenRefs.length > 0
           ? {
-              warning: `${brokenRefs.length} reference(s) to the deleted element's ref "${before.ref_name}" are now broken — fix or remove them.`,
+              warning: `${brokenRefs.length} reference(s) to the deleted element ref(s) ${refs.map((r) => `"${r}"`).join(', ')} are now broken — fix or remove them.`,
               usages: brokenRefs,
             }
           : {}),
@@ -5400,7 +5639,7 @@ export const AGENT_TOOLS: AgentTool[] = [
     definition: {
       name: 'delete_page',
       description:
-        'Delete a WHOLE page (hard delete — its elements, layouts, UI rules, versions AND all subpages cascade with it). ' +
+        'Delete WHOLE pages (hard delete — their elements, layouts, UI rules, versions AND all subpages cascade with them). ONE page: pageId; SEVERAL: pageIds (up to 25) in ONE call — one code then covers the whole set. ' +
         CONFIRMATION_NOTE +
         ' The build checkpoint covers this — the user can revert. App-scoped, audit-logged.',
       input_schema: {
@@ -5408,59 +5647,98 @@ export const AGENT_TOOLS: AgentTool[] = [
         properties: {
           appId: { type: 'number' },
           pageId: { type: 'number' },
+          pageIds: {
+            type: 'array',
+            items: { type: 'number' },
+            description: `Several pages at once (1–${MAX_LOESCH_IDS}); one confirmation covers exactly this set.`,
+          },
         },
-        required: ['pageId'],
       },
     },
     handler: async (input, ctx) => {
       const appId = reqAppId(input, ctx);
-      const pageId = typeof input['pageId'] === 'number' ? (input['pageId'] as number) : NaN;
-      if (!Number.isInteger(pageId)) {
-        throw new AppError(400, 'BAD_REQUEST', 'pageId (number) is required');
+      const ids = loeschIds(input, 'pageId');
+      const cur = await pool.query<{ id: number; slug: string; title: unknown }>(
+        "SELECT id, slug, meta->'title' AS title FROM app.application_page WHERE id = ANY($1::int[]) AND app_id = $2 ORDER BY id",
+        [ids, appId]
+      );
+      const seiten = cur.rows;
+      const fehlend = ids.filter((id) => !seiten.some((s) => s.id === id));
+      if (fehlend.length > 0) {
+        throw new AppError(
+          404,
+          'PAGE_NOT_FOUND',
+          ids.length === 1
+            ? 'Page not found in this app'
+            : `Page(s) ${fehlend.join(', ')} not found in this app — nothing deleted`
+        );
       }
-      const cur = await pool.query<{ slug: string; title: unknown }>(
-        "SELECT slug, meta->'title' AS title FROM app.application_page WHERE id = $1 AND app_id = $2",
-        [pageId, appId]
+      const subRes = await pool.query<{ parent_id: number; count: string }>(
+        'SELECT parent_id, COUNT(*) AS count FROM app.application_page WHERE parent_id = ANY($1::int[]) GROUP BY parent_id',
+        [ids]
       );
-      const before = cur.rows[0];
-      if (!before) throw new AppError(404, 'PAGE_NOT_FOUND', 'Page not found in this app');
-      const subRes = await pool.query<{ count: string }>(
-        'SELECT COUNT(*) AS count FROM app.application_page WHERE parent_id = $1',
-        [pageId]
-      );
-      const subpages = Number(subRes.rows[0]?.count ?? 0);
+      const unterseiten = (id: number): number =>
+        Number(subRes.rows.find((r) => r.parent_id === id)?.count ?? 0);
 
       // The human's consent (ADR 0169) — only here, because the request should name what
-      // really goes along: title, address and the number of subpages.
+      // really goes along: title, address and the number of subpages. One code per set (BA21).
+      const sprache = anfrageSprache(ctx);
+      const nenne = (s: (typeof seiten)[number], einzeln: boolean): string => {
+        const n = unterseiten(s.id);
+        const schluessel = einzeln
+          ? n > 0
+            ? 'bau.seiteLoeschenUnterseiten'
+            : 'bau.seiteLoeschen'
+          : n > 0
+            ? 'bau.seiteEintragUnterseiten'
+            : 'bau.seiteEintrag';
+        return text(sprache, schluessel, {
+          titel: localizedText(s.title) || s.slug,
+          slug: s.slug,
+          n,
+        });
+      };
       const offen = verlangeBestaetigung(ctx, {
         werkzeug: 'delete_page',
         appId,
-        ziel: String(pageId),
-        beschreibung: text(
-          anfrageSprache(ctx),
-          subpages > 0 ? 'bau.seiteLoeschenUnterseiten' : 'bau.seiteLoeschen',
-          { titel: localizedText(before.title) || before.slug, slug: before.slug, n: subpages }
-        ),
+        ziel: ids.join(','),
+        beschreibung:
+          seiten.length === 1
+            ? nenne(seiten[0]!, true)
+            : text(sprache, 'bau.seitenLoeschen', {
+                n: seiten.length,
+                liste: seiten.map((s) => nenne(s, false)).join('; '),
+              }),
       });
       if (offen) return offen;
 
       // Audit before deleting — afterwards the row (together with the evidence) no longer exists.
-      await audit({
-        appId,
-        username: ctx.username,
-        runId: ctx.runId ?? null,
-        action: 'delete',
-        objectType: 'application_page',
-        objectId: before.slug,
-        before: { title: before.title, subpages },
-      });
-      await pool.query('DELETE FROM app.application_page WHERE id = $1', [pageId]);
-      return JSON.stringify({
-        deleted: true,
-        pageId,
-        slug: before.slug,
-        subpagesDeleted: subpages,
-      });
+      for (const s of seiten) {
+        await audit({
+          appId,
+          username: ctx.username,
+          runId: ctx.runId ?? null,
+          action: 'delete',
+          objectType: 'application_page',
+          objectId: s.slug,
+          before: { title: s.title, subpages: unterseiten(s.id) },
+        });
+      }
+      // One statement deletes the whole set — atomic without an explicit transaction.
+      await pool.query(
+        'DELETE FROM app.application_page WHERE id = ANY($1::int[]) AND app_id = $2',
+        [ids, appId]
+      );
+      const ergebnis = seiten.map((s) => ({
+        pageId: s.id,
+        slug: s.slug,
+        subpagesDeleted: unterseiten(s.id),
+      }));
+      return JSON.stringify(
+        ergebnis.length === 1
+          ? { deleted: true, ...ergebnis[0] }
+          : { deleted: true, pages: ergebnis }
+      );
     },
   },
   {
@@ -5683,7 +5961,7 @@ export const AGENT_TOOLS: AgentTool[] = [
         slug: created.slug,
         // "Import = inactive" (ADR 0174): what is here a human switches on — not the agent.
         deactivated: created.deactivated,
-        note: 'New app created. Pass this appId explicitly to subsequent tools to work on it. Objects listed under "deactivated" stay off until an admin reviews and enables them.',
+        note: 'New app created. Pass this appId explicitly to subsequent tools to work on it. Objects listed under "deactivated" stay off until an admin reviews and enables them; "sample_row" and "sample_value" there are sample data that did not fit and was left out — nothing to enable.',
       });
     },
   },
@@ -5942,7 +6220,7 @@ export const AGENT_TOOLS: AgentTool[] = [
         required: ['templateId'],
       },
     },
-    handler: async (input) => {
+    handler: async (input, ctx) => {
       const templateId =
         typeof input['templateId'] === 'number' ? (input['templateId'] as number) : NaN;
       if (!Number.isInteger(templateId)) {
@@ -5958,7 +6236,9 @@ export const AGENT_TOOLS: AgentTool[] = [
       ]);
       const row = res.rows[0];
       if (!row) throw new AppError(404, 'TEMPLATE_NOT_FOUND', 'Template not found');
-      const bundle = templateBundleSchema.parse(row.bundle);
+      // The app that `scaffold_from_template` would create for this person: its values and messages in
+      // their language (ADR 0640) — a filter copied from here matches the rows there.
+      const bundle = await vorlageAlsAppBuendel(row.bundle, () => spracheVon(ctx.username));
 
       const pageSlug =
         typeof input['pageSlug'] === 'string' && (input['pageSlug'] as string).trim()
@@ -6076,7 +6356,7 @@ async function aktivierungAnfordern(
   const offen = verlangeBestaetigung(ctx, {
     werkzeug: 'set_http_connector_active',
     appId,
-    ziel: `${ziel.id}\n${JSON.stringify(ziel.config)}\n${ziel.secret_ref ?? ''}`,
+    ziel: `${ziel.id}\n${kanonisch(ziel.config)}\n${ziel.secret_ref ?? ''}`,
     wort: 'AKTIVIEREN',
     beschreibung: befund.beschreibung,
   });
@@ -6158,20 +6438,6 @@ export async function elternSperreHinweise(
         `adding, changing or deleting a line of a locked '${f.reference!.collection}' on every path. A ` +
         `lock on a status copy in the lines does not stop a NEW line.`
     );
-}
-
-/** JSON with sorted keys — two identical configurations give the same text. */
-function kanonisch(wert: unknown): string {
-  if (Array.isArray(wert)) return `[${wert.map(kanonisch).join(',')}]`;
-  if (wert && typeof wert === 'object') {
-    const o = wert as Record<string, unknown>;
-    return `{${Object.keys(o)
-      .sort()
-      .filter((k) => o[k] !== undefined)
-      .map((k) => `${JSON.stringify(k)}:${kanonisch(o[k])}`)
-      .join(',')}}`;
-  }
-  return JSON.stringify(wert);
 }
 
 /**

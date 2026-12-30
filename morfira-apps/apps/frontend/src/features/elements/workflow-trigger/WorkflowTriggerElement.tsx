@@ -10,6 +10,7 @@ import type { ElementProps } from '../registry.js';
 import { useEigeneKarte } from '../abschnitt.js';
 import { useConfirm } from '../../shared/ConfirmProvider.js';
 import { apiErrorLine } from '../../../lib/api-error-text.js';
+import { useAkzent } from '../akzent.js';
 
 interface PayloadField {
   key: string;
@@ -54,6 +55,7 @@ const TERMINAL = new Set(['success', 'completed', 'error', 'failed', 'aborted'])
  * is queried every 2s (max. 60s) via `GET /workflow-runs/:runId`.
  */
 export default function WorkflowTriggerElement({ element, appId }: ElementProps) {
+  const akzent = useAkzent();
   // The card of its own — from look generation 2 from the tokens of the section card (ADR 0479).
   const karte = useEigeneKarte(element);
   const { t } = useTranslation();
@@ -192,7 +194,7 @@ export default function WorkflowTriggerElement({ element, appId }: ElementProps)
           onClick={() => void start()}
           disabled={running || config.readOnly === true}
           title={config.readOnly ? t('element.readOnly') : undefined}
-          className="px-3 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 transition-colors"
+          className={`px-3 py-2 text-sm rounded-lg disabled:opacity-50 transition-colors ${akzent('knopf')}`}
         >
           {running
             ? t('element.workflowTrigger.running')

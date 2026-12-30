@@ -1,6 +1,6 @@
 import type { ActionStep, ActionStepType } from '@morfira/zod-schemas';
 import type { StepHandler, StepResult } from './types.js';
-import { ohneGegenstelle, type SchrittFehlerInfo } from '../schritt-fehler.js';
+import { errorForVariables, type SchrittFehlerInfo } from '../schritt-fehler.js';
 
 /**
  * Step registry (plugin architecture, analogous to the element registry). A new step type
@@ -36,8 +36,8 @@ export function getStepHandler(type: ActionStepType): StepHandler | undefined {
 /**
  * The envelope of a skipped step (`onError: skip`): `{ ok: false, error }`, and for a
  * structured error additionally `errorInfo` with kind and parts (ADR 0440) — so that a follow-up step
- * can branch on the kind instead of on the English text. Never with the remote side's message: the
- * variables go back to the trigger, and `message` is neutral anyway.
+ * can branch on the kind instead of on the English text. Never with what the remote side or the
+ * database said: the variables go back to the trigger (`errorForVariables`).
  */
 export function applyErrorResultKey(
   step: ActionStep,
@@ -46,12 +46,7 @@ export function applyErrorResultKey(
   info?: SchrittFehlerInfo
 ): void {
   const resultKey = (step as { resultKey?: string }).resultKey;
-  if (resultKey)
-    vars[resultKey] = {
-      ok: false,
-      error: message,
-      ...(info ? { errorInfo: ohneGegenstelle(info) } : {}),
-    };
+  if (resultKey) vars[resultKey] = { ok: false, ...errorForVariables(message, info) };
 }
 
 export function applyResultKey(

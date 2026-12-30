@@ -19,6 +19,7 @@ export {
   createApplicationSchema,
   updateApplicationSchema,
   renameApplicationSchema,
+  checkActionSqlSchema,
   createActionSchema,
   updateActionSchema,
   createConnectorSchema,
@@ -44,7 +45,6 @@ export {
   createSecretSchema,
   resolveAccessRequestSchema,
   createTemplateSchema,
-  templateShareSchema,
   createElementTypeSchema,
   updateElementTypeSchema,
   importRecordsSchema,
@@ -65,6 +65,7 @@ export type {
   CreateApplicationInput,
   UpdateApplicationInput,
   RenameApplicationInput,
+  CheckActionSqlInput,
   CreateActionInput,
   UpdateActionInput,
   CreateConnectorInput,
@@ -98,7 +99,6 @@ export type {
   CreateSecretInput,
   ResolveAccessRequestInput,
   CreateTemplateInput,
-  TemplateShare,
   HelpDocUpdateInput,
   HelpCategory,
   CreateRetentionPolicyInput,
@@ -151,7 +151,7 @@ export {
 } from '../../services/app-transfer.js';
 export {
   buildTemplateShare,
-  verifyTemplateShare,
+  readTemplateFile,
   computeBundleChecksum,
 } from '../../services/template-share.js';
 export {

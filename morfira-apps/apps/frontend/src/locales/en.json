@@ -1015,7 +1015,7 @@
     "share": "Share",
     "import": "Import template",
     "importTitle": "Import template",
-    "importHint": "Import a shared template file (.json) — the checksum is verified.",
+    "importHint": "Import a shared template file (.json). Before the import you see which Morfira version wrote it and what it brings along.",
     "importInvalid": "File is not valid JSON.",
     "categories": {
       "mittelstand": "Small business",
@@ -1075,10 +1075,24 @@
         "description": "Range and suppliers, goods receipt with best-before check per batch, write-offs, order suggestion, HACCP cooling log and pre-orders with a pick-up list for the counter on a tablet. With sample data from two weeks of shop operation."
       },
       "architekturbuero": {
-        "name": "Architecture office",
+        "name": "Architecture firm",
         "description": "Projects with work stages under HOAI (German fee scale), fee overview and progress invoices, drawing list with revision and dispatch, dates and deadlines, defects and time tracking — the week start shows what is coming up. With sample data from an office with eight staff."
+      },
+      "dachdeckerei": {
+        "name": "Roofing company",
+        "description": "Customers and roof objects, jobs with line items, crew scheduling, site report on a tablet with hours, material and extra work, invoices with the §35a labour share (German tax rule), vehicles and equipment, maintenance contracts and time accounts. With sample data from a business with eight staff."
+      },
+      "elektrohandwerk": {
+        "name": "Electrical contractor",
+        "description": "Jobs with time sheets, material master and consumption, measurement and invoice, fault service and test devices with test deadlines (DGUV V3, German safety rule) — the start page shows the day's appointments, faults and due tests. With sample data from a business with six staff."
+      },
+      "garten-und-landschaftsbau": {
+        "name": "Landscaping",
+        "description": "Customers and properties, quotes with line items, jobs and crews, maintenance contracts with generated care appointments, hours, material, weather downtime and invoices from a job or from care visits. With sample data from a business with three crews."
       }
-    }
+    },
+    "importConfirmTitle": "Import template “{{name}}”?",
+    "openApp": "Open app"
   },
   "bestandteil": {
     "badge": "Part of Morfira",
@@ -1197,8 +1211,10 @@
     "versionRestore": "Restore",
     "versionRestoring": "Restoring …",
     "versionRestoreConfirm": "Restore state \"{{title}}\" (v{{n}})? The app's current structure (pages, actions, reports, variables) will be replaced by this state. Existing records are kept; the current state is automatically saved as a new version for safety.",
-    "versionRestoreLoss": "Restoring discards existing values: {{list}}. These fields are missing from the version or have a different type there. Restore anyway?",
-    "versionRestoreLossConfirm": "Restore and discard values",
+    "versionRestoreLoss": "This will be lost: {{list}}. These fields and rules are missing from the version or do not fit there. Restore anyway?",
+    "versionRestoreLossConfirm": "Restore and discard",
+    "versionRestoreLossRule": "rule “{{name}}” in “{{table}}”",
+    "versionRestoreLossChain": "status chain of “{{name}}” in “{{table}}”",
     "versionRestoreSafetyTitle": "Automatic state before restore",
     "versionRestored": "State restored.",
     "versionCreatedBy": "by {{user}}",
@@ -2378,6 +2394,7 @@
       "datetime": "Date and time",
       "select": "Select",
       "autocomplete": "Select with search",
+      "reference": "Reference to a record",
       "checkbox": "Checkbox",
       "textarea": "Multi-line text"
     },
@@ -2402,6 +2419,8 @@
     "editOptionsSourceRef": "Source element (ref)",
     "editOptionsSourceValue": "Value field",
     "editOptionsSourceLabel": "Label field (optional)",
+    "editReferenceTarget": "Offers the records of the table “{{collection}}”, as defined in the data model. Their key is stored.",
+    "editReferenceMissing": "“{{field}}” is not a reference to a table in the data model: the choice would stay empty.",
     "paramHint": {
       "labels": "One line per value: stale = Overdue",
       "colors": "One line per value, color red, green, yellow, blue or gray: stale = yellow",
@@ -2593,6 +2612,8 @@
       "noUrl": "No target page given — the button leads nowhere.",
       "noFields": "No column is enabled for creating: the form would be empty. Set \"Editable\" in the column list (and \"Input allowed\" to \"Only when creating\" if needed).",
       "requiredMissing": "Required data-model fields are not captured when creating: {{fields}}. Every create will fail.",
+      "requiredAdded": "Required fields without a column of their own: {{fields}}. The window asks for them when creating. Capture them here to decide on order, label or preset.",
+      "inlineOpensWindow": "The draft row has no cell for a required field: {{fields}}. The running table therefore opens the window instead.",
       "keyMissing": "The key field {{fields}} is not captured. The entry is created, but the list can neither find nor edit it.",
       "uniqueMissing": "Unique field cannot be captured: {{fields}}. It would stay empty on every new entry — the second one then collides with the first.",
       "hiddenInline": "Not reachable in the draft row because the column is hidden: {{fields}}.",
@@ -2611,7 +2632,7 @@
     },
     "addRowWhy": {
       "title": "Why? And where do I set this?",
-      "intro": "When creating, the server checks every required field of the data model; when editing, only what is sent. A required field must therefore get a value on create in one of these ways:",
+      "intro": "When creating, the server checks every required field of the data model; when editing, only what is sent. With the built-in action “Create record” the window asks for every missing required field by itself. You can take it into your own hands in one of these ways — with an action of your own, one of them is necessary:",
       "capture": "Let the user enter it — section \"Data\" → Columns → expand the column → \"Editable\", and under \"Input allowed\" e.g. \"Only when creating\".",
       "preset": "Preset it — on the same column, \"Preset on create\" (may contain ${…}, e.g. ${user.USERNAME} or ${sys.TODAY}; applies to this table only). With \"Input allowed: Never – preset on create\" the column sets the value silently, without an input field.",
       "model": "In the data model — Data → Database → table → Data model: a fixed default value there (applies to every write path) or drop the requirement. A fixed value does not work for keys and unique fields — let the number be assigned automatically there (running, optionally formatted like R-2026-0042)."
@@ -3541,6 +3562,14 @@
     "deadRefField": "“{{element}}” refers to “{{ref}}” in “{{field}}” — there is no element with that name on this page.",
     "httpEnvelopePath": "Step “{{name}}” reads “{{vorher}}” — a request’s response sits under “.body”: “{{nachher}}”. As written the path never finds anything.",
     "collectionWithoutSchema": "\"{{element}}\" writes into table \"{{collection}}\", which has no declared schema — required fields, types and uniqueness are not checked server-side.",
+    "addRowNoTarget": "Table “{{element}}”: “New row” is set up but has no target, so the button does not appear. Pick the built-in action “Create record” or an action of your own under “Editing”.",
+    "addRowNoCollection": "Table “{{element}}”: “New row” has no table to write to, so the button does not appear. Pick the target under “Editing” → “Writes to table”.",
+    "addRowNoUrl": "Table “{{element}}”: “New row” should open a page of its own but names no address, so the button does not appear.",
+    "addRowNoFields": "Table “{{element}}”: “New row” is set up, but no column takes an input, so the button does not appear. Make at least one column editable; the window asks for required fields by itself.",
+    "editFieldUnknown": "Table “{{element}}”: the column “{{column}}” writes the field “{{field}}”, which the table “{{collection}}” does not have, so every save fails. If the column shows the label of a reference, use the input type “Reference to a record”; otherwise turn off “Editable”.",
+    "formFieldUnknown": "Form “{{element}}” asks for the field “{{field}}”, which the table “{{collection}}” does not have, so every save fails. Correct the name, remove the entry, or add the field to the data model.",
+    "formFieldNameless": "Form “{{element}}”: {{count}} entries of the field list have no name, so they are not shown.",
+    "formFieldUndescribed": "Form “{{element}}”: neither the field list nor a data model says what the field “{{field}}” is, so it appears as a text box under its technical name. Give it a label and a type.",
     "calendarResourcesWithoutColumn": "Calendar \"{{element}}\" is set to the resource view but has no resource column — it silently opens in the month view.",
     "calendarDragWithoutTarget": "Calendar \"{{element}}\": dragging is on, but an SQL source needs \"Writes to table\" — the bars cannot be grabbed.",
     "calendarDragWithoutKey": "Calendar \"{{element}}\": the SQL source returns no record_key — every dragged entry fails to save.",
@@ -3571,6 +3600,7 @@
     "surfaceTileColorThresholds": "Tiles {{elements}}: the thresholds set a free color and only color the number. With the current look a tone tints the whole tile — set tone (gut, warnung, kritisch) instead of color in the thresholds.",
     "surfaceTileDuplicateValue": "The tiles “{{element}}” and “{{other}}” show the same column “{{column}}” of the same source — the same number twice. Drop one or give it a statement of its own.",
     "surfaceLinksOnlyPage": "The page consists only of {{count}} links — a collection page. The menu does that as a folder: hang the target pages under this page in the menu (sidebar: drag them in), then the links are no longer needed.",
+    "surfaceReferenceKeys": "“{{element}}”: {{count}} column(s) show the technical key of a reference ({{columns}}) — users read an identifier there instead of the order number or the name. Turn on “Resolve relations” on the data source and show “<field>_label” instead of the field; with an SQL source, output the display field of the target table as well.",
     "surfaceSelectCodes": "“{{element}}” shows select fields that store codes: {{fields}} — users read them raw. Create new values readable (“In progress”, not “in_progress”); for existing data short labels in the data model (value meanings) or on the column (params.labels).",
     "dataSelectCodes": "The select field “{{field}}” of the table “{{collection}}” stores codes ({{values}}) — form, filter and badge show them raw. Create new values readable; for existing data short labels as value meanings in the data model.",
     "surfaceAnchorUnknownName": "“{{element}}” targets “{{anchor}}”, but no tabs element on this page is called “{{name}}” in the address — the click does nothing. Set the name in the address (urlKey) “{{name}}” on the tabs element or correct the target.",
@@ -3589,6 +3619,8 @@
     "designFillBelowFold": "\"{{element}}\" is meant to fill the screen downwards but only starts at grid row {{rows}} — the page scrolls and the table scrolls inside as well. Remove filling and pick a fitting page size, or move the element further up.",
     "designViewportWithoutFill": "The page is set to workspace, but no element fills the rest — turn on \"Fill the rest\" for one element.",
     "castAbort": "Step “{{name}}” aborts via a failing cast (text → number). The user then reads “invalid input syntax …” — use the “Reject” step for a business “no”.",
+    "stepSqlRejected": "Step “{{name}}” can never run — the database rejects its SQL: {{reason}}",
+    "stepTokenInText": "Step “{{name}}” can never run — a placeholder stands inside a quoted text or a comment, where the database does not insert a value. Join the text instead: '%' || placeholder || '%'.",
     "selfLockingWrite": "Step “{{write}}” writes to “{{table}}” with authored SQL, and “{{step}}” then writes the same table as a record step. If both hit the same row, the second waits for the first, which releases it only at the end of the run — the action aborts after 5 s. Change the row in only one of the two steps.",
     "reloadRedundant": "Rule “{{rule}}” reloads “{{target}}”, which already depends on “{{source}}” and reloads by itself. The double load can cause a reload loop — remove the “reload data” action from the rule.",
     "varSetLater": "“{{node}}” reads ${vars.{{variable}}}, but only a later step sets this variable — it is still empty here.",
@@ -3636,7 +3668,9 @@
       "unknown": "Step “{{name}}” calls “{{operation}}”, whose effect cannot be determined, and runs without a prior approval.",
       "invalid": "Step “{{name}}” calls “{{operation}}” on a connector whose descriptor is invalid (field: {{felder}}) — a run does not load it like this; the step runs without a prior approval."
     },
-    "pollPostUnconfirmed": "Poll trigger: operation “{{operation}}” reads via POST without a human having confirmed it — a trigger sends it only after that."
+    "pollPostUnconfirmed": "Poll trigger: operation “{{operation}}” reads via POST without a human having confirmed it — a trigger sends it only after that.",
+    "rowFormatOp": "Row format in “{{ref}}”: the table does not know the comparison “{{op}}” — the colouring stays off. Possible: {{allowed}}.",
+    "rowFormatStyle": "Row format in “{{ref}}”: there is no style “{{style}}” — the colouring stays off. Possible: {{allowed}}."
   },
   "testrun": {
     "button": "Test run",
@@ -5146,7 +5180,11 @@
     "runSuccess": "Action completed",
     "runFailed": "Action failed",
     "runOpen": "View run #{{runId}}",
-    "runRejected": "Rejected"
+    "runRejected": "Rejected",
+    "actionRefused": "The action was not run",
+    "actionUnclear": "It is unclear whether the action ran",
+    "actionUnclearHint": "The server gave no usable answer. Please check the result before you repeat the action.",
+    "exportFailed": "The Excel export failed"
   },
   "workflows": {
     "title": "Workflows",
@@ -6781,7 +6819,8 @@
     "missingNode": "does not exist yet"
   },
   "dropdown": {
-    "allOption": "— All —"
+    "allOption": "— All —",
+    "chooseOption": "Please choose …"
   },
   "jsFunctions": {
     "title": "Calculations",
@@ -7124,7 +7163,10 @@
       "group_rule": "A rule across rows is broken.",
       "group_rule_violations": "{{bound}} existing records break the rule across rows – clean them up first.",
       "group_rule_invalid": "The rule “{{bound}}” across rows is invalid – check the condition, the fields and the referenced table.",
-      "allowed": "Allowed: {{values}}."
+      "row_access": "The row rule of this table does not fit this field – change or remove the row rule in the data model first.",
+      "allowed": "Allowed: {{values}}.",
+      "invalid_value": "A value does not fit the kind of its field, for example text instead of a number.",
+      "unknown_param": "The action does not know this value."
     },
     "fundOrt": {
       "page": "Page “{{name}}”",
@@ -7298,7 +7340,7 @@
       "entwurf": "Not saved yet — “Before” shows the saved state, Save applies the switch.",
       "bestandteil": "Part of Morfira — it keeps the previous look and changes with the version, not here.",
       "change": {
-        "akzentKnoepfe": "Save buttons, link buttons, switches, selected rows and focus rings use the accent color instead of a fixed blue.",
+        "akzentKnoepfe": "Buttons of the elements, switches, selected rows and focus rings use the accent color instead of a fixed blue.",
         "akzentVerweise": "Links and the active tab use the accent color — as text, shaded so that it stays readable.",
         "akzentDiagramme": "Charts without their own colors start with the accent color, then a neutral tone; further series use colors that stand apart from the accent and from each other — also for color-blind readers.",
         "tabelleBreite": "Tables reach the right edge of their space; extra width goes to the text columns, and an empty table never gets wider than its space.",
@@ -7699,7 +7741,10 @@
       "http_connector": "HTTP connector",
       "sql_connector": "SQL connector",
       "page_icon": "Page menu icon",
-      "row_rule": "Row rule of the table"
+      "row_rule": "Row rule of the table",
+      "agent_tools": "Agent access (MCP)",
+      "sample_row": "Sample row",
+      "sample_value": "Sample value"
     },
     "reason": {
       "js_code": "contains code",
@@ -7708,7 +7753,12 @@
       "oauth2_user": "connected account — arrives unconnected",
       "operations": "brings operations or default headers — switch on only after reviewing",
       "unknown_icon": "unknown icon",
-      "no_role_separation": "does not work on this installation (database roles not separate, or the backup without BYPASSRLS) — the table arrives without a rule; scripts/db-rollen-umstellen.sh or scripts/upgrade.sh switch over, then set the rule in the “Structure” tab"
+      "no_role_separation": "does not work on this installation (database roles not separate, or the backup without BYPASSRLS) — the table arrives without a rule; scripts/db-rollen-umstellen.sh or scripts/upgrade.sh switch over, then set the rule in the “Structure” tab",
+      "agent_opt_in": "arrives switched off — whether agents may read and build in this app is decided by the operator of this installation (app variable AGENT_TOOLS_ENABLED)",
+      "breaks_rule": "breaks a rule of its table and was left out",
+      "duplicate_key": "key occurs twice",
+      "unknown_field": "the table has no such field",
+      "invalid_value": "the value does not fit the field"
     },
     "authorizeUrl": "account is connected in the browser via {{url}}",
     "webhookSignatures_one": "{{count}} action expects a webhook signature:",
@@ -7726,7 +7776,24 @@
     "unknownIcons_one": "Arrives without a menu icon — no icon set knows the name:",
     "unknownIcons_other": "Arrive without a menu icon — no icon set knows the names:",
     "resultUnknownIcons_one": "{{count}} page arrived without its menu icon because the name does not exist — choose an icon in the page administration:",
-    "resultUnknownIcons_other": "{{count}} pages arrived without their menu icon because the names do not exist — choose an icon in the page administration:"
+    "resultUnknownIcons_other": "{{count}} pages arrived without their menu icon because the names do not exist — choose an icon in the page administration:",
+    "resultSkippedSamples_one": "{{count}} sample row of the template breaks a rule of its table and was left out — the app is complete, only without this row:",
+    "resultSkippedSamples_other": "{{count}} sample rows of the template break a rule of their table and were left out — the app is complete, only without these rows:",
+    "version": {
+      "same": "Written by Morfira {{file}}, the same version as here.",
+      "newer": "Caution: the file is newer than this installation (written by {{file}}, running here: {{here}}). What this version does not know is missing after the import. Better update Morfira first.",
+      "older": "Written by Morfira {{file}}, running here: {{here}}. Older files can still be read.",
+      "unknown": "Written by Morfira {{file}}, running here: {{here}}. Which of the two versions is newer cannot be told.",
+      "missing": "The file names no Morfira version — it was written by v0.9.0 or earlier."
+    },
+    "unknownSettings": "This version does not know these settings, they are left out:",
+    "unknownSetting": "{{pfad}} ({{anzahl}}×)",
+    "unknownSettingAt": "{{pfad}} ({{anzahl}}×, e.g. {{ort}})",
+    "sampleValues": "These values of the sample data do not fit their table and are left out:",
+    "resultSampleValues": "These values of the sample data did not fit their table and were left out — the rows are there, just without them:",
+    "sampleValueLine": "{{feld}}: {{anzahl}}× — {{grund}} (e.g. “{{beispiel}}”)",
+    "resultDuplicateSamples_one": "{{count}} sample row has the same key as an earlier row of the template and was left out:",
+    "resultDuplicateSamples_other": "{{count}} sample rows have the same key as an earlier row of the template and were left out:"
   },
   "aiUsage": {
     "title": "AI usage",
@@ -8313,7 +8380,7 @@
       "karfreitag": "Good Friday",
       "ostersonntag": "Easter Sunday",
       "ostermontag": "Easter Monday",
-      "tagDerArbeit": "Labour Day",
+      "tagDerArbeit": "Labor Day",
       "tagDerBefreiung": "Liberation Day",
       "tagDesVolksaufstands": "Anniversary of the 1953 Uprising",
       "himmelfahrt": "Ascension Day",
@@ -8402,7 +8469,7 @@
     "zurueckFrage": "Reset the app to version {{version}} — the state before this build? Everything changed since then in pages, tables and actions goes back; the current state is saved as a version first.",
     "zurueckSicherung": "Before jumping back from “Oversight” (run {{runId}})",
     "zurueckErgebnis": "The app is back at version {{version}}. The state before is saved as a version.",
-    "zurueckVerlust": "Jumping back costs values: {{list}}. Jump back anyway?",
+    "zurueckVerlust": "Jumping back will lose: {{list}}. Jump back anyway?",
     "agenten": {
       "titel": "Core agents",
       "ungewissArt": "Outcome uncertain",
@@ -8879,7 +8946,10 @@
     "connector_inactive": "REST API “{{connector}}” is switched off — an admin switches it on under Connections → REST API.",
     "connector_invalid": "REST API “{{connector}}” is invalid ({{feld}}) — please open and correct it under Connections → REST API.",
     "source_not_read": "{{connector}} · {{operation}}: the operation does not only read — a data source does not send it.",
-    "source_post_unconfirmed": "{{connector}} · {{operation}}: reads via POST without a human having confirmed it — the data source sends it only after that."
+    "source_post_unconfirmed": "{{connector}} · {{operation}}: reads via POST without a human having confirmed it — the data source sends it only after that.",
+    "database": "The database rejected the step. It is probably not about what you entered — please tell the person who looks after this app.",
+    "database_value": "A value does not fit the kind of its field, for example text instead of a number or an invalid date. Please check your entries.",
+    "databaseSaid": "Message from the database"
   },
   "restoreStylesheet": {
     "aus": "Stylesheet switched off: {{names}} — the version brings a different source, and the approval was for the previous one. A super admin can approve it again under “Appearance”."
@@ -10511,7 +10581,11 @@
     },
     "ops": {
       "noFactoryState": "This app has no factory state",
-      "threadOtherApp": "This conversation thread belongs to another app. Please start a new chat."
+      "threadOtherApp": "This conversation thread belongs to another app. Please start a new chat.",
+      "templateFileUnknown": "This is not a template file. The export of an app goes into the app administration.",
+      "templateFileDamaged": "The checksum does not match the content: the file is damaged or was changed.",
+      "templateFileNewer": "This installation ({{here}}) cannot read the file, it was written by the newer version {{file}}. Please update Morfira first. Place in the file: {{place}}",
+      "templateFileInvalid": "The file does not match the format of a template. Place in the file: {{place}}"
     },
     "piiSchutz": {
       "filesBlockedMany": "Images and PDFs are not sent to this AI connection ({{count}} files): they leave the house, and no filter can scan an image for personal data. Use a local model, or explicitly allow files for the connection under \"AI & Knowledge › AI models › Connections\".",
@@ -10580,7 +10654,7 @@
     },
     "seitenAktionen": {
       "notTriggerable": "This action is not offered on any page you may see, so it cannot be triggered",
-      "paramsMismatch": "The parameters do not match the action's contract: {{problems}}"
+      "paramsMismatch": "This action is missing a value, or a value does not fit."
     },
     "seitenIcon": {
       "unknownIcon": "Unknown icon \"{{icon}}\" — icons are named \"boxicons:<name>\" (e.g. boxicons:bx-home).",
@@ -10619,6 +10693,10 @@
       "writeNoPageCreate": "Creating records in \"{{collection}}\" is not offered by any page you can see",
       "writeNoPageDelete": "Deleting records in \"{{collection}}\" is not offered by any page you can see"
     },
+    "versions": {
+      "doesNotFit": "This version cannot be restored: the table “{{table}}” does not fit it today.",
+      "protectedRows": "The table “{{table}}” holds protected records: locked, to be kept or append-only ({{n}}). This version would change them, so it cannot be restored."
+    },
     "vorlagen": {
       "draftNotFound": "Draft not found.",
       "noUncertainDraft": "No uncertain draft with this id.",
@@ -10638,6 +10716,10 @@
       "areaUser": "Today’s AI quota for cost bearer “{{name}}” is used up ({{used}} of {{limit}} tokens). Further AI calls are only possible again tomorrow — or when an administrator raises the limit.",
       "assistantOwn": "Your quota for the assistant today is used up ({{used}} of {{limit}} tokens). Further AI calls are only possible again tomorrow — or when an administrator raises the limit.",
       "functionOwn": "Your quota for the function “{{name}}” today is used up ({{used}} of {{limit}} tokens). Further AI calls are only possible again tomorrow — or when an administrator raises the limit."
+    },
+    "records": {
+      "rowWouldNotBeYours": "After this change the row would no longer be one you may change, so nothing was saved.",
+      "rowNotYours": "This row is not one of those you may change, so nothing was saved."
     }
   },
   "oauth2FlowsUnsupported": "OAuth2 flow {{flows}} not supported yet — only Client Credentials (clientCredentials). Auth set to \"none\".",

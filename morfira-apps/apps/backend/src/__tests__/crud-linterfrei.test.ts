@@ -1,7 +1,11 @@
 import { describe, it, expect } from 'vitest';
 import {
+  collectAddRowIssues,
+  collectCreateProblems,
   collectDesignProblems,
+  collectionModels,
   collectOberflaechenHinweise,
+  type CheckedColumn,
   type FormatFeld,
 } from '@morfira/builder-shared';
 import type { CrudForm } from '@morfira/zod-schemas';
@@ -118,5 +122,43 @@ describe('generate_crud_page baut linterfrei', () => {
     expect(options['responsive']).toBeUndefined();
     const spalten = spec.elements[0]!.config['columns'] as Array<Record<string, unknown>>;
     expect(spalten.some((s) => s['responsivePriority'] !== undefined)).toBe(false);
+  });
+});
+
+describe('generate_crud_page baut Seiten, die speichern können (ADR 0641)', () => {
+  /** The order needs its customer — the case in which every generated page used to fail (BP1). */
+  const pflichtKunde = FELDER.map((f) => (f.name === 'kunde' ? { ...f, required: true } : f));
+  const models = collectionModels([{ collection: 'auftraege', fields: pflichtKunde }]);
+
+  for (const form of ['list', 'dialog'] as const) {
+    it(`${form}: fragt nach dem Pflichtverweis, ohne dass das Fenster etwas ergänzen muss`, () => {
+      const { elements } = seite(form, pflichtKunde);
+      const config = elements[0]!.config as {
+        columns: CheckedColumn[];
+        options: { editing: { addRow: { mode?: 'dialog' | 'inline'; builtin: string } } };
+      };
+      expect(config.columns.find((c) => c.field === 'kunde_label')?.edit).toEqual({
+        editable: true,
+        inputType: 'reference',
+        required: true,
+      });
+      const { mode = 'dialog', builtin } = config.options.editing.addRow;
+      expect(
+        collectAddRowIssues({
+          columns: config.columns,
+          mode,
+          builtin,
+          collection: 'auftraege',
+          schema: models.get('auftraege'),
+        })
+      ).toEqual([]);
+    });
+  }
+
+  it('meldet in keiner Bauform ein Speichern, das nie gelingen kann', () => {
+    for (const form of FORMEN) {
+      const elements = seite(form, pflichtKunde).elements.map((e) => ({ ...e, ref_name: e.ref }));
+      expect(collectCreateProblems(elements, models)).toEqual([]);
+    }
   });
 });

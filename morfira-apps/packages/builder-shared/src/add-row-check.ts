@@ -1,4 +1,15 @@
-import { isCreateField, isPresetField, type EditConfigDef } from './table-edit.js';
+import { isCreateField, isPresetField, writtenField } from './column-edit.js';
+import {
+  createFieldLabel,
+  filledByModel,
+  hasPreset,
+  isCaptured,
+  planAddRow,
+  uncapturedRequiredFields,
+  type AddRowMode,
+  type CheckedColumn,
+  type CollectionSchemaRef,
+} from './add-row-plan.js';
 
 /**
  * Can an entry come into being at all with this configuration?
@@ -19,43 +30,17 @@ import { isCreateField, isPresetField, type EditConfigDef } from './table-edit.j
  * Since ADR 0258 every finding also names the **ways out** (`fixes`): a message that says what
  * is missing, but not where to set it, made even the builder of the platform search. The ways
  * are data — they are executed in the editor (`page-editor/table-config/add-row-fix.ts`).
+ *
+ * Since ADR 0641 the window of the standard action asks for the required fields a configuration
+ * leaves out (`planAddRow`). For it a missing field is no longer an error but a piece of
+ * information — `requiredAdded`, `inlineOpensWindow`: the builder reads what the window will ask
+ * for, and has the same ways to take the field into their own hands. For an own action the error
+ * stays, there nobody completes anything.
  */
-
-/** A field of the collection schema, as far as the check needs it. */
-export interface SchemaFieldRef {
-  name: string;
-  label?: string;
-  required?: boolean;
-  unique?: boolean;
-  /** Default of the data model — it makes a mandatory field without input uncritical. */
-  default?: unknown;
-  /** Auto value (ADR 0259): the database assigns it on create — the field is thereby captured. */
-  auto?: unknown;
-  /** Allowed values of a choice field — the choice column without its own takes them (ADR 0265). */
-  options?: string[];
-  /** Field type, unit and value meanings — the format derivation in the column editor reads them (ADR 0477). */
-  type?: string;
-  unit?: string;
-  valueMeanings?: Record<string, string>;
-}
-
-export interface CollectionSchemaRef {
-  fields: SchemaFieldRef[];
-  /** Domain key field of the collection. */
-  keyField?: string;
-}
-
-/** A column, as far as the check needs it. */
-export interface CheckedColumn {
-  field: string;
-  title?: string;
-  visible?: boolean;
-  edit?: EditConfigDef;
-}
 
 export interface AddRowCheckInput {
   columns: readonly CheckedColumn[];
-  mode: 'dialog' | 'inline' | 'page';
+  mode: AddRowMode;
   /** Chosen write target. */
   actionId?: number | undefined;
   builtin?: string | undefined;
@@ -71,10 +56,11 @@ export interface AddRowCheckInput {
  * `error` means: an entry can **never** come into being this way. `warning` means: one comes into being, but
  * it is useless (no key, colliding uniqueness value) or the way there is
  * incomplete. The separation is important because a warning must not stop anyone — tables
- * without a data model are permitted, and there nobody knows what “complete” means.
+ * without a data model are permitted, and there nobody knows what “complete” means. `info` means:
+ * nothing is wrong, but the running table does more than the configuration says.
  */
 export interface AddRowIssue {
-  level: 'error' | 'warning';
+  level: 'error' | 'warning' | 'info';
   /** i18n key below `tableEditing.addRowIssue`. */
   code:
     | 'noTarget'
@@ -82,6 +68,8 @@ export interface AddRowIssue {
     | 'noUrl'
     | 'noFields'
     | 'requiredMissing'
+    | 'requiredAdded'
+    | 'inlineOpensWindow'
     | 'keyMissing'
     | 'uniqueMissing'
     | 'hiddenInline'
@@ -116,36 +104,6 @@ export type AddRowFix =
   | { kind: 'openDataModel'; field: string; label: string; reason: DataModelReason }
   | { kind: 'useDialog' | 'useBuiltinCreate' };
 
-/** The readable name of a field: column title, otherwise schema label, otherwise the field name. */
-function fieldLabel(
-  name: string,
-  columns: readonly CheckedColumn[],
-  schema: CollectionSchemaRef | undefined
-): string {
-  const column = columns.find((c) => c.field === name);
-  if (column?.title) return column.title;
-  const declared = schema?.fields.find((f) => f.name === name);
-  return declared?.label ?? name;
-}
-
-/**
- * Does this configuration capture the field on create? Two ways count: a create column (the
- * human types) and a silent prefill (`scope: 'preset'` with a value). **Only** these two —
- * a prefill on a non-editable column is a remembered setting from earlier
- * and does not travel along at runtime (ADR 0258); counting it here would report “all fine”
- * while every create failed.
- */
-function isCovered(field: string, columns: readonly CheckedColumn[]): boolean {
-  const column = columns.find((c) => c.field === field);
-  if (!column) return false;
-  if (isCreateField(column.edit)) return true;
-  return isPresetField(column.edit) && hasPreset(column.edit);
-}
-
-function hasPreset(edit: EditConfigDef | undefined): boolean {
-  return typeof edit?.defaultValue === 'string' && edit.defaultValue !== '';
-}
-
 /** A fixed value without `${…}` — the same on every create. */
 function isConstant(template: string): boolean {
   return !template.includes('${');
@@ -154,7 +112,15 @@ function isConstant(template: string): boolean {
 export function collectAddRowIssues(input: AddRowCheckInput): AddRowIssue[] {
   const { columns, mode, schema } = input;
   const issues: AddRowIssue[] = [];
-  const label = (name: string) => fieldLabel(name, columns, schema);
+  const label = (name: string) => createFieldLabel(name, columns, schema);
+  // The field a finding is about — for a relation the column carries another name than the field.
+  const written = (c: CheckedColumn) => writtenField(c, schema?.fields);
+  const plan = planAddRow({ columns, mode, builtin: input.builtin, schema });
+  const showFix = (c: CheckedColumn): AddRowFix => ({
+    kind: 'showColumn',
+    field: c.field,
+    label: label(written(c)),
+  });
 
   // ── Reachability of the way ──
   if (mode === 'page') {
@@ -181,22 +147,15 @@ export function collectAddRowIssues(input: AddRowCheckInput): AddRowIssue[] {
 
   // The draft row has only the cells of the **visible** columns — a hidden create field
   // is not reachable there. In the window it is, so this is not a property of the column,
-  // but of the mode.
-  if (mode === 'inline') {
+  // but of the mode. If a required field is among them, the window opens by itself (below).
+  if (mode === 'inline' && plan.mode === 'inline') {
     const hidden = createColumns.filter((c) => c.visible === false);
     if (hidden.length > 0) {
       issues.push({
         level: 'warning',
         code: 'hiddenInline',
-        fields: hidden.map((c) => label(c.field)),
-        fixes: [
-          ...hidden.map((c) => ({
-            kind: 'showColumn' as const,
-            field: c.field,
-            label: label(c.field),
-          })),
-          { kind: 'useDialog' as const },
-        ],
+        fields: hidden.map((c) => label(written(c))),
+        fixes: [...hidden.map(showFix), { kind: 'useDialog' as const }],
       });
     }
   }
@@ -208,7 +167,7 @@ export function collectAddRowIssues(input: AddRowCheckInput): AddRowIssue[] {
   // Without a schema the check ends here: the record store permits collections without a model, and without a
   // model there is no truth about what a complete record is.
   if (!schema) {
-    pushEmptyPresets(issues, emptyPresets, label, new Set());
+    pushEmptyPresets(issues, emptyPresets.map(written), label, new Set());
     return issues;
   }
 
@@ -216,40 +175,52 @@ export function collectAddRowIssues(input: AddRowCheckInput): AddRowIssue[] {
   const isKeyOrUnique = (name: string) =>
     name === keyField || schema.fields.some((f) => f.name === name && f.unique);
 
-  // An auto value is assigned by the database itself (ADR 0259) — then neither mandatory field nor key is missing.
-  const filledByModel = (f: SchemaFieldRef | undefined) =>
-    !!f && (f.default !== undefined || !!f.auto);
-  const missingRequired = schema.fields.filter(
-    (f) => f.required && !filledByModel(f) && !isCovered(f.name, columns)
-  );
-  if (missingRequired.length > 0) {
+  const missingRequired = uncapturedRequiredFields(columns, schema);
+  const requiredNames = new Set(missingRequired.map((f) => f.name));
+  /** The ways to take a required field into one's own hands. */
+  const requiredFixes = (f: { name: string }): AddRowFix[] => {
+    const named = { field: f.name, label: label(f.name) };
+    return [
+      { kind: 'captureOnCreate', ...named },
+      // A prefill is suitable only for a field that need not be unique — a fixed value
+      // would collide with the second entry.
+      ...(isKeyOrUnique(f.name) ? [] : [{ kind: 'setPreset' as const, ...named }]),
+      { kind: 'openDataModel', ...named, reason: f.name === keyField ? 'key' : 'required' },
+    ];
+  };
+
+  if (plan.outsideRow.length > 0) {
+    // The draft row has no cell for these — the running table opens the window instead.
     issues.push({
-      level: 'error',
-      code: 'requiredMissing',
+      level: 'info',
+      code: 'inlineOpensWindow',
+      fields: plan.outsideRow.map((f) => label(f.name)),
+      fixes: [
+        ...plan.outsideRow.flatMap((f) => {
+          if (requiredNames.has(f.name)) return requiredFixes(f);
+          return columns.filter((c) => written(c) === f.name && isCreateField(c.edit)).map(showFix);
+        }),
+        { kind: 'useDialog' as const },
+      ],
+    });
+  } else if (missingRequired.length > 0) {
+    issues.push({
+      level: plan.completes ? 'info' : 'error',
+      code: plan.completes ? 'requiredAdded' : 'requiredMissing',
       fields: missingRequired.map((f) => label(f.name)),
-      fixes: missingRequired.flatMap((f) => {
-        const named = { field: f.name, label: label(f.name) };
-        // A prefill is suitable only for a field that need not be unique — a fixed value
-        // would collide with the second entry.
-        const unique = isKeyOrUnique(f.name);
-        return [
-          { kind: 'captureOnCreate' as const, ...named },
-          ...(unique ? [] : [{ kind: 'setPreset' as const, ...named }]),
-          {
-            kind: 'openDataModel' as const,
-            ...named,
-            reason: f.name === keyField ? ('key' as const) : ('required' as const),
-          },
-        ];
-      }),
+      fixes: missingRequired.flatMap(requiredFixes),
     });
   }
-  const requiredNames = new Set(missingRequired.map((f) => f.name));
 
   // The key is not a mandatory field in the sense of the schema, but a record without it can be neither found
   // via the list nor edited — the row comes into being and is lost anyway.
   const keyDecl = keyField ? schema.fields.find((f) => f.name === keyField) : undefined;
-  if (keyField && !isCovered(keyField, columns) && !requiredNames.has(keyField) && !keyDecl?.auto) {
+  if (
+    keyField &&
+    !isCaptured(keyField, columns, schema) &&
+    !requiredNames.has(keyField) &&
+    !keyDecl?.auto
+  ) {
     const named = { field: keyField, label: label(keyField) };
     issues.push({
       level: 'warning',
@@ -267,7 +238,7 @@ export function collectAddRowIssues(input: AddRowCheckInput): AddRowIssue[] {
       f.unique &&
       f.name !== keyField &&
       !filledByModel(f) &&
-      !isCovered(f.name, columns) &&
+      !isCaptured(f.name, columns, schema) &&
       !requiredNames.has(f.name)
   );
   if (missingUnique.length > 0) {
@@ -294,15 +265,15 @@ export function collectAddRowIssues(input: AddRowCheckInput): AddRowIssue[] {
       isPresetField(c.edit) &&
       hasPreset(c.edit) &&
       isConstant(c.edit?.defaultValue ?? '') &&
-      isKeyOrUnique(c.field)
+      isKeyOrUnique(written(c))
   );
   if (constantPresets.length > 0) {
     issues.push({
       level: 'warning',
       code: 'presetConstant',
-      fields: constantPresets.map((c) => label(c.field)),
+      fields: constantPresets.map((c) => label(written(c))),
       fixes: constantPresets.flatMap((c) => {
-        const named = { field: c.field, label: label(c.field) };
+        const named = { field: written(c), label: label(written(c)) };
         return [
           { kind: 'captureOnCreate' as const, ...named },
           { kind: 'openDataModel' as const, ...named, reason: 'constant' as const },
@@ -312,22 +283,22 @@ export function collectAddRowIssues(input: AddRowCheckInput): AddRowIssue[] {
   }
 
   // An empty mandatory field is already reported above — do not report the same cause twice.
-  pushEmptyPresets(issues, emptyPresets, label, requiredNames);
+  pushEmptyPresets(issues, emptyPresets.map(written), label, requiredNames);
   return issues;
 }
 
 function pushEmptyPresets(
   issues: AddRowIssue[],
-  emptyPresets: readonly CheckedColumn[],
+  emptyPresets: readonly string[],
   label: (name: string) => string,
   alreadyReported: ReadonlySet<string>
 ): void {
-  const open = emptyPresets.filter((c) => !alreadyReported.has(c.field));
+  const open = emptyPresets.filter((field) => !alreadyReported.has(field));
   if (open.length === 0) return;
   issues.push({
     level: 'warning',
     code: 'presetEmpty',
-    fields: open.map((c) => label(c.field)),
-    fixes: open.map((c) => ({ kind: 'setPreset' as const, field: c.field, label: label(c.field) })),
+    fields: open.map(label),
+    fixes: open.map((field) => ({ kind: 'setPreset' as const, field, label: label(field) })),
   });
 }

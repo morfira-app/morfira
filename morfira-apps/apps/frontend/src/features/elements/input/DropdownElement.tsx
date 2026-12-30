@@ -140,7 +140,17 @@ export default function DropdownElement({ element, appId, pageId }: ElementProps
         required={config.required}
         className={FELD_EINZEILIG}
       >
-        {!config.required && (
+        {config.required ? (
+          // A required field has no "nothing" to go back to, but it starts there: without an entry
+          // for it the browser shows the first option as if it were chosen, while the value stays
+          // empty — the run was refused, and the displayed option could not even be picked, because
+          // choosing what is already shown fires no event (ADR 0639).
+          value === '' && (
+            <option value="" disabled>
+              {config.placeholder ?? t('dropdown.chooseOption')}
+            </option>
+          )
+        ) : (
           <option value="">{config.placeholder ?? t('dropdown.allOption')}</option>
         )}
         {options.map((opt) => (

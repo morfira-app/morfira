@@ -15,6 +15,11 @@ export interface RohElement {
   leerUnten: number;
   /** Largest overhang of an inner scroll box (content taller than its box). */
   innenVerdeckt: number;
+  /**
+   * The element (or one inside it) shows no data yet because it waits for a selection or a value
+   * (`data-wartet`, ADR 0637 addendum) — its empty area says nothing about the layout.
+   */
+  wartet?: true;
 }
 
 /**
@@ -46,10 +51,12 @@ export interface Angeschnitten {
   /**
    * `scrollt`: an ancestor scrolls sideways, the rest is reachable only by swiping;
    * `abgeschnitten`: an ancestor clips (`overflow: hidden`); `text`: the label is truncated in the
-   * button itself.
+   * button itself; `hoehe`: the grid cell cuts it off at the top or bottom (ADR 0637) — `breite` and
+   * `sichtbar` are then heights.
    */
-  grund: 'scrollt' | 'abgeschnitten' | 'text';
-  wo: 'zeile' | 'kopf' | 'sonst';
+  grund: 'scrollt' | 'abgeschnitten' | 'text' | 'hoehe';
+  /** `termin`: a bar in the calendar — its title is shortened by the width of a day. */
+  wo: 'zeile' | 'kopf' | 'sonst' | 'termin';
   ref?: string;
 }
 
@@ -103,6 +110,15 @@ export function rohMessung(): RohMessung {
     // Nested elements (in the container) count for themselves, not in the outer frame.
     if (!sichtbar(w) || w.parentElement?.closest('[data-ref]')) continue;
     const zelle = w.getBoundingClientRect();
+    // A sticky part (the save bar of a form, ADR 0485) keeps its place in the flow but is painted
+    // where it sticks — at the bottom of the screen while the form is taller than it. Its place at the
+    // end of the card then looked empty: 86 px under every long form on the tablet (ADR 0636). Measured
+    // in its place: `static` for the moment of measuring, then back.
+    const klebend = [...w.querySelectorAll<HTMLElement>('*')].filter(
+      (k) => getComputedStyle(k).position === 'sticky'
+    );
+    const vorher = klebend.map((k) => k.style.position);
+    for (const k of klebend) k.style.position = 'static';
     let unten = zelle.top;
     for (const k of w.querySelectorAll('*')) {
       if (!sichtbar(k)) continue;
@@ -112,6 +128,7 @@ export function rohMessung(): RohMessung {
       if (k.children.length > 0 && !ERSETZT.has(k.tagName)) continue;
       unten = Math.max(unten, k.getBoundingClientRect().bottom);
     }
+    klebend.forEach((k, i) => (k.style.position = vorher[i] ?? ''));
     let innenVerdeckt = 0;
     for (const k of [w, ...w.querySelectorAll('*')]) {
       // A box of at most 1 px shows nothing — it hides on purpose (`sr-only`: the
@@ -133,6 +150,9 @@ export function rohMessung(): RohMessung {
       hoehe: px(zelle.height),
       leerUnten: px(Math.max(0, zelle.bottom - unten)),
       innenVerdeckt: px(innenVerdeckt),
+      ...([...w.querySelectorAll<HTMLElement>('[data-wartet]')].some(sichtbar)
+        ? { wartet: true as const }
+        : {}),
     });
   }
 
@@ -224,18 +244,40 @@ export function rohMessung(): RohMessung {
     ) {
       grund = 'text';
     }
-    if (!grund || (grund !== 'text' && sichtbarBreite >= r.width - 2)) continue;
+    // Cut off in height (ADR 0637): an `xl` button is 64 px tall, its grid row 60. The cell that clips
+    // stands **outside** the element (`data-ref`), so `innenVerdeckt` never saw it. Up to the nearest box that
+    // scrolls — what lies below its edge is reachable, not cut off.
+    let oben = r.top;
+    let unten = r.bottom;
+    for (let a = k.parentElement; a && a !== document.body; a = a.parentElement) {
+      const oy = getComputedStyle(a).overflowY;
+      if (oy === 'auto' || oy === 'scroll') break;
+      if (oy === 'visible') continue;
+      const b = a.getBoundingClientRect();
+      oben = Math.max(oben, b.top + a.clientTop);
+      unten = Math.min(unten, b.top + a.clientTop + a.clientHeight);
+    }
+    const sichtbarHoehe = unten - oben;
+    if ((!grund || sichtbarBreite >= r.width - 2) && grund !== 'text') {
+      // Entirely hidden is folded away on purpose; 2 px are rounding.
+      grund = sichtbarHoehe > 0 && sichtbarHoehe < r.height - 2 ? 'hoehe' : null;
+    }
+    if (!grund) continue;
     const ref = (huelle as HTMLElement | null)?.dataset['ref'];
     angeschnitten.push({
       name: name(k),
-      breite: px(r.width),
-      sichtbar: px(grund === 'text' ? k.clientWidth : sichtbarBreite),
+      breite: px(grund === 'hoehe' ? r.height : r.width),
+      sichtbar: px(
+        grund === 'hoehe' ? sichtbarHoehe : grund === 'text' ? k.clientWidth : sichtbarBreite
+      ),
       grund,
-      wo: k.closest('thead')
-        ? 'kopf'
-        : k.closest('tbody tr, [data-testid="table-card"]')
-          ? 'zeile'
-          : 'sonst',
+      wo: k.matches('[data-testid="calendar-bar"]')
+        ? 'termin'
+        : k.closest('thead')
+          ? 'kopf'
+          : k.closest('tbody tr, [data-testid="table-card"]')
+            ? 'zeile'
+            : 'sonst',
       ...(ref ? { ref } : {}),
     });
     if (angeschnitten.length >= 30) break;

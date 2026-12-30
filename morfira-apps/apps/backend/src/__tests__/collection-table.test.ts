@@ -188,6 +188,43 @@ describe('toRecordError — die Datenbank ist die Grenze, die Meldung nennt das 
     expect(gehalten.errors[0]).toMatch(/still referenced/);
   });
 
+  it('nennt die Beschriftung des Feldes, wie die Seite sie zeigt (ADR 0641)', () => {
+    const beschriftet = {
+      ...table([
+        { name: 'ma', label: 'Mitarbeiter', type: 'text', unique: true },
+        { name: 'datum', type: 'date' },
+      ]),
+    };
+    const befund = (err: unknown) =>
+      (toRecordError(err, beschriftet) as RecordValidationError).issues[0];
+    expect(
+      befund({ code: '23505', constraint: constraintName('filme', 'ma', 'eindeutig') })
+    ).toMatchObject({ field: 'ma', label: 'Mitarbeiter', code: 'unique' });
+    // The sentence about a combination lists its fields itself — a field without a label by its name.
+    expect(
+      befund({
+        code: '23505',
+        constraint: 'c_gruppe',
+        detail: 'Key (ma, datum)=(M1, 2026-12-01) already exists.',
+      })
+    ).toMatchObject({ fields: ['ma', 'datum'], bound: 'Mitarbeiter, datum' });
+  });
+
+  it('ein Verweis auf die eigene Tabelle: der Detailtext sagt, in welche Richtung er hält', () => {
+    const personal = table([
+      { name: 'chef', type: 'reference', reference: { collection: 'filme' } },
+    ]);
+    const code = (detail: string) =>
+      (
+        toRecordError(
+          { code: '23503', constraint: constraintName('filme', 'chef', 'verweis'), detail },
+          personal
+        ) as RecordValidationError
+      ).issues[0]?.code;
+    expect(code('Key (chef)=(9) is not present in table "filme".')).toBe('reference');
+    expect(code('Key (record_key)=(1) is still referenced from table "filme".')).toBe('referenced');
+  });
+
   it('jeder Befund trägt seinen Code — die Oberfläche übersetzt danach (R5)', () => {
     const eindeutig = toRecordError(
       { code: '23505', constraint: constraintName('filme', 'nr', 'eindeutig'), detail: '(nr)=(7)' },

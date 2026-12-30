@@ -49,11 +49,8 @@ const AUSNAHMEN = [
   'knowledge-context/KnowledgeContextElement.tsx',
   'knowledge-coverage/KnowledgeCoverageElement.tsx',
   'knowledge-interview/KnowledgeInterviewElement.tsx',
-  'knowledge/AnswerFeedback.tsx',
   'knowledge/KnowledgeElement.tsx',
   'note-editor/MarkdownPreview.tsx',
-  'note-editor/NoteAssist.tsx',
-  'pdf-preview/PdfPreviewElement.tsx',
   'property-grid/PropertyGridElement.tsx',
   'record-history/RecordHistoryElement.tsx',
   'saved-views/SavedViewsElement.tsx',
@@ -61,8 +58,6 @@ const AUSNAHMEN = [
   'solver-input/SolverInputElement.tsx',
   'spreadsheet/SpreadsheetElement.tsx',
   'spreadsheet/sheet-format.ts',
-  'sql-builder/SqlBuilderElement.tsx',
-  'sql-editor/SqlEditorElement.tsx',
   // The dropdown hangs on `<body>` via a portal, outside the wrapper with the app's tokens —
   // only the fallback value would apply there. Convert only once there is a portal target in the wrapper.
   'table/MultiSelectFilter.tsx',
@@ -71,7 +66,6 @@ const AUSNAHMEN = [
   'table/SearchableSelect.tsx',
   'table/row-format.ts',
   'task-list/TaskListElement.tsx',
-  'task-list/Vorlagen.tsx',
   'tree/TreeElement.tsx',
   'wizard/WizardElement.tsx',
   'workflow-interaction/WorkflowInteractionElement.tsx',
@@ -80,8 +74,8 @@ const AUSNAHMEN = [
   'workflow/workflow-status-style.ts',
 ];
 
-/** Drift anchor: the list may get shorter, never longer (state after AP 1.1: 38; before 52). */
-const HOECHSTENS = 38;
+/** Drift anchor: the list may get shorter, never longer (52 before AP 1.1, 38 after it, 32 since BP29). */
+const HOECHSTENS = 32;
 
 function quelldateien(dir: string): string[] {
   const out: string[] = [];
@@ -115,6 +109,16 @@ describe('Akzent überall — kein festes Blau in den Elementen (ADR 0475)', () 
   it('die Ausnahmeliste schrumpft mit — eine umgestellte Datei wird gestrichen', () => {
     const erledigt = AUSNAHMEN.filter((f) => !MIT_BLAU.includes(f));
     expect(erledigt, 'trägt kein Blau mehr — aus AUSNAHMEN streichen').toEqual([]);
+  });
+
+  it('kein Knopf mit eigenem Blau — auch nicht in den Ausnahmen (BP29)', () => {
+    // A filled blue surface that darkens on hover is a primary button: role `knopf` of `akzent.ts`.
+    const mitKnopf = MIT_BLAU.filter(
+      (f) =>
+        !BESTANDSSCHUTZ.includes(f) &&
+        /\bhover:bg-blue-[5-8]00\b/.test(readFileSync(join(ELEMENTE, f), 'utf-8'))
+    );
+    expect(mitKnopf, 'fester blauer Knopf — `useAkzent()` mit Rolle `knopf` nehmen').toEqual([]);
   });
 
   it('die Ausnahmeliste wird nie länger', () => {

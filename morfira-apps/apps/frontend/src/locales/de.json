@@ -1015,12 +1015,14 @@
     "share": "Teilen",
     "import": "Vorlage importieren",
     "importTitle": "Vorlage importieren",
-    "importHint": "Eine geteilte Vorlagen-Datei (.json) importieren — die Prüfsumme wird verifiziert.",
+    "importHint": "Eine geteilte Vorlagen-Datei (.json) importieren. Vor dem Import steht, mit welcher Morfira-Version sie erzeugt wurde und was sie mitbringt.",
     "importInvalid": "Datei ist kein gültiges JSON.",
     "categories": {
       "mittelstand": "Mittelstand",
       "general": "Allgemein"
-    }
+    },
+    "importConfirmTitle": "Vorlage „{{name}}“ importieren?",
+    "openApp": "App öffnen"
   },
   "bestandteil": {
     "badge": "Bestandteil von Morfira",
@@ -1139,8 +1141,10 @@
     "versionRestore": "Wiederherstellen",
     "versionRestoring": "Wird wiederhergestellt …",
     "versionRestoreConfirm": "Stand „{{title}}\" (v{{n}}) wiederherstellen? Der aktuelle Aufbau der App (Seiten, Aktionen, Berichte, Variablen) wird durch diesen Stand ersetzt. Vorhandene Datensätze bleiben erhalten; der aktuelle Stand wird zur Sicherheit automatisch als neue Version gespeichert.",
-    "versionRestoreLoss": "Die Rückgabe kostet vorhandene Werte: {{list}}. Diese Felder fehlen in der Version oder haben dort einen anderen Typ. Trotzdem wiederherstellen?",
-    "versionRestoreLossConfirm": "Wiederherstellen und Werte verwerfen",
+    "versionRestoreLoss": "Dabei geht verloren: {{list}}. Diese Felder und Regeln fehlen in der Version oder passen dort nicht. Trotzdem wiederherstellen?",
+    "versionRestoreLossConfirm": "Wiederherstellen und verwerfen",
+    "versionRestoreLossRule": "Regel „{{name}}“ in „{{table}}“",
+    "versionRestoreLossChain": "Statusfolge von „{{name}}“ in „{{table}}“",
     "versionRestoreSafetyTitle": "Automatischer Stand vor Wiederherstellung",
     "versionRestored": "Stand wiederhergestellt.",
     "versionCreatedBy": "von {{user}}",
@@ -2320,6 +2324,7 @@
       "datetime": "Datum mit Uhrzeit",
       "select": "Auswahl",
       "autocomplete": "Auswahl mit Suche",
+      "reference": "Verweis auf einen Datensatz",
       "checkbox": "Kontrollkästchen",
       "textarea": "Mehrzeiliger Text"
     },
@@ -2344,6 +2349,8 @@
     "editOptionsSourceRef": "Quell-Element (Ref)",
     "editOptionsSourceValue": "Wert-Feld",
     "editOptionsSourceLabel": "Label-Feld (optional)",
+    "editReferenceTarget": "Bietet die Datensätze der Tabelle „{{collection}}“ an — so steht es im Datenmodell. Gespeichert wird ihr Schlüssel.",
+    "editReferenceMissing": "„{{field}}“ ist im Datenmodell kein Verweis auf eine Tabelle: Die Auswahl bliebe leer.",
     "paramHint": {
       "labels": "Eine Zeile je Wert: stale = Überfällig",
       "colors": "Eine Zeile je Wert, Farbe red, green, yellow, blue oder gray: stale = yellow",
@@ -2535,6 +2542,8 @@
       "noUrl": "Keine Ziel-Seite angegeben — der Knopf führt nirgendwohin.",
       "noFields": "Keine Spalte ist zum Anlegen freigegeben: Das Formular wäre leer. In der Spalten-Liste „Editierbar“ setzen (unter „Eingabe erlaubt“ ggf. „Nur beim Anlegen“).",
       "requiredMissing": "Pflichtangaben des Datenmodells werden beim Anlegen nicht erfasst: {{fields}}. So scheitert jedes Anlegen.",
+      "requiredAdded": "Pflichtangaben ohne eigene Spalte: {{fields}}. Das Fenster fragt beim Anlegen von selbst danach. Um Reihenfolge, Beschriftung oder Vorbelegung zu bestimmen, hier selbst erfassen.",
+      "inlineOpensWindow": "Der Entwurfszeile fehlt die Zelle für eine Pflichtangabe: {{fields}}. Darum öffnet die laufende Tabelle stattdessen das Fenster.",
       "keyMissing": "Das Schlüsselfeld {{fields}} wird nicht erfasst. Der Eintrag entsteht zwar, ist über die Liste aber weder auffindbar noch bearbeitbar.",
       "uniqueMissing": "Eindeutiges Feld nicht erfassbar: {{fields}}. Es bliebe bei jedem neuen Eintrag leer — der zweite kollidiert dann mit dem ersten.",
       "hiddenInline": "In der Entwurfszeile nicht erreichbar, weil die Spalte ausgeblendet ist: {{fields}}.",
@@ -2553,7 +2562,7 @@
     },
     "addRowWhy": {
       "title": "Warum? Und wo stelle ich das ein?",
-      "intro": "Beim Anlegen prüft der Server jede Pflichtangabe des Datenmodells; beim Ändern nur, was mitgeschickt wird. Eine Pflichtangabe muss darum beim Anlegen auf einem dieser Wege einen Wert bekommen:",
+      "intro": "Beim Anlegen prüft der Server jede Pflichtangabe des Datenmodells; beim Ändern nur, was mitgeschickt wird. Mit der Standard-Aktion „Datensatz anlegen“ fragt das Fenster nach jeder fehlenden Pflichtangabe von selbst. Selbst bestimmen lässt sie sich auf einem dieser Wege — bei einer eigenen Aktion ist einer davon nötig:",
       "capture": "Eingeben lassen — Fach „Daten“ → Spalten → Spalte aufklappen → „Editierbar“, unter „Eingabe erlaubt“ z. B. „Nur beim Anlegen“.",
       "preset": "Vorbelegen — an derselben Spalte „Vorbelegung beim Anlegen“ (darf ${…} enthalten, z. B. ${user.USERNAME} oder ${sys.TODAY}; gilt nur für diese Tabelle). Mit „Eingabe erlaubt: Nie – beim Anlegen vorbelegen“ setzt die Spalte den Wert still, ohne Eingabefeld.",
       "model": "Im Datenmodell — Daten → Datenbank → Tabelle → Datenmodell: dort ein fester Standardwert (gilt für jeden Schreibweg) oder die Pflicht aufheben. Für Schlüssel und eindeutige Felder taugt ein fester Wert nicht — dort die Nummer automatisch vergeben lassen (fortlaufend, auf Wunsch formatiert wie R-2026-0042)."
@@ -3483,6 +3492,14 @@
     "deadRefField": "„{{element}}“ verweist in „{{field}}“ auf „{{ref}}“ — auf dieser Seite gibt es kein Element mit diesem Namen.",
     "httpEnvelopePath": "Schritt „{{name}}“ liest „{{vorher}}“ — die Antwort eines Abrufs liegt unter „.body“: „{{nachher}}“. So findet der Pfad nie etwas.",
     "collectionWithoutSchema": "„{{element}}“ schreibt in die Tabelle „{{collection}}“, für die kein Schema hinterlegt ist — Pflichtfelder, Typen und Eindeutigkeit werden serverseitig nicht geprüft.",
+    "addRowNoTarget": "Tabelle „{{element}}“: „Neue Zeile“ ist eingerichtet, hat aber kein Ziel — der Knopf erscheint nicht. Unter „Bearbeitung“ die Standard-Aktion „Datensatz anlegen“ oder eine eigene Aktion wählen.",
+    "addRowNoCollection": "Tabelle „{{element}}“: „Neue Zeile“ hat keine Tabelle, in die geschrieben wird — der Knopf erscheint nicht. Unter „Bearbeitung“ bei „Schreibt in Tabelle“ das Ziel wählen.",
+    "addRowNoUrl": "Tabelle „{{element}}“: „Neue Zeile“ soll eine eigene Seite öffnen, nennt aber keine Adresse — der Knopf erscheint nicht.",
+    "addRowNoFields": "Tabelle „{{element}}“: „Neue Zeile“ ist eingerichtet, aber keine Spalte erlaubt eine Eingabe — der Knopf erscheint nicht. Mindestens eine Spalte „Editierbar“ machen; nach Pflichtangaben fragt das Fenster selbst.",
+    "editFieldUnknown": "Tabelle „{{element}}“: Die Spalte „{{column}}“ schreibt das Feld „{{field}}“, das die Tabelle „{{collection}}“ nicht kennt — jedes Speichern scheitert. Zeigt die Spalte die Bezeichnung eines Verweises, hilft der Eingabetyp „Verweis auf einen Datensatz“; sonst „Editierbar“ ausschalten.",
+    "formFieldUnknown": "Formular „{{element}}“ fragt nach dem Feld „{{field}}“, das die Tabelle „{{collection}}“ nicht kennt — jedes Speichern scheitert. Den Namen berichtigen, den Eintrag entfernen oder das Feld im Datenmodell anlegen.",
+    "formFieldNameless": "Formular „{{element}}“: {{count}} Einträge der Feldliste haben keinen Namen — sie erscheinen nicht.",
+    "formFieldUndescribed": "Formular „{{element}}“: Zum Feld „{{field}}“ sagt weder die Feldliste noch ein Datenmodell, was es ist — es erscheint als Textfeld unter seinem technischen Namen. Beschriftung und Typ angeben.",
     "calendarResourcesWithoutColumn": "Kalender „{{element}}“ soll die Ressourcenansicht zeigen, hat aber keine Ressourcenspalte — er öffnet still im Monat.",
     "calendarDragWithoutTarget": "Kalender „{{element}}“: Ziehen ist eingeschaltet, aber bei einer SQL-Quelle fehlt „Schreibt in Tabelle“ — die Balken lassen sich nicht greifen.",
     "calendarDragWithoutKey": "Kalender „{{element}}“: Die SQL-Quelle liefert keinen record_key — jeder gezogene Termin scheitert beim Speichern.",
@@ -3513,6 +3530,7 @@
     "surfaceTileColorThresholds": "Kacheln {{elements}}: Die Schwellen setzen eine freie Farbe und färben nur die Ziffer. Mit der aktuellen Optik tönt ein Ton die ganze Kachel — in den Schwellen tone (gut, warnung, kritisch) statt color setzen.",
     "surfaceTileDuplicateValue": "Die Kacheln „{{element}}“ und „{{other}}“ zeigen dieselbe Spalte „{{column}}“ derselben Quelle — dieselbe Zahl zweimal. Eine streichen oder ihr eine eigene Aussage geben.",
     "surfaceLinksOnlyPage": "Die Seite besteht nur aus {{count}} Verweisen — eine Sammelseite. Das Menü kann das als Ordner: die Ziel-Seiten im Menü unter diese Seite hängen (Seitenleiste: hineinziehen), dann entfallen die Verweise.",
+    "surfaceReferenceKeys": "„{{element}}“: {{count}} Spalte(n) zeigen den technischen Schlüssel eines Verweises ({{columns}}) — Anwender lesen dort eine Kennung statt der Auftragsnummer oder des Namens. An der Datenquelle „Beziehungen auflösen“ einschalten und statt des Feldes „<Feld>_label“ anzeigen; bei einer SQL-Quelle das Anzeigefeld der Zieltabelle mit ausgeben.",
     "surfaceSelectCodes": "„{{element}}“ zeigt Auswahlfelder, die Kennungen speichern: {{fields}} — Anwender lesen sie roh. Neue Werte lesbar anlegen („In Arbeit“ statt „in_arbeit“); für vorhandene Daten kurze Beschriftungen im Datenmodell (Bedeutung der Werte) oder an der Spalte (params.labels).",
     "dataSelectCodes": "Das Auswahlfeld „{{field}}“ der Tabelle „{{collection}}“ speichert Kennungen ({{values}}) — Formular, Filter und Plakette zeigen sie roh. Neue Werte lesbar anlegen; für vorhandene Daten kurze Beschriftungen als Bedeutung der Werte im Datenmodell.",
     "surfaceAnchorUnknownName": "„{{element}}“ zielt auf „{{anchor}}“, aber kein Reiter dieser Seite heißt in der Adresse „{{name}}“ — der Klick tut nichts. Am Reiter-Element den Namen in der Adresse (urlKey) „{{name}}“ setzen oder das Ziel berichtigen.",
@@ -3531,6 +3549,8 @@
     "designFillBelowFold": "„{{element}}\" soll den Bildschirm nach unten füllen, beginnt aber erst in Rasterzeile {{rows}} — die Seite scrollt, und die Tabelle scrollt innen noch einmal. Füllen entfernen und die Seitengröße passend wählen, oder das Element weiter nach oben setzen.",
     "designViewportWithoutFill": "Die Seite ist als Arbeitsfläche eingestellt, aber kein Element füllt den Rest — schalte bei einem Element „Rest füllen\" ein.",
     "castAbort": "Step „{{name}}“ bricht über eine scheiternde Umwandlung ab (Text → Zahl). Die Nutzerin liest dann „invalid input syntax …“ — für ein fachliches „Nein“ den Schritt „Abweisen“ nehmen.",
+    "stepSqlRejected": "Schritt „{{name}}“ kann nie laufen — die Datenbank lehnt sein SQL ab: {{reason}}",
+    "stepTokenInText": "Schritt „{{name}}“ kann nie laufen — ein Platzhalter steht mitten in einem Text in Anführungszeichen oder in einem Kommentar, dort setzt die Datenbank keinen Wert ein. Den Text stattdessen verketten: '%' || Platzhalter || '%'.",
     "selfLockingWrite": "Step „{{write}}“ schreibt mit verfasstem SQL in „{{table}}“, „{{step}}“ danach als Datensatz-Schritt in dieselbe Tabelle. Treffen beide dieselbe Zeile, wartet der zweite auf den ersten, der sie erst am Ende des Laufs freigibt — die Aktion bricht nach 5 s ab. Die Zeile nur in einem der beiden Schritte ändern.",
     "reloadRedundant": "Regel „{{rule}}“ lädt „{{target}}“ nach, das ohnehin von „{{source}}“ abhängt und von selbst nachlädt. Die doppelte Ladung kann eine Nachlade-Schleife auslösen — den Befehl „Daten neu laden“ aus der Regel entfernen.",
     "varSetLater": "„{{node}}“ liest ${vars.{{variable}}}, aber diese Variable setzt erst ein späterer Schritt — hier ist sie noch leer.",
@@ -3578,7 +3598,9 @@
       "unknown": "Schritt „{{name}}“ ruft „{{operation}}“ auf, deren Wirkung sich nicht bestimmen lässt, und läuft ohne vorgelagerte Freigabe.",
       "invalid": "Schritt „{{name}}“ ruft „{{operation}}“ an einem Connector auf, dessen Deskriptor ungültig ist (Feld: {{felder}}) — ein Lauf lädt ihn so nicht; der Schritt läuft ohne vorgelagerte Freigabe."
     },
-    "pollPostUnconfirmed": "Abruf im Takt: Die Operation „{{operation}}“ liest per POST, ohne dass ein Mensch das bestätigt hat — ein Trigger sendet sie erst danach."
+    "pollPostUnconfirmed": "Abruf im Takt: Die Operation „{{operation}}“ liest per POST, ohne dass ein Mensch das bestätigt hat — ein Trigger sendet sie erst danach.",
+    "rowFormatOp": "Zeilenformat in „{{ref}}“: Den Vergleich „{{op}}“ kennt die Tabelle nicht — die Färbung bleibt aus. Möglich: {{allowed}}.",
+    "rowFormatStyle": "Zeilenformat in „{{ref}}“: Die Darstellung „{{style}}“ gibt es nicht — die Färbung bleibt aus. Möglich: {{allowed}}."
   },
   "testrun": {
     "button": "Testlauf",
@@ -5088,7 +5110,11 @@
     "runSuccess": "Aktion abgeschlossen",
     "runFailed": "Aktion fehlgeschlagen",
     "runOpen": "Lauf #{{runId}} ansehen",
-    "runRejected": "Abgewiesen"
+    "runRejected": "Abgewiesen",
+    "actionRefused": "Die Aktion wurde nicht ausgeführt",
+    "actionUnclear": "Unklar, ob die Aktion gelaufen ist",
+    "actionUnclearHint": "Vom Server kam keine brauchbare Antwort. Bitte erst das Ergebnis prüfen, bevor die Aktion wiederholt wird.",
+    "exportFailed": "Der Excel-Export ist fehlgeschlagen"
   },
   "workflows": {
     "title": "Workflows",
@@ -6723,7 +6749,8 @@
     "missingNode": "gibt es noch nicht"
   },
   "dropdown": {
-    "allOption": "— Alle —"
+    "allOption": "— Alle —",
+    "chooseOption": "Bitte wählen …"
   },
   "jsFunctions": {
     "title": "Rechenvorschriften",
@@ -7066,7 +7093,10 @@
       "group_rule": "Eine Regel über mehrere Zeilen ist verletzt.",
       "group_rule_violations": "{{bound}} vorhandene Datensätze verletzen die Regel über mehrere Zeilen – erst bereinigen.",
       "group_rule_invalid": "Die Regel „{{bound}}“ über mehrere Zeilen ist fehlerhaft – Bedingung, Felder und verwiesene Tabelle prüfen.",
-      "allowed": "Erlaubt: {{values}}."
+      "row_access": "Die Zeilenregel dieser Tabelle passt nicht zu diesem Feld – erst die Zeilenregel im Datenmodell ändern oder entfernen.",
+      "allowed": "Erlaubt: {{values}}.",
+      "invalid_value": "Ein Wert passt nicht zur Art seines Feldes, zum Beispiel Text statt einer Zahl.",
+      "unknown_param": "Diese Angabe kennt die Aktion nicht."
     },
     "fundOrt": {
       "page": "Seite „{{name}}“",
@@ -7240,7 +7270,7 @@
       "entwurf": "Noch nicht gespeichert — „Vorher“ zeigt den gespeicherten Stand, Speichern übernimmt den Wechsel.",
       "bestandteil": "Bestandteil von Morfira — er bleibt bei der bisherigen Optik und wechselt mit der Version, nicht hier.",
       "change": {
-        "akzentKnoepfe": "Speichern-Knöpfe, Verweis-Knöpfe, Schalter, gewählte Zeilen und Fokusringe tragen die Akzentfarbe statt eines festen Blaus.",
+        "akzentKnoepfe": "Knöpfe der Elemente, Schalter, gewählte Zeilen und Fokusringe tragen die Akzentfarbe statt eines festen Blaus.",
         "akzentVerweise": "Verweise und der aktive Reiter stehen in der Akzentfarbe — als Schrift so abgestuft, dass sie lesbar bleibt.",
         "akzentDiagramme": "Diagramme ohne eigene Farben beginnen mit der Akzentfarbe, dann ein neutraler Ton; weitere Reihen nehmen Farben, die sich vom Akzent und voneinander abheben — auch für Farbenfehlsichtige.",
         "tabelleBreite": "Tabellen reichen bis zur rechten Kante ihres Platzes; zusätzliche Breite geht an die Textspalten, und eine leere Tabelle wird nicht breiter als ihr Platz.",
@@ -7641,7 +7671,10 @@
       "http_connector": "HTTP-Connector",
       "sql_connector": "SQL-Connector",
       "page_icon": "Menü-Icon der Seite",
-      "row_rule": "Zeilenregel der Tabelle"
+      "row_rule": "Zeilenregel der Tabelle",
+      "agent_tools": "Freigabe für Agenten (MCP)",
+      "sample_row": "Beispielzeile",
+      "sample_value": "Beispielwert"
     },
     "reason": {
       "js_code": "enthält Code",
@@ -7650,7 +7683,12 @@
       "oauth2_user": "verbundenes Konto — kommt unverbunden an",
       "operations": "bringt Operationen oder Standard-Kopfzeilen mit — erst nach Durchsicht einschalten",
       "unknown_icon": "unbekanntes Icon",
-      "no_role_separation": "wirkt auf dieser Installation nicht (Datenbank-Rollen nicht getrennt oder Sicherung ohne BYPASSRLS) — die Tabelle kommt ohne Regel an; scripts/db-rollen-umstellen.sh bzw. scripts/upgrade.sh stellen um, danach die Regel im Reiter „Struktur“ setzen"
+      "no_role_separation": "wirkt auf dieser Installation nicht (Datenbank-Rollen nicht getrennt oder Sicherung ohne BYPASSRLS) — die Tabelle kommt ohne Regel an; scripts/db-rollen-umstellen.sh bzw. scripts/upgrade.sh stellen um, danach die Regel im Reiter „Struktur“ setzen",
+      "agent_opt_in": "kommt ausgeschaltet an — ob Agenten in dieser App lesen und bauen dürfen, entscheidet der Betreiber dieser Installation (App-Variable AGENT_TOOLS_ENABLED)",
+      "breaks_rule": "bricht eine Regel ihrer Tabelle und wurde weggelassen",
+      "duplicate_key": "Schlüssel kommt doppelt vor",
+      "unknown_field": "das Feld gibt es in der Tabelle nicht",
+      "invalid_value": "der Wert passt nicht zum Feld"
     },
     "authorizeUrl": "Konto wird im Browser verbunden über {{url}}",
     "webhookSignatures_one": "{{count}} Aktion erwartet eine Webhook-Signatur:",
@@ -7668,7 +7706,24 @@
     "unknownIcons_one": "Kommt ohne Menü-Icon an — den Namen kennt keine Icon-Sammlung:",
     "unknownIcons_other": "Kommen ohne Menü-Icon an — die Namen kennt keine Icon-Sammlung:",
     "resultUnknownIcons_one": "{{count}} Seite kam ohne Menü-Icon an, weil es den Namen nicht gibt — in der Seitenverwaltung ein Icon wählen:",
-    "resultUnknownIcons_other": "{{count}} Seiten kamen ohne Menü-Icon an, weil es die Namen nicht gibt — in der Seitenverwaltung ein Icon wählen:"
+    "resultUnknownIcons_other": "{{count}} Seiten kamen ohne Menü-Icon an, weil es die Namen nicht gibt — in der Seitenverwaltung ein Icon wählen:",
+    "resultSkippedSamples_one": "{{count}} Beispielzeile der Vorlage bricht eine Regel ihrer Tabelle und wurde weggelassen — die App ist vollständig, nur ohne diese Zeile:",
+    "resultSkippedSamples_other": "{{count}} Beispielzeilen der Vorlage brechen eine Regel ihrer Tabelle und wurden weggelassen — die App ist vollständig, nur ohne diese Zeilen:",
+    "version": {
+      "same": "Erzeugt mit Morfira {{file}}, derselben Version wie hier.",
+      "newer": "Achtung: Die Datei ist neuer als diese Installation (erzeugt mit {{file}}, hier läuft {{here}}). Was diese Version nicht kennt, fehlt nach dem Import. Besser zuerst Morfira aktualisieren.",
+      "older": "Erzeugt mit Morfira {{file}}, hier läuft {{here}}. Ältere Dateien werden weiter gelesen.",
+      "unknown": "Erzeugt mit Morfira {{file}}, hier läuft {{here}}. Welche der beiden Versionen neuer ist, lässt sich nicht feststellen.",
+      "missing": "Die Datei nennt keine Morfira-Version — sie wurde mit v0.9.0 oder früher erzeugt."
+    },
+    "unknownSettings": "Diese Einstellungen kennt diese Version nicht, sie werden weggelassen:",
+    "unknownSetting": "{{pfad}} ({{anzahl}}×)",
+    "unknownSettingAt": "{{pfad}} ({{anzahl}}×, z. B. {{ort}})",
+    "sampleValues": "Diese Werte der Beispieldaten passen nicht zu ihrer Tabelle und werden weggelassen:",
+    "resultSampleValues": "Diese Werte der Beispieldaten passten nicht zu ihrer Tabelle und wurden weggelassen — die Zeilen sind da, nur ohne sie:",
+    "sampleValueLine": "{{feld}}: {{anzahl}}× — {{grund}} (z. B. „{{beispiel}}“)",
+    "resultDuplicateSamples_one": "{{count}} Beispielzeile hat denselben Schlüssel wie eine frühere Zeile der Vorlage und wurde weggelassen:",
+    "resultDuplicateSamples_other": "{{count}} Beispielzeilen haben denselben Schlüssel wie eine frühere Zeile der Vorlage und wurden weggelassen:"
   },
   "aiUsage": {
     "title": "KI-Verbrauch",
@@ -8344,7 +8399,7 @@
     "zurueckFrage": "Die App auf Version {{version}} zurücksetzen — den Stand vor diesem Bau? Alles, was seitdem an Seiten, Tabellen und Aktionen geändert wurde, geht zurück; der jetzige Stand wird vorher als Version gesichert.",
     "zurueckSicherung": "Vor dem Rücksprung aus „Aufsicht“ (Lauf {{runId}})",
     "zurueckErgebnis": "Die App steht wieder auf Version {{version}}. Der Stand davor ist als Version gesichert.",
-    "zurueckVerlust": "Der Rücksprung kostet Werte: {{list}}. Trotzdem zurückspringen?",
+    "zurueckVerlust": "Beim Rücksprung geht verloren: {{list}}. Trotzdem zurückspringen?",
     "agenten": {
       "titel": "Agenten des Core",
       "ungewissArt": "Ausgang ungewiss",
@@ -8821,7 +8876,10 @@
     "connector_inactive": "REST-API „{{connector}}“ ist ausgeschaltet — ein Admin schaltet sie unter Verbindungen → REST-API ein.",
     "connector_invalid": "REST-API „{{connector}}“ ist ungültig ({{feld}}) — bitte unter Verbindungen → REST-API öffnen und berichtigen.",
     "source_not_read": "{{connector}} · {{operation}}: Die Operation liest nicht nur — eine Datenquelle sendet sie nicht.",
-    "source_post_unconfirmed": "{{connector}} · {{operation}}: liest per POST, ohne dass ein Mensch das bestätigt hat — die Datenquelle sendet sie erst danach."
+    "source_post_unconfirmed": "{{connector}} · {{operation}}: liest per POST, ohne dass ein Mensch das bestätigt hat — die Datenquelle sendet sie erst danach.",
+    "database": "Die Datenbank hat den Schritt abgelehnt. An den Eingaben liegt es vermutlich nicht — bitte der Person Bescheid geben, die diese App betreut.",
+    "database_value": "Ein Wert passt nicht zur Art seines Feldes, zum Beispiel Text statt einer Zahl oder ein ungültiges Datum. Bitte die Eingaben prüfen.",
+    "databaseSaid": "Meldung der Datenbank"
   },
   "restoreStylesheet": {
     "aus": "Stylesheet aus: {{names}} — die Fassung bringt eine andere Quelle mit, und die Freigabe galt der bisherigen. Ein Super-Admin gibt es unter „Erscheinungsbild“ wieder frei."
@@ -10453,7 +10511,11 @@
     },
     "ops": {
       "noFactoryState": "Für diese App gibt es keinen Werkszustand",
-      "threadOtherApp": "Dieser Gesprächsfaden gehört zu einer anderen App. Bitte einen neuen Chat beginnen."
+      "threadOtherApp": "Dieser Gesprächsfaden gehört zu einer anderen App. Bitte einen neuen Chat beginnen.",
+      "templateFileUnknown": "Das ist keine Vorlagen-Datei. Den Export einer App nimmt die App-Verwaltung entgegen.",
+      "templateFileDamaged": "Die Prüfsumme passt nicht zum Inhalt: Die Datei ist beschädigt oder wurde verändert.",
+      "templateFileNewer": "Diese Installation ({{here}}) kann die Datei nicht lesen, sie wurde mit der neueren Version {{file}} erzeugt. Bitte zuerst Morfira aktualisieren. Stelle in der Datei: {{place}}",
+      "templateFileInvalid": "Die Datei passt nicht zum Format einer Vorlage. Stelle in der Datei: {{place}}"
     },
     "piiSchutz": {
       "filesBlockedMany": "Bilder und PDFs gehen nicht an diese KI-Verbindung ({{count}} Dateien): Sie verlässt das Haus, und einen Scan kann kein Filter nach personenbezogenen Daten durchsuchen. Ein lokales Modell verwenden oder die Verbindung unter „KI & Wissen › KI-Modelle › Verbindungen“ ausdrücklich für Dateien freigeben.",
@@ -10522,7 +10584,7 @@
     },
     "seitenAktionen": {
       "notTriggerable": "Diese Aktion bietet keine Seite an, die du sehen darfst — sie lässt sich darum nicht auslösen",
-      "paramsMismatch": "Die Parameter passen nicht zum Vertrag der Aktion: {{problems}}"
+      "paramsMismatch": "Für diese Aktion fehlt eine Angabe, oder eine passt nicht."
     },
     "seitenIcon": {
       "unknownIcon": "Unbekanntes Icon „{{icon}}“ — Icons heißen „boxicons:<name>“ (z. B. boxicons:bx-home).",
@@ -10561,6 +10623,10 @@
       "writeNoPageCreate": "Neue Datensätze in „{{collection}}“ bietet keine Seite an, die du sehen darfst",
       "writeNoPageDelete": "Löschen in „{{collection}}“ bietet keine Seite an, die du sehen darfst"
     },
+    "versions": {
+      "doesNotFit": "Diese Version lässt sich nicht zurückholen, die Tabelle „{{table}}“ passt heute nicht dazu.",
+      "protectedRows": "In der Tabelle „{{table}}“ sind Datensätze geschützt, also festgeschrieben, aufzubewahren oder nur ergänzbar ({{n}}). Diese Version würde sie verändern und lässt sich deshalb nicht zurückholen."
+    },
     "vorlagen": {
       "draftNotFound": "Vorlage nicht gefunden.",
       "noUncertainDraft": "Keine ungewisse Vorlage mit dieser Kennung.",
@@ -10580,6 +10646,10 @@
       "areaUser": "Das heutige KI-Kontingent für Kostenträger „{{name}}“ ist erschöpft ({{used}} von {{limit}} Tokens). Weitere KI-Aufrufe sind erst morgen wieder möglich — oder wenn ein Administrator die Grenze anhebt.",
       "assistantOwn": "Ihr heutiges Kontingent für den Assistenten ist erschöpft ({{used}} von {{limit}} Tokens). Weitere KI-Aufrufe sind erst morgen wieder möglich — oder wenn ein Administrator die Grenze anhebt.",
       "functionOwn": "Ihr heutiges Kontingent für die Funktion „{{name}}“ ist erschöpft ({{used}} von {{limit}} Tokens). Weitere KI-Aufrufe sind erst morgen wieder möglich — oder wenn ein Administrator die Grenze anhebt."
+    },
+    "records": {
+      "rowWouldNotBeYours": "Diese Zeile würde danach nicht zu denen gehören, die du ändern darfst — darum wurde nichts gespeichert.",
+      "rowNotYours": "Diese Zeile gehört nicht zu denen, die du ändern darfst — darum wurde nichts gespeichert."
     }
   },
   "oauth2FlowsUnsupported": "OAuth2-Flow {{flows}} noch nicht unterstützt — nur Client Credentials (clientCredentials). Auth auf \"none\" gesetzt.",

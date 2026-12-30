@@ -91,6 +91,9 @@ function badgeFor(
   const labelMap = params?.['labels'] as Record<string, unknown> | undefined;
   const label = labelMap?.[str(value)];
   const text = typeof label === 'string' && label !== '' ? label : str(value);
+  // Nothing to say, nothing to draw: a pill without text looks like a stain (ADR 0639). Whoever wants
+  // to show that a value is missing gives the empty value a name: `labels: { "": "offen" }`.
+  if (text === '') return '';
   // A color is a named preset (`red`, `green`, …) — the same dark-mode-safe classes
   // as the conditional formatting. Free classes remain allowed out of consideration for the existing data,
   // but appear only if Tailwind finds them somewhere in the source text (no safelist).

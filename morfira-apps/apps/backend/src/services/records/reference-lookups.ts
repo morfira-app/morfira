@@ -1,3 +1,4 @@
+import { REFERENCE_LABEL_SUFFIX } from '@morfira/builder-shared';
 import type { RecordField, RecordLookup } from '@morfira/zod-schemas';
 
 /**
@@ -17,8 +18,8 @@ import type { RecordField, RecordLookup } from '@morfira/zod-schemas';
 
 /** Target key of the resolved record if no display field is declared. */
 export const REF_SUFFIX = '_ref';
-/** Target key of the plain display value if `display` is declared. */
-export const LABEL_SUFFIX = '_label';
+/** Target key of the plain display value if `display` is declared — shared with table and checks. */
+export const LABEL_SUFFIX = REFERENCE_LABEL_SUFFIX;
 
 /** A reference to flatten: `<field>_ref.<display>` becomes `<field>_label`. */
 export interface ReferenceLabel {

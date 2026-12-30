@@ -8,10 +8,13 @@ import { instanceDefaultLocale } from './locale.js';
  * A shipped template names its data model and its sample rows in German and English. They become the
  * new app's own content — a table has one label per field, a sample row one value — so they are
  * flattened to one language: the HTTP route passes the language the person sees (`resolveLocale(req)`),
- * the agent tool the one of the person it works for (`spracheVon`). A language the template does not
+ * the agent tools the one of the person they work for (`spracheVon`). A language the template does not
  * carry falls back to the instance default, as in `loadPage`. The pages keep their `$i18n` nodes: a
- * mixed team reads them in its language. Select values stay as they are in every language — filters,
- * formatters and UI rules match them.
+ * mixed team reads them in its language.
+ *
+ * The same goes for what the app compares, stores and says: select values, messages of actions, words in
+ * a query. A template with a table for them (`translations`, ADR 0640) gets it applied to every place at
+ * once, so filters, formatters and UI rules still match; a template without one keeps them in German.
  *
  * The result is a plain app bundle (`appBundleSchema`), which `importApp` takes as before. `sprache`
  * is only asked when the data carries translations — the agent's lookup costs a query.

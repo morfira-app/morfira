@@ -26,6 +26,7 @@ _Additionally available on every step: `name` (display name in the flow), `onErr
 ## Tips & pitfalls
 
 - For the app's own data, prefer `upsert_record`/`delete_record` (record store) over raw SQL.
+- The dry run does not execute `write`. A mistake in the SQL is therefore listed under “Problems” — there the database reads the statement without executing it (see `query`).
 
 ## Related elements
 

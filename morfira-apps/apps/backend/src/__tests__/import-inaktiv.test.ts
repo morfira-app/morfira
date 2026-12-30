@@ -220,6 +220,44 @@ describe('importApp wendet die Regel beim Anlegen an', () => {
     expect(JSON.parse(String(meta))).toEqual({ title: 'Start' });
   });
 
+  // ADR 0635: the agent opt-in over MCP is the operator's decision on this instance — a file that
+  // carries it switched on would open the new app to every agent with access.
+  it('Agenten-Freigabe (AGENT_TOOLS_ENABLED=true): gemeldet und ausgeschaltet angelegt', async () => {
+    const mitFreigabe: AppBundle = {
+      ...BUENDEL,
+      variables: [
+        {
+          key: 'AGENT_TOOLS_ENABLED',
+          value: 'true',
+          description: 'Werkzeuge der App für Agenten (MCP)',
+        },
+        { key: 'MWST_SATZ', value: '19' },
+      ],
+    } as AppBundle;
+    const res = await importApp(mitFreigabe, { username: 'admin' });
+    expect(res.deactivated).toContainEqual({
+      kind: 'agent_tools',
+      name: 'AGENT_TOOLS_ENABLED',
+      reasons: ['agent_opt_in'],
+    });
+    const werte = protokoll
+      .filter((a) => a.sql.includes('INSERT INTO app.application_variable'))
+      .map((a) => [a.values[1], a.values[2]]);
+    expect(werte).toEqual([
+      ['AGENT_TOOLS_ENABLED', 'false'],
+      ['MWST_SATZ', '19'],
+    ]);
+  });
+
+  it('eine ausgeschaltete Freigabe ist nichts zu melden', () => {
+    const aus = { ...BUENDEL, variables: [{ key: 'AGENT_TOOLS_ENABLED', value: 'false' }] };
+    expect(
+      planImportDeactivations(aus as AppBundle, 'file', new Set()).filter(
+        (d) => d.kind === 'agent_tools'
+      )
+    ).toEqual([]);
+  });
+
   it('Werksquelle: alles so aktiv, wie das Bündel es mitbringt', async () => {
     const res = await importApp(BUENDEL, { username: 'admin', origin: 'factory' });
     expect(aktivBeimAnlegen('application_js_function', 'rechne')).toBe(true);

@@ -60,6 +60,27 @@ export function isText(v: unknown): v is string {
   return true;
 }
 
+/**
+ * A value in a data row that reads as prose: a text, but no abbreviation or code (`EUR`, `K-1001`), no
+ * e-mail or web address and no path.
+ */
+export function isProse(v: unknown): v is string {
+  return (
+    isText(v) &&
+    /[a-zäöüß]/.test(v) &&
+    !/^[^\s@]+@[^\s@]+$/.test(v) &&
+    !/^(https?:\/\/|www\.)/i.test(v) &&
+    !v.startsWith('/')
+  );
+}
+
+/** The tokens of a text (`${…}`, `{{…}}`), sorted — a translation must keep them. */
+export function textTokens(text: unknown): string[] {
+  return typeof text === 'string'
+    ? [...text.matchAll(/\$\{[^}]*\}|\{\{[^}]*\}\}/g)].map((m) => m[0]).sort()
+    : [];
+}
+
 const esc = (k: string): string => String(k).replace(/~/g, '~0').replace(/\//g, '~1');
 
 /** A visible text: JSON pointer and value (a German string or an `$i18n` node). */

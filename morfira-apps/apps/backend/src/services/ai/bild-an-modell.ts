@@ -30,11 +30,12 @@ import type { LlmImage } from './providers/types.js';
 /** At most this many images per page and view in a run: the look and the confirmation. */
 export const MAX_BILDER_JE_SEITE_UND_ANSICHT = 2;
 /**
- * At most this many images per run. Six images are three pages with a look (desktop and tablet)
- * or one with a look and a confirmation; a page is rarely changed more than that, and every image travels along in every
- * following step (read from the cache).
+ * At most this many **first** looks per run: three pages on desktop and tablet. The confirmation of a
+ * page already shown does not count against it (ADR 0637) — before, the looks at the start used up the
+ * limit, and the check after the rebuild had no image, so it slipped into the next turn. That bounds a
+ * run at twice this number; every image travels along in every following step (read from the cache).
  */
-export const MAX_BILDER_JE_LAUF = 6;
+export const MAX_ERSTE_BILDER_JE_LAUF = 6;
 
 /** A photo as the service delivers it — including dimensions for the accompanying text. */
 export interface WerkzeugBild extends LlmImage {
@@ -125,7 +126,7 @@ export class BildKanal {
 
   constructor(
     private readonly freigabe: () => Promise<BildEntscheid>,
-    private readonly deckelJeLauf = MAX_BILDER_JE_LAUF
+    private readonly deckelJeLauf = MAX_ERSTE_BILDER_JE_LAUF
   ) {}
 
   /** For a build run: the approval against the connection of the function `agent`. */
@@ -157,12 +158,16 @@ export class BildKanal {
     if (!entscheid.erlaubt) return { fotos: [], ohne: entscheid.grund ?? 'not allowed' };
     const fotos: Ansicht[] = [];
     let ohne: string | null = null;
-    let frei = this.deckelJeLauf - this.gesamt;
+    // Every page and view shown so far was looked at for the first time once.
+    let frei = this.deckelJeLauf - this.jeSeite.size;
     for (const a of ansichten) {
-      if ((this.jeSeite.get(`${seite}@${a}`) ?? 0) >= MAX_BILDER_JE_SEITE_UND_ANSICHT) {
+      const gesehen = this.jeSeite.get(`${seite}@${a}`) ?? 0;
+      if (gesehen >= MAX_BILDER_JE_SEITE_UND_ANSICHT) {
         ohne = `This page (${a}) was already shown ${MAX_BILDER_JE_SEITE_UND_ANSICHT} times in this run — the look and its confirmation.`;
+      } else if (gesehen > 0) {
+        fotos.push(a);
       } else if (frei <= 0) {
-        ohne = `This run already showed ${this.deckelJeLauf} screenshots, the limit per run.`;
+        ohne = `This run already showed screenshots of ${this.deckelJeLauf} page views, the limit per run — pages already shown can still be confirmed once with an image.`;
       } else {
         fotos.push(a);
         frei -= 1;

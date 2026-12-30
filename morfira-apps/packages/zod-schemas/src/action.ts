@@ -1382,6 +1382,23 @@ function pushEdge(
   }
 }
 
+/** The authored SQL of a draft, for the editor's problems panel (ADR 0641) — as the steps carry it. */
+export const checkActionSqlSchema = z.object({
+  nodes: z
+    .array(
+      z.object({
+        id: z.string(),
+        type: z.enum(['query', 'write']),
+        name: z.string().optional(),
+        query: z.string(),
+        connectorId: z.number().optional(),
+        allRows: z.boolean().optional(),
+      })
+    )
+    .max(200),
+});
+export type CheckActionSqlInput = z.infer<typeof checkActionSqlSchema>;
+
 export const createActionSchema = z.object({
   name: z.string().min(1).max(100),
   description: z.string().optional(),

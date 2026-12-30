@@ -10,6 +10,8 @@
  * described here or named in `JSON_STAYS_TEXT` — a new one forces the decision.
  */
 
+import type { SchemaFieldRef } from '@morfira/builder-shared';
+
 /**
  * `boolean`: a checkmark — unset means the key is absent. `tri`: yes / no / not stated, where “no”
  * says something else than nothing. `list`: plain values, typed with commas.
@@ -217,21 +219,12 @@ function fitsField(field: ItemField, value: unknown): boolean {
   return isScalar(value);
 }
 
-/** A field of a stored data model, as far as the prefill reads it. */
-export interface ModelField {
-  name: string;
-  label?: string;
-  type?: string;
-  required?: boolean;
-  options?: string[];
-}
-
 /**
  * The entries of `record-form.fields` that say what the data model says — the starting point for
  * someone who wants to change a few of them. A type the form does not know (a reference) is left
- * out: the form then takes it from the model, as it does for an empty list.
+ * out: the form then takes it from the model (`completeFormFields`, ADR 0641).
  */
-export function fieldsFromModel(fields: readonly ModelField[]): Record<string, unknown>[] {
+export function fieldsFromModel(fields: readonly SchemaFieldRef[]): Record<string, unknown>[] {
   const known: readonly string[] = RECORD_FORM_TYPES;
   return fields.map((f) => ({
     name: f.name,

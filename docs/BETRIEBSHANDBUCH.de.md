@@ -76,6 +76,11 @@ wenn der Klon auf keiner veröffentlichten Version steht), startet das Bündel u
 Dienste gesund sind. **„Installation abgeschlossen“ erscheint nur dann.** Davor trägt es das Sprachmodell ein und
 fragt es einmal, ob es antwortet; das Ergebnis steht in der Ausgabe.
 
+**Eine Installation je Rechner.** Findet `install.sh` schon Daten einer Morfira-Installation — Volumes `morfira_*`
+oder den Container `morfira-db` —, bricht es vor der ersten Frage ab und ändert nichts. Eine neue `.env` bringt neue
+Passwörter mit, die eine vorhandene Datenbank nicht kennt. Die Meldung nennt beide Wege: die vorhandene Installation
+in ihrem Ordner weiter nutzen (aktualisieren mit `scripts/upgrade.sh`) oder sie nach einer Sicherung entfernen.
+
 `konto-anlegen.sh` legt das erste Konto an und fragt das Passwort verdeckt ab. Weitere Konten entstehen in der
 Verwaltung.
 

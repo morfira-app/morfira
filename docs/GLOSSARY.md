@@ -65,6 +65,10 @@ ergänzt oder geändert — im selben Pull Request.
 | Feld | field | |
 | berechnetes Feld | computed field | |
 | Formel | formula | |
+| Beziehung | relation | A field of the data model that points to a record of another table |
+| Verweis auf einen Datensatz | reference to a record | Input type: choose a record, its key is stored |
+| Standard-Aktion (der Tabelle) | built-in action | Creates, saves or deletes a record without an action having to be built |
+| Entwurfszeile | draft row | A new row entered inside the table |
 | Regel | rule | |
 | Nummernkreis | number sequence | Gapless or simple running numbers for records |
 | Datenquelle | data source | |

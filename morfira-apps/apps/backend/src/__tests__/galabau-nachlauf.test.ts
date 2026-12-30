@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { collectSelfLockingWrites, sqlSchreibziele } from '@morfira/builder-shared';
-import { bewerteBlick, type BlickErgebnis } from '../services/ai/blick-befunde.js';
+import { bewerteBlick, blickText, type BlickErgebnis } from '../services/ai/blick-befunde.js';
 import { behebbar } from '../services/ai/abnahme.js';
 
 /**
@@ -76,6 +76,35 @@ describe('GL3 — die Abnahme sieht verborgene Spalten', () => {
       ],
     };
     expect(behebbar(abnahme as never)).toBe(0);
+  });
+
+  it('der Text für das Modell trennt Hinweise von Mängeln (BA34)', () => {
+    const e = ergebnis([
+      {
+        ref: 'rechnungen',
+        sichtbar: ['Nr.', 'Kunde', 'Status', 'Aktionen'],
+        verborgen: ['Art', 'Auftrag'],
+      },
+    ]);
+    const nurHinweise = blickText('/dach/rechnungen', 'tablet', e).split('\n');
+    expect(nurHinweise[1]).toMatch(/^Notes, not defects/);
+    expect(nurHinweise[2]).toMatch(/^- rechnungen: 2 column\(s\) only in the detail row/);
+    e.roh.elemente = [{ ref: 'kopf', hoehe: 200, leerUnten: 100, innenVerdeckt: 0 }];
+    const beides = blickText('/dach/rechnungen', 'tablet', e).split('\n');
+    expect(beides[1]).toMatch(/^- kopf: 100px empty/);
+    expect(beides[2]).toMatch(/^Notes, not defects/);
+  });
+
+  it('der Hinweis stellt den Kunden vor Betrag und Termin (BA36)', () => {
+    // With "amount, due date, status" as the only examples, three of three runs dropped the customer.
+    const [b] = bewerteBlick(
+      ergebnis([{ ref: 'rechnungen', sichtbar: ['Nr.', 'Status'], verborgen: ['Kunde', 'Art'] }]),
+      'tablet'
+    );
+    expect(b!.text).toMatch(
+      /who or what a row is about \(customer, name, title\) must stay visible/
+    );
+    expect(b!.text).toContain('before amounts and dates');
   });
 
   it('ein älterer Dienst ohne die Angabe: nichts', () => {

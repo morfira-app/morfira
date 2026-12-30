@@ -10,7 +10,7 @@ import { buildSystemContextTree } from '../context.js';
 import { LAUF_FEHLER, runAction, type ActionRunResult } from '../actions/engine.js';
 import {
   mitTeilen,
-  ohneGegenstelle,
+  errorForVariables,
   schrittFehlerInfo,
   type SchrittFehlerInfo,
 } from '../schritt-fehler.js';
@@ -67,6 +67,7 @@ import {
 import { sendToUser } from '../sse-manager.js';
 import { startWorkflow } from './engine.js';
 import { runWithConcurrency } from './parallel-run.js';
+import { withDatabaseParts } from '../database-error.js';
 import { registerWorkflowStep } from './registry.js';
 import type {
   InvokeActionStep,
@@ -222,12 +223,7 @@ registerWorkflowStep<WorkflowForEachStep>('for_each', async (step, ctx) => {
       // therefore leaves nothing half-finished that would forbid continuing. The variables get the
       // neutral text, the parts without the remote end (ADR 0440 § 3).
       if (step.onItemError === 'collect') {
-        const info = schrittFehlerInfo(err);
-        failed.push({
-          item,
-          error: err.message,
-          ...(info ? { errorInfo: ohneGegenstelle(info) } : {}),
-        });
+        failed.push({ item, ...errorForVariables(err.message, schrittFehlerInfo(err)) });
         continue;
       }
       throw err;
@@ -615,7 +611,11 @@ registerWorkflowStep<WorkflowQueryStep>('query', async (step, ctx) => {
   // `WITH x AS (DELETE …) SELECT …` got through (ADR 0176, the same lesson as ADR 0168).
   assertReadOnly(text);
   // As the reader role of the target app (ADR 0216) — workflows are cross-app, the step is not.
-  const result = await queryReadOnly(text, values, undefined, { appId: step.targetAppId });
+  const result = await queryReadOnly(text, values, undefined, { appId: step.targetAppId }).catch(
+    (err: unknown) => {
+      throw withDatabaseParts(err);
+    }
+  );
   ctx.vars[step.resultKey] = result.rows;
   return { output: { rows: result.rows.length } };
 });

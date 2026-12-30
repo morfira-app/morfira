@@ -11,6 +11,7 @@ import { useEigeneKarte } from '../abschnitt.js';
 import ElementGearSlot from '../ElementGearSlot.js';
 import { tabellenName } from '../workflow/beschriftung.js';
 import Vorlagen from './Vorlagen.js';
+import { useAkzent } from '../akzent.js';
 
 interface TaskListConfig {
   title?: string;
@@ -31,6 +32,7 @@ interface TaskListConfig {
  * expanded per entry.
  */
 export default function TaskListElement({ element, appId }: ElementProps) {
+  const akzent = useAkzent();
   // The card of its own — from look generation 2 from the tokens of the section card (ADR 0479).
   const karte = useEigeneKarte(element);
   const { t } = useTranslation();
@@ -171,7 +173,7 @@ export default function TaskListElement({ element, appId }: ElementProps) {
                   {ziel ? (
                     <button
                       onClick={() => open(item)}
-                      className="px-3 py-1.5 text-xs font-medium rounded bg-blue-600 text-white hover:bg-blue-700 transition-colors"
+                      className={`px-3 py-1.5 text-xs font-medium rounded transition-colors ${akzent('knopf')}`}
                     >
                       {item.type === 'approval'
                         ? t('element.taskList.openApproval')

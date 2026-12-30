@@ -30,6 +30,12 @@ export interface PageContextState {
   subscribe: (refName: string, cb: (value: ElementValue) => void) => Unsubscribe;
   /** Subscribe to *any* element-value change (used by token/expression consumers). */
   subscribeAny: (cb: () => void) => Unsubscribe;
+  /**
+   * How many changes `subscribeAny` has reported so far. A component reads the tree **while
+   * rendering** but hears changes only from its effect on; with the counter it notices what it
+   * missed in between (ADR 0639, see `useRerender`).
+   */
+  valuesVersion: () => number;
   getTree: () => ContextTree;
   /** Cross-page state lives in the `flow` scope and is persisted (see flow-store). */
   setFlow: (key: string, value: string) => void;
@@ -45,6 +51,8 @@ export interface PageContextState {
   setOverride: (refName: string, patch: ElementOverride) => void;
   getOverride: (refName: string) => ElementOverride | undefined;
   subscribeOverrides: (cb: () => void) => Unsubscribe;
+  /** The same counter for `subscribeOverrides`. */
+  overridesVersion: () => number;
   /** Typed event bus — the docking point for rules, buttons and (future) workflows. */
   readonly bus: TypedEventBus;
 }
@@ -65,8 +73,16 @@ export function createPageContextState(initialContext: ContextTree): PageContext
   const overrideSubscribers = new Set<() => void>();
   const bus = new TypedEventBus();
 
-  const notifyAny = () => anySubscribers.forEach((cb) => cb());
-  const notifyOverrides = () => overrideSubscribers.forEach((cb) => cb());
+  let valuesVersion = 0;
+  let overridesVersion = 0;
+  const notifyAny = () => {
+    valuesVersion++;
+    anySubscribers.forEach((cb) => cb());
+  };
+  const notifyOverrides = () => {
+    overridesVersion++;
+    overrideSubscribers.forEach((cb) => cb());
+  };
 
   return {
     setParams(params) {
@@ -130,6 +146,8 @@ export function createPageContextState(initialContext: ContextTree): PageContext
       };
     },
 
+    valuesVersion: () => valuesVersion,
+
     getTree: () => tree,
 
     setFlow(key, value) {
@@ -164,6 +182,8 @@ export function createPageContextState(initialContext: ContextTree): PageContext
         overrideSubscribers.delete(cb);
       };
     },
+
+    overridesVersion: () => overridesVersion,
 
     bus,
   };

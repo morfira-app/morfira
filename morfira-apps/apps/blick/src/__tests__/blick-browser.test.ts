@@ -53,10 +53,16 @@ const SEITE = `<!doctype html><html><head><meta charset="utf-8"><style>
     <tbody><tr><td style="width:250px">Albrecht</td><td style="width:250px">KG</td>
     <td><button style="height:48px;width:140px">Nicht erschienen</button></td></tr></tbody>
   </table></div><button style="height:48px;width:80px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">Patientenakte öffnen</button></div>
+  <div class="zelle" data-ref="wartend" style="height:300px"><div data-wartet="">Bitte oben einen Auftrag antippen.</div></div>
+  <div class="zelle" data-ref="monat" style="height:60px"><button data-testid="calendar-bar" style="height:44px;width:80px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">09:00 Baubesprechung Rohbau</button></div>
+  <div style="height:60px;overflow:hidden"><div data-ref="regen" style="height:100%"><button style="height:64px;width:200px">Regen-Abbruch</button></div></div>
+  <div style="height:60px;overflow:hidden"><div data-ref="passt" style="height:100%"><button style="height:48px;width:200px">Passt genau</button></div></div>
+  <div style="height:60px;overflow:hidden"><div data-ref="rollt" style="height:100%;overflow-y:auto"><button style="height:90px;width:200px">Erreichbar</button></div></div>
   <img src="https://example.com/fremd.png" alt="">
 </main></div><script>
   fetch('/api/kaputt');
-  fetch('/api/apps/arch/pages/maengel');
+  // The reload follows the page load, as in the viewer: arriving first, its error would be reset by it.
+  fetch('/api/apps/arch/pages/maengel').then(() => fetch('/api/apps/arch/pages/7/resolve', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ elementIds: [1] }) }));
   setTimeout(() => { document.documentElement.dataset.pageReady = 'true'; }, 300);
 </script></body></html>`;
 
@@ -64,9 +70,22 @@ describe.skipIf(!MIT_BROWSER)('Blick gegen eine Seite mit bekannten Befunden', (
   let server: Server;
   let ziel = '';
   let browser: Browser;
+  /** BA8: the page response can be made to fail — as under the address's rate limit. */
+  let seitenStatus = 200;
 
   beforeAll(async () => {
     server = createServer((req, res) => {
+      if (req.url === '/api/apps/arch/pages/maengel' && seitenStatus !== 200) {
+        res.writeHead(seitenStatus, { 'content-type': 'application/json' }).end('{}');
+        return;
+      }
+      // A deferred source whose error only the reload reports (BA8).
+      if (req.url === '/api/apps/arch/pages/7/resolve' && req.method === 'POST') {
+        res
+          .writeHead(200, { 'content-type': 'application/json' })
+          .end(JSON.stringify({ data: {}, errors: { '1': { kind: 'failed', detail: 'kpi' } } }));
+        return;
+      }
       if (req.url === '/api/apps/arch/pages/maengel') {
         res.writeHead(200, { 'content-type': 'application/json' }).end(
           JSON.stringify({
@@ -150,12 +169,44 @@ describe.skipIf(!MIT_BROWSER)('Blick gegen eine Seite mit bekannten Befunden', (
         expect.objectContaining({ name: 'Patientenakte öffnen', grund: 'text', ref: 'heute' }),
       ])
     );
-    expect(e.roh.angeschnitten.map((a) => a.name)).not.toContain('Speichern');
+    // BA37: waiting for a selection — the empty area is marked, elsewhere the mark is missing.
+    expect(nach['wartend']).toMatchObject({ wartet: true });
+    expect(nach['wartend']!.leerUnten).toBeGreaterThan(200);
+    expect(nach['suche']!.wartet).toBeUndefined();
+    // BA35: a bar in the calendar is told apart from a button.
+    expect(e.roh.angeschnitten).toContainEqual(
+      expect.objectContaining({ ref: 'monat', grund: 'text', wo: 'termin' })
+    );
+    // BA32: the grid cell outside the element cuts the 64 px button off at 60 px. What fits, and what
+    // lies in a box that scrolls, is not cut off.
+    expect(e.roh.angeschnitten).toContainEqual(
+      expect.objectContaining({ ref: 'regen', grund: 'hoehe', breite: 64, sichtbar: 60 })
+    );
+    for (const name of ['Speichern', 'Passt genau', 'Erreichbar'])
+      expect(e.roh.angeschnitten.map((a) => a.name)).not.toContain(name);
     expect(e.roh.wortUmbrueche).toContain('Präsentkorbgroß');
     expect(e.roh.wortUmbrueche.join(' ')).not.toMatch(/Spülkasten|WC/);
     expect(e.apiFehler).toEqual(['500 /api/kaputt']);
     expect(e.fuellend).toEqual(['liste']);
-    expect(e.quellenFehler).toEqual([{ ref: 'tabelle', art: 'failed', detail: 'boom' }]);
+    expect(e.quellenFehler).toEqual([
+      { ref: 'liste', art: 'failed', detail: 'kpi' },
+      { ref: 'tabelle', art: 'failed', detail: 'boom' },
+    ]);
+    expect(e.seiteNichtGeladen).toBeUndefined();
+  });
+
+  it('meldet eine Seite, deren Antwort scheitert (BA8)', async () => {
+    seitenStatus = 429;
+    try {
+      const e = await blick(
+        { pfad: '/arch/maengel', token: 't'.repeat(40), ansicht: 'desktop' },
+        { ziel, browser }
+      );
+      expect(e.seiteNichtGeladen).toEqual({ status: 429 });
+      expect(e.apiFehler).toContain('429 /api/apps/arch/pages/maengel');
+    } finally {
+      seitenStatus = 200;
+    }
   });
 
   it('fotografiert nur auf Verlangen, verkleinert und als JPEG (ADR 0490)', async () => {

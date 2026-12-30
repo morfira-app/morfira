@@ -24,13 +24,18 @@ describe('Der Systemprompt nennt das Budget', () => {
     expect(SYSTEM_PROMPT).not.toContain(`${MAX_ITERATIONS} model steps`);
   });
 
-  it('verlangt eine Schätzung vor dem Bau und Etappen, wenn es nicht reicht', () => {
-    expect(SYSTEM_PROMPT).toContain('ESTIMATE BEFORE YOU START');
-    expect(SYSTEM_PROMPT).toMatch(/propose stages/i);
+  it('zieht einen vollständigen Auftrag durch, statt Etappen zur Freigabe vorzuschlagen (BA15)', () => {
+    // The stage rule made every complete order end in "say yes and I build the next part" —
+    // even when the user had said not to ask in between; every extra turn cost money.
+    expect(SYSTEM_PROMPT).toContain('CARRY A COMPLETE ORDER THROUGH');
+    expect(SYSTEM_PROMPT).toMatch(/ASK FIRST only before deleting data/);
+    expect(SYSTEM_PROMPT).not.toContain('ESTIMATE BEFORE YOU START');
+    expect(SYSTEM_PROMPT).not.toMatch(/propose stages/i);
   });
 
-  it('verlangt, dass jede Antwort sagt, was offen blieb', () => {
+  it('verlangt, dass jede Antwort sagt, was offen blieb — als Feststellung, nicht als Frage', () => {
     expect(SYSTEM_PROMPT).toContain('CLOSE EVERY REPLY WITH WHAT IS LEFT');
+    expect(SYSTEM_PROMPT).toMatch(/not as a question/);
   });
 
   it('bleibt ein stabiler Cache-Prefix: keine Zeitstempel, keine IDs', () => {

@@ -2,16 +2,27 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
+import {
+  addRowInputs,
+  impliedAddRowValues,
+  planAddRow,
+  type AddRowMode,
+  type EditInputType,
+  type RowPersonRule,
+  type SchemaFieldRef,
+} from '@morfira/builder-shared';
 import { useFormatLocale } from '../../../lib/format-locale.js';
 import Icon from '../../icons/Icon.js';
 import { api } from '../../../lib/api-client.js';
+import { apiErrorLine } from '../../../lib/api-error-text.js';
+import { useNotificationsStore } from '../../notifications/notifications-store.js';
 import { usePageContext } from '../../page-context/use-page-context.js';
 import { usePageValuesVersion, useResolvedTemplate } from '../../page-context/use-element-value.js';
 import { useReloadContext } from '../../page-viewer/reload-context.js';
 import ConfirmDialog from '../../shared/ConfirmDialog.js';
 import { executeElementAction, runElementServerActionDetailed } from '../element-action.js';
 import type { ElementProps } from '../registry.js';
-import AddRowModal, { type AddRowField } from './AddRowModal.js';
+import AddRowModal from './AddRowModal.js';
 import CardList, { cardSlots } from './CardList.js';
 import type { AggregateKind } from './aggregates.js';
 import {
@@ -44,6 +55,7 @@ import ElementGearSlot from '../ElementGearSlot.js';
 import { Abschnittskarte, useAbschnittskarte, useAufKarteMitInnenabstand } from '../abschnitt.js';
 import EmptyState, { emptyReason } from '../EmptyState.js';
 import EditInput from './EditInput.js';
+import RowToggle from './RowToggle.js';
 import {
   actionPresentation,
   normalizeConfirm,
@@ -63,14 +75,18 @@ import {
   initialCreateValues,
   isCellEditable,
   isCreateField,
+  isSelectLike,
   lacksOwnOptions,
   optionsFromValue,
   presetCreateValues,
   typedEditValue,
   validateEditValue,
   withSchemaOptions,
-  type EditConfigDef,
+  withSchemaReferences,
+  writtenField,
+  type AddRowField,
   type OptionsSourceDef,
+  type RuntimeEdit,
   type SaveOutcome,
 } from './table-edit.js';
 import { saveFailureLine } from './cell-save-problem.js';
@@ -117,7 +133,7 @@ interface ColumnDef {
   computed?: ComputedExpr;
   formatter?: FormatterDef;
   /** Inline-edit config; active only together with `options.editing.saveActionId`. */
-  edit?: EditConfigDef;
+  edit?: RuntimeEdit;
   /** Conditional cell styling — rules evaluated against the row set the cell's classes. */
   cellFormat?: RowFormatRule[];
   /** Freeze this column to the left/right edge while the table scrolls horizontally. */
@@ -160,9 +176,11 @@ interface RowClickDef {
  * - `page`: the table navigates to a **page of its own**, on which the builder assembles the capture from
  *   arbitrary elements. For everything that needs more than field-per-column
  *   (explanatory texts, sections, previews, several collections in one step).
+ *
+ * What the first two ask for beyond the columns, `planAddRow` says (ADR 0641): a required field of
+ * the data model that nobody configured is asked for as well — in the window, because the draft row
+ * has no cell for it.
  */
-type AddRowMode = 'dialog' | 'inline' | 'page';
-
 interface AddRowConfig {
   mode?: AddRowMode;
   /** dialog/inline: the target that writes the record (own action or standard action). */
@@ -785,28 +803,39 @@ export default function TableElement({
   /** At most one cell open (ADR 0265) — one session per table, across all render runs. */
   const [cellSession] = useState(createCellEditSession);
 
-  const wantsSchemaOptions =
-    collection !== '' && (config.columns ?? []).some((c) => lacksOwnOptions(c.edit));
+  // ── New row: three capture paths over the same write target ──
+  const addRowConfig = opts.editing?.addRow;
+  const configuredMode: AddRowMode = addRowConfig?.mode ?? 'dialog';
+  /**
+   * The data model of the write table: allowed values of a choice (ADR 0265), target of a relation
+   * and the required fields the create form asks for by itself (ADR 0641). A table that neither
+   * edits nor creates never asks for it.
+   */
+  const wantsSchema =
+    collection !== '' &&
+    ((config.columns ?? []).some(
+      (c) => lacksOwnOptions(c.edit) || c.edit?.inputType === 'reference'
+    ) ||
+      (!!addRowConfig?.builtin &&
+        configuredMode !== 'page' &&
+        (config.columns ?? []).some((c) => isCreateField(c.edit))));
   const { data: writeSchema } = useQuery({
     queryKey: ['record-schema', appId, collection],
     queryFn: () =>
-      api.get<{ data: { fields?: Array<{ name?: unknown; options?: unknown }> } }>(
+      api.get<{ data: { fields?: SchemaFieldRef[]; rowAccess?: RowPersonRule } }>(
         `/api/apps/${appId}/records/${encodeURIComponent(collection)}/schema`
       ),
     select: (r) => r.data,
-    enabled: wantsSchemaOptions,
+    enabled: wantsSchema,
     staleTime: 60_000,
   });
+  const modelFields = writeSchema?.fields;
   const tableColumns = useMemo(
-    () => withSchemaOptions(config.columns ?? [], writeSchema?.fields),
-    [config.columns, writeSchema]
+    () => withSchemaReferences(withSchemaOptions(config.columns ?? [], modelFields), modelFields),
+    [config.columns, modelFields]
   );
 
-  // ── New row: three capture paths over the same write target ──
-  const addRowConfig = opts.editing?.addRow;
-  const addRowMode: AddRowMode = addRowConfig?.mode ?? 'dialog';
-  const [showAddRow, setShowAddRow] = useState(false);
-  /** Inline: the values of the open draft row; `null` = none open. */
+  /** The values of the open capture — draft row or window; `null` = none open. */
   const [draftValues, setDraftValues] = useState<Record<string, string> | null>(null);
   const [draftErrors, setDraftErrors] = useState<Record<string, string>>({});
   const [draftError, setDraftError] = useState<string | null>(null);
@@ -871,6 +900,7 @@ export default function TableElement({
         navigate: (o) => navigate(o as never),
         ...(refName ? { source: refName } : {}),
         extraParams,
+        showsFailure: true, // under the cell or in the window that was filled in
       });
       if (outcome.ok) {
         ctx.bus.emit('custom', { name: 'reload' });
@@ -885,22 +915,24 @@ export default function TableElement({
   // field and the new value as params; on success the page data reloads.
   // Standard action: the same occasion, but the actionless record path — there the value travels
   // typed (`typedEditValue`), not as a token string.
+  // Written is the field behind the column: a relation shows `kunde_label` and stores `kunde`.
   const saveCell = useCallback(
     async (row: Row, col: ColumnDef, value: string): Promise<SaveOutcome> => {
+      const field = writtenField(col, modelFields);
       if (saveBuiltin) {
         return runBuiltin(saveBuiltin, {
           rows: [row],
-          field: col.field,
-          values: { [col.field]: typedEditValue(value, col.edit?.inputType) },
+          field,
+          values: { [field]: typedEditValue(value, col.edit?.inputType) },
         });
       }
       return runSaveAction(saveActionId, {
         ...buildRowParams(row),
-        field: col.field,
+        field,
         value,
       });
     },
-    [saveActionId, saveBuiltin, runBuiltin, runSaveAction]
+    [saveActionId, saveBuiltin, runBuiltin, runSaveAction, modelFields]
   );
 
   /** Writes a new row — shared by window and draft row, they differ only in the capture. */
@@ -909,14 +941,25 @@ export default function TableElement({
     // Silent prefills (`scope: 'preset'`, ADR 0258) lie under what was entered — resolved on
     // submitting, so that `${sys.NOW}` carries the time of saving.
     const values = {
-      ...presetCreateValues(config.columns ?? [], (tpl) => ctx.resolve(tpl)),
+      ...presetCreateValues(config.columns ?? [], (tpl) => ctx.resolve(tpl), modelFields),
       ...entered,
     };
     if (addRowConfig.builtin) {
+      // The type stands on the column — for a field the data model added, on the field itself. A
+      // second column that only shows the field says nothing about its type.
+      const types = new Map<string, EditInputType>();
+      for (const [field, edit] of [
+        ...addRowFields.map((f) => [f.field, f.edit] as const),
+        ...(config.columns ?? []).map((c) => [writtenField(c, modelFields), c.edit] as const),
+      ]) {
+        if (edit?.inputType && !types.has(field)) types.set(field, edit.inputType);
+      }
       const typed: Record<string, unknown> = {};
-      for (const [field, value] of Object.entries(values)) {
-        const col = (config.columns ?? []).find((c) => c.field === field);
-        typed[field] = typedEditValue(value, col?.edit?.inputType);
+      for (const [field, value] of Object.entries({
+        ...impliedAddRowValues(addRowFields, writeModel),
+        ...values,
+      })) {
+        typed[field] = typedEditValue(value, types.get(field));
       }
       return runBuiltin(addRowConfig.builtin, { rows: [], values: typed });
     }
@@ -964,26 +1007,63 @@ export default function TableElement({
   );
 
   /**
-   * The fields of the create form.
+   * What the capture asks for, and in which form (ADR 0641).
    *
    * **The window is not tied to the column list.** A mandatory field of the data model must be
-   * capturable even if it has no business in the list — a hidden column with
-   * “only on create” is exactly that: a capture field, not a table column. Before, it fell
-   * through the visibility filter and the record could never be saved.
+   * capturable even if it has no business in the list: a hidden column with “only on create” is a
+   * capture field, not a table column — and what no column captures at all, the window adds itself.
    *
-   * The **draft row** cannot do that: it has only the cells of the visible columns. That is
-   * a property of the mode, not a configuration — the editor reports it (`hiddenInline`).
+   * The **draft row** cannot do that: it has only the cells of the visible columns. If one is
+   * missing for a required field, the window opens instead of a row that can never be saved.
    */
-  const addRowFields: AddRowField[] = useMemo(() => {
+  const writeModel = useMemo(
+    () =>
+      modelFields && modelFields.length > 0
+        ? { fields: modelFields, rowAccess: writeSchema?.rowAccess }
+        : undefined,
+    [modelFields, writeSchema]
+  );
+  const addRowPlan = useMemo(
+    () =>
+      planAddRow({
+        // A column the user has hidden has no cell either.
+        columns: tableColumns.map((c) =>
+          hiddenFields.includes(c.field) ? { ...c, visible: false } : c
+        ),
+        mode: configuredMode,
+        builtin: addRowConfig?.builtin,
+        schema: writeModel,
+      }),
+    [tableColumns, hiddenFields, configuredMode, addRowConfig?.builtin, writeModel]
+  );
+  const addRowMode = addRowPlan.mode;
+  const addRowFields = useMemo<readonly AddRowField[]>(
     // Auto columns (none configured) never carry edit defaults — for them both are empty.
-    const source = addRowMode === 'inline' ? visibleCols : tableColumns;
-    return source.flatMap((c) => {
-      const edit = c.edit;
-      return edit && isCreateField(edit)
-        ? [{ field: c.field, title: c.title || c.field, edit }]
-        : [];
+    () =>
+      withSchemaReferences(
+        addRowInputs(addRowMode === 'inline' ? visibleCols : tableColumns, addRowPlan, writeModel),
+        modelFields
+      ),
+    [visibleCols, tableColumns, addRowMode, addRowPlan, writeModel, modelFields]
+  );
+
+  /** What the event that opened the capture passed along — for fields that are added later, too. */
+  const passedValues = useRef<unknown>(undefined);
+  const seedValues = (fields: readonly AddRowField[]): Record<string, string> => ({
+    ...initialCreateValues(fields, (tpl) => ctx.resolve(tpl)),
+    ...ereignisVorbelegung(passedValues.current, fields),
+  });
+
+  // A click can come before the data model: the fields it adds get their values when they appear.
+  // What has been typed stays.
+  useEffect(() => {
+    setDraftValues((prev) => {
+      if (prev === null) return prev;
+      const late = Object.entries(seedValues(addRowFields)).filter(([field]) => !(field in prev));
+      return late.length > 0 ? { ...prev, ...Object.fromEntries(late) } : prev;
     });
-  }, [visibleCols, tableColumns, addRowMode]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [addRowFields]);
 
   // Opens the capture in the configured mode. `page` leaves the page — there the
   // builder captures with their own elements and writes by themselves; the table only brings you there.
@@ -995,17 +1075,10 @@ export default function TableElement({
       );
       return;
     }
-    const preset = {
-      ...initialCreateValues(addRowFields, (tpl) => ctx.resolve(tpl)),
-      ...ereignisVorbelegung(vorbelegung, addRowFields),
-    };
     setDraftError(null);
     setDraftErrors({});
-    if (addRowMode === 'inline') setDraftValues(preset);
-    else {
-      setDraftValues(preset);
-      setShowAddRow(true);
-    }
+    passedValues.current = vorbelegung;
+    setDraftValues(seedValues(addRowFields));
   };
 
   const cancelDraft = () => {
@@ -1136,11 +1209,14 @@ export default function TableElement({
           });
           const edit = col.edit;
           if (edit && isCellEditable(edit) && canSaveCell) {
+            const field = writtenField(col, modelFields);
             return (
               <EditableCell
+                appId={appId}
                 display={display}
-                field={col.field}
-                value={columnValue(row, col)}
+                field={field}
+                value={field === col.field ? columnValue(row, col) : row[field]}
+                {...(field === col.field ? {} : { valueLabel: cellText(columnValue(row, col)) })}
                 edit={edit}
                 onSave={(value) => saveCell(row, col, value)}
                 session={cellSession}
@@ -1188,17 +1264,9 @@ export default function TableElement({
         id: '__expand',
         header: '',
         width: 32,
+        cellClassName: 'relative',
         cell: (row) => (
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              toggleExpand(row);
-            }}
-            className="px-1 text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
-            aria-label={t('table.toggleDetail')}
-          >
-            {expandedRowsRef.current.has(row) ? '▾' : '▸'}
-          </button>
+          <RowToggle open={expandedRowsRef.current.has(row)} onToggle={() => toggleExpand(row)} />
         ),
       });
     }
@@ -1287,6 +1355,8 @@ export default function TableElement({
     canSaveCell,
     cellSession,
     saveCell,
+    appId,
+    modelFields,
     detailFields,
     toggleExpand,
     opts.frozenActions,
@@ -1305,30 +1375,29 @@ export default function TableElement({
    */
   const draftRow = useMemo(() => {
     if (draftValues === null) return null;
-    const byField = new Map(addRowFields.map((f) => [f.field, f]));
+    const byColumn = new Map(addRowFields.map((f) => [f.column, f]));
     return {
       ...(addRowConfig?.position ? { position: addRowConfig.position } : {}),
       cell: (columnId: string) => {
-        const field = byField.get(columnId);
+        const field = byColumn.get(columnId);
         if (!field) return null;
-        const error = draftErrors[columnId];
-        const selectLike =
-          field.edit.inputType === 'select' || field.edit.inputType === 'autocomplete';
+        const error = draftErrors[field.field];
         const cls = `w-full rounded border px-1.5 py-0.5 text-xs focus:outline-none focus:ring-1 ${
           error ? 'border-red-400 focus:ring-red-400' : akzent('entwurfFeld')
-        }${selectLike ? ' bg-white dark:bg-gray-800' : ''}`;
+        }${isSelectLike(field.edit) ? ' bg-white dark:bg-gray-800' : ''}`;
         return (
           <span className="block">
             <EditInput
+              appId={appId}
               edit={field.edit}
-              value={draftValues[columnId] ?? ''}
-              onChange={(v) => setDraftValues((prev) => ({ ...(prev ?? {}), [columnId]: v }))}
+              value={draftValues[field.field] ?? ''}
+              onChange={(v) => setDraftValues((prev) => ({ ...(prev ?? {}), [field.field]: v }))}
               onCommit={() => void commitDraft()}
               commitOnLeave={false}
               onCancel={cancelDraft}
               className={cls}
               disabled={draftSaving}
-              autoFocus={addRowFields[0]?.field === columnId}
+              autoFocus={addRowFields[0] === field}
               {...(field.edit.placeholder !== undefined
                 ? { placeholder: field.edit.placeholder }
                 : {})}
@@ -1345,7 +1414,7 @@ export default function TableElement({
     // `commitDraft`/`cancelDraft` are render closures over the same state — referencing them here
     // would rebuild the memo on every keystroke without gaining anything.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [draftValues, draftErrors, draftSaving, addRowFields, addRowConfig?.position, akzent]);
+  }, [draftValues, draftErrors, draftSaving, addRowFields, addRowConfig?.position, akzent, appId]);
 
   // Stored user sorting (layout persistence) wins over the configured initial sort.
   const initialSorting = useMemo(
@@ -1417,11 +1486,14 @@ export default function TableElement({
       a.download = `${name}.xlsx`;
       a.click();
       URL.revokeObjectURL(url);
-    } catch {
+    } catch (err) {
       ctx.bus.emit('action:failed', {
         actionId: 'export:xlsx',
         error: new Error('xlsx export failed'),
       });
+      useNotificationsStore
+        .getState()
+        .reportFailure({ title: t('notifications.exportFailed'), detail: apiErrorLine(err, t) });
     }
   };
 
@@ -1443,18 +1515,16 @@ export default function TableElement({
   const showAddRowButton = kannAnlegen && (addRowConfig?.showButton !== false || draftOpen);
 
   /**
-   * Remote control via the bus (A7, ADR 0011): the table listens to its `openEvent` like a dialog
-   * to its own. The ref holds the latest version of `startAddRow`, without re-registering the listener on every
-   * render.
+   * Remote control via the bus (A7, ADR 0011): the table receives its `openEvent` like a dialog
+   * its own, including a click from before it was loaded (ADR 0641). The ref holds the latest version of
+   * `startAddRow`, without re-registering on every render.
    */
   const anlegeEreignis = addRowConfig?.openEvent?.trim() || undefined;
   const startAddRowRef = useRef(startAddRow);
   startAddRowRef.current = startAddRow;
   useEffect(() => {
     if (!anlegeEreignis || !kannAnlegen) return;
-    return ctx.bus.on('custom', (evt) => {
-      if (evt.name === anlegeEreignis) startAddRowRef.current(evt.payload);
-    });
+    return ctx.bus.receive(anlegeEreignis, (evt) => startAddRowRef.current(evt.payload));
   }, [ctx.bus, anlegeEreignis, kannAnlegen]);
 
   /**
@@ -1623,7 +1693,8 @@ export default function TableElement({
                 {allConfigCols.map((c) => (
                   <label
                     key={c.field}
-                    className={`flex cursor-pointer items-center gap-2 rounded px-1.5 py-1 text-xs text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700${menueFinger}`}
+                    // The 44 px target of the box (tablet) ends at its own entry, not in the next one (BA45).
+                    className={`flex cursor-pointer items-center gap-2 overflow-y-clip rounded px-1.5 py-1 text-xs text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700${menueFinger}`}
                   >
                     <input
                       type="checkbox"
@@ -1718,7 +1789,11 @@ export default function TableElement({
   if (pendingMissing) {
     return (
       <Abschnittskarte karte={karte}>
-        <div className="flex h-full items-center justify-center px-4 py-10 text-sm text-gray-400 dark:text-gray-500">
+        {/* `data-wartet`: the look at the page (Blick) then knows that the empty area is not a defect. */}
+        <div
+          data-wartet=""
+          className="flex h-full items-center justify-center px-4 py-10 text-sm text-gray-400 dark:text-gray-500"
+        >
           {opts.pendingParamsMessage ?? t('table.pendingParams')}
         </div>
       </Abschnittskarte>
@@ -1926,16 +2001,14 @@ export default function TableElement({
         </div>
       </Abschnittskarte>
 
-      {showAddRow && addRowConfig && (
+      {draftValues !== null && addRowMode === 'dialog' && addRowConfig && (
         <AddRowModal
+          appId={appId}
           title={addRowConfig.title ?? addRowConfig.label ?? t('table.addRow')}
           fields={addRowFields}
-          {...(draftValues ? { initialValues: draftValues } : {})}
+          initialValues={draftValues}
           onSubmit={submitAddRow}
-          onClose={() => {
-            setShowAddRow(false);
-            cancelDraft();
-          }}
+          onClose={cancelDraft}
         />
       )}
 

@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
@@ -8,6 +8,11 @@ import { api } from '../../../lib/api-client.js';
 import { elementLabel } from '../../elements/element-label.js';
 import { useAuthStore } from '../../../stores/auth-store.js';
 import { useConfirm } from '../../shared/ConfirmProvider.js';
+import {
+  formatImportResult,
+  type ImportDeactivation,
+  type ImportSchemaRewrite,
+} from '../import-preview.js';
 import { localizeTemplate, templateCategory } from './vorlagen-text.js';
 import TemplateSketch, { type SketchItem } from './TemplateSketch.js';
 import { apiErrorLine } from '../../../lib/api-error-text.js';
@@ -55,6 +60,13 @@ export default function TemplateGallery({ onInstantiated }: { onInstantiated?: (
   const [category, setCategory] = useState<string>('');
   const [error, setError] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<number | null>(null);
+  /** The new app exists, but something arrived disabled or was left out — said before opening it. */
+  const [created, setCreated] = useState<{ slug: string; text: string } | null>(null);
+  const noticeRef = useRef<HTMLDivElement>(null);
+  // The card that was clicked can be far down the list: bring the notice into view and to the reader.
+  useEffect(() => {
+    if (created) noticeRef.current?.focus();
+  }, [created]);
   const bausteinName = useCallback((typ: string) => elementLabel(t, typ), [t]);
 
   const { data: storedTemplates = [], isLoading } = useQuery({
@@ -69,17 +81,32 @@ export default function TemplateGallery({ onInstantiated }: { onInstantiated?: (
     [storedTemplates, t]
   );
 
+  const openApp = (slug: string) => {
+    onInstantiated?.();
+    void navigate({ to: '/$appSlug', params: { appSlug: slug } });
+  };
+
   const instantiate = useMutation({
     mutationFn: ({ id }: { id: number }) =>
-      api.post<{ data: { appId: number; slug: string } }>(
-        `/api/admin/app-templates/${id}/instantiate`,
-        {}
-      ),
+      api.post<{
+        data: {
+          appId: number;
+          slug: string;
+          deactivated?: ImportDeactivation[];
+          schemaRewrite?: ImportSchemaRewrite;
+        };
+      }>(`/api/admin/app-templates/${id}/instantiate`, {}),
     onSuccess: (res) => {
       void qc.invalidateQueries({ queryKey: ['admin-apps'] });
       void qc.invalidateQueries({ queryKey: ['apps'] });
-      onInstantiated?.();
-      void navigate({ to: '/$appSlug', params: { appSlug: res.data.slug } });
+      // As after an app import (`AdminAppsList`): what arrived disabled or was left out stays on
+      // screen. The page change used to swallow it, and the gap showed up at the first use.
+      const text = formatImportResult(res.data.deactivated ?? [], t, res.data.schemaRewrite);
+      if (text) {
+        setCreated({ slug: res.data.slug, text });
+        return;
+      }
+      openApp(res.data.slug);
     },
     onError: (err: unknown) => setError(apiErrorLine(err, t)),
     onSettled: () => setBusyId(null),
@@ -160,6 +187,24 @@ export default function TemplateGallery({ onInstantiated }: { onInstantiated?: (
       </div>
 
       {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+
+      {created && (
+        <div
+          ref={noticeRef}
+          tabIndex={-1}
+          role="status"
+          className="rounded border border-amber-400 bg-amber-50 p-3 text-sm text-content dark:border-amber-600 dark:bg-amber-950"
+        >
+          <p className="whitespace-pre-line">{created.text}</p>
+          <button
+            type="button"
+            onClick={() => openApp(created.slug)}
+            className="mt-3 rounded bg-blue-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-blue-700"
+          >
+            {t('templates.openApp')}
+          </button>
+        </div>
+      )}
 
       {isLoading ? (
         <p className="text-sm text-gray-400 dark:text-gray-500">{t('common.loading')}</p>
@@ -252,6 +297,7 @@ export default function TemplateGallery({ onInstantiated }: { onInstantiated?: (
                     onClick={() => {
                       // Do not ask for a short name: the server takes the first free one (`freiesAppKuerzel`).
                       setError(null);
+                      setCreated(null);
                       setBusyId(tpl.id);
                       instantiate.mutate({ id: tpl.id });
                     }}

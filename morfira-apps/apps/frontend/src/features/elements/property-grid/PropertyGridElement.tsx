@@ -7,6 +7,8 @@ import { api } from '../../../lib/api-client.js';
 import { usePageContext } from '../../page-context/use-page-context.js';
 import { useReloadContext } from '../../page-viewer/reload-context.js';
 import { jsonError } from '../../json-editor/JsonEditor.js';
+import { istSchrittFehler, schrittFehlerSatz } from '../../shared/schritt-fehler-satz.js';
+import { useAkzent } from '../akzent.js';
 
 const JsonEditor = lazy(() => import('../../json-editor/JsonEditor.js'));
 
@@ -53,6 +55,7 @@ function isTruthy(v: string): boolean {
  * (value as a string — the string-based settings API parses by `value_type`).
  */
 export default function PropertyGridElement({ element, initialData, appId }: ElementProps) {
+  const akzent = useAkzent();
   const config = element.config as unknown as PropertyGridConfig;
   const { t } = useTranslation();
   const ctx = usePageContext();
@@ -95,12 +98,14 @@ export default function PropertyGridElement({ element, initialData, appId }: Ele
     }
     setStatus((s) => ({ ...s, [key]: { saving: true } }));
     try {
-      const run = await api.post<{ data: { status: string; error?: string } }>(
+      const run = await api.post<{ data: { status: string; error?: string; errorInfo?: unknown } }>(
         `/api/apps/${appId}/actions/${config.saveActionId}/run`,
         { params: { key, value } }
       );
       if (run.data.status !== 'success') {
-        throw new Error(run.data.error || t('propertyGrid.saveFailed'));
+        const { error, errorInfo } = run.data;
+        const info = istSchrittFehler(errorInfo) ? errorInfo : null;
+        throw new Error(error ? schrittFehlerSatz(error, info, t) : t('propertyGrid.saveFailed'));
       }
       setStatus((s) => ({ ...s, [key]: { msg: t('propertyGrid.saved') } }));
       const refs = (config.reloadRefs ?? '')
@@ -219,7 +224,7 @@ export default function PropertyGridElement({ element, initialData, appId }: Ele
                     type="button"
                     disabled={st.saving || !config.saveActionId}
                     onClick={() => save(key, type, cur)}
-                    className="shrink-0 px-2 py-1 text-xs bg-blue-500 text-white rounded hover:bg-blue-600 disabled:opacity-40"
+                    className={`shrink-0 px-2 py-1 text-xs rounded disabled:opacity-40 ${akzent('knopfHell')}`}
                   >
                     {st.saving ? t('common.loading') : t('propertyGrid.save')}
                   </button>

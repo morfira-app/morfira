@@ -11,6 +11,13 @@ import { templateBundleSchema } from './app-transfer.js';
 export const templateShareSchema = z.object({
   morfiraTemplate: z.literal(1),
   exportedAt: z.string().optional(),
+  /**
+   * The Morfira version that wrote the file (ADR 0638), as `SUITE_VERSION` names it: `v0.9.0`, or
+   * `v0.9.0-12-gabc1234` between two releases. It stands in the envelope and not in the bundle: the
+   * checksum stays the one of the content, and v0.9.0 — which does not know the field — reads the file
+   * as before. Missing in files written by v0.9.0 or earlier.
+   */
+  morfiraVersion: z.string().trim().min(1).max(100).optional(),
   name: z.string().min(1).max(200),
   description: z.string().max(2000).nullable().optional(),
   category: z.string().min(1).max(100).default('general'),

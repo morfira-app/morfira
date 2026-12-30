@@ -32,6 +32,7 @@ function mount(edit: EditConfigDef, commitOnLeave?: boolean) {
   act(() =>
     root!.render(
       createElement(EditInput, {
+        appId: 1,
         edit,
         value: 'x',
         onChange: vi.fn(),

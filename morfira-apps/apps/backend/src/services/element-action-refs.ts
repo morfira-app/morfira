@@ -1,6 +1,7 @@
 // ── Action references in element configs (bundle transport) ────────────────────
-// Elements reference actions by DB id (button `action.actionId`, table `options.rowActions[]`/
-// `headerActions[].actionId`, `record-form.submitActionId`, `spreadsheet`/`property-grid.saveActionId`).
+// Elements reference actions by DB id (button `action.actionId`, page header `primaryAction.actionId`,
+// table `options.rowActions[]`/`headerActions[].actionId`, `record-form.submitActionId`,
+// `spreadsheet`/`property-grid.saveActionId`).
 // Those ids are reassigned on import, so — like connectors — the references travel as the action's
 // natural **name** (`_actionName` / `_submitActionName` / `_saveActionName`) and are remapped back to
 // fresh ids on import.
@@ -44,7 +45,14 @@ function mapActionArray(arr: unknown, fn: (a: unknown) => unknown): unknown[] | 
   return Array.isArray(arr) ? arr.map(fn) : undefined;
 }
 
-/** Element `config` → transfer form: every embedded action id becomes `_actionName`. Pure, id-map driven. */
+/**
+ * Fields that hold an action **object** (`{ type, actionId, params, … }`): the button and both buttons of the
+ * page header. A table for the same reason as `AKTIONS_FELDER` below: the page header came later (ADR 0482)
+ * and was forgotten here — after every import, template and version restore its button still carried the
+ * identifier of the source app (“Action 7247 not found”, ADR 0639).
+ */
+export const ACTION_OBJECTS: readonly string[] = ['action', 'primaryAction', 'secondaryAction'];
+
 /**
  * Fields of an element configuration that carry an action **identifier**, together with their name in the
  * transfer. As a table and not as handwork per field: a field that is only translated in one
@@ -63,12 +71,15 @@ export const AKTIONS_FELDER: ReadonlyArray<readonly [id: string, name: string]> 
   ['proposeActionId', '_proposeActionName'],
 ];
 
+/** Element `config` → transfer form: every embedded action id becomes `_actionName`. Pure, id-map driven. */
 export function elementActionsToNames(
   config: Record<string, unknown>,
   idToName: (id: number) => string | undefined
 ): Record<string, unknown> {
   const out: Record<string, unknown> = { ...config };
-  if (out['action']) out['action'] = actionRefToName(out['action'], idToName);
+  for (const field of ACTION_OBJECTS) {
+    if (out[field]) out[field] = actionRefToName(out[field], idToName);
+  }
   for (const [idFeld, nameFeld] of AKTIONS_FELDER) {
     if (typeof out[idFeld] !== 'number') continue;
     const name = idToName(out[idFeld] as number);
@@ -104,7 +115,9 @@ export function elementActionsToIds(
   nameToId: (name: string) => number | undefined
 ): Record<string, unknown> {
   const out: Record<string, unknown> = { ...config };
-  if (out['action']) out['action'] = actionRefToId(out['action'], nameToId);
+  for (const field of ACTION_OBJECTS) {
+    if (out[field]) out[field] = actionRefToId(out[field], nameToId);
+  }
   for (const [idFeld, nameFeld] of AKTIONS_FELDER) {
     if (typeof out[nameFeld] !== 'string') continue;
     const id = nameToId(out[nameFeld] as string);

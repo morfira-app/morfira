@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { AlertTriangle, Upload } from 'lucide-react';
 
 import { api } from '../../../lib/api-client.js';
+import { useDebounced } from '../../../lib/use-debounced.js';
 import { useConfirm } from '../../shared/ConfirmProvider.js';
 import { cellText } from '../../elements/table/formatters.js';
 import ErrorNotice from '../ErrorNotice.js';
@@ -103,16 +104,6 @@ interface Props {
 
 const inputCls =
   'rounded border border-edge bg-surface px-2 py-1.5 text-sm text-content focus:outline-none focus:ring-1 focus:ring-blue-400';
-
-/** Accept the value only after a pause — keeps the preview from reacting to every keystroke. */
-function useDebounced<T>(value: T, delayMs: number): T {
-  const [settled, setSettled] = useState(value);
-  useEffect(() => {
-    const timer = setTimeout(() => setSettled(value), delayMs);
-    return () => clearTimeout(timer);
-  }, [value, delayMs]);
-  return settled;
-}
 
 export default function RecordImportModal({ appId, collection, onDone, onClose }: Props) {
   const { t } = useTranslation();

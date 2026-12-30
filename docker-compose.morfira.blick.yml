@@ -32,6 +32,10 @@ services:
     # Hardening as in the base Compose. The service runs as `node`, without capabilities, with
     # a read-only file system — the browser writes only to /tmp.
     security_opt: ['no-new-privileges:true']
+    # Every Blick starts a browser of its own, and Chromium leaves child processes behind when it ends.
+    # `node` as the first process never collects them (Apps ADR 0641): they pile up as zombies, count
+    # against pids_limit, and at the limit no browser starts any more — while /health stays green.
+    init: true
     pids_limit: 512
     cap_drop: [ALL]
     read_only: true

@@ -1,4 +1,4 @@
-import { sqlSelectsRecordKey } from '@morfira/builder-shared';
+import { sqlSelectsRecordKey, writtenField, type EditConfigDef } from '@morfira/builder-shared';
 
 /**
  * Write target of a table that does **not** read from a `record` source (ADR 0228) — the pure
@@ -18,7 +18,7 @@ import { sqlSelectsRecordKey } from '@morfira/builder-shared';
 export interface TargetCheckColumn {
   field: string;
   title?: string;
-  edit?: { editable?: boolean };
+  edit?: EditConfigDef;
 }
 
 export interface WriteTargetIssue {
@@ -75,8 +75,12 @@ export function collectWriteTargetIssues(input: {
 
   if (targetFields && targetFields.length > 0) {
     const known = new Set(targetFields);
+    // Counted is the field a column writes: a relation shows `kunde_label` and stores `kunde` (ADR 0641).
+    const fields = targetFields.map((name) => ({ name }));
     const foreign = columns
-      .filter((c) => c.edit?.editable === true && c.field !== '' && !known.has(c.field))
+      .filter(
+        (c) => c.edit?.editable === true && c.field !== '' && !known.has(writtenField(c, fields))
+      )
       .map((c) => c.title || c.field);
     if (foreign.length > 0) issues.push({ level: 'error', code: 'notInTarget', fields: foreign });
   }

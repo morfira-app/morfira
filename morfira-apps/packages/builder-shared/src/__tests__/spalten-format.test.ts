@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
+  auswahlBeschriftungen,
   auswahlMitKennungen,
   formatAusFeld,
   formateAusDatenmodell,
@@ -326,5 +327,39 @@ describe('auswahlMitKennungen', () => {
   it('beschriftete Kennungen und Nicht-Auswahlfelder bleiben still', () => {
     expect(auswahl(['in_arbeit'], { valueMeanings: { in_arbeit: 'In Arbeit' } })).toBeNull();
     expect(auswahlMitKennungen({ name: 'f', type: 'text' })).toBeNull();
+  });
+});
+
+describe('auswahlBeschriftungen — dieselbe Regel für Plakette und Formular (BA18)', () => {
+  it('kurze Bedeutungen werden zur Beschriftung, getrimmt', () => {
+    expect(auswahlBeschriftungen({ in_arbeit: ' In Arbeit ', offen: 'Offen' })).toEqual({
+      in_arbeit: 'In Arbeit',
+      offen: 'Offen',
+    });
+  });
+
+  it('lange, mehrzeilige, leere und fremde Einträge fallen weg — der Wert bleibt sichtbar', () => {
+    expect(
+      auswahlBeschriftungen({
+        lang: 'x'.repeat(41),
+        grenze: 'y'.repeat(40),
+        zeilen: 'Erste\nZweite',
+        leer: '  ',
+        zahl: 3,
+      })
+    ).toEqual({ grenze: 'y'.repeat(40) });
+  });
+
+  it('ohne Bedeutungen ein leeres Verzeichnis', () => {
+    expect(auswahlBeschriftungen(undefined)).toEqual({});
+    expect(auswahlBeschriftungen(null)).toEqual({});
+  });
+
+  it('die Plakette der Tabelle liest genau diese Beschriftungen', () => {
+    const valueMeanings = { in_arbeit: 'In Arbeit', storniert: 'z'.repeat(60) };
+    const f = formatAusFeld(
+      feld({ type: 'select', options: ['in_arbeit', 'storniert'], valueMeanings })
+    );
+    expect(f.formatter?.params?.['labels']).toEqual(auswahlBeschriftungen(valueMeanings));
   });
 });

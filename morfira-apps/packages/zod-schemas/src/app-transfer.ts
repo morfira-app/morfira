@@ -214,6 +214,9 @@ export const appBundleSchema = z.object({
 
 export type AppBundle = z.infer<typeof appBundleSchema>;
 
+/** The key of a language, as in an `$i18n` node: `de`, `en`, `pt-BR`. */
+const localeKeySchema = z.string().min(2).max(35);
+
 /** A text of the data model in a template: a string or an `$i18n` node with the same limits per language. */
 const inSprachen = (text: z.ZodString) => z.union([text, z.object({ $i18n: z.record(text) })]);
 
@@ -225,6 +228,10 @@ const inSprachen = (text: z.ZodString) => z.union([text, z.object({ $i18n: z.rec
  * `localizeTemplateData` (`@morfira/builder-shared`) flattens it, and the sample rows, to the language
  * of the person who creates the app, and the result is an `appBundleSchema` bundle again. A plain app
  * bundle stays strict — an import or a version rollback never stores an `$i18n` label in a table.
+ *
+ * What the app compares, stores and says — select values, messages of actions, words in a query — stands
+ * in the bundle in one language (`translations.from`); `translations.to` carries it in others, one table
+ * per language: string of the bundle → what stands in its place (ADR 0640). The same function applies it.
  */
 const templateFieldSchema = recordFieldSchema.extend({
   label: inSprachen(z.string().max(200)).optional(),
@@ -243,6 +250,9 @@ export const templateBundleSchema = appBundleSchema.extend({
         description: inSprachen(z.string().max(1000)).optional(),
       })
     )
+    .optional(),
+  translations: z
+    .object({ from: localeKeySchema, to: z.record(localeKeySchema, z.record(z.string())) })
     .optional(),
 });
 

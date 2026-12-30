@@ -1,6 +1,6 @@
 import { useParams } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-import { collectAddRowIssues } from '../../elements/table/add-row-check.js';
+import { collectAddRowIssues } from '@morfira/builder-shared';
 import { useEditorStore } from '../editor-store.js';
 import { ActionPicker, Labeled, INPUT_CLS, type ActionTarget } from './action-fields.js';
 import { applyAddRowFix, type ColumnLike, type ConfigFix } from './add-row-fix.js';

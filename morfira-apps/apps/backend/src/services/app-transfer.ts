@@ -65,8 +65,8 @@ import {
   type ImportSchemaRewrite,
 } from './buendel-uebersetzen.js';
 import { entferneUnfertigeApp } from './app-aufraeumen.js';
-import { validateAndCoerce } from './records/record-schema.js';
-import { loeseDatumsausdruecke } from './records/datums-ausdruecke.js';
+import { RecordValidationError } from './records/record-schema.js';
+import { checkSampleRow, DroppedValues } from './beispieldaten.js';
 import { instanzHeute, markiereDemo } from './records/demo-daten.js';
 import {
   columnIdent,
@@ -1294,7 +1294,15 @@ async function insertBundleContents(
          description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = NOW()`
           : ''
       }`,
-      [appId, v.key, v.value, v.description ?? null, i, username]
+      [
+        appId,
+        v.key,
+        // The agent opt-in arrives switched off (ADR 0635) — the operator switches it on here.
+        isDeactivated('agent_tools', v.key) ? 'false' : v.value,
+        v.description ?? null,
+        i,
+        username,
+      ]
     );
   }
 
@@ -1766,17 +1774,30 @@ async function gleicheAn(
  * - **Demo records.** Every sample row is marked (ADR 0394): “Demo-Daten entfernen” (remove demo data) clears
  *   them away, and locking (“Festschreiben”) does not apply to them. Otherwise a posted sample invoice would hold the
  *   new app fast for the duration of the retention period.
+ *
+ * Two things since ADR 0635:
+ * - **A row that breaks a rule of its table is left out and reported**, instead of tipping over the
+ *   whole creation (a sample reading over the limit without a corrective action ended a template
+ *   with 500). Each row runs in its own savepoint; only a record error (rule, check, required
+ *   field) is caught — anything else still fails the creation.
+ * - **The demo mark goes to the key the row got.** An auto-numbered key field without a value is
+ *   drawn by the table's trigger, which also sets `record_key` — the mark of the planned
+ *   `sample-<n>` would have hit nothing.
+ *
+ * Since ADR 0638 **nothing is dropped in silence**: values that do not fit (`beispieldaten.ts`) and a
+ * row whose key an earlier one already has are reported with the rest.
  */
 async function insertSampleRecords(
   client: Client,
   appId: number,
   bundle: AppBundle
-): Promise<void> {
+): Promise<ImportDeactivation[]> {
+  const ausgelassen: ImportDeactivation[] = [];
+  const verworfen = new DroppedValues();
   const heute = await instanzHeute();
   for (const set of bundle.sampleRecords ?? []) {
     // ADR 0211: the collection is a table — it is created beforehand from the schema of the template.
     const table = await requireCollectionTable(client, appId, set.collection);
-    const known = new Set(table.schema.fields.map((f) => f.name));
     for (let i = 0; i < set.rows.length; i++) {
       const row = set.rows[i]!;
       const fromField = set.keyField ? row[set.keyField] : undefined;
@@ -1786,23 +1807,15 @@ async function insertSampleRecords(
         fromField === undefined || fromField === null || fromField === ''
           ? `sample-${i + 1}`
           : String(fromField);
-      // Sample data is for illustration: fields the schema does not know, and values the
-      // field rule does not accept, are dropped instead of tipping over the import — and are never
-      // reinterpreted by Postgres (`03.08.2014` would be 8 March under MDY).
-      const checked: Record<string, unknown> = {};
-      for (const [k, v] of Object.entries(row)) {
-        if (!known.has(k)) continue;
-        try {
-          const wert = loeseDatumsausdruecke({ [k]: v }, heute);
-          Object.assign(checked, validateAndCoerce(table.schema, wert, { isInsert: false }));
-        } catch {
-          // does not fit (also an unintelligible date expression) — is dropped
-        }
-      }
-      const data = prepareRow(table, checked);
+      // Fields the schema does not know and values the field rule does not accept are dropped
+      // instead of tipping over the import — and reported (ADR 0638).
+      const geprueft = checkSampleRow(table.schema, row, heute);
+      verworfen.add(set.collection, geprueft.dropped);
+      const data = prepareRow(table, geprueft.values);
       const cols = Object.keys(data).map((c) => columnIdent(c));
+      await client.query('SAVEPOINT beispielzeile');
       try {
-        const eingefuegt = await client.query(
+        const eingefuegt = await client.query<{ record_key: string }>(
           `INSERT INTO ${table.ident} (record_key${cols.map((c) => `, ${c}`).join('')})
            SELECT $1${cols.map((c) => `, x.${c}`).join('')}
              FROM jsonb_populate_record(NULL::${table.ident}, $2::jsonb) x
@@ -1810,12 +1823,42 @@ async function insertSampleRecords(
            RETURNING record_key`,
           [recordKey, JSON.stringify(data)]
         );
-        if (eingefuegt.rowCount) await markiereDemo(client, appId, set.collection, recordKey);
+        const angelegt = eingefuegt.rows[0]?.record_key;
+        if (angelegt !== undefined) {
+          await markiereDemo(client, appId, set.collection, angelegt);
+        } else {
+          ausgelassen.push({
+            kind: 'sample_row',
+            name: `${set.collection} #${i + 1}`,
+            reasons: ['duplicate_key'],
+            detail: recordKey,
+          });
+        }
+        await client.query('RELEASE SAVEPOINT beispielzeile');
       } catch (err) {
-        throw toRecordError(err, table);
+        const fehler = toRecordError(err, table);
+        if (!(fehler instanceof RecordValidationError)) throw fehler;
+        await client.query('ROLLBACK TO SAVEPOINT beispielzeile');
+        ausgelassen.push({
+          kind: 'sample_row',
+          name: `${set.collection} #${i + 1}`,
+          reasons: ['breaks_rule'],
+          detail: fehler.message,
+        });
       }
     }
   }
+  const alles = [...ausgelassen, ...verworfen.list()];
+  if (alles.length > 0) {
+    logger.warn(
+      {
+        appId,
+        ausgelassen: alles.map((a) => `${a.name} (${a.reasons.join(', ')}): ${a.detail ?? ''}`),
+      },
+      'Sample data left out: it does not fit the tables of the template'
+    );
+  }
+  return alles;
 }
 
 /** Where a stored version comes from — see `replaceAppFromBundle` (ADR 0444 § 11). */
@@ -2013,6 +2056,7 @@ export async function importApp(
     client.release();
   }
 
+  let beispieleAusgelassen: ImportDeactivation[] = [];
   // After the row the structure (owner role, own connection, ADR 0210/0212): first the
   // schema of the app, then the tables of its collections, then the sample data of a template (only
   // on fresh creation, never on restore). If any of that fails, the app is removed again — a
@@ -2037,7 +2081,7 @@ export async function importApp(
         try {
           await seed.query('BEGIN');
           await nachweisSetzen(seed, { username: opts.username });
-          await insertSampleRecords(seed, created.appId, bundle);
+          beispieleAusgelassen = await insertSampleRecords(seed, created.appId, bundle);
           await seed.query('COMMIT');
         } catch (err) {
           await seed.query('ROLLBACK').catch(() => undefined);
@@ -2058,7 +2102,7 @@ export async function importApp(
   return {
     appId: created.appId,
     slug,
-    deactivated: [...created.deactivated, ...ohneRegelnHinweise],
+    deactivated: [...created.deactivated, ...ohneRegelnHinweise, ...beispieleAusgelassen],
     ...(created.schemaRewrite ? { schemaRewrite: created.schemaRewrite } : {}),
     ...(created.pathRewrite ? { pathRewrite: created.pathRewrite } : {}),
   };
@@ -2209,6 +2253,8 @@ export async function replaceAppFromBundle(
     ...(bundle.savedQueries ? { savedQueries: bundle.savedQueries } : {}),
     // A bundle is a whole state — including its protection (ADR 0320); loosening fails on existing data.
     protection: 'replace',
+    // An older state cannot know a rule added since, nor its field (ADR 0642): it goes as a loss.
+    haltloseRegeln: 'drop',
     actor: { username, via: 'bundle' },
   });
 

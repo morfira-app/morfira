@@ -9,7 +9,7 @@ import type { FormatFeld, MenueSeite, OberflaechenKontext } from '@morfira/build
 export interface EditorKontextQuellen {
   generation: number;
   recordSchemas?:
-    | ReadonlyArray<{ collection: string; fields?: ReadonlyArray<unknown> }>
+    | ReadonlyArray<{ collection: string; fields?: ReadonlyArray<unknown>; keyField?: string }>
     | undefined;
   dbSchema?: string | undefined;
   uiRules?: readonly unknown[] | undefined;
@@ -35,6 +35,7 @@ export function oberflaechenKontext(q: EditorKontextQuellen): OberflaechenKontex
         ),
       ])
     );
+    kontext.keyFields = new Map(q.recordSchemas.map((s) => [s.collection, s.keyField ?? null]));
   }
   if (q.dbSchema) kontext.dbSchema = q.dbSchema;
   if (q.uiRules) kontext.uiRules = q.uiRules;

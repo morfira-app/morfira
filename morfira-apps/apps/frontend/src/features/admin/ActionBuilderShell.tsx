@@ -40,6 +40,7 @@ import { withReadableLayout } from './flow-builder/auto-layout.js';
 import { stepCategory } from './flow-builder/step-categories.js';
 import { ActionStepFields, type ConnectorOption } from './ActionStepFields.js';
 import { useConnectorCallLookup, useOperationenFuerStufe } from './use-http-connectors.js';
+import { useActionSqlProblems } from './use-action-sql-problems.js';
 import { ActionManagerBar } from './ActionManagerBar.js';
 import { ConfigVersionsPanel } from './ConfigVersionsPanel.js';
 import { WebhookPanel } from './WebhookPanel.js';
@@ -154,19 +155,26 @@ function ActionEditor({ appId, appSlug, actionId }: Props) {
   const connectorLookup = useConnectorCallLookup([appId], () => appId);
   // The level of a `connector_call` depends on the operation as it is now (ADR 0446).
   const operationen = useOperationenFuerStufe(appId);
-  const flowProblems = useMemo<BuilderProblem[]>(() => {
+  const draft = useMemo<{ config: FlowProblemConfig | null; error?: unknown }>(() => {
     try {
-      const config = flowToConfig(flow, stepToPayload) as unknown as FlowProblemConfig;
-      return [
-        ...collectFlowProblems(config, actionNodeSchema, connectorLookup),
-        ...collectSelfLockingWrites(config),
-        ...collectConnectorCallProblems(config, connectorLookup),
-        ...collectHttpRequestOverrideProblems(config),
-      ];
-    } catch (err) {
-      return serializationProblem(apiErrorLine(err, t));
+      return { config: flowToConfig(flow, stepToPayload) as unknown as FlowProblemConfig };
+    } catch (error) {
+      return { config: null, error };
     }
-  }, [flow, connectorLookup, t]);
+  }, [flow]);
+  // The one finding only the database can give: SQL that fails on every run (ADR 0641).
+  const sqlProblems = useActionSqlProblems(appId, draft.config);
+  const flowProblems = useMemo<BuilderProblem[]>(() => {
+    const { config, error: unserializable } = draft;
+    if (!config) return serializationProblem(apiErrorLine(unserializable, t));
+    return [
+      ...collectFlowProblems(config, actionNodeSchema, connectorLookup),
+      ...collectSelfLockingWrites(config),
+      ...collectConnectorCallProblems(config, connectorLookup),
+      ...collectHttpRequestOverrideProblems(config),
+      ...sqlProblems,
+    ];
+  }, [draft, connectorLookup, sqlProblems, t]);
 
   // Webhook declaration (ADR 0441, addendum M1/K3): An invalid one — saved or typed — is
   // a problem, because the webhook then rejects every delivery. An **unchanged** invalid one may

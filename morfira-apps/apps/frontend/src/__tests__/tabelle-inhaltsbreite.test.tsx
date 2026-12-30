@@ -426,3 +426,56 @@ describe('Optik der Spaltengruppen', () => {
     expect(zelle.textContent).toContain('▾');
   });
 });
+
+/**
+ * The detail row of the columns that gave way (ADR 0639). It appears exactly when space is short — and
+ * had two fixed columns: on a tablet next to an open menu about 60 px were left for each value.
+ */
+describe('Aufgeklappte Zeile bei wenig Platz', () => {
+  it('stellt die Angaben untereinander und lässt lange Werte umbrechen', () => {
+    fachBreite = 200;
+    mount({
+      responsive: true,
+      columns: [
+        { ...spalte('name'), width: 120 },
+        { ...spalte('strasse'), width: 180, responsivePriority: 2 },
+        { ...spalte('ort'), width: 120, responsivePriority: 1 },
+      ],
+    });
+    expect(container!.querySelector('[data-col-measure="strasse"]')).toBeNull();
+    const arrow = container!.querySelector<HTMLButtonElement>('tbody button')!;
+    act(() => arrow.click());
+    const value = [...container!.querySelectorAll('span')].find(
+      (n) => n.textContent === 'Hauptstraße 1'
+    )!;
+    const classes = (n: Element | null) => n?.className.split(' ') ?? [];
+    expect(classes(value)).toEqual(expect.arrayContaining(['min-w-0', 'break-words']));
+    // One pair per line; two only where the table itself (not the window) is wide enough.
+    const grid = value.parentElement!.parentElement!;
+    expect(classes(grid)).toEqual(expect.arrayContaining(['grid-cols-1', '@2xl:grid-cols-2']));
+    expect(classes(grid)).not.toContain('grid-cols-2');
+    expect(classes(grid.parentElement)).toContain('@container');
+  });
+
+  // Measured on the example apps: side by side “from” and “to” had 41–63 px, a date needs 100.
+  it('„von“ und „bis“ im Tabellenkopf stehen untereinander, wenn der Filter hinter dem Knopf steckt', () => {
+    const columns = [
+      { ...spalte('name'), filter: { type: 'date' } } as DataTableColumn<Zeile>,
+      spalte('strasse'),
+    ];
+    const pair = () =>
+      container!.querySelector('thead input[type="date"]')!.parentElement!.className.split(' ');
+    // A row that is always there stays flat — it would make every header taller for good.
+    mount({ columns });
+    expect(pair()).not.toContain('flex-wrap');
+    rerender({ columns, filterRow: 'collapsed' });
+    act(() =>
+      container!.querySelector<HTMLButtonElement>('[data-testid="table-filter-toggle"]')!.click()
+    );
+    expect(pair()).toContain('flex-wrap');
+    const field = container!.querySelector('thead input[type="date"]')!;
+    expect(field.className.split(' ')).toEqual(
+      expect.arrayContaining(['flex-1', 'min-w-[min(100%,7.5rem)]'])
+    );
+  });
+});

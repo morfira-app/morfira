@@ -21,11 +21,14 @@ vi.mock('react-i18next', () => ({
     i18n: { language: 'de' },
   }),
 }));
-vi.mock('../lib/api-client.js', () => ({ api: { post: vi.fn(), get: vi.fn() } }));
+const postMock = vi.fn();
+vi.mock('../lib/api-client.js', () => ({
+  api: { post: postMock, get: vi.fn() },
+  ApiClientError: class ApiClientError extends Error {},
+}));
 
-const { default: PropertyGridElement } = await import(
-  '../features/elements/property-grid/PropertyGridElement.js'
-);
+const { default: PropertyGridElement } =
+  await import('../features/elements/property-grid/PropertyGridElement.js');
 const { PageContextProvider } = await import('../features/page-context/PageContextProvider.js');
 const { ReloadContext } = await import('../features/page-viewer/reload-context.js');
 
@@ -135,6 +138,25 @@ describe('Einstellungs-Editor: Standard, Einheit, Gruppen', () => {
     expect(
       [...c.querySelectorAll('button')].filter((b) => b.textContent === 'propertyGrid.reset')
     ).toHaveLength(0);
+  });
+
+  it('sagt eine Ablehnung der Datenbank in der Sprache der Oberfläche (ADR 0641)', async () => {
+    postMock.mockResolvedValue({
+      data: {
+        status: 'error',
+        error: 'the database rejected the statement (SQLSTATE 42883)',
+        errorInfo: { art: 'database', teile: { state: '42883' } },
+      },
+    });
+    const c = rendere({ ...BASIS, defaultField: 'default_value', saveActionId: 4 });
+    const klick = (text: string) =>
+      act(async () =>
+        [...c.querySelectorAll('button')].find((b) => b.textContent === text)!.click()
+      );
+    await klick('propertyGrid.reset');
+    await klick('propertyGrid.save');
+    expect(c.textContent).toContain('stepFail.database');
+    expect(c.textContent).not.toContain('SQLSTATE');
   });
 
   it('zeigt die Einheit, wo es eine gibt', () => {

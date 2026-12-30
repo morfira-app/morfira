@@ -6,6 +6,8 @@ import type { ContextTree } from '@morfira/types';
 import { appRolesEnabled } from '../../db/app-pools.js';
 import { appSuchpfad, connectAppWriter } from '../../db/pool.js';
 import { ORTSZEIT_SETZEN_SQL } from '../records/locale-coerce.js';
+import { withDatabaseParts } from '../database-error.js';
+import { explainAuthoredError } from './authored-error.js';
 
 /**
  * Connection for **authored SQL** of an action run (ADR 0218): the `query`/`write` steps (also
@@ -120,7 +122,8 @@ export function authoredSession(
 
 /**
  * Runs authored SQL — with the app's write role, if there is one. An expired lock
- * (`55P03`) on the own connection gets the explanation from ADR 0218 added.
+ * (`55P03`) on the own connection gets the explanation from ADR 0218 added; every other rejection is
+ * put into words a person understands (`explainAuthoredError`, ADR 0641).
  */
 export async function runAuthoredSql(
   ctx: {
@@ -131,7 +134,13 @@ export async function runAuthoredSql(
   text: string,
   values: unknown[]
 ): Promise<QueryResult> {
-  const db = ctx.authoredClient ? await ctx.authoredClient() : ctx.client;
+  // Opening the own connection can fail as well (login of the role, connection limit), and that
+  // message names roles — noise for the person, a diagnosis for the admin.
+  const db = ctx.authoredClient
+    ? await ctx.authoredClient().catch((err: unknown) => {
+        throw withDatabaseParts(err);
+      })
+    : ctx.client;
   try {
     if (db !== ctx.client) return await db.query(text, values);
     return await mitSuchpfadDerApp(db, Number(ctx.context?.app['APP_ID']) || 0, () =>
@@ -146,7 +155,7 @@ export async function runAuthoredSql(
         { cause: err }
       );
     }
-    throw err;
+    throw await explainAuthoredError(err, text, Number(ctx.context?.app['APP_ID']) || 0);
   }
 }
 

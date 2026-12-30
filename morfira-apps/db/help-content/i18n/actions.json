@@ -55,6 +55,14 @@
     "de": "Niemals Werte in den SQL-String einsetzen; immer `${…}`-Token verwenden (injektionssicher).",
     "en": "Never insert values into the SQL string; always use `${…}` tokens (injection-safe)."
   },
+  "action_step/query/tips/2": {
+    "de": "Ein Platzhalter mitten in einem Text in Anführungszeichen wird **nicht** ersetzt, und der Schritt bricht ab — verketten: `'%' || ${params.suche} || '%'`. Füllt der Platzhalter die Anführungszeichen ganz aus, ist das in Ordnung.",
+    "en": "A placeholder inside a longer text in quotes is **not** replaced, and the step aborts — join the text instead: `'%' || ${params.suche} || '%'`. A placeholder that fills the quotes completely is fine."
+  },
+  "action_step/query/tips/3": {
+    "de": "„Probleme“ im Editor und `check_app` lassen die Datenbank das SQL von `query` und `write` lesen, **ohne es auszuführen**: Unbekannte Spalten, unbekannte Funktionen und unpassende Typen stehen dort, bevor jemand den Knopf drückt (ADR 0641). Ob ein Wert zur Laufzeit passt, zeigt erst der Testlauf.",
+    "en": "“Problems” in the editor and `check_app` have the database read the SQL of `query` and `write` **without executing it**: unknown columns, unknown functions, and types that do not fit are listed there before anyone presses the button (ADR 0641). Whether a value fits at runtime only the dry run shows."
+  },
   "action_step/query/related/0": {
     "de": "write – schreibende SQL",
     "en": "write – writing SQL"
@@ -110,6 +118,10 @@
   "action_step/write/tips/0": {
     "de": "Für App-eigene Daten besser `upsert_record`/`delete_record` (Record-Store) statt roher SQL.",
     "en": "For the app's own data, prefer `upsert_record`/`delete_record` (record store) over raw SQL."
+  },
+  "action_step/write/tips/1": {
+    "de": "Der Testlauf führt `write` nicht aus. Ein Fehler im SQL steht deshalb unter „Probleme“ — die Datenbank liest die Anweisung dort, ohne sie auszuführen (siehe `query`).",
+    "en": "The dry run does not execute `write`. A mistake in the SQL is therefore listed under “Problems” — there the database reads the statement without executing it (see `query`)."
   },
   "action_step/write/related/0": {
     "de": "query – lesen",

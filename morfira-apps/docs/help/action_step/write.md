@@ -26,6 +26,7 @@ _Zusätzlich bei jedem Schritt verfügbar: `name` (Anzeigename im Flow), `onErro
 ## Tipps & Stolperfallen
 
 - Für App-eigene Daten besser `upsert_record`/`delete_record` (Record-Store) statt roher SQL.
+- Der Testlauf führt `write` nicht aus. Ein Fehler im SQL steht deshalb unter „Probleme“ — die Datenbank liest die Anweisung dort, ohne sie auszuführen (siehe `query`).
 
 ## Verwandte Elemente
 

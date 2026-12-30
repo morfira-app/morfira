@@ -100,6 +100,61 @@ describe('bewerteBlick', () => {
     }
   });
 
+  it('in der Höhe abgeschnittene Knöpfe: die Abhilfe nennt die Größe, nicht die Breite (BA32)', () => {
+    const b = bewerteBlick(
+      ergebnis({
+        angeschnitten: [
+          {
+            name: 'Regen-Abbruch',
+            breite: 64,
+            sichtbar: 60,
+            grund: 'hoehe',
+            wo: 'sonst',
+            ref: 'regen',
+          },
+        ],
+      }),
+      'desktop'
+    );
+    expect(b).toHaveLength(1);
+    expect(b[0]).toMatchObject({ art: 'angeschnitten', ref: 'regen' });
+    expect(b[0]!.text).toContain('cut off at the top or bottom (e.g. "Regen-Abbruch" 60 of 64px');
+    expect(b[0]!.text).toContain('size: "lg"');
+    expect(b[0]!.text).not.toMatch(/more width/);
+  });
+
+  it('leer, weil es auf eine Auswahl wartet: ein Hinweis, kein Umbau (BA37)', () => {
+    const flaeche = { ref: 'heute', hoehe: 400, leerUnten: 163, innenVerdeckt: 0 };
+    const [b] = bewerteBlick(ergebnis({ elemente: [{ ...flaeche, wartet: true }] }), 'tablet');
+    expect(b).toMatchObject({ art: 'leerflaeche', ref: 'heute', nurHinweis: true });
+    expect(b!.text).toMatch(/waits for a selection/);
+    expect(b!.text).not.toMatch(/layout_page/);
+    // Counter-check: the same area without waiting stays a defect.
+    const [m] = bewerteBlick(ergebnis({ elemente: [flaeche] }), 'tablet');
+    expect(m!.nurHinweis).toBeUndefined();
+    expect(m!.text).toMatch(/layout_page/);
+  });
+
+  it('gekürzte Termintitel sind ein Hinweis, ein gekürzter Knopf bleibt ein Mangel (BA35)', () => {
+    const gekuerzt = { breite: 102, sichtbar: 102, grund: 'text' as const, ref: 'kalender' };
+    const b = bewerteBlick(
+      ergebnis({
+        angeschnitten: [
+          { ...gekuerzt, name: '09:00 Baubesprechung Rohbau', wo: 'termin' },
+          { ...gekuerzt, name: 'Neuer Termin', wo: 'sonst' },
+        ],
+      }),
+      'tablet'
+    );
+    expect(b).toHaveLength(2);
+    expect(b[0]).toMatchObject({ art: 'angeschnitten', nurHinweis: true });
+    expect(b[0]!.text).toMatch(/^kalender: 1 appointment title/);
+    expect(b[1]!.nurHinweis).toBeUndefined();
+    // The button itself is visible in full — “102 of 102px visible” contradicted the finding (BA39).
+    expect(b[1]!.text).toContain('(e.g. "Neuer Termin")');
+    expect(b.map((x) => x.text).join(' ')).not.toContain('px visible');
+  });
+
   it('ein Dienst vor ADR 0410 meldet keine angeschnittenen Knöpfe — kein Absturz', () => {
     expect(bewerteBlick(ergebnis(), 'tablet')).toEqual([]);
   });
@@ -259,9 +314,16 @@ describe('look_at_page', () => {
     expect(adressePruefen).toHaveBeenCalledWith('http://blick:8090', { resolveDns: true });
     const body = JSON.parse(init.body) as { pfad: string; token: string; ansicht: string };
     expect(body).toMatchObject({ pfad: '/arch/maengel', ansicht: 'desktop' });
-    const claims = jwt.decode(body.token) as { username: string; exp: number; iat: number };
+    const claims = jwt.decode(body.token) as {
+      username: string;
+      exp: number;
+      iat: number;
+      blick?: boolean;
+    };
     expect(claims.username).toBe('anna');
     expect(claims.exp - claims.iat).toBe(120);
+    // Only the rate limiter reads it: the look's own budget per person (BA20).
+    expect(claims.blick).toBe(true);
   });
 
   it('eine unbekannte Seite ist ein 404, kein Blick ins Leere', async () => {

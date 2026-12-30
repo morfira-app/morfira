@@ -47,6 +47,8 @@ const KANTE = 'inset-ring inset-ring-[var(--accent-kante,transparent)]';
 const ROLLEN = {
   /** Primary button — save in the form (`record-form`, `form`), dialog “Neue Zeile” (new row), link as a button. */
   knopf: ['bg-blue-600 text-white hover:bg-blue-700', `${PRIMAER_KNOPF} ${KANTE}`],
+  /** Primary button that carried one step lighter blue — “Weiter” (`wizard`), save per property (`property-grid`). */
+  knopfHell: ['bg-blue-500 text-white hover:bg-blue-600', `${PRIMAER_KNOPF} ${KANTE}`],
   /** Primary button with border — “Übernehmen” (apply) of the draft row in the table bar. */
   knopfMitRand: [
     'border-blue-600 bg-blue-600 text-white hover:bg-blue-700',
@@ -160,6 +162,15 @@ const STELLEN = {
   reiterFokus: [
     'focus-visible:outline-[var(--app-accent,#2563eb)]',
     'focus-visible:outline-[var(--accent-linie,var(--app-accent,#2563eb))]',
+  ],
+  /**
+   * Active view in the calendar's view switcher (month / week / resources, finding BA12). Generation 1
+   * keeps the dark gray it always had — it is no blue, hence a place and not a role; from generation 2
+   * the accent surface with its edge, like the primary button.
+   */
+  ansichtAktiv: [
+    'bg-gray-700 text-white dark:bg-gray-200 dark:text-gray-900',
+    `bg-[var(--app-accent,#2563eb)] text-[var(--accent-contrast,#fff)] ${KANTE}`,
   ],
 } as const satisfies Record<string, readonly [string, string]>;
 export type AkzentStelle = keyof typeof STELLEN;

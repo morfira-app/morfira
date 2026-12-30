@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { sqlStatementScopes, sqlTouchesAllRows } from '../sql-write-scope.js';
+import { sqlCreatesTable, sqlStatementScopes, sqlTouchesAllRows } from '../sql-write-scope.js';
 
 /**
  * GUARD "all rows" (ADR 0220): the `write` step executes `UPDATE`/`DELETE` without `WHERE` and
@@ -41,5 +41,27 @@ describe('sqlTouchesAllRows', () => {
       { kind: 'insert', allRows: false },
       { kind: 'update', allRows: false },
     ]);
+  });
+});
+
+describe('sqlCreatesTable (ADR 0641)', () => {
+  it('erkennt jede Anweisung, die eine Tabelle anlegt — auch hinter einer anderen', () => {
+    for (const sql of [
+      'CREATE TEMP TABLE tmp AS SELECT 1',
+      '-- Kopf\nDROP TABLE IF EXISTS tmp; CREATE TEMP TABLE tmp AS SELECT 1',
+      'SELECT a INTO TEMP tmp FROM t',
+      'WITH x AS (SELECT 1 AS a) SELECT a INTO tmp FROM x',
+    ])
+      expect(sqlCreatesTable(sql), sql).toBe(true);
+  });
+
+  it('hält ein INSERT INTO und ein Wort im Text nicht dafür', () => {
+    for (const sql of [
+      'INSERT INTO t (a) SELECT 1',
+      'WITH x AS (SELECT 1 AS a) INSERT INTO t SELECT a FROM x',
+      "UPDATE t SET a = 'create into' WHERE b = 1 -- create",
+      'SELECT "into" FROM t',
+    ])
+      expect(sqlCreatesTable(sql), sql).toBe(false);
   });
 });

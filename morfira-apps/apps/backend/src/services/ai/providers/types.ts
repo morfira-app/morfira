@@ -279,4 +279,16 @@ export interface LlmListPrice {
   currency: string;
   /** As-of date of the price (ISO date) — prices change, the as-of date belongs with it. */
   asOf: string;
+  /**
+   * A higher tier for long prompts (Claude Haiku 5.5: above 100,000 tokens). The prompt length of a
+   * request counts all of its input — cache reads and cache writes included — and the whole request,
+   * output too, pays the tier's prices.
+   */
+  longPrompt?: {
+    aboveInputTokens: number;
+    inputPerMillion: number;
+    outputPerMillion: number;
+    cacheReadPerMillion?: number;
+    cacheWritePerMillion?: number;
+  };
 }

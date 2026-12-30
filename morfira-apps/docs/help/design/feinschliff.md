@@ -8,11 +8,17 @@ Eine Seite kann richtig gebaut und trotzdem roh sein: `in_arbeit` in der Statuss
 
 **So wird sie abgearbeitet:** `check_app` ruft den Oberflächen-Linter. Seine Hinweise stehen unter `surface` nach Regel gruppiert, die wichtigsten zuerst — je Regel **ein** Weg (`fix`), die Fundstellen (`at`) und der Punkt dieser Liste (`guide`, z. B. `design.feinschliff #4`); dazu `dataModel` (Punkt 1) und `menu` (Punkt 11). Die Hinweise sind keine Fehler: Was bewusst so bleibt, bleibt — mit einem Satz Begründung an die Nutzerin. Punkte ohne Linter-Regel (Hauptaktion, Formular, Theme) prüft, wer baut, an dieser Liste selbst. Was eine Seite gliedert — Kopf, Kacheln, Reiter — regelt `design.seiten-anatomie`, welcher Baustein `design.element-wahl`; hier steht nur, wie er fertig aussieht.
 
-**1. Auswahlwerte lesbar anlegen.** Ein Auswahlfeld speichert, was Anwender lesen sollen: „In Arbeit“, nicht `in_arbeit`. Regeln, Abfragen, Zeilenformate und Statusketten vergleichen dann mit dem lesbaren Wert (`status = 'In Arbeit'`). Eine Kennung sieht jeder roh — im Formular, im Filter, in der Plakette. Vorhandene Daten nie umbenennen: Dort zeigt die Spalte lesbare Texte über `params.labels`, die Bedeutung der Werte (`valueMeanings`) pflegt ein Mensch im Datenmodell-Editor.
+**1. Auswahlwerte lesbar anlegen, Verweise auflösen.** Ein Auswahlfeld speichert, was Anwender lesen sollen: „In Arbeit“, nicht `in_arbeit`. Regeln, Abfragen, Zeilenformate und Statusketten vergleichen dann mit dem lesbaren Wert (`status = 'In Arbeit'`). Eine Kennung sieht jeder roh — im Formular, im Filter, in der Plakette. Vorhandene Daten nie umbenennen: Dort zeigt die Spalte lesbare Texte über `params.labels`, die Bedeutung der Werte (`valueMeanings`) pflegt ein Mensch im Datenmodell-Editor.
 
 ```jsonc
 // define_collection: ein Feld
 { "name": "status", "type": "select", "label": "Status", "options": ["Offen", "In Arbeit", "Erledigt"] }
+```
+
+Auch ein **Verweis** speichert eine Kennung: den Schlüssel des Zieldatensatzes. Hat die Zieltabelle kein Schlüsselfeld, ist er technisch (`sample-7`, eine UUID) und gehört in keine sichtbare Spalte. Dort steht `<feld>_label`: Eine `record`-Quelle löst ihn mit `resolveReferences: true` auf, wenn das Verweisfeld ein Anzeigefeld hat (`reference.display`); eine SQL-Quelle holt das Anzeigefeld per `JOIN`. Braucht das Anlegen den Schlüssel, bleibt seine Spalte ausgeblendet (`visible: false`).
+
+```jsonc
+{ "type": "table", "config": { "columns": [{ "field": "auftrag_label", "title": "Auftrag" }] }, "dataSource": { "type": "record", "collection": "stundenzettel", "resolveReferences": true } }
 ```
 
 **2. Status als Plakette, nach Bedeutung gefärbt.** Eine Spalte, die einen Zustand nennt (Status, Ergebnis, Dringlichkeit, Phase), trägt das Format `badge` mit lesbarer Beschriftung; die Farben sind Töne nach Bedeutung (`params.colors`: `gut`, `warnung`, `kritisch`, `info`), ohne Farbe ist die Plakette neutral. Bei einer `record`-Quelle setzt `add_element` die Plakette selbst (`formatsFromDataModel`), die Farben nicht. Kategorien („Satteldach“) und Einheiten („Stk“) bleiben Text — als Plakette lesen sie sich schlechter.

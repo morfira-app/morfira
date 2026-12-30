@@ -261,7 +261,7 @@ describe('Höhe nach Inhalt als Vorgabe (ADR 0476, ab Optik-Generation 2)', () =
   });
 
   it('A5: eine kurze Tabelle ohne Nachbarn behält keine Mindesthöhe aus h — nur mit der Vorgabe', () => {
-    expect([...OHNE_MINDESTHOEHE_ELEMENT_TYPES]).toEqual(['table']);
+    expect([...OHNE_MINDESTHOEHE_ELEMENT_TYPES]).toEqual(['table', 'record-form']);
     const l = mitInhaltshoeheAlsVorgabe(seite([]), typVon);
     expect(l.items.map((i) => (i as { ohneMindesthoehe?: boolean }).ohneMindesthoehe)).toEqual([
       undefined,
@@ -284,6 +284,26 @@ describe('Höhe nach Inhalt als Vorgabe (ADR 0476, ab Optik-Generation 2)', () =
         items: [{ x: 0, y: 0, w: 12, h: 3, fitContent: true, ohneMindesthoehe: true }],
       }).rowTemplate
     ).toBe('40px 40px 40px');
+  });
+
+  // ADR 0636: list and form side by side in the same rows (demo apps) — neither keeps `h` as its
+  // minimum; the rows follow the taller content, so the form no longer ends 70–120 px above its card.
+  it('Liste und Formular nebeneinander: keine Mindesthöhe aus h für beide', () => {
+    const nebeneinander = {
+      rowHeight: 60,
+      items: [
+        { elementId: 10, x: 0, y: 0, w: 7, h: 14 },
+        { elementId: 11, x: 7, y: 0, w: 5, h: 14 },
+      ],
+    };
+    const typ = (i: { elementId: number }) => (i.elementId === 10 ? 'table' : 'record-form');
+    const l = mitInhaltshoeheAlsVorgabe(nebeneinander, typ);
+    expect(l.items.map((i) => (i as { ohneMindesthoehe?: boolean }).ohneMindesthoehe)).toEqual([
+      true,
+      true,
+    ]);
+    const spuren = planGridRows(l).rowTemplate!.split(/ (?![^(]*\))/);
+    expect(spuren).toEqual(Array(14).fill(KOPF_SPUR));
   });
 
   it('ausdrücklich feste Höhe (`fitContent: false`) bleibt fest', () => {

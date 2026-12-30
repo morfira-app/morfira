@@ -48,6 +48,7 @@ print(f"restart={v.get('restart')}")
 print(f"logging={'ja' if (v.get('logging') or {}).get('options', {}).get('max-size') else 'nein'}")
 print(f"read_only={v.get('read_only')}")
 print(f"cap_drop={','.join(v.get('cap_drop') or [])}")
+print(f"init={v.get('init')}")
 print(f"basis_reicht_durch={'ja' if 'BLICK_URL' in base else 'nein'}")
 PY
 )"
@@ -68,6 +69,8 @@ is "startet nach Neustart wieder" "$(fact restart)" "unless-stopped"
 is "Logs gedeckelt" "$(fact logging)" "ja"
 is "schreibgeschütztes Dateisystem" "$(fact read_only)" "True"
 is "gibt alle Capabilities ab" "$(fact cap_drop)" "ALL"
+# Without an init process the dead browser processes pile up until none starts any more (ADR 0641).
+is "ein Init-Prozess räumt beendete Browser ab" "$(fact init)" "True"
 is "Basis-Compose reicht BLICK_URL ans Backend" "$(fact basis_reicht_durch)" "ja"
 if grep -q "env\['BLICK_URL'\]" "$CONFIG"; then ok "config.ts liest BLICK_URL"
 else bad "config.ts liest BLICK_URL" "env['BLICK_URL']" "nicht gefunden"; fi

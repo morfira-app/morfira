@@ -200,6 +200,7 @@ export const BESTANDTEIL_ROUTEN: readonly SchutzEintrag[] = [
   buendel('DELETE', '/element-templates/:id', zeile('app.application_page_element_template')),
   // ── actions ──
   buendel('POST', '/apps/:appId/actions'),
+  ohneWirkung('POST', '/apps/:appId/actions/check-sql', 'checks the SQL of a draft'),
   buendel('PUT', '/actions/:id', AKTION),
   buendel('DELETE', '/actions/:id', AKTION),
   buendel('POST', '/actions/:id/webhook', AKTION),
@@ -355,6 +356,7 @@ export const BESTANDTEIL_ROUTEN: readonly SchutzEintrag[] = [
   instanz('POST', '/konten/:id/personen/:personId/entsperren'),
   // ── ops ──
   ohneWirkung('POST', '/app-templates', 'liest die App nur — die Vorlage ist eine eigene Kopie'),
+  ohneWirkung('POST', '/app-templates/import/preview', 'reads the file, writes nothing'),
   instanz('POST', '/app-templates/import'),
   instanz('POST', '/app-templates/:id/instantiate'),
   instanz('DELETE', '/app-templates/:id'),

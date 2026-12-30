@@ -1,7 +1,8 @@
-import { useContext, useEffect, useReducer } from 'react';
+import { useContext } from 'react';
 import ElementGearSlot from './ElementGearSlot.js';
 import { ABSCHNITT_TITEL, useImKartenKopf } from './abschnitt.js';
 import { PageContext } from '../page-context/PageContextProvider.js';
+import { useRerender } from '../page-context/use-element-value.js';
 
 const TITLE_CLS = 'text-sm font-medium text-content';
 
@@ -32,12 +33,9 @@ const TITLE_CLS = 'text-sm font-medium text-content';
  */
 function useAufgeloesterTitel(vorlage: string): string {
   const ctx = useContext(PageContext);
-  const [, neuZeichnen] = useReducer((n: number) => n + 1, 0);
   const mitPlatzhalter = vorlage.includes('${');
-  useEffect(
-    () => (ctx && mitPlatzhalter ? ctx.subscribeAny(neuZeichnen) : undefined),
-    [ctx, mitPlatzhalter]
-  );
+  const channel = mitPlatzhalter ? ctx : null;
+  useRerender(channel?.subscribeAny ?? null, channel?.valuesVersion ?? null);
   return ctx && mitPlatzhalter ? ctx.resolve(vorlage) : vorlage;
 }
 

@@ -444,3 +444,91 @@
     color: var(--color-gray-500);
   }
 }
+
+/*
+ * Finger targets for checkboxes and radio buttons (finding BA13). On a tablet — operated by finger, or
+ * narrower than `lg` like `use-breakpoint.ts` — the native box measured 14–16 px; a finger needs 44 × 44.
+ * A native box cannot simply grow: the browser scales its drawing with the size and ignores padding and
+ * border. So below `lg` the box is drawn here: a 44 px target whose padding (12 px) keeps a 20 px box
+ * visible, and a negative margin of the same 12 px keeps the footprint at those 20 px — gaps, row heights
+ * and the table's selection column stay as they were. Unlayered on purpose: it must beat the size
+ * utilities on the elements (`h-3.5 w-3.5`). Desktop with a mouse keeps the native box — not a pixel changes.
+ *
+ * In rows closer than 44 px the targets overlap, and the later one wins: a tap on the lower part of a box
+ * ticked the row below — up to 32 % of the area, in the notebook the wrong task (finding BA45). So in
+ * everything that repeats as a row the target ends at the row. A box that stands alone keeps its 44 px.
+ *
+ * Only inside an app (`data-optik-generation` on its wrapper); the administration keeps the native box.
+ * The color is set on the wrapper (custom properties there inherit like the appearance tokens): blue as
+ * the box had it (`haken` in `akzent.ts`, generation 1), the accent line from generation 2 on.
+ */
+[data-optik-generation] {
+  --fingerziel-haken: var(--color-blue-600);
+}
+[data-optik-generation]:not([data-optik-generation='0'], [data-optik-generation='1']) {
+  --fingerziel-haken: var(--accent-linie, var(--app-accent, #2563eb));
+}
+@media (pointer: coarse), (width < 64rem) {
+  [data-optik-generation] :is(input[type='checkbox'], input[type='radio']):not(.sr-only) {
+    /* The border of a control (`BEDIENELEMENT_RAND`): step 500 of the neutral series, 3:1. */
+    --fingerziel-rand: var(--content-subtle);
+    appearance: none;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    margin: -0.75rem;
+    padding: 0.75rem;
+    border: 0;
+    border-radius: 1rem;
+    vertical-align: middle;
+    cursor: pointer;
+    background: var(--surface, #fff) content-box;
+    /* The visible edge of the box, drawn inward onto the 20 px area (outline, not border: no layout). */
+    outline: 1.5px solid var(--fingerziel-rand);
+    outline-offset: calc(-0.75rem - 1.5px);
+  }
+  [data-optik-generation] :is(input[type='checkbox'], input[type='radio']):where(.dark *) {
+    --fingerziel-rand: var(--content-faint);
+  }
+  [data-optik-generation] input[type='radio']:not(.sr-only) {
+    border-radius: 50%;
+  }
+  [data-optik-generation] input[type='checkbox']:not(.sr-only):is(:checked, :indeterminate) {
+    outline-color: var(--fingerziel-haken);
+    background: var(--fingerziel-haken)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 10.5l3.5 3.5 6.5-8'/%3E%3C/svg%3E")
+      center / 100% 100% no-repeat content-box;
+  }
+  [data-optik-generation] input[type='checkbox']:not(.sr-only):indeterminate {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M5.5 10h9'/%3E%3C/svg%3E");
+  }
+  [data-optik-generation] input[type='radio']:not(.sr-only):checked {
+    outline-color: var(--fingerziel-haken);
+    background: radial-gradient(
+        circle closest-side,
+        var(--fingerziel-haken) 0 48%,
+        var(--surface, #fff) 52%
+      )
+      content-box;
+  }
+  [data-optik-generation] :is(input[type='checkbox'], input[type='radio']):not(.sr-only):disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  [data-optik-generation]
+    :is(td, th, li, .cm-line, .cm-md-props-value):has(
+      > :is(input[type='checkbox'], input[type='radio']):not(.sr-only, :focus-visible)
+    ) {
+    overflow-y: clip;
+  }
+  /* Keyboard focus: a ring at the box, in the color of the checkmark. Around the 44 px target it ran through
+     the text and into the next row. While it shows, the row does not clip (above). */
+  [data-optik-generation]
+    :is(input[type='checkbox'], input[type='radio']):not(.sr-only):focus-visible {
+    outline: 2px solid var(--fingerziel-haken);
+    outline-offset: calc(-0.75rem + 1px);
+  }
+}

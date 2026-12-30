@@ -7,12 +7,14 @@ import SqlResult from '../../sql/SqlResult.js';
 import { connectorTypeToDialect } from '../../sql/dialect.js';
 import { useSchema, toCodeMirrorSchema } from '../../sql/use-schema.js';
 import { useSqlRunner } from '../../sql/use-sql-runner.js';
+import { useAkzent } from '../akzent.js';
 
 /**
  * Runtime element: textual, dialect-aware SQL editor. Authorized users (RBAC `editor`) run
  * read-only queries via `POST /api/apps/:appId/query`; the backend enforces SELECT-only + RBAC.
  */
 export default function SqlEditorElement({ element, appId }: ElementProps) {
+  const akzent = useAkzent();
   const { t } = useTranslation();
   const config = element.config as unknown as SqlEditorConfig;
   const [query, setQuery] = useState(config.query ?? '');
@@ -42,7 +44,7 @@ export default function SqlEditorElement({ element, appId }: ElementProps) {
       <button
         onClick={execute}
         disabled={isRunning || !query.trim()}
-        className="px-3 py-1 text-xs bg-blue-600 text-white rounded hover:bg-blue-700 disabled:opacity-50 transition-colors"
+        className={`px-3 py-1 text-xs rounded disabled:opacity-50 transition-colors ${akzent('knopf')}`}
       >
         {isRunning ? t('sql.running') : t('sql.run')}
       </button>

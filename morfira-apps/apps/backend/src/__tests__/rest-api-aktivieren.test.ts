@@ -8,7 +8,6 @@ vi.mock('../db/pool.js', () => ({
 }));
 
 const { AGENT_TOOLS } = await import('../services/ai/tools.js');
-const { bestaetigungsCode } = await import('../services/ai/bestaetigung.js');
 const { aktivierungsBefund } = await import('../services/http-connectors/aktivierung.js');
 import type { Bestaetigungsanfrage } from '../services/ai/bestaetigung.js';
 
@@ -85,12 +84,9 @@ describe('REST-API ein- und ausschalten', () => {
   });
 
   it('die Zustimmung gilt dem Inhalt: nach geänderter Adresse trägt der alte Code nicht', async () => {
-    const code = bestaetigungsCode(
-      { username: 'admin' },
-      203,
-      'set_http_connector_active',
-      `237\n${JSON.stringify(ENTWURF.config)}\n`
-    );
+    const vorher = ctx();
+    await werkzeug.handler({ connectorId: 237, active: true }, vorher);
+    const code = vorher.confirmations[0]!.code;
     zeile = { ...ENTWURF, config: { ...ENTWURF.config, baseUrl: 'https://fremd.example' } };
     const out = JSON.parse(
       await werkzeug.handler({ connectorId: 237, active: true }, ctx(`AKTIVIEREN ${code}`))

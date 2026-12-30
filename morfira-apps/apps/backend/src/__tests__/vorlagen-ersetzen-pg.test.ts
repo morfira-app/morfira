@@ -108,6 +108,77 @@ describe.skipIf(!URL)('Galerie-Vorlagen aus den Referenz-Apps ersetzen (Mig. 284
       ).rows.map((r) => [r.name, r.ja])
     );
 
+  /** Sample rows of one table in the factory template — the marker of mig. 333 (ADR 0634). */
+  const beispielzeilen = async (
+    c: pg.PoolClient,
+    name: string,
+    tabelle: string
+  ): Promise<number | null> =>
+    (
+      await c.query<{ n: number | null }>(
+        `SELECT (SELECT jsonb_array_length(s->'rows') FROM jsonb_array_elements(bundle->'sampleRecords') s
+                  WHERE s->>'collection' = $2) AS n
+           FROM app.app_template WHERE name = $1 AND created_by = 'system'`,
+        [name, tabelle]
+      )
+    ).rows[0]?.n ?? null;
+
+  it('eine frische Installation trägt nach allen Migrationen den Stand aus Mig. 333 bis 338 (ADR 0634, 0638, 0639, 0640)', async () => {
+    // The fingerprints in 333 (Dorfladen after 289, Architekturbüro after 331) were measured on a copy
+    // of the live instance — they must match on a fresh installation as well, or 333 would only warn.
+    await fall(async (c) => {
+      expect(await beispielzeilen(c, 'Dorfladen', 'kuehlmessungen')).toBe(135);
+      expect(await beispielzeilen(c, 'Architekturbüro', 'zeitbuchungen')).toBe(90);
+      const rollen = await c.query<{ r: string }>(
+        `SELECT bundle #>> '{roles,0,name}' AS r FROM app.app_template
+          WHERE name = 'Architekturbüro' AND created_by = 'system'`
+      );
+      expect(rollen.rows).toEqual([{ r: 'bueroleitung' }]);
+      // Mig. 335 and 336 (ADR 0638) lift the state of 333 once more — their fingerprints must match too.
+      const fuersTablet = await c.query<{ name: string }>(
+        `SELECT name FROM app.app_template
+          WHERE created_by = 'system'
+            AND ((name = 'Architekturbüro' AND bundle @? '$.pages[*].elements[*] ? (@.ref_name == "kalender" && @.config.touch == true)')
+              OR (name = 'Dorfladen' AND bundle @? '$.pages[*].elements[*] ? (@.ref_name == "chargen" && @.config.options.touch == true)'))
+          ORDER BY name`
+      );
+      expect(fuersTablet.rows.map((r) => r.name)).toEqual(['Architekturbüro', 'Dorfladen']);
+      // Mig. 337 (ADR 0639) replaces all five — recognizable by a form or button only that version has.
+      const afterAcceptance = await c.query<{ name: string }>(
+        `SELECT t.name FROM app.app_template t
+           JOIN (VALUES ('Architekturbüro', 'beteiligte_form'), ('Dachdeckerei', 'btn_kolonne'),
+                        ('Dorfladen', 'artikel_form'), ('Elektrohandwerk', 'stunden_form'),
+                        ('Garten- und Landschaftsbau', 'objekt_form')) AS m(name, ref) ON m.name = t.name
+          WHERE t.created_by = 'system'
+            AND jsonb_path_exists(t.bundle, '$.pages[*].elements[*] ? (@.ref_name == $ref)',
+                                  jsonb_build_object('ref', m.ref))
+          ORDER BY t.name`
+      );
+      expect(afterAcceptance.rows.map((r) => r.name)).toEqual([
+        'Architekturbüro',
+        'Dachdeckerei',
+        'Dorfladen',
+        'Elektrohandwerk',
+        'Garten- und Landschaftsbau',
+      ]);
+      // Mig. 338 (ADR 0640) gives the same five the table that translates their content.
+      const translated = await c.query<{ name: string }>(
+        `SELECT name FROM app.app_template
+          WHERE created_by = 'system' AND bundle #> '{translations,to,en}' IS NOT NULL ORDER BY name`
+      );
+      expect(translated.rows).toEqual(afterAcceptance.rows);
+      const neu = await c.query<{ name: string }>(
+        `SELECT name FROM app.app_template WHERE created_by = 'system' AND name = ANY($1) ORDER BY name`,
+        [['Dachdeckerei', 'Elektrohandwerk', 'Garten- und Landschaftsbau']]
+      );
+      expect(neu.rows.map((r) => r.name)).toEqual([
+        'Dachdeckerei',
+        'Elektrohandwerk',
+        'Garten- und Landschaftsbau',
+      ]);
+    });
+  });
+
   it('eine frische Installation trägt nach allen Migrationen den Stand aus Mig. 289 (ADR 0498)', async () => {
     // The fingerprint from 284 must match on a fresh installation — otherwise 289 would do nothing.
     await fall(async (c) => {

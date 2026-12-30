@@ -46,6 +46,8 @@ const { createApp } = await import('../app.js');
 const { signToken } = await import('../middleware/auth.js');
 const { zustellLauf } = await import('../services/heute/zustellung.js');
 const { legeAn, ERINNERUNGEN_MAX } = await import('../services/heute/erinnerungen.js');
+const { AI_USAGE_DEFAULT_TIMEZONE } = await import('../services/ai/ai-usage.js');
+const { kalendertag } = await import('../services/records/datums-ausdruecke.js');
 const { raeumePersonAuf } = await import('../services/assistent-aufraeumen.js');
 
 const app = createApp();
@@ -81,7 +83,11 @@ describe.skipIf(!URL)('Erinnerungen (Postgres)', () => {
         [wer]
       )
     ).rows as Array<{ app_id: number | null; title: string; angelegenheit: string }>;
-  const morgen = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
+  // The day as the person counts it (no zone of their own, so the instance's default). In UTC it is
+  // still yesterday for the first hours of a German day, and a reminder for yesterday is rejected.
+  const tag = (inTagen: number) =>
+    kalendertag(new Date(Date.now() + inTagen * 86_400_000), AI_USAGE_DEFAULT_TIMEZONE);
+  const morgen = tag(1);
 
   beforeAll(async () => {
     if (!/test|wegwerf/.test(URL ?? ''))
@@ -147,7 +153,7 @@ describe.skipIf(!URL)('Erinnerungen (Postgres)', () => {
   it('steht unter „Fällig“, sobald ihre Zeit da ist', async () => {
     const e = await legeAn(anna, {
       text: 'Kühlung prüfen',
-      faellig: new Date().toISOString().slice(0, 10),
+      faellig: tag(0),
       quelle: 'person',
     });
     const res = await als(anna).get('/api/heute');

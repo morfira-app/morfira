@@ -27,8 +27,10 @@ import {
 } from '@morfira/builder-shared';
 import { api } from '../../../lib/api-client.js';
 import { apiErrorLine } from '../../../lib/api-error-text.js';
+import { useFormatLocale } from '../../../lib/format-locale.js';
 import type { ElementProps } from '../registry.js';
 import { useEigeneKarte } from '../abschnitt.js';
+import { useAkzentStelle } from '../akzent.js';
 import { usePageContext } from '../../page-context/use-page-context.js';
 import { useReloadContext } from '../../page-viewer/reload-context.js';
 import { executeElementAction } from '../element-action.js';
@@ -56,6 +58,7 @@ import {
   type PlannedRange,
   type WeekLayout,
 } from './calendar-grid.js';
+import { dayOfMonth, monthTitle, shortDay, weekdayNames } from './calendar-dates.js';
 import { holidaysBetween, normalizeHolidayRegion, type HolidayKey } from './feiertage.js';
 
 type CalendarView = 'month' | 'week' | 'resources';
@@ -121,6 +124,8 @@ interface CalendarConfig {
   /**
    * For tablet (ADR 0410, physio demo PH9): Back, Next, Today and the choice of view as
    * buttons of at least 44 px — otherwise 24–32 px, too small for a finger in the treatment room.
+   * The appointment bars grow to 44 px as well and wrap their title (finding BA12); the weeks then
+   * take the height their bars need and the calendar scrolls instead of letting bars overlap.
    */
   touch?: boolean;
 }
@@ -161,22 +166,6 @@ interface Verschiebung extends PlannedRange {
 /** Visible lanes — three per week in the month, more room in the week, four per resource. */
 const LANES: Record<CalendarView, number> = { month: 3, week: 8, resources: 4 };
 
-const WEEKDAYS = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
-const MONTHS = [
-  'Januar',
-  'Februar',
-  'März',
-  'April',
-  'Mai',
-  'Juni',
-  'Juli',
-  'August',
-  'September',
-  'Oktober',
-  'November',
-  'Dezember',
-];
-
 /** Paging must rest this long before the calendar reloads (ADR 0307). */
 const NACHLADEN_NACH_MS = 250;
 
@@ -185,6 +174,11 @@ const knopfCls =
 /** The same buttons in finger size (`touch`, ADR 0410). */
 const knopfFingerCls =
   'min-h-11 min-w-11 px-3 text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-100 rounded hover:bg-gray-100 dark:hover:bg-gray-700';
+
+/** Size and text of an appointment bar — 13 px with one cut-off line, or finger-sized (`touch`, BA12). */
+const balkenCls = 'text-[10px] leading-tight px-1 truncate';
+const balkenFingerCls =
+  'flex min-h-11 min-w-0 items-center px-1.5 py-1 text-xs font-medium leading-snug break-words';
 
 /**
  * Calendar with three views (ADR 0301/0303): month, week and resources — crews, employees
@@ -196,6 +190,7 @@ export default function CalendarElement({ element, initialData, appId }: Element
   // The own card — from look generation 2 from the tokens of the section card (ADR 0479).
   const karte = useEigeneKarte(element);
   const { t } = useTranslation();
+  const { locale } = useFormatLocale();
   const ctx = usePageContext();
   const navigate = useNavigate();
   const { triggerReload, triggerReloadMany } = useReloadContext();
@@ -206,7 +201,10 @@ export default function CalendarElement({ element, initialData, appId }: Element
   const endColumn = config.endColumn || undefined;
   const resourceColumn = config.resourceColumn || undefined;
   const workdays = useMemo(() => normalizeWorkdays(config.workdays), [config.workdays]);
-  const leisteCls = config.touch === true ? knopfFingerCls : knopfCls;
+  const finger = config.touch === true;
+  const leisteCls = finger ? knopfFingerCls : knopfCls;
+  // The active view in the app's accent from look generation 2 on (BA12), before that dark gray.
+  const akzentStelle = useAkzentStelle();
 
   // Today in local time — in UTC, between 0 and 2 o'clock yesterday would still be marked.
   const today = localDayKey(new Date())!;
@@ -581,11 +579,11 @@ export default function CalendarElement({ element, initialData, appId }: Element
   const sonntag = weekGrid[6]!.date;
   const titel =
     view === 'month'
-      ? `${MONTHS[am]} ${ay}`
+      ? monthTitle(anchor, locale)
       : t('calendar.weekLabel', {
           week: isoWeekNumber(montag),
-          from: formatDay(montag),
-          to: formatDay(sonntag),
+          from: shortDay(montag, locale),
+          to: shortDay(sonntag, locale),
         });
 
   const ansichten: CalendarView[] = resourceColumn
@@ -610,11 +608,15 @@ export default function CalendarElement({ element, initialData, appId }: Element
           onDragStart: () => t('calendar.dragStarted'),
           onDragOver: ({ over }) =>
             over
-              ? t('calendar.dragOver', { date: formatDay(String(over.data.current?.day ?? '')) })
+              ? t('calendar.dragOver', {
+                  date: shortDay(String(over.data.current?.day ?? ''), locale),
+                })
               : undefined,
           onDragEnd: ({ over }) =>
             over
-              ? t('calendar.dragDropped', { date: formatDay(String(over.data.current?.day ?? '')) })
+              ? t('calendar.dragDropped', {
+                  date: shortDay(String(over.data.current?.day ?? ''), locale),
+                })
               : t('calendar.dragCancelled'),
           onDragCancel: () => t('calendar.dragCancelled'),
         },
@@ -667,7 +669,7 @@ export default function CalendarElement({ element, initialData, appId }: Element
                 onClick={() => setView(v)}
                 className={`${config.touch === true ? 'min-h-11 px-3 text-sm' : 'px-2 py-0.5 text-xs'} ${
                   view === v
-                    ? 'bg-gray-700 text-white dark:bg-gray-200 dark:text-gray-900'
+                    ? akzentStelle('ansichtAktiv')
                     : 'text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700'
                 }`}
               >
@@ -698,7 +700,16 @@ export default function CalendarElement({ element, initialData, appId }: Element
         {view === 'month' && (
           <>
             <WeekdayHeader workdays={workdays} feiertage={feiertage} />
-            <div className="grid grid-rows-6 gap-px flex-1 min-h-0">
+            {/* Finger-sized bars do not fit into a sixth of the height: each week takes at least what its
+              bars need and the month scrolls — shrinking the lanes would stack the bars on each other. */}
+            <div
+              data-testid="calendar-month"
+              className={`grid gap-px flex-1 min-h-0 ${
+                finger
+                  ? 'grid-rows-[repeat(6,minmax(min-content,1fr))] overflow-y-auto'
+                  : 'grid-rows-6'
+              }`}
+            >
               {Array.from({ length: monthGrid.length / 7 }, (_, week) => (
                 <WeekRow
                   key={week}
@@ -713,6 +724,7 @@ export default function CalendarElement({ element, initialData, appId }: Element
                   titleColumn={titleColumn}
                   colorOf={colorOf}
                   klick={klick}
+                  finger={finger}
                   showDayNumbers
                 />
               ))}
@@ -728,7 +740,12 @@ export default function CalendarElement({ element, initialData, appId }: Element
               tage={weekGrid}
               today={today}
             />
-            <div className="grid flex-1 min-h-0">
+            <div
+              data-testid="calendar-week-view"
+              className={`grid flex-1 min-h-0 ${
+                finger ? 'grid-rows-[minmax(min-content,1fr)] overflow-y-auto' : ''
+              }`}
+            >
               <WeekRow
                 tage={weekGrid}
                 layout={weekLayout}
@@ -741,6 +758,7 @@ export default function CalendarElement({ element, initialData, appId }: Element
                 titleColumn={titleColumn}
                 colorOf={colorOf}
                 klick={klick}
+                finger={finger}
               />
             </div>
           </>
@@ -777,6 +795,7 @@ export default function CalendarElement({ element, initialData, appId }: Element
                 titleColumn={titleColumn}
                 colorOf={colorOf}
                 klick={klick}
+                finger={finger}
                 resource={r.key}
                 zeile={`r:${r.key}`}
               />
@@ -792,7 +811,7 @@ export default function CalendarElement({ element, initialData, appId }: Element
           <DragOverlay dropAnimation={null}>
             {zug?.kind === 'move' ? (
               <div
-                className="truncate rounded px-1 text-[10px] leading-tight text-white shadow-lg cursor-grabbing"
+                className={`${finger ? balkenFingerCls : balkenCls} rounded text-white shadow-lg cursor-grabbing`}
                 style={{
                   width: zug.width || undefined,
                   background: colorOf(zug.item),
@@ -818,11 +837,6 @@ function zeigerX(e: Event | null): number | null {
   return 'clientX' in e ? (e as MouseEvent).clientX : null;
 }
 
-/** `JJJJ-MM-TT` → `TT.MM.` */
-function formatDay(day: string): string {
-  return `${day.slice(8, 10)}.${day.slice(5, 7)}.`;
-}
-
 function WeekdayHeader({
   workdays,
   feiertage,
@@ -835,9 +849,10 @@ function WeekdayHeader({
   today?: string;
 }) {
   const { t } = useTranslation();
+  const { locale } = useFormatLocale();
   return (
     <div className="grid grid-cols-7 gap-px text-center text-xs font-medium mb-1">
-      {WEEKDAYS.map((w, col) => {
+      {weekdayNames(locale).map((w, col) => {
         const tag = tage?.[col];
         const feiertag = tag ? feiertage.get(tag.date) : undefined;
         const name = feiertag ? t(`calendar.holiday.${feiertag}`) : undefined;
@@ -846,7 +861,7 @@ function WeekdayHeader({
           // the date stands below instead of above the neighboring day; in the narrow calendar (under 28rem,
           // phone) only the day — month and year are named by the title.
           <div
-            key={w}
+            key={col}
             title={name}
             className={`flex min-w-0 flex-wrap justify-center gap-x-1 overflow-hidden ${
               tag && tag.date === today
@@ -859,8 +874,8 @@ function WeekdayHeader({
             <span className="whitespace-nowrap">{w}</span>
             {tag && (
               <span className="whitespace-nowrap">
-                <span className="@md:hidden">{tag.date.slice(8, 10)}.</span>
-                <span className="hidden @md:inline">{formatDay(tag.date)}</span>
+                <span className="@md:hidden">{dayOfMonth(tag.date, locale)}</span>
+                <span className="hidden @md:inline">{shortDay(tag.date, locale)}</span>
               </span>
             )}
             {name && (
@@ -938,6 +953,8 @@ interface WeekRowProps {
   titleColumn: string;
   colorOf: (item: CalendarItem) => string;
   klick: WeekKlick;
+  /** Finger-sized bars (`touch`, BA12): the lanes take their content instead of shrinking. */
+  finger?: boolean;
   /** Resource of the row — a day click creates with it prefilled. */
   resource?: string;
   showDayNumbers?: boolean;
@@ -957,6 +974,7 @@ function WeekRow({
   titleColumn,
   colorOf,
   klick,
+  finger,
   resource,
   showDayNumbers,
   minHeight,
@@ -969,8 +987,11 @@ function WeekRow({
     <div
       data-testid="calendar-week"
       className={`grid grid-cols-7 gap-px min-h-0 overflow-hidden ${minHeight ? 'min-h-[3.5rem]' : ''}`}
-      // Row 1 = day number, then one row per lane, last “+N”.
-      style={{ gridTemplateRows: `auto repeat(${lanes}, minmax(0, auto)) 1fr` }}
+      // Row 1 = day number, then one row per lane, last “+N”. Finger-sized lanes never shrink below
+      // their bars (`auto`) — with `minmax(0, auto)` a short week would let a 44 px bar overlap the next lane.
+      style={{
+        gridTemplateRows: `auto repeat(${lanes}, ${finger ? 'auto' : 'minmax(0, auto)'}) 1fr`,
+      }}
     >
       {tage.map((cell, col) => (
         <DayCell
@@ -1039,6 +1060,7 @@ function WeekRow({
             titel={titel}
             farbe={colorOf(s.item)}
             gewaehlt={gleicheZeile(klick.selected, s.item.row)}
+            finger={finger === true}
             lane={s.lane}
             continuesBefore={s.continuesBefore}
             continuesAfter={s.continuesAfter}
@@ -1105,6 +1127,7 @@ function DayCell({
   vorschau: boolean;
 }) {
   const { t } = useTranslation();
+  const { locale } = useFormatLocale();
   const ziel: Ziel = { day: cell.date, zeile, ...(resource !== undefined ? { resource } : {}) };
   const { setNodeRef } = useDroppable({
     id: `${zeile}|${cell.date}`,
@@ -1141,8 +1164,8 @@ function DayCell({
       className={`${zelle.className} cursor-pointer hover:border-blue-300 dark:hover:border-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500`}
       aria-label={
         (resource
-          ? t('calendar.newOnFor', { date: formatDay(cell.date), resource })
-          : t('calendar.newOn', { date: formatDay(cell.date) })) +
+          ? t('calendar.newOnFor', { date: shortDay(cell.date, locale), resource })
+          : t('calendar.newOn', { date: shortDay(cell.date, locale) })) +
         (feiertag ? ` – ${feiertag}` : '')
       }
       onClick={() => onDay(cell.date, resource || undefined)}
@@ -1161,6 +1184,7 @@ function Bar({
   titel,
   farbe,
   gewaehlt,
+  finger,
   lane,
   continuesBefore,
   continuesAfter,
@@ -1173,6 +1197,7 @@ function Bar({
   titel: string;
   farbe: string;
   gewaehlt: boolean;
+  finger: boolean;
   lane: number;
   continuesBefore: boolean;
   continuesAfter: boolean;
@@ -1193,7 +1218,7 @@ function Bar({
       aria-pressed={gewaehlt}
       onClick={onClick}
       {...(ziehbar ? listeners : {})}
-      className={`mx-0.5 mb-0.5 text-[10px] leading-tight px-1 text-left truncate text-white hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-500 ${
+      className={`mx-0.5 mb-0.5 ${finger ? balkenFingerCls : balkenCls} text-left text-white hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-500 ${
         ziehbar ? 'cursor-grab active:cursor-grabbing' : 'cursor-pointer'
       } ${isDragging || gezogen ? 'opacity-40' : ''} ${
         gewaehlt
@@ -1211,7 +1236,8 @@ function Bar({
       }}
       title={titel}
     >
-      {titel}
+      {/* Wrapped, but at most three lines — a long title must not stretch the whole week. */}
+      {finger ? <span className="line-clamp-3 min-w-0">{titel}</span> : titel}
     </button>
   );
 }

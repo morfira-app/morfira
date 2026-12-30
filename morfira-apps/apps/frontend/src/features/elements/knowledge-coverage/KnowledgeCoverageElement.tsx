@@ -6,6 +6,7 @@ import { useConfirm } from '../../shared/ConfirmProvider.js';
 import { useResolvedTemplate } from '../../page-context/use-element-value.js';
 import type { ElementProps } from '../registry.js';
 import { apiErrorLine } from '../../../lib/api-error-text.js';
+import { useAkzent } from '../akzent.js';
 import i18n from 'i18next';
 
 interface KnowledgeCoverageConfig {
@@ -259,6 +260,7 @@ function DeadRow({
   canRetarget: boolean;
   onMoved: (moved: { from: string; to: string; notes: number }) => void;
 }) {
+  const akzent = useAkzent();
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const confirm = useConfirm();
@@ -336,7 +338,7 @@ function DeadRow({
           <button
             type="submit"
             disabled={!target || retarget.isPending}
-            className="text-xs px-2 py-1 rounded bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50"
+            className={`text-xs px-2 py-1 rounded disabled:opacity-50 ${akzent('knopf')}`}
           >
             {t('knowledgeCoverage.retarget')}
           </button>

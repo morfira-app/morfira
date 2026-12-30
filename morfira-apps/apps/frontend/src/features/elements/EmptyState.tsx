@@ -114,9 +114,15 @@ export default function EmptyState({ reason: grund, element, message: text, comp
     });
   };
 
+  // For the look at the page (Blick, ADR 0637 addendum): empty because it waits, not by its layout.
+  const wartet = reason === 'waiting' ? { 'data-wartet': '' } : {};
+
   if (compact) {
     return (
-      <span className="flex items-center gap-1.5 text-xs text-gray-400 dark:text-gray-500">
+      <span
+        {...wartet}
+        className="flex items-center gap-1.5 text-xs text-gray-400 dark:text-gray-500"
+      >
         <Icon className="h-3.5 w-3.5 shrink-0" />
         {message ?? t(`emptyState.${reason}.title`)}
       </span>
@@ -124,7 +130,10 @@ export default function EmptyState({ reason: grund, element, message: text, comp
   }
 
   return (
-    <div className="flex h-full min-h-24 flex-col items-center justify-center gap-1.5 px-4 py-6 text-center">
+    <div
+      {...wartet}
+      className="flex h-full min-h-24 flex-col items-center justify-center gap-1.5 px-4 py-6 text-center"
+    >
       <Icon className="h-6 w-6 text-gray-300 dark:text-gray-600" />
       <p className="text-sm text-gray-500 dark:text-gray-400">
         {message ?? t(`emptyState.${reason}.title`)}

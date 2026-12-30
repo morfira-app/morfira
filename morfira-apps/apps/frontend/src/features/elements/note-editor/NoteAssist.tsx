@@ -19,6 +19,7 @@ import {
   type AssistTarget,
   type NoteAssistMode,
 } from './note-assist.js';
+import { useAkzent } from '../akzent.js';
 
 interface Props {
   appId: number;
@@ -78,7 +79,10 @@ export default function NoteAssist({
     return () => document.removeEventListener('mousedown', close);
   }, [open]);
 
-  const run = async (mode: NoteAssistMode, extra: { language?: string; instruction?: string } = {}) => {
+  const run = async (
+    mode: NoteAssistMode,
+    extra: { language?: string; instruction?: string } = {}
+  ) => {
     setOpen(false);
     setSprachen(false);
     setAuftrag(null);
@@ -135,7 +139,11 @@ export default function NoteAssist({
       );
       const questions = parseQuestionList(res.data.text).slice(0, 8);
       if (questions.length === 0) setError(t('noteEditor.completeNone'));
-      else setFragen({ questions, ...(res.data.budgetNotice ? { notice: res.data.budgetNotice } : {}) });
+      else
+        setFragen({
+          questions,
+          ...(res.data.budgetNotice ? { notice: res.data.budgetNotice } : {}),
+        });
     } catch (err) {
       const code = (err as { code?: unknown } | null)?.code;
       setError(
@@ -322,6 +330,7 @@ function AssistDialog({
   onCancel: () => void;
   onAccept: () => void;
 }) {
+  const akzent = useAkzent();
   const { t } = useTranslation();
   const lines = useMemo(
     () => computeLineDiff(vorschlag.target.text, vorschlag.after),
@@ -392,7 +401,7 @@ function AssistDialog({
             type="button"
             disabled={unchanged}
             onClick={onAccept}
-            className="rounded-lg bg-blue-600 px-4 py-2 text-sm text-white hover:bg-blue-700 disabled:opacity-50"
+            className={`rounded-lg px-4 py-2 text-sm disabled:opacity-50 ${akzent('knopf')}`}
           >
             {t('noteEditor.assistAccept')}
           </button>
@@ -417,6 +426,7 @@ function CompleteDialog({
   onCancel: () => void;
   onSubmit: (answers: Array<{ question: string; answer: string }>) => Promise<true | string>;
 }) {
+  const akzent = useAkzent();
   const { t } = useTranslation();
   const [answers, setAnswers] = useState<string[]>(() => questions.map(() => ''));
   const [state, setState] = useState<'idle' | 'sending' | 'done'>('idle');
@@ -431,7 +441,9 @@ function CompleteDialog({
   const submit = async () => {
     setState('sending');
     setFehler(null);
-    const r = await onSubmit(questions.map((question, i) => ({ question, answer: answers[i] ?? '' })));
+    const r = await onSubmit(
+      questions.map((question, i) => ({ question, answer: answers[i] ?? '' }))
+    );
     if (r === true) setState('done');
     else {
       setFehler(r);
@@ -497,7 +509,7 @@ function CompleteDialog({
               type="button"
               disabled={beantwortet === 0 || state === 'sending'}
               onClick={() => void submit()}
-              className="rounded-lg bg-blue-600 px-4 py-2 text-sm text-white hover:bg-blue-700 disabled:opacity-50"
+              className={`rounded-lg px-4 py-2 text-sm disabled:opacity-50 ${akzent('knopf')}`}
             >
               {t('noteEditor.completeSubmit')}
             </button>

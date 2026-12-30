@@ -39,6 +39,11 @@ export const ADMIN_AUDIT_EXEMPT: ReadonlyArray<{ method: string; path: string; r
     reason: 'Vergleich der Konnektor-Vorlagen vor Update/Rückgriff — speichert nichts (ADR 0449)',
   },
   { method: 'POST', path: '/test-data-source', reason: 'Probelauf einer Datenquelle' },
+  {
+    method: 'POST',
+    path: '/apps/:appId/actions/check-sql',
+    reason: 'The database reads the SQL of a draft and executes nothing (ADR 0641)',
+  },
   { method: 'POST', path: '/connectors/:id/test', reason: 'Verbindungstest' },
   { method: 'POST', path: '/http-connectors/:id/test', reason: 'Verbindungstest' },
   {

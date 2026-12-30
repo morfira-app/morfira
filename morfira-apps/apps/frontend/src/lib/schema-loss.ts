@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { ApiClientError } from './api-client.js';
 
 /**
@@ -8,6 +9,7 @@ import { ApiClientError } from './api-client.js';
  */
 export interface SchemaLoss {
   collection?: string;
+  /** The field — for a rule (kinds `rule_removed`, `group_rule_removed`) its name. */
   field: string;
   kind: string;
   values: number;
@@ -21,12 +23,25 @@ export function schemaLossOf(err: unknown): SchemaLoss[] | null {
   return details.losses as SchemaLoss[];
 }
 
-/** “filme.bewertung (12), filme.laufzeit (3)” — for a follow-up question. */
-export function formatSchemaLosses(losses: SchemaLoss[]): string {
+/**
+ * “filme.bewertung (12), Regel „massnahme_pflicht“ in „messungen“” — for a follow-up question. A rule has no
+ * count: a version older than the rule does not know it, nor the field it reads (ADR 0642).
+ */
+export function formatSchemaLosses(losses: SchemaLoss[], t: TFunction): string {
   return losses
-    .map((l) => `${l.collection ? `${l.collection}.` : ''}${l.field} (${l.values})`)
+    .map((l) => {
+      const regel = REGEL_TEXT[l.kind];
+      if (regel) return t(regel, { name: l.field, table: l.collection ?? '' });
+      return `${l.collection ? `${l.collection}.` : ''}${l.field} (${l.values})`;
+    })
     .join(', ');
 }
+
+const REGEL_TEXT: Record<string, string> = {
+  rule_removed: 'manageApps.versionRestoreLossRule',
+  group_rule_removed: 'manageApps.versionRestoreLossRule',
+  transition_removed: 'manageApps.versionRestoreLossChain',
+};
 
 /**
  * Saved queries that depend on a structure change (ADR 0219): the server never silently

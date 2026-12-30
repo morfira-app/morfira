@@ -258,7 +258,55 @@ describe('Beispieldaten aus den Demo-Apps (U21, ADR 0401)', () => {
     ]);
   });
 
-  it('eine übersprungene Doublette wird nicht markiert', async () => {
+  // ADR 0638: values that do not fit are still dropped — but no longer in silence.
+  it('meldet jeden weggelassenen Wert, je Feld einmal mit Anzahl und Beispiel', async () => {
+    const fremd = {
+      ...MIT_DATUM,
+      sampleRecords: [
+        {
+          collection: 'kontakte',
+          keyField: 'kundennummer',
+          rows: [
+            { kundennummer: 'K-1', seit: '03.08.2014', rabatt: 5 },
+            { kundennummer: 'K-2', seit: { $date: 'gestern' }, rabatt: 10 },
+            // Nothing entered: dropping it loses nothing.
+            { kundennummer: 'K-3', seit: { $date: 'today' }, rabatt: null },
+          ],
+        },
+      ],
+    } as unknown as AppBundle;
+    const { deactivated } = await importApp(fremd, { username: 'admin' });
+    expect(deactivated).toEqual([
+      {
+        kind: 'sample_value',
+        name: 'kontakte.seit',
+        reasons: ['invalid_value'],
+        count: 2,
+        example: '03.08.2014',
+        detail: expect.stringContaining('seit'),
+      },
+      {
+        kind: 'sample_value',
+        name: 'kontakte.rabatt',
+        reasons: ['unknown_field'],
+        count: 2,
+        example: '5',
+      },
+    ]);
+    expect(recordInserts()).toHaveLength(3);
+  });
+
+  it('meldet nichts, wenn alles passt', async () => {
+    const passt = {
+      ...MIT_DATUM,
+      sampleRecords: [
+        { collection: 'kontakte', keyField: 'kundennummer', rows: [{ kundennummer: 'K-1' }] },
+      ],
+    } as unknown as AppBundle;
+    expect((await importApp(passt, { username: 'admin' })).deactivated).toEqual([]);
+  });
+
+  it('eine übersprungene Doublette wird nicht markiert, aber gemeldet (ADR 0638)', async () => {
     clientQuery.mockImplementation(async (sql: string, params: unknown[] = []) => {
       if (String(sql).includes('INSERT INTO app.application (')) return { rows: [{ id: 42 }] };
       if (String(sql).includes('JOIN app.application_record_schema'))
@@ -274,8 +322,112 @@ describe('Beispieldaten aus den Demo-Apps (U21, ADR 0401)', () => {
         };
       return { rows: [], rowCount: 0 };
     });
-    await importApp(MIT_DATUM, { username: 'admin' });
+    const { deactivated } = await importApp(MIT_DATUM, { username: 'admin' });
     expect(clientQuery.mock.calls.some((c) => String(c[0]).includes('demo_markieren'))).toBe(false);
+    expect(deactivated).toContainEqual({
+      kind: 'sample_row',
+      name: 'kontakte #1',
+      reasons: ['duplicate_key'],
+      detail: 'K-1',
+    });
+  });
+
+  // ADR 0635: an auto-numbered key field without a value is drawn by the table's trigger, which also
+  // sets `record_key` — the mark goes to the key the row reports back, not to the planned one.
+  it('markiert den Schlüssel, den die Zeile bekommen hat (Auto-Nummer des Triggers)', async () => {
+    const gezogen = ['K-1001', 'K-1002'];
+    clientQuery.mockImplementation(async (sql: string, params: unknown[] = []) => {
+      if (String(sql).includes('INSERT INTO app.application (')) return { rows: [{ id: 42 }] };
+      if (String(sql).includes('JOIN app.application_record_schema'))
+        return {
+          rows: [
+            {
+              db_schema: 'kontakte',
+              collection: params[1],
+              fields: MIT_DATUM.recordSchemas![0]!.fields,
+              key_field: null,
+            },
+          ],
+        };
+      if (String(sql).includes('INSERT INTO "kontakte".'))
+        return { rows: [{ record_key: gezogen.shift() }], rowCount: 1 };
+      return { rows: [], rowCount: 0 };
+    });
+    await importApp(MIT_DATUM, { username: 'admin' });
+    const markiert = clientQuery.mock.calls.filter((c) => String(c[0]).includes('demo_markieren'));
+    expect(markiert.map((c) => c[1])).toEqual([
+      [42, 'kontakte', 'K-1001'],
+      [42, 'kontakte', 'K-1002'],
+    ]);
+  });
+
+  // ADR 0635: a sample row that breaks a rule of its table (here a CHECK) is left out and reported —
+  // the app is created with the other rows instead of failing as a whole.
+  it('lässt eine Beispielzeile mit Regelverstoß aus, meldet sie und legt die App trotzdem an', async () => {
+    let n = 0;
+    clientQuery.mockImplementation(async (sql: string, params: unknown[] = []) => {
+      if (String(sql).includes('INSERT INTO app.application (')) return { rows: [{ id: 42 }] };
+      if (String(sql).includes('JOIN app.application_record_schema'))
+        return {
+          rows: [
+            {
+              db_schema: 'kontakte',
+              collection: params[1],
+              fields: MIT_DATUM.recordSchemas![0]!.fields,
+              key_field: null,
+            },
+          ],
+        };
+      if (String(sql).includes('INSERT INTO "kontakte".')) {
+        n++;
+        if (n === 1) {
+          throw Object.assign(new Error('new row violates check constraint'), {
+            code: '23514',
+            constraint: 'irgendeine_regel',
+          });
+        }
+        return { rows: [{ record_key: params[0] }], rowCount: 1 };
+      }
+      return { rows: [], rowCount: 0 };
+    });
+    const ergebnis = await importApp(MIT_DATUM, { username: 'admin' });
+    expect(ergebnis.deactivated).toEqual([
+      expect.objectContaining({
+        kind: 'sample_row',
+        name: 'kontakte #1',
+        reasons: ['breaks_rule'],
+      }),
+      // The second row's date expression is not understood — dropped, and since ADR 0638 reported.
+      expect.objectContaining({
+        kind: 'sample_value',
+        name: 'kontakte.seit',
+        reasons: ['invalid_value'],
+      }),
+    ]);
+    const befehle = clientQuery.mock.calls.map((c) => String(c[0]));
+    expect(befehle).toContain('ROLLBACK TO SAVEPOINT beispielzeile');
+    const markiert = clientQuery.mock.calls.filter((c) => String(c[0]).includes('demo_markieren'));
+    expect(markiert.map((c) => c[1])).toEqual([[42, 'kontakte', 'K-2']]);
+  });
+
+  it('ein anderer Fehler beim Einfügen bricht die Anlage weiterhin ab', async () => {
+    clientQuery.mockImplementation(async (sql: string, params: unknown[] = []) => {
+      if (String(sql).includes('INSERT INTO app.application (')) return { rows: [{ id: 42 }] };
+      if (String(sql).includes('JOIN app.application_record_schema'))
+        return {
+          rows: [
+            {
+              db_schema: 'kontakte',
+              collection: params[1],
+              fields: MIT_DATUM.recordSchemas![0]!.fields,
+              key_field: null,
+            },
+          ],
+        };
+      if (String(sql).includes('INSERT INTO "kontakte".')) throw new Error('connection reset');
+      return { rows: [], rowCount: 0 };
+    });
+    await expect(importApp(MIT_DATUM, { username: 'admin' })).rejects.toThrow('connection reset');
   });
 });
 

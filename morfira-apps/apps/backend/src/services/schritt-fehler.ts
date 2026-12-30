@@ -4,6 +4,7 @@ export {
   fehlerFuer,
   gegenstelleAnhang,
   mitTeilen,
+  errorForVariables,
   ohneGegenstelle,
   schrittFehlerInfo,
   type SchrittFehlerInfo,

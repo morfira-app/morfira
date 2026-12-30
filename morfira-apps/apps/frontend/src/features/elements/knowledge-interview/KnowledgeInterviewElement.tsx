@@ -5,6 +5,7 @@ import { api } from '../../../lib/api-client.js';
 import { useResolvedTemplate } from '../../page-context/use-element-value.js';
 import type { ElementProps } from '../registry.js';
 import { apiErrorLine } from '../../../lib/api-error-text.js';
+import { useAkzent } from '../akzent.js';
 import i18n from 'i18next';
 
 interface KnowledgeInterviewConfig {
@@ -51,6 +52,7 @@ const angabe = (v: string) => (v.includes('${') ? '' : v.trim());
  * anchored to a field or table.
  */
 export default function KnowledgeInterviewElement({ element, appId, pageId }: ElementProps) {
+  const akzent = useAkzent();
   const cfg = element.config as unknown as KnowledgeInterviewConfig;
   const { t } = useTranslation();
   const resolvedTitle = useResolvedTemplate(cfg.title ?? '').trim();
@@ -131,7 +133,7 @@ export default function KnowledgeInterviewElement({ element, appId, pageId }: El
           type="button"
           onClick={() => fragen.mutate()}
           disabled={!zielTabelle || fragen.isPending}
-          className="text-sm px-3 py-1.5 rounded bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50"
+          className={`text-sm px-3 py-1.5 rounded disabled:opacity-50 ${akzent('knopf')}`}
         >
           {fragen.isPending
             ? t('knowledgeInterview.asking')
@@ -216,6 +218,7 @@ function QuestionCard({
   table: string;
   notePage: string;
 }) {
+  const akzent = useAkzent();
   const { t } = useTranslation();
   const [title, setTitle] = useState(q.title);
   const [answer, setAnswer] = useState('');
@@ -287,7 +290,7 @@ function QuestionCard({
             <button
               type="submit"
               disabled={!title.trim() || !answer.trim() || save.isPending}
-              className="text-xs px-2 py-1 rounded bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50"
+              className={`text-xs px-2 py-1 rounded disabled:opacity-50 ${akzent('knopf')}`}
             >
               {t('knowledgeInterview.save')}
             </button>

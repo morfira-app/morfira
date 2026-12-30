@@ -368,6 +368,15 @@ describe.each(bundles.map((f) => [f.slice(bundlesDir.length), f]))('%s', (_name,
     expect(falsch).toEqual([]);
   });
 
+  it('trägt auch in der Tiefe keine Aktions-Kennung (Seitenkopf, Zeilen- und Kopfaktionen)', async () => {
+    // The header of a page keeps its action one level down (`primaryAction.actionId`) — the check
+    // above does not look there, and exactly this place was forgotten in the transfer (ADR 0639).
+    const { leftoverActionIds } = (await import(
+      new URL('../../../../db/templates/bundle-checks.mjs', import.meta.url).href
+    )) as { leftoverActionIds: (bundle: unknown) => string[] };
+    expect(leftoverActionIds(JSON.parse(readFileSync(file, 'utf8')))).toEqual([]);
+  });
+
   it('lässt jede Speicher-Aktion nur die Parameter nutzen, die ihr Element liefert', () => {
     const aktionen = aktionenAus(file);
     const falsch: string[] = [];

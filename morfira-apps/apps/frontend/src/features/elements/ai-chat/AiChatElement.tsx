@@ -14,6 +14,7 @@ import AiBudgetNotice from '../AiBudgetNotice.js';
 import AiMarkdown from '../../shared/AiMarkdown.js';
 import { harvestedAsProposal } from '../harvest-outcome';
 import KiHinweis from '../../shared/KiHinweis.js';
+import { useAkzent } from '../akzent.js';
 
 interface AiChatConfig {
   /**
@@ -65,6 +66,7 @@ interface ChatMessage {
  * tool/write path.
  */
 export default function AiChatElement({ element, appId, pageId }: ElementProps) {
+  const akzent = useAkzent();
   const { t } = useTranslation();
   const config = element.config as unknown as AiChatConfig;
   const ctx = usePageContext();
@@ -362,7 +364,7 @@ export default function AiChatElement({ element, appId, pageId }: ElementProps) 
         <button
           onClick={() => void send()}
           disabled={busy || !input.trim()}
-          className="px-3 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 transition-colors"
+          className={`px-3 py-2 text-sm rounded-lg disabled:opacity-50 transition-colors ${akzent('knopf')}`}
         >
           {t('element.aiChat.send')}
         </button>

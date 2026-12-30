@@ -371,8 +371,16 @@ export function mitInhaltshoeheAlsVorgabe<
  * next element (`/dach/cockpit`: 180 px below "Jetzt abrechnen"). If another element shares the
  * rows, its height remains the lower bound. Only with the default: an explicit `fitContent`
  * (EL7) keeps `h` as the minimum height, as it was built.
+ *
+ * `record-form` since ADR 0636: the same strip, inside the card — a form beside a list in the same
+ * 13–14 rows ended its fields 70–120 px above the bottom of its card (demo apps, `/dach/rechnungen`,
+ * `/arch/projekte`). Its grid height is an estimate of its fields made when it was laid out; the
+ * fields are the measure. Sharing rows, the taller of the two still sets the height of both.
  */
-export const OHNE_MINDESTHOEHE_ELEMENT_TYPES: ReadonlySet<string> = new Set(['table']);
+export const OHNE_MINDESTHOEHE_ELEMENT_TYPES: ReadonlySet<string> = new Set([
+  'table',
+  'record-form',
+]);
 
 /** Whether the page allows the default at all: scrolling and without a filling element. */
 export function seiteWaechstNachInhalt(
@@ -436,8 +444,15 @@ export function nimmtInhaltshoehe(item: FillLayoutItem, typ: string | undefined)
  * 10 px from the filling one, no more: a tile has a finite amount of content (unlike a list with 5,000 rows,
  * against which `fitContent` protects on filling pages). The lower bound `h` stays — where the content
  * fits, nothing changes. Whoever wants the fixed height sets `fitContent: false` on the layout entry.
+ *
+ * `button` since ADR 0637: size `xl` is at least 64 px tall, a grid row 60 — the cell cut off its lower
+ * edge. A label that wraps on the tablet needs more, too.
  */
-export const MINDESTENS_H_ELEMENT_TYPES: ReadonlySet<string> = new Set(['kpi', 'metric-group']);
+export const MINDESTENS_H_ELEMENT_TYPES: ReadonlySet<string> = new Set([
+  'kpi',
+  'metric-group',
+  'button',
+]);
 
 /**
  * Marks the places of the types from {@link MINDESTENS_H_ELEMENT_TYPES} with `mindestensH` (ADR 0495) —

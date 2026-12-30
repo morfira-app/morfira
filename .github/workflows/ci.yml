@@ -163,6 +163,9 @@ jobs:
     needs: changes
     if: needs.changes.outputs.apps == 'true'
     runs-on: ubuntu-24.04-arm
+    # Usual are 20–32 minutes. Without a limit a hanging runner counts up to six hours (2026-12-22: the
+    # step "Test" stood still for 40 minutes, without a log).
+    timeout-minutes: 45
     defaults:
       run:
         working-directory: morfira-apps

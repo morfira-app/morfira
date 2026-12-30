@@ -1,11 +1,6 @@
-// @vitest-environment node
 import { describe, it, expect } from 'vitest';
-import {
-  collectAddRowIssues,
-  type AddRowCheckInput,
-  type CheckedColumn,
-  type CollectionSchemaRef,
-} from '../features/elements/table/add-row-check.js';
+import { collectAddRowIssues, type AddRowCheckInput } from '../add-row-check.js';
+import type { CheckedColumn, CollectionSchemaRef } from '../add-row-plan.js';
 
 /**
  * Guard for the create check.
@@ -19,6 +14,10 @@ import {
  * required fields are enforced and schema `default`s are set, on **update** only the
  * fields that were sent are checked. Whoever “simplifies” these tests loses exactly the warning
  * the function exists for.
+ *
+ * Since ADR 0641 the window of the standard action asks for the missing field itself — there the
+ * finding is information (`requiredAdded`). The error stays where nobody completes anything: with an
+ * own action. The cases below therefore run through an own action (`own`) unless they say otherwise.
  */
 
 const base: AddRowCheckInput = {
@@ -30,6 +29,8 @@ const base: AddRowCheckInput = {
 
 const check = (over: Partial<AddRowCheckInput>) => collectAddRowIssues({ ...base, ...over });
 const codes = (over: Partial<AddRowCheckInput>) => check(over).map((i) => i.code);
+/** The same table with an own action as the target — nobody completes its window. */
+const own = { builtin: undefined, actionId: 7 };
 
 const titel: CheckedColumn = { field: 'titel', title: 'Titel', edit: { editable: true } };
 const nummer: CheckedColumn = { field: 'nummer', title: 'Nr' };
@@ -45,7 +46,7 @@ const schema: CollectionSchemaRef = {
 
 describe('der Anlass: Pflicht- und Schlüsselfeld nicht erfassbar', () => {
   it('meldet das nicht erfassbare Pflichtfeld als Fehler — mit seinem lesbaren Namen', () => {
-    const issues = check({ columns: [titel, nummer], schema });
+    const issues = check({ ...own, columns: [titel, nummer], schema });
     const required = issues.find((i) => i.code === 'requiredMissing');
     expect(required?.level).toBe('error');
     expect(required?.fields).toEqual(['Nr']);
@@ -53,7 +54,7 @@ describe('der Anlass: Pflicht- und Schlüsselfeld nicht erfassbar', () => {
 
   it('meldet den fehlenden Schlüssel nicht doppelt, wenn er schon als Pflichtfeld dran war', () => {
     // Two messages for one cause read like two problems — the builder would then look for two.
-    expect(codes({ columns: [titel, nummer], schema })).toEqual(['requiredMissing']);
+    expect(codes({ ...own, columns: [titel, nummer], schema })).toEqual(['requiredMissing']);
   });
 
   it('schweigt, sobald die Spalte zum Anlegen freigegeben ist', () => {
@@ -78,8 +79,8 @@ describe('der Anlass: Pflicht- und Schlüsselfeld nicht erfassbar', () => {
       ...nummer,
       edit: { editable: false, defaultValue: '${sys.TODAY}' },
     };
-    expect(codes({ columns: [titel, remembered], schema })).toEqual(['requiredMissing']);
-    expect(codes({ columns: [titel, switchedOff], schema })).toEqual(['requiredMissing']);
+    expect(codes({ ...own, columns: [titel, remembered], schema })).toEqual(['requiredMissing']);
+    expect(codes({ ...own, columns: [titel, switchedOff], schema })).toEqual(['requiredMissing']);
   });
 
   it('lässt einen Schema-Default gelten — den setzt der Server selbst', () => {
@@ -119,7 +120,7 @@ describe('Schlüssel und Eindeutigkeit', () => {
     const both: CollectionSchemaRef = {
       fields: [{ name: 'ust_id', label: 'USt-IdNr.', unique: true, required: true }],
     };
-    expect(codes({ columns: [titel], schema: both })).toEqual(['requiredMissing']);
+    expect(codes({ ...own, columns: [titel], schema: both })).toEqual(['requiredMissing']);
   });
 });
 
@@ -173,7 +174,7 @@ describe('Wege aus dem Befund (ADR 0258)', () => {
 
   it('bietet beim Pflicht-Schlüssel Erfassen und Datenmodell an — keine Vorbelegung', () => {
     // A fixed value in a key collides on the second entry; offering it would be a trap.
-    expect(fixes({ columns: [titel, nummer], schema }, 'requiredMissing')).toEqual([
+    expect(fixes({ ...own, columns: [titel, nummer], schema }, 'requiredMissing')).toEqual([
       { kind: 'captureOnCreate', field: 'nummer', label: 'Nr' },
       { kind: 'openDataModel', field: 'nummer', label: 'Nr', reason: 'key' },
     ]);
@@ -183,7 +184,7 @@ describe('Wege aus dem Befund (ADR 0258)', () => {
     const plain: CollectionSchemaRef = {
       fields: [{ name: 'datum', label: 'Datum', required: true }],
     };
-    expect(fixes({ columns: [titel], schema: plain }, 'requiredMissing')).toEqual([
+    expect(fixes({ ...own, columns: [titel], schema: plain }, 'requiredMissing')).toEqual([
       { kind: 'captureOnCreate', field: 'datum', label: 'Datum' },
       { kind: 'setPreset', field: 'datum', label: 'Datum' },
       { kind: 'openDataModel', field: 'datum', label: 'Datum', reason: 'required' },
@@ -197,7 +198,7 @@ describe('Wege aus dem Befund (ADR 0258)', () => {
         { name: 'b', required: true },
       ],
     };
-    const fields = fixes({ columns: [titel], schema: two }, 'requiredMissing').map((f) =>
+    const fields = fixes({ ...own, columns: [titel], schema: two }, 'requiredMissing').map((f) =>
       'field' in f ? f.field : '-'
     );
     expect(new Set(fields)).toEqual(new Set(['a', 'b']));
@@ -229,7 +230,7 @@ describe('stille Vorbelegung (ADR 0258)', () => {
 
   it('meldet ein leeres Pflichtfeld nur einmal — als Pflichtangabe', () => {
     const leer: CheckedColumn = { ...nummer, edit: { editable: true, scope: 'preset' } };
-    expect(codes({ columns: [titel, leer], schema })).toEqual(['requiredMissing']);
+    expect(codes({ ...own, columns: [titel, leer], schema })).toEqual(['requiredMissing']);
   });
 
   it('warnt bei fester Vorbelegung eines Schlüssels oder eindeutigen Feldes', () => {
@@ -276,5 +277,68 @@ describe('Auto-Wert im Datenmodell (ADR 0259)', () => {
       fields: [{ name: 'belegnr', unique: true, auto: { kind: 'sequence' } }],
     };
     expect(codes({ columns: [titel], schema: auto })).toEqual([]);
+  });
+});
+
+describe('das Fenster der Standard-Aktion ergänzt sich selbst (ADR 0641)', () => {
+  const kunde = {
+    name: 'kunde',
+    label: 'Kunde',
+    type: 'reference',
+    required: true,
+    reference: { collection: 'kunden', display: 'name' },
+  };
+  const mitKunde: CollectionSchemaRef = {
+    fields: [{ name: 'titel', label: 'Titel', required: true }, kunde],
+  };
+  const pflichtTitel: CheckedColumn = { ...titel, edit: { editable: true, required: true } };
+
+  it('meldet das fehlende Pflichtfeld als Auskunft, nicht als Fehler — mit denselben Wegen', () => {
+    const issues = check({ columns: [titel, nummer], schema });
+    expect(issues).toMatchObject([{ level: 'info', code: 'requiredAdded', fields: ['Nr'] }]);
+    expect(issues[0]?.fixes?.map((f) => f.kind)).toEqual(['captureOnCreate', 'openDataModel']);
+  });
+
+  it('bleibt beim Fehler, solange gar keine Spalte zum Anlegen da ist — dann erscheint kein Knopf', () => {
+    expect(codes({ columns: [nummer], schema })).toEqual(['noFields', 'requiredMissing']);
+  });
+
+  it('nennt eine Beziehung bei ihrer Spalte — auch wenn dort nur die Beschriftung steht', () => {
+    const spalte: CheckedColumn = { field: 'kunde_label', title: 'Auftraggeber' };
+    expect(check({ columns: [pflichtTitel, spalte], schema: mitKunde })).toMatchObject([
+      { code: 'requiredAdded', fields: ['Auftraggeber'] },
+    ]);
+  });
+
+  it('schweigt, wenn eine Verweis-Spalte die Beziehung erfasst', () => {
+    const spalte: CheckedColumn = {
+      field: 'kunde_label',
+      edit: { editable: true, inputType: 'reference', required: true },
+    };
+    expect(codes({ columns: [pflichtTitel, spalte], schema: mitKunde })).toEqual([]);
+  });
+
+  it('sagt bei der Entwurfszeile, dass sich stattdessen das Fenster öffnet', () => {
+    const issues = check({ mode: 'inline', columns: [pflichtTitel], schema: mitKunde });
+    expect(issues).toMatchObject([{ level: 'info', code: 'inlineOpensWindow', fields: ['Kunde'] }]);
+  });
+
+  it('bietet bei einem ausgeblendeten Pflichtfeld das Einblenden an, nicht das Erfassen', () => {
+    const versteckt: CheckedColumn = {
+      field: 'kunde_label',
+      title: 'Kunde',
+      visible: false,
+      edit: { editable: true, inputType: 'reference', required: true },
+    };
+    const issues = check({
+      mode: 'inline',
+      columns: [pflichtTitel, versteckt],
+      schema: mitKunde,
+    });
+    expect(issues).toMatchObject([{ code: 'inlineOpensWindow', fields: ['Kunde'] }]);
+    expect(issues[0]?.fixes).toEqual([
+      { kind: 'showColumn', field: 'kunde_label', label: 'Kunde' },
+      { kind: 'useDialog' },
+    ]);
   });
 });

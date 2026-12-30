@@ -10,6 +10,7 @@ import {
   validateBody,
   AppError,
   pool,
+  checkActionSqlSchema,
   createActionSchema,
   updateActionSchema,
   normalizeActionConfig,
@@ -21,7 +22,7 @@ import {
   configSnapshot,
 } from './shared.js';
 import { nameVergeben } from '../../middleware/error-handler.js';
-import type { CreateActionInput, UpdateActionInput } from './shared.js';
+import type { CheckActionSqlInput, CreateActionInput, UpdateActionInput } from './shared.js';
 import {
   suggestAiStepReplacements,
   stepsFromGraphConfig,
@@ -34,6 +35,7 @@ import {
   hasConnectorCall,
 } from '../../services/http-connectors/operation-refs.js';
 import { letzteZustellungen } from '../../services/actions/webhook-eingang.js';
+import { actionStatementProblems } from '../../services/actions/statement-check.js';
 
 export const actionsRouter = Router();
 
@@ -79,6 +81,19 @@ actionsRouter.post('/apps/:appId/actions', validateBody(createActionSchema), asy
     throw err;
   }
 });
+
+// POST /api/admin/apps/:appId/actions/check-sql — what the database says about the SQL of a draft
+// (ADR 0641), for the editor's problems panel. Runs nothing and stores nothing.
+actionsRouter.post(
+  '/apps/:appId/actions/check-sql',
+  validateBody(checkActionSqlSchema),
+  async (req, res) => {
+    const appId = parseId(req.params['appId']);
+    const { nodes } = req.body as CheckActionSqlInput;
+    const problems = await actionStatementProblems(appId, [['draft', { nodes }]]);
+    res.json({ data: problems.get('draft') ?? [] });
+  }
+);
 
 // GET /api/admin/actions/:id — full action incl. step config. Of the webhook only **whether** one is set
 // (`has_webhook`): only the hash is stored, the token itself goes out exactly once on

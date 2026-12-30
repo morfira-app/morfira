@@ -116,6 +116,28 @@ export function kostenAusPreis(
 }
 
 /**
+ * The tier of a list price that applies to a request: above the threshold of `longPrompt` (prompt
+ * length = all input tokens of the request, cache included — `inputTokens` of the usage record) the
+ * whole request pays the higher prices.
+ */
+export function preisStufe(liste: LlmListPrice, inputTokens: number): LlmListPrice {
+  const lang = liste.longPrompt;
+  if (!lang || inputTokens <= lang.aboveInputTokens) return liste;
+  return {
+    inputPerMillion: lang.inputPerMillion,
+    outputPerMillion: lang.outputPerMillion,
+    ...(lang.cacheReadPerMillion !== undefined
+      ? { cacheReadPerMillion: lang.cacheReadPerMillion }
+      : {}),
+    ...(lang.cacheWritePerMillion !== undefined
+      ? { cacheWritePerMillion: lang.cacheWritePerMillion }
+      : {}),
+    currency: liste.currency,
+    asOf: liste.asOf,
+  };
+}
+
+/**
  * The published list price of a model (ADR 0275) — from the metadata of the driver type, via the
  * exact model ID or its beginning (`claude-haiku-4-5-20251001` → `claude-haiku-4-5`). The longest
  * matching beginning wins, so that `claude-opus-5-5` does not count as `claude-opus-5`.
@@ -209,7 +231,12 @@ export async function kostenErmitteln(
   const liste = listenpreisFuer(providerType, model);
   if (!liste) return KEINE;
   return {
-    cost: kostenAusPreis(liste, usage?.inputTokens ?? 0, usage?.outputTokens ?? 0, cache),
+    cost: kostenAusPreis(
+      preisStufe(liste, usage?.inputTokens ?? 0),
+      usage?.inputTokens ?? 0,
+      usage?.outputTokens ?? 0,
+      cache
+    ),
     currency: liste.currency,
     source: 'price_list',
   };

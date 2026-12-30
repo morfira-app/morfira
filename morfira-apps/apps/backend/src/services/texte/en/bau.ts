@@ -61,6 +61,12 @@ export const BAU_EN: Record<keyof typeof BAU, string> = {
   'bau.seiteLoeschen': 'Delete page "{{titel}}" (/{{slug}}) permanently',
   'bau.seiteLoeschenUnterseiten':
     'Delete page "{{titel}}" (/{{slug}}) with {{n}} subpage(s) permanently',
+  'bau.elementeLoeschen': 'Delete {{n}} elements: {{liste}}',
+  'bau.elementEintrag': '{{typ}} #{{id}} on page #{{seite}}',
+  'bau.elementEintragRef': '{{typ}} #{{id}} ("{{ref}}") on page #{{seite}}',
+  'bau.seitenLoeschen': 'Delete {{n}} pages permanently: {{liste}}',
+  'bau.seiteEintrag': '"{{titel}}" (/{{slug}})',
+  'bau.seiteEintragUnterseiten': '"{{titel}}" (/{{slug}}) with {{n}} subpage(s)',
   'bau.variableEntfernen': 'Remove app variable {{key}}',
   'bau.aktionEinschalten':
     'Switch on action "{{name}}" (#{{id}}) — it runs without a human\'s click ({{von}}) and {{wirkung}}. You are responsible for its runs.',
@@ -122,4 +128,5 @@ export const BAU_EN: Record<keyof typeof BAU, string> = {
   'bau.befundKonsolenfehler': 'errors in the browser console',
   'bau.befundApiFehler': 'failed API call',
   'bau.befundNichtFertig': 'page did not report "ready" (measurement may be incomplete)',
+  'bau.befundSeiteNichtGeladen': 'page did not load (the measurement shows an error state)',
 };

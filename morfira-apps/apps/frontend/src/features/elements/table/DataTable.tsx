@@ -48,6 +48,7 @@ import {
 import { aggregate, type AggregateKind } from './aggregates.js';
 import { FILTER_FNS, narrowFilterOptions, type RangeValue } from './table-filters.js';
 import MultiSelectFilter from './MultiSelectFilter.js';
+import RowToggle from './RowToggle.js';
 import { computeFrozenOffsets, hatFesteSpalte } from './frozen-columns.js';
 import { clampPageIndex } from './page-index.js';
 import {
@@ -1130,13 +1131,20 @@ export default function DataTable<T>({
     const cols = columns.filter((c) => hiddenResponsive.has(c.id));
     if (cols.length === 0) return null;
     return (
-      <div className="grid grid-cols-2 gap-x-6 gap-y-1 border-b border-[var(--table-row-line)] bg-surface-sunken/60 dark:bg-surface-sunken/30 px-8 py-3">
-        {cols.map((c) => (
-          <div key={c.id} className="flex gap-2 text-xs">
-            <span className="min-w-28 shrink-0 text-content-faint">{c.header}</span>
-            <span className="text-content-strong">{c.cell(row.original, rowIndex)}</span>
-          </div>
-        ))}
+      // Two pairs side by side only where the TABLE is wide enough for them (`@container`, not the
+      // window): the panel appears exactly when space is short, and a fixed two columns left the
+      // values about 60 px on a tablet next to an open menu.
+      <div className="@container border-b border-[var(--table-row-line)] bg-surface-sunken/60 dark:bg-surface-sunken/30">
+        <div className="grid grid-cols-1 gap-x-6 gap-y-1 px-4 py-3 @md:px-8 @2xl:grid-cols-2">
+          {cols.map((c) => (
+            <div key={c.id} className="flex min-w-0 gap-2 text-xs">
+              <span className="w-28 shrink-0 text-content-faint">{c.header}</span>
+              <span className="min-w-0 break-words text-content-strong">
+                {c.cell(row.original, rowIndex)}
+              </span>
+            </div>
+          ))}
+        </div>
       </div>
     );
   };
@@ -1191,21 +1199,18 @@ export default function DataTable<T>({
           </td>
         )}
         {hasResponsiveToggle && (
-          <td className={`${toggleCol} ${cellPy}`} onClick={(e) => e.stopPropagation()}>
-            <button
-              type="button"
-              data-testid="table-row-toggle"
-              onClick={() => toggleResp(row.id)}
-              className={`${touch ? 'inline-flex min-h-11 min-w-11 items-center justify-center text-base' : 'px-1'} text-content-faint hover:text-content-strong transition-colors`}
-              aria-label={t('table.toggleDetail')}
-            >
-              {respExpanded.has(row.id) ? '▾' : '▸'}
-            </button>
+          <td className={`relative ${toggleCol} ${cellPy}`} onClick={(e) => e.stopPropagation()}>
+            <RowToggle
+              open={respExpanded.has(row.id)}
+              onToggle={() => toggleResp(row.id)}
+              touch={touch === true}
+              besideCheckbox={multiSelect}
+            />
           </td>
         )}
         {multiSelect && (
           <td
-            className={`w-8 px-3 ${cellPy} ${
+            className={`w-8 ${AUSWAHL_ZELLE_X} ${cellPy} ${
               frozen.checkbox ? 'sticky left-0 z-[1] bg-surface' : ''
             }`}
             onClick={(e) => e.stopPropagation()}
@@ -1500,7 +1505,7 @@ export default function DataTable<T>({
                   )}
                   {multiSelect && (
                     <th
-                      className={`w-8 px-3 ${titleCellEdge} bg-[var(--table-header-bg)] ${
+                      className={`w-8 ${AUSWAHL_ZELLE_X} ${titleCellEdge} bg-[var(--table-header-bg)] ${
                         frozen.checkbox ? 'sticky left-0 z-20' : ''
                       }`}
                     >
@@ -1574,6 +1579,8 @@ export default function DataTable<T>({
                       on one line and all filters on the next — even if only some of the
                       columns filter. In the same cell the heading without a filter slipped
                       downward (the cell is vertically centered). */}
+              {/* Behind the button (ADR 0639) the fields may use the room: narrow margins and a range
+                      one below the other, otherwise “from” and “to” of a date share 90 px. */}
               {hasFilterRow && (
                 <tr data-header-filters="">
                   {canReorder && <th className={FILTER_ROW_CELL} />}
@@ -1589,7 +1596,9 @@ export default function DataTable<T>({
                     return (
                       <th
                         key={leaf.id}
-                        className={`${FILTER_ROW_CELL} px-[var(--table-cell-px,0.75rem)] font-normal ${fz.cls}`}
+                        className={`${FILTER_ROW_CELL} ${
+                          filterKnopf ? 'px-1' : 'px-[var(--table-cell-px,0.75rem)]'
+                        } font-normal ${fz.cls}`}
                         style={fz.style}
                       >
                         {leaf.getCanFilter() && (
@@ -1597,7 +1606,10 @@ export default function DataTable<T>({
                             column={leaf}
                             filter={col?.filter ?? { type: 'text' }}
                             selectValues={selectOptions[leaf.id] ?? []}
-                            inputClassName={`${touch ? FILTER_INPUT_TOUCH_CLS : FILTER_INPUT_CLS} ${akzent('fokusFilter')}`}
+                            inputClassName={`${touch ? FILTER_INPUT_TOUCH_CLS : FILTER_INPUT_CLS} ${
+                              filterKnopf ? '!px-1' : ''
+                            } ${akzent('fokusFilter')}`}
+                            wrapRange={filterKnopf}
                           />
                         )}
                       </th>
@@ -1914,6 +1926,12 @@ const FILTER_KNOPF_TABLET_CLS =
   'max-lg:min-h-11 max-lg:min-w-11 max-lg:px-3 pointer-coarse:min-h-11 pointer-coarse:min-w-11 pointer-coarse:px-3';
 const FILTER_KNOPF_TOUCH_CLS = 'min-h-11 min-w-11 px-3 text-sm';
 
+/**
+ * Side padding of the selection column (32 px, `leadWidth`). On the tablet `index.css` draws the checkbox
+ * as a 20 px box in a 44 px target (BA13); with 6 px instead of 12 px it stands centered in the unchanged column.
+ */
+const AUSWAHL_ZELLE_X = 'px-3 max-lg:px-1.5 pointer-coarse:px-1.5';
+
 /** Cell of the filter row: no spacing on top (that stands under the heading), line at the bottom. */
 const FILTER_ROW_CELL =
   'pt-0 pb-[var(--table-header-py,0.5rem)] align-top border-b border-[color:var(--table-header-line,var(--edge))] bg-[var(--table-header-bg)]';
@@ -1953,6 +1971,17 @@ function SortableRowSlot({
 }
 
 /**
+ * From which width on a field of a range filter shows its whole value — measured in Chromium at both
+ * font sizes, native picker included. Never wider than its place, so that nothing leaves a narrow column.
+ */
+const RANGE_FIELD_MIN = {
+  number: 'min-w-[min(100%,5rem)]',
+  time: 'min-w-[min(100%,6rem)]',
+  date: 'min-w-[min(100%,7.5rem)]',
+  datetime: 'min-w-[min(100%,12rem)]',
+} as const;
+
+/**
  * Typed header filter: free text, select (distinct/static values), number or date range.
  * The card view (ADR 0397) presents the same filters above the cards — with its own field class in
  * finger size instead of the 24 px of the table header.
@@ -1962,12 +1991,18 @@ export function HeaderFilter<T>({
   filter,
   selectValues,
   inputClassName,
+  wrapRange = false,
 }: {
   column: Column<T, unknown>;
   filter: DataTableColumnFilter;
   selectValues: DataTableFilterOption[];
   /** Without it the filter field of the table header including focus in the accent (ADR 0475). */
   inputClassName?: string;
+  /**
+   * The two fields of a range stand below each other where they do not fit side by side (ADR 0639). Off
+   * in a filter row that is always there: it would make every table header taller for good.
+   */
+  wrapRange?: boolean;
 }) {
   const { t } = useTranslation();
   const akzent = useAkzent();
@@ -2051,21 +2086,22 @@ export function HeaderFilter<T>({
               ? 'time'
               : 'date';
       const value = (column.getFilterValue() as RangeValue | undefined) ?? [undefined, undefined];
+      const fieldWidth = wrapRange ? `flex-1 ${RANGE_FIELD_MIN[filter.type]}` : 'min-w-0';
       return (
-        <div className="flex gap-1">
+        <div className={wrapRange ? 'flex flex-wrap gap-1' : 'flex gap-1'}>
           <input
             type={inputType}
             value={value[0] ?? ''}
             onChange={(e) => setRangeBound(column, 0, e.target.value)}
             placeholder={t('table.filterFrom')}
-            className={`${feldKlasse} min-w-0`}
+            className={`${feldKlasse} ${fieldWidth}`}
           />
           <input
             type={inputType}
             value={value[1] ?? ''}
             onChange={(e) => setRangeBound(column, 1, e.target.value)}
             placeholder={t('table.filterTo')}
-            className={`${feldKlasse} min-w-0`}
+            className={`${feldKlasse} ${fieldWidth}`}
           />
         </div>
       );

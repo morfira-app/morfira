@@ -28,6 +28,8 @@ _Zusätzlich bei jedem Schritt verfügbar: `name` (Anzeigename im Flow), `onErro
 
 - Nur SELECT — für Schreibzugriffe `write` oder `upsert_record` nutzen.
 - Niemals Werte in den SQL-String einsetzen; immer `${…}`-Token verwenden (injektionssicher).
+- Ein Platzhalter mitten in einem Text in Anführungszeichen wird **nicht** ersetzt, und der Schritt bricht ab — verketten: `'%' || ${params.suche} || '%'`. Füllt der Platzhalter die Anführungszeichen ganz aus, ist das in Ordnung.
+- „Probleme“ im Editor und `check_app` lassen die Datenbank das SQL von `query` und `write` lesen, **ohne es auszuführen**: Unbekannte Spalten, unbekannte Funktionen und unpassende Typen stehen dort, bevor jemand den Knopf drückt (ADR 0641). Ob ein Wert zur Laufzeit passt, zeigt erst der Testlauf.
 
 ## Verwandte Elemente
 

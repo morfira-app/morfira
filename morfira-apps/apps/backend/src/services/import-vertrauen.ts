@@ -52,17 +52,41 @@ export type ImportDeactivationReason =
   | 'operations'
   | 'unknown_icon'
   // A row rule (ADR 0630): the installation has no separate database roles — the table arrives open.
-  | 'no_role_separation';
+  | 'no_role_separation'
+  // The operator's opt-in for agent access over MCP (ADR 0635): it belongs to the instance, not to
+  // the file — the new app arrives with it switched off.
+  | 'agent_opt_in'
+  // A sample row of a template that breaks a rule of its table (ADR 0635): left out, not created.
+  | 'breaks_rule'
+  // A sample row whose key an earlier row of the template already has (ADR 0638): the first one stays.
+  | 'duplicate_key'
+  // A value of the sample data that does not fit its table (ADR 0638): the row arrives without it —
+  // the table has no such field, or its field rule does not accept the value.
+  | 'unknown_field'
+  | 'invalid_value';
 
 /**
  * `page_icon` (ADR 0496): a page with an unknown menu icon arrives **without** an icon — a name that
  * no icon set knows shows nothing in the menu. `name` is the address of the page, `icon` the name.
  */
 export interface ImportDeactivation {
-  kind: 'js_function' | 'http_connector' | 'sql_connector' | 'page_icon' | 'row_rule';
+  kind:
+    | 'js_function'
+    | 'http_connector'
+    | 'sql_connector'
+    | 'page_icon'
+    | 'row_rule'
+    | 'agent_tools'
+    | 'sample_row'
+    | 'sample_value';
   name: string;
   reasons: ImportDeactivationReason[];
   icon?: string;
+  /** `sample_row`: what the table said (the rule's message); `sample_value`: what the field rule said. */
+  detail?: string;
+  /** `sample_value`: in how many rows the value was dropped, and one of them. */
+  count?: number;
+  example?: string;
 }
 
 const SECRET_MARKER_RE = /\$\{secret:([^}]+)\}/g;
@@ -197,6 +221,16 @@ export function httpConnectorDeactivationReasons(
   return reasons;
 }
 
+/** The variable with which the operator opens an app to agents over MCP (`mcp/opt-in.ts`). */
+export const AGENT_TOOLS_VARIABLE = 'AGENT_TOOLS_ENABLED';
+
+/** Does the bundle carry the agent opt-in switched on? Same reading as the opt-in check: `true`. */
+export function agentenFreigabeAn(bundle: Pick<AppBundle, 'variables'>): boolean {
+  return (bundle.variables ?? []).some(
+    (v) => v.key === AGENT_TOOLS_VARIABLE && String(v.value) === 'true'
+  );
+}
+
 export function planImportDeactivations(
   bundle: AppBundle,
   origin: ImportOrigin,
@@ -221,6 +255,13 @@ export function planImportDeactivations(
     if (usesInstanceSecret(ref, c.config, globalSecretKeys)) {
       out.push({ kind: 'sql_connector', name: c.name, reasons: ['instance_secret'] });
     }
+  }
+
+  // Agent access over MCP (`AGENT_TOOLS_ENABLED`, ADR 0635) is the operator's decision per app on
+  // this instance. A file that carries it switched on would open the new app to every agent with
+  // access — it arrives switched off and is reported.
+  if (agentenFreigabeAn(bundle)) {
+    out.push({ kind: 'agent_tools', name: AGENT_TOOLS_VARIABLE, reasons: ['agent_opt_in'] });
   }
 
   // Unknown menu icons (ADR 0496): reported and created without an icon (`ohneUnbekannteSeitenIcons`),

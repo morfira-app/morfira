@@ -115,3 +115,19 @@ describe('collectWriteTargetIssues', () => {
     ).toEqual([]);
   });
 });
+
+describe('collectWriteTargetIssues: Verweis-Spalte (ADR 0641)', () => {
+  const pruefe = (inputType: 'reference' | 'text') =>
+    collectWriteTargetIssues({
+      sql: 'SELECT r.record_key, k.name AS kunde_label FROM rechnungen r JOIN kunden k ON true',
+      target: 'rechnungen',
+      columns: [{ field: 'kunde_label', title: 'Kunde', edit: { editable: true, inputType } }],
+      targetFields: ['nummer', 'kunde'],
+    });
+
+  it('zählt das Feld, das sie schreibt — nicht die Bezeichnung, die sie zeigt', () => {
+    expect(pruefe('reference')).toEqual([]);
+    // As a text field the label itself would be sent, and the store does not know it.
+    expect(pruefe('text')).toEqual([{ level: 'error', code: 'notInTarget', fields: ['Kunde'] }]);
+  });
+});

@@ -1,16 +1,27 @@
 import { useTranslation } from 'react-i18next';
 import { ExternalLink } from 'lucide-react';
-import type { AddRowFix, AddRowIssue } from '../../elements/table/add-row-check.js';
+import type { AddRowFix, AddRowIssue } from '@morfira/builder-shared';
 import { dataModelHref, type ConfigFix } from './add-row-fix.js';
 
 /** Findings whose cause lies in the interplay of columns and data model — there is a "Warum?" (why?) for them. */
 const MODEL_CODES = new Set<AddRowIssue['code']>([
   'requiredMissing',
+  'requiredAdded',
+  'inlineOpensWindow',
   'keyMissing',
   'uniqueMissing',
   'presetEmpty',
   'presetConstant',
 ]);
+
+/** Red: no entry can arise. Amber: one arises, but is useless. Neutral: the table does more than it says. */
+const LEVEL_CLS: Record<AddRowIssue['level'], string> = {
+  error:
+    'border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/30 text-red-800 dark:text-red-300',
+  warning:
+    'border-amber-200 dark:border-amber-900/60 bg-amber-50 dark:bg-amber-950/30 text-amber-800 dark:text-amber-300',
+  info: 'border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900/40 text-gray-700 dark:text-gray-200',
+};
 
 /**
  * The findings of the creation check **with their ways out** (ADR 0258).
@@ -45,11 +56,7 @@ export default function AddRowIssues({
         <div
           key={i}
           data-testid={`add-row-issue-${issue.code}`}
-          className={`space-y-1 rounded border px-1.5 py-1 text-[10px] leading-relaxed ${
-            issue.level === 'error'
-              ? 'border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/30 text-red-800 dark:text-red-300'
-              : 'border-amber-200 dark:border-amber-900/60 bg-amber-50 dark:bg-amber-950/30 text-amber-800 dark:text-amber-300'
-          }`}
+          className={`space-y-1 rounded border px-1.5 py-1 text-[10px] leading-relaxed ${LEVEL_CLS[issue.level]}`}
         >
           <p>
             {t(`tableEditing.addRowIssue.${issue.code}`, {

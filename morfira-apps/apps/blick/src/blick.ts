@@ -6,7 +6,7 @@
  * memory where the service mostly rests. It loads only the one target: every request to another
  * origin is aborted. The service's network has no outlet anyway (overlay).
  */
-import type { Browser, Page } from 'playwright-core';
+import type { Browser, Page, Response } from 'playwright-core';
 import { rohMessung, type RohMessung } from './roh-messung.js';
 
 export const ANSICHTEN = {
@@ -68,8 +68,16 @@ export interface BlickErgebnis {
   apiFehler: string[];
   /** From the page response: elements that fill (`fillY` in the layout of this width) — they scroll inside on purpose. */
   fuellend: string[];
-  /** From the page response: data sources that failed. */
+  /**
+   * Data sources that failed — from the page response and from the reloads of the sources the page
+   * deferred (`POST …/resolve`, BA8); per element the latest answer counts.
+   */
   quellenFehler: Array<{ ref: string; art: string; detail?: string }>;
+  /**
+   * The page itself did not load (BA8): its request failed (`status`) or never came (`null`). What
+   * was measured is then an error state, not the page.
+   */
+  seiteNichtGeladen?: { status: number | null };
   roh: RohMessung;
   /** Only with `foto: true` in the job (ADR 0490). */
   foto?: BlickFoto;
@@ -77,17 +85,21 @@ export interface BlickErgebnis {
   fotoFehler?: string;
 }
 
+type QuellenFehler = Record<string, { kind?: string; detail?: string }>;
+
 interface SeitenAntwort {
   elements?: Array<{ id: number; ref_name: string | null }>;
   layout?: { items?: Array<{ elementId: number; fillY?: unknown }> };
   breakpointLayouts?: { tablet?: { items?: Array<{ elementId: number; fillY?: unknown }> } };
-  elementErrors?: Record<string, { kind?: string; detail?: string }>;
+  elementErrors?: QuellenFehler;
 }
 
 /** Filling elements and failed sources from the response of `GET /api/apps/:app/pages/:slug`. */
 export function ausSeitenAntwort(
   antwort: SeitenAntwort,
-  ansicht: Ansicht
+  ansicht: Ansicht,
+  /** The failed sources if they are known better than the page response alone (reloads, BA8). */
+  fehler: QuellenFehler = antwort.elementErrors ?? {}
 ): Pick<BlickErgebnis, 'fuellend' | 'quellenFehler'> {
   const name = new Map((antwort.elements ?? []).map((e) => [e.id, e.ref_name ?? `#${e.id}`]));
   const layout =
@@ -96,7 +108,7 @@ export function ausSeitenAntwort(
     .filter((i) => i.fillY)
     .map((i) => name.get(i.elementId))
     .filter((r): r is string => !!r);
-  const quellenFehler = Object.entries(antwort.elementErrors ?? {}).map(([id, f]) => ({
+  const quellenFehler = Object.entries(fehler).map(([id, f]) => ({
     ref: name.get(Number(id)) ?? `#${id}`,
     art: f.kind ?? 'failed',
     ...(f.detail ? { detail: f.detail.slice(0, 200) } : {}),
@@ -104,7 +116,49 @@ export function ausSeitenAntwort(
   return { fuellend, quellenFehler };
 }
 
+/**
+ * What the browser heard about the page and its sources, in the order the responses arrived: the
+ * page load and the reloads (`POST …/resolve`) — above all those of the sources the page deferred
+ * so as not to wait for them (`deferredElementIds`). Their errors only ever arrive there.
+ */
+export type SeitenEreignis =
+  | { art: 'seite'; status: number; antwort: SeitenAntwort | null }
+  | { art: 'nachladen'; elementIds: number[] | null; errors: QuellenFehler };
+
+/**
+ * Folds the responses the way the page shows them (BA8): a new page load starts afresh, a reload sets
+ * the error entry of every element it asked for anew — also to "gone", like the viewer
+ * (`PageRenderer`). The page counts as not loaded if its last request failed or there was none.
+ */
+export function ausAntworten(
+  ereignisse: readonly SeitenEreignis[],
+  ansicht: Ansicht
+): Pick<BlickErgebnis, 'fuellend' | 'quellenFehler' | 'seiteNichtGeladen'> {
+  let antwort: SeitenAntwort | null = null;
+  let fehler: QuellenFehler = {};
+  let zuletzt: { status: number; gelesen: boolean } | null = null;
+  for (const e of ereignisse) {
+    if (e.art === 'seite') {
+      // A failed or unreadable answer (`antwort: null`) keeps what an earlier load showed, but the
+      // page counts as not loaded until a later one succeeds.
+      zuletzt = { status: e.status, gelesen: e.antwort !== null };
+      if (e.antwort) {
+        antwort = e.antwort;
+        fehler = { ...(e.antwort.elementErrors ?? {}) };
+      }
+      continue;
+    }
+    for (const id of e.elementIds ?? []) delete fehler[String(id)];
+    Object.assign(fehler, e.errors);
+  }
+  return {
+    ...ausSeitenAntwort(antwort ?? {}, ansicht, fehler),
+    ...(zuletzt?.gelesen ? {} : { seiteNichtGeladen: { status: zuletzt?.status ?? null } }),
+  };
+}
+
 const SEITEN_API = /^\/api\/apps\/[^/]+\/pages\/[^/]+$/;
+const NACHLADE_API = /^\/api\/apps\/[^/]+\/pages\/[^/]+\/resolve$/;
 
 export class AuftragFehler extends Error {}
 
@@ -160,6 +214,25 @@ async function fotografiere(page: Page, ansicht: Ansicht): Promise<BlickFoto> {
   }
 }
 
+/** A reload's answer: which elements it asked for and which of them failed (`errors`). */
+async function nachladen(r: Response): Promise<SeitenEreignis | null> {
+  let elementIds: number[] | null = null;
+  try {
+    const body = r.request().postDataJSON() as { elementIds?: unknown } | null;
+    if (Array.isArray(body?.elementIds)) {
+      elementIds = body.elementIds.filter((id): id is number => Number.isInteger(id));
+    }
+  } catch {
+    // No readable body: then all of the page — only the errors of the answer count.
+  }
+  try {
+    const j = (await r.json()) as { errors?: QuellenFehler };
+    return { art: 'nachladen', elementIds, errors: j.errors ?? {} };
+  } catch {
+    return null;
+  }
+}
+
 export async function blick(
   auftrag: BlickAuftrag,
   opts: { ziel: string; browser: Browser; zeitlimitMs?: number }
@@ -192,17 +265,28 @@ export async function blick(
       if (m.type() === 'error') konsole.push(m.text().slice(0, 200));
     });
     page.on('pageerror', (e) => konsole.push(`pageerror: ${e.message.slice(0, 200)}`));
-    let seite: Promise<SeitenAntwort | null> = Promise.resolve(null);
+    // In arrival order — the bodies are read asynchronously, the order is fixed here (BA8).
+    const ereignisse: Array<Promise<SeitenEreignis | null>> = [];
     page.on('response', (r) => {
       const url = new URL(r.url());
       if (url.pathname.startsWith('/api/') && r.status() >= 400) {
         apiFehler.push(`${r.status()} ${url.pathname}`);
       }
-      if (SEITEN_API.test(url.pathname) && r.ok()) {
-        seite = r
-          .json()
-          .then((j: { data?: SeitenAntwort }) => j.data ?? (j as SeitenAntwort))
-          .catch(() => null);
+      if (SEITEN_API.test(url.pathname) && r.request().method() === 'GET') {
+        const status = r.status();
+        ereignisse.push(
+          (r.ok()
+            ? r
+                .json()
+                .then((j: { data?: SeitenAntwort }) => j.data ?? (j as SeitenAntwort))
+                .catch(() => null)
+            : Promise.resolve(null)
+          ).then((antwort) => ({ art: 'seite' as const, status, antwort }))
+        );
+      }
+      // A failed reload stays in `apiFehler`; only its answer names the elements.
+      if (NACHLADE_API.test(url.pathname) && r.ok()) {
+        ereignisse.push(nachladen(r));
       }
     });
     await page.goto(ursprung + auftrag.pfad, { waitUntil: 'load' });
@@ -234,15 +318,13 @@ export async function blick(
       }
     }
     const roh = await page.evaluate(rohMessung);
-    const antwort = await seite;
+    const gehoert = (await Promise.all(ereignisse)).filter((e): e is SeitenEreignis => e !== null);
     return {
       bereit,
       ms: Date.now() - start,
       konsole: konsole.slice(0, 10),
       apiFehler: [...new Set(apiFehler)].slice(0, 10),
-      ...(antwort
-        ? ausSeitenAntwort(antwort, auftrag.ansicht)
-        : { fuellend: [], quellenFehler: [] }),
+      ...ausAntworten(gehoert, auftrag.ansicht),
       roh,
       ...(foto ? { foto } : {}),
       ...(fotoFehler ? { fotoFehler } : {}),

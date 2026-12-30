@@ -332,6 +332,7 @@ export default function NoteEditorElement({ element, initialData, appId, pageId 
       // The editor shows “Gespeichert” (saved) itself — without that, every autosave additionally produced an
       // “Aktion abgeschlossen” (action completed) (ADR 0227). A failure still reports itself.
       quiet: true,
+      showsFailure: true,
     });
     if (outcome.ok) {
       // Core keeps the mark from now on — later saves need not repeat it.
@@ -538,6 +539,7 @@ export default function NoteEditorElement({ element, initialData, appId, pageId 
         ...(element.ref_name ? { source: element.ref_name } : {}),
         extraParams: params,
         quiet: true,
+        showsFailure: true,
       });
       return outcome.ok ? true : outcome.error || t('noteEditor.completeFailed');
     },

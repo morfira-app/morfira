@@ -28,6 +28,8 @@ _Additionally available on every step: `name` (display name in the flow), `onErr
 
 - SELECT only — for write access use `write` or `upsert_record`.
 - Never insert values into the SQL string; always use `${…}` tokens (injection-safe).
+- A placeholder inside a longer text in quotes is **not** replaced, and the step aborts — join the text instead: `'%' || ${params.suche} || '%'`. A placeholder that fills the quotes completely is fine.
+- “Problems” in the editor and `check_app` have the database read the SQL of `query` and `write` **without executing it**: unknown columns, unknown functions, and types that do not fit are listed there before anyone presses the button (ADR 0641). Whether a value fits at runtime only the dry run shows.
 
 ## Related elements
 

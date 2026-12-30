@@ -1,9 +1,12 @@
-import type {
-  AddRowFix,
-  CollectionSchemaRef,
-  DataModelReason,
-} from '../../elements/table/add-row-check.js';
-import type { EditConfigDef } from '../../elements/table/table-edit.js';
+import {
+  columnFieldOf,
+  editFromField,
+  writtenField,
+  type AddRowFix,
+  type CollectionSchemaRef,
+  type DataModelReason,
+  type EditConfigDef,
+} from '@morfira/builder-shared';
 
 /**
  * The ways out of a finding of the creation check, carried out (ADR 0258) — **pure**.
@@ -16,6 +19,9 @@ import type { EditConfigDef } from '../../elements/table/table-edit.js';
  * **creating** (a document number should not become changeable in the cell afterwards), and a
  * column that does not exist yet arises from the derivation of the data model (ADR 0080/0200) —
  * the same rule as "Spalten aus Tabelle lesen" (read columns from table), no second rebuild in the editor.
+ *
+ * A finding names a **field**, a way changes a **column**. For a relation these are two names
+ * (ADR 0641): the field `kunde` is entered in the column `kunde_label`, with the input type `reference`.
  */
 
 /** A column as it stands in `config.columns` — foreign settings travel along unchanged. */
@@ -70,31 +76,40 @@ export function dataModelHref(
 
 export function applyAddRowFix(fix: ConfigFix, ctx: AddRowFixContext): AddRowFixEffect {
   switch (fix.kind) {
-    case 'captureOnCreate':
+    case 'captureOnCreate': {
+      const column = columnForField(ctx, fix.field);
       return {
         kind: 'columns',
-        columns: upsertColumn(ctx, fix.field, fix.label, (edit) =>
-          captureEdit(edit, fix.field, ctx)
+        columns: upsertColumn(ctx, column, fix.label, (edit) =>
+          captureEdit(withModelInput(edit, column, fix.field, ctx), fix.field, ctx)
         ),
-        focus: { field: fix.field, target: 'column' },
+        focus: { field: column, target: 'column' },
       };
+    }
     case 'setPreset': {
+      const column = columnForField(ctx, fix.field);
       // An existing creation column keeps its input — the preset then stands in the field and
       // stays changeable. Otherwise (also for a new column) it becomes a silent preset.
-      const current = ctx.columns.find((c) => c.field === fix.field)?.edit;
+      const current = ctx.columns.find((c) => c.field === column)?.edit;
       const keepInput =
         current?.editable === true && current.scope !== 'update' && current.scope !== 'preset';
       return {
         kind: 'columns',
         columns: upsertColumn(
           ctx,
-          fix.field,
+          column,
           fix.label,
           (edit) =>
-            keepInput && edit ? edit : { ...stripScope(edit), editable: true, scope: 'preset' },
+            keepInput && edit
+              ? edit
+              : {
+                  ...stripScope(withModelInput(edit, column, fix.field, ctx)),
+                  editable: true,
+                  scope: 'preset',
+                },
           { hidden: true }
         ),
-        focus: { field: fix.field, target: 'defaultValue' },
+        focus: { field: column, target: 'defaultValue' },
       };
     }
     case 'showColumn':
@@ -108,6 +123,42 @@ export function applyAddRowFix(fix: ConfigFix, ctx: AddRowFixContext): AddRowFix
     case 'useBuiltinCreate':
       return { kind: 'addRow', patch: { builtin: 'record_create' }, remove: ['actionId'] };
   }
+}
+
+/**
+ * The column a field is entered in: the one that already takes it, for a relation then the one with
+ * its label. The column with the bare key comes last — nobody can choose a customer by `K-0042`.
+ */
+function columnForField(ctx: AddRowFixContext, field: string): string {
+  const fields = ctx.schema?.fields;
+  const declared = fields?.find((f) => f.name === field);
+  const shown = declared ? columnFieldOf(declared) : field;
+  const first = (test: (c: ColumnLike) => boolean) => ctx.columns.find(test)?.field;
+  return (
+    first((c) => c.edit?.editable === true && writtenField(c, fields) === field) ??
+    first((c) => c.field === shown) ??
+    first((c) => c.field === field) ??
+    shown
+  );
+}
+
+/**
+ * Gives an input its type from the data model where none is set — a date is not typed as text. For a
+ * relation it is indispensable: only with `reference` does the label column write the key.
+ */
+function withModelInput(
+  edit: EditConfigDef | undefined,
+  column: string,
+  field: string,
+  ctx: AddRowFixContext
+): EditConfigDef | undefined {
+  const fields = ctx.schema?.fields;
+  const declared = fields?.find((f) => f.name === field);
+  const derived = declared ? editFromField(declared) : undefined;
+  if (!derived || derived.inputType === 'text') return edit;
+  const chosen =
+    edit?.inputType !== undefined && writtenField({ field: column, edit }, fields) === field;
+  return chosen ? edit : { ...edit, inputType: derived.inputType };
 }
 
 /** "Beim Anlegen erfassen" (capture on creation): editable on creating, required as in the data model. */

@@ -117,6 +117,7 @@ describe('oberflaechenKontext (Editor)', () => {
       generation: 2,
       recordSchemas: [
         { collection: 'auftraege', fields: [{ name: 'status', type: 'select' }, 'kaputt'] },
+        { collection: 'artikel', fields: [], keyField: 'nummer' },
       ],
       dbSchema: 'app1',
       seiten: [
@@ -129,6 +130,11 @@ describe('oberflaechenKontext (Editor)', () => {
     });
     expect(k.generation).toBe(2);
     expect(k.felder?.get('auftraege')).toEqual([{ name: 'status', type: 'select' }]);
+    // `null` = known without a key field; only then the rule on technical keys may speak (ADR 0639).
+    expect([...(k.keyFields ?? [])]).toEqual([
+      ['auftraege', null],
+      ['artikel', 'nummer'],
+    ]);
     expect(k.dbSchema).toBe('app1');
     expect(k.menue?.seiten.map((s) => s.slug)).toEqual(['start', 'kunden']);
     expect(k.menue?.seiten[1]?.meta).toMatchObject({ icon: 'boxicons:bx-group' });

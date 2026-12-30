@@ -8,15 +8,17 @@
  * - **model** — labels, descriptions, units and value meanings in `recordSchemas`.
  * - **sample** — values of free-text fields in `sampleRecords`.
  * Model and sample texts become the app's own content: `localizeTemplateData` flattens them to the
- * language of the person who creates the app.
+ * language of the person who creates the app. What the app compares, stores and says — select values,
+ * messages of actions, words in a query — has a table of its own (`template-content.ts`, ADR 0640).
  *
  * The translation lives next to the template as an **overlay** `{ "<json pointer>": { de, en } }`
  * (`db/templates/i18n/<slug>.json`); `applyTemplateOverlay` turns each German string into an `$i18n`
  * node and refuses an entry whose German no longer matches. Two templates are generated from live
  * apps, so the translation cannot live in their source.
  */
-import { localizeDeep } from '@morfira/token-resolver';
-import { isText, visibleTexts } from './sichtbare-texte.js';
+import { DEFAULT_LOCALE, localizeDeep } from '@morfira/token-resolver';
+import { isProse, isText, textTokens, visibleTexts } from './sichtbare-texte.js';
+import { contentTable, translateContent, type ContentTranslations } from './template-content.js';
 
 export type TemplateTextKind = 'page' | 'model' | 'sample';
 
@@ -74,18 +76,8 @@ function writePointer(root: unknown, pointer: string, value: unknown): void {
   else if (isObj(parent)) parent[last] = value;
 }
 
-/** The tokens of a text (`${…}`, `{{…}}`), sorted — a translation must keep them. */
-export function textTokens(text: unknown): string[] {
-  return typeof text === 'string'
-    ? [...text.matchAll(/\$\{[^}]*\}|\{\{[^}]*\}\}/g)].map((m) => m[0]).sort()
-    : [];
-}
-
 /** No lowercase letter: an abbreviation or a code (`EUR`, `K-1001`, `HACCP`), not prose. */
 const isCode = (s: string): boolean => !/[a-zäöüß]/.test(s);
-
-const EMAIL = /^[^\s@]+@[^\s@]+$/;
-const URL_LIKE = /^(https?:\/\/|www\.)/i;
 
 /** Texts of the data model: table description, field label, description, unit, value meanings. */
 function modelTexts(bundle: Obj): TemplateText[] {
@@ -121,7 +113,7 @@ function modelTexts(bundle: Obj): TemplateText[] {
 function dataStrings(bundle: Obj, textPointers: Set<string>): { exact: Set<string>; all: string } {
   const exact = new Set<string>();
   const walk = (node: unknown, ptr: string): void => {
-    if (textPointers.has(ptr) || ptr === '/sampleRecords') return;
+    if (textPointers.has(ptr) || ptr === '/sampleRecords' || ptr === '/translations') return;
     if (typeof node === 'string') exact.add(node);
     else if (Array.isArray(node)) node.forEach((v, i) => walk(v, `${ptr}/${i}`));
     else if (isObj(node)) {
@@ -173,15 +165,7 @@ function sampleTexts(bundle: Obj, textPointers: Set<string>): TemplateText[] {
       if (!isObj(row)) return;
       for (const [k, v] of Object.entries(row)) {
         if (!free.has(k)) continue;
-        const prose =
-          isI18n(v) ||
-          (isText(v) &&
-            !isCode(v) &&
-            !EMAIL.test(v) &&
-            !URL_LIKE.test(v) &&
-            !v.startsWith('/') &&
-            !matched(v));
-        if (prose)
+        if (isI18n(v) || (isProse(v) && !matched(v)))
           out.push({
             pointer: `/sampleRecords/${i}/rows/${r}/${esc(k)}`,
             value: v,
@@ -241,32 +225,39 @@ export function applyTemplateOverlay<T extends object>(
 interface TemplateData {
   recordSchemas?: unknown;
   sampleRecords?: unknown;
+  translations?: ContentTranslations | undefined;
 }
 
-/** Whether the data model or the sample rows carry an `$i18n` node. */
+/** Whether the template says anything in a second language that the app will carry in one only. */
 export function hasTemplateDataTranslations(bundle: TemplateData): boolean {
   const find = (node: unknown): boolean =>
     isI18n(node) ||
     (Array.isArray(node) ? node.some(find) : isObj(node) && Object.values(node).some(find));
-  return find(bundle.recordSchemas) || find(bundle.sampleRecords);
+  return (
+    bundle.translations !== undefined || find(bundle.recordSchemas) || find(bundle.sampleRecords)
+  );
 }
 
 /**
- * Data model and sample rows in one language — on instantiation the language of the person who creates
- * the app: they become the app's own content. The pages keep their `$i18n` (mixed teams read their
- * language). A language the template does not carry gets `defaultLocale` (the server passes the
- * instance default, as `loadPage` does).
+ * Data model, sample rows and content (`translations`, ADR 0640) in one language — on instantiation the
+ * language of the person who creates the app: they become the app's own. The pages keep their `$i18n`
+ * (mixed teams read their language). A language the template does not carry gets `defaultLocale` (the
+ * server passes the instance default, as `loadPage` does). The result is a plain app: without
+ * `translations`.
  */
 export function localizeTemplateData<T extends TemplateData>(
   bundle: T,
   locale: string,
-  defaultLocale?: string
+  defaultLocale: string = DEFAULT_LOCALE
 ): T {
-  const flat = (v: unknown) =>
-    defaultLocale === undefined ? localizeDeep(v, locale) : localizeDeep(v, locale, defaultLocale);
+  const { translations, ...template } = bundle;
+  const table = translations && contentTable(translations, locale, defaultLocale);
+  // Content first: it needs the names of the model as they are, and leaves `$i18n` nodes alone.
+  const app: TemplateData = table ? translateContent(template, table) : template;
+  const flat = (v: unknown) => localizeDeep(v, locale, defaultLocale);
   return {
-    ...bundle,
-    ...(bundle.recordSchemas !== undefined ? { recordSchemas: flat(bundle.recordSchemas) } : {}),
-    ...(bundle.sampleRecords !== undefined ? { sampleRecords: flat(bundle.sampleRecords) } : {}),
-  };
+    ...app,
+    ...(app.recordSchemas !== undefined ? { recordSchemas: flat(app.recordSchemas) } : {}),
+    ...(app.sampleRecords !== undefined ? { sampleRecords: flat(app.sampleRecords) } : {}),
+  } as T;
 }

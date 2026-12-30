@@ -1,29 +1,35 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { saveFailureLine } from './cell-save-problem.js';
-import { validateEditValue, type EditConfigDef, type SaveOutcome } from './table-edit.js';
+import {
+  isSelectLike,
+  validateEditValue,
+  type AddRowField,
+  type SaveOutcome,
+} from './table-edit.js';
 import EditInput from './EditInput.js';
 import { useAkzent } from '../akzent.js';
 
-export interface AddRowField {
-  field: string;
-  title: string;
-  edit: EditConfigDef;
-}
-
 /**
- * “Neue Zeile” (new row) as a window (capture mode `dialog`, the default): one field per create column,
- * one below the other. Submitting writes via the configured target (own action or standard action).
+ * “Neue Zeile” (new row) as a window (capture mode `dialog`, the default): one field per create column
+ * plus what the data model needs beyond them (ADR 0641), one below the other. Submitting writes via
+ * the configured target (own action or standard action).
+ *
+ * The fields may grow while the window is open — whoever clicks before the data model is there sees
+ * the configured ones first. What has been typed stays, it is kept per field; a prefill that arrives
+ * with an added field shows as long as nobody has typed there.
  */
 export default function AddRowModal({
+  appId,
   title,
   fields,
   initialValues,
   onSubmit,
   onClose,
 }: {
+  appId: number;
   title: string;
-  fields: AddRowField[];
+  fields: readonly AddRowField[];
   /** Prefill from the `defaultValue`s of the columns (already token-resolved). */
   initialValues?: Record<string, string>;
   /** Persists the new row; the outcome carries the error when it failed (ADR 0266). */
@@ -32,13 +38,14 @@ export default function AddRowModal({
 }) {
   const { t } = useTranslation();
   const akzent = useAkzent();
-  const [values, setValues] = useState<Record<string, string>>(initialValues ?? {});
+  const [typed, setTyped] = useState<Record<string, string>>({});
+  const values: Record<string, string> = { ...initialValues, ...typed };
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   const setValue = (field: string, value: string) =>
-    setValues((prev) => ({ ...prev, [field]: value }));
+    setTyped((prev) => ({ ...prev, [field]: value }));
 
   const handleSubmit = async () => {
     const nextErrors: Record<string, string> = {};
@@ -77,11 +84,12 @@ export default function AddRowModal({
                 {f.edit.required && <span className="text-red-500 dark:text-red-400"> *</span>}
               </label>
               <EditInput
+                appId={appId}
                 edit={f.edit}
                 value={values[f.field] ?? ''}
                 onChange={(v) => setValue(f.field, v)}
                 className={
-                  f.edit.inputType === 'select' || f.edit.inputType === 'autocomplete'
+                  isSelectLike(f.edit)
                     ? `${inputCls(f.field)} bg-white dark:bg-gray-800`
                     : inputCls(f.field)
                 }

@@ -69,9 +69,9 @@ describe('Listenpreis je Modell', () => {
 describe('Kosten mit Cache', () => {
   it('rechnet gelesene und geschriebene Cache-Tokens zu ihren Preisen', () => {
     const preis = ANTHROPIC_LIST_PRICES['claude-sonnet-5-5']!;
-    // 10,000 full × $2 + 80,000 read × $0.20 + 10,000 written × $2.50 + 2,000 out × $10
+    // 10,000 full × $2 + 80,000 read × $0.10 + 10,000 written × $2.50 + 2,000 out × $10
     const kosten = kostenAusPreis(preis, 100_000, 2_000, { gelesen: 80_000, geschrieben: 10_000 });
-    expect(kosten).toBeCloseTo(0.081, 6);
+    expect(kosten).toBeCloseTo(0.073, 6);
   });
 
   it('ein Preis ohne Cache-Angaben rechnet alles als Eingabe (vorsichtige Seite)', () => {
@@ -97,7 +97,24 @@ describe('Kostenermittlung an der Zählstelle', () => {
     const k = await kostenErmitteln(usage, 'anthropic-api', 'claude-sonnet-5-5', 'anthropic');
     expect(k.source).toBe('price_list');
     expect(k.currency).toBe('USD');
-    expect(k.cost).toBeCloseTo(0.081, 6);
+    expect(k.cost).toBeCloseTo(0.073, 6);
+  });
+
+  // Haiku 5.5 is priced by prompt length: all input of the request (cache included) above 100,000
+  // tokens ⇒ every price five times as high, output too.
+  it('Haiku 5.5 bis 100 000 Prompt-Tokens zum Grundpreis', async () => {
+    queryMock.mockResolvedValue({ rows: [], rowCount: 0 });
+    const k = await kostenErmitteln(usage, 'anthropic-api', 'claude-haiku-5-5', 'anthropic');
+    // 10,000 × $0.10 + 80,000 × $0.01 + 10,000 × $0.125 + 2,000 × $0.50
+    expect(k.cost).toBeCloseTo(0.00405, 8);
+  });
+
+  it('Haiku 5.5 über 100 000 Prompt-Tokens zahlt die ganze Anfrage zum höheren Preis', async () => {
+    queryMock.mockResolvedValue({ rows: [], rowCount: 0 });
+    const lang = { ...usage, inputTokens: 120_000, cachedInputTokens: 100_000 };
+    const k = await kostenErmitteln(lang, 'anthropic-api', 'claude-haiku-5-5', 'anthropic');
+    // 10,000 × $0.50 + 100,000 × $0.05 + 10,000 × $0.625 + 2,000 × $2.50
+    expect(k.cost).toBeCloseTo(0.02125, 8);
   });
 
   it('ein gepflegter Preis hat Vorrang vor dem Listenpreis', async () => {

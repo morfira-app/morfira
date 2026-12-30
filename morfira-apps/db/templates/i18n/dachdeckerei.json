@@ -1,0 +1,5314 @@
+{
+  "/pages/0/meta/title": {
+    "de": "Wochenabschluss",
+    "en": "Weekly close"
+  },
+  "/pages/0/meta/help": {
+    "de": "**Wochenabschluss** – die Startseite für den Samstag. Oben stehen vier Kennzahlen, jede führt zur passenden Liste: was fertig, aber noch nicht abgerechnet ist, wie viel Geld offen ist (darunter, wie viel davon überfällig ist), wie viele Fristen in den nächsten 30 Tagen ablaufen (darunter, wie viele schon abgelaufen sind) und wie viele Stunden seit Montag gebucht wurden. Darunter stehen die Listen zum Abarbeiten in Reitern mit Zähler: **Jetzt abrechnen** (fertige Aufträge und vom Kunden bestätigte, noch nicht abgerechnete Zusatzarbeiten), **Überfällige Rechnungen** (älteste zuerst), **Fristen** (G41, Absturz-Unterweisung, Geräteprüfungen und Wartungsverträge; rot = bereits abgelaufen) und **Material nachbestellen** (Bestand unter Mindestbestand). Mit „Rechnung erstellen“ oben rechts öffnen Sie die Rechnungsseite.",
+    "en": "**Weekly close** – the start page for Saturday. At the top are four key figures, each leading to the matching list: what is finished but not yet invoiced, how much money is outstanding (below it, how much of that is overdue), how many deadlines expire in the next 30 days (below it, how many have already expired) and how many hours have been booked since Monday. Below are the work lists in tabs with counters: **Invoice now** (finished jobs and extra work confirmed by the customer but not yet invoiced), **Overdue invoices** (oldest first), **Deadlines** (G41, fall-protection training, equipment inspections and maintenance contracts; red = already expired) and **Reorder material** (stock below minimum). Use “Create invoice” at the top right to open the invoices page."
+  },
+  "/pages/0/elements/0/config/label": {
+    "de": "Fertig, nicht abgerechnet",
+    "en": "Finished, not invoiced"
+  },
+  "/pages/0/elements/0/config/subtitle": {
+    "de": "Aufträge: ${row.anzahl}",
+    "en": "Jobs: ${row.anzahl}"
+  },
+  "/pages/0/elements/1/config/label": {
+    "de": "Offene Forderungen",
+    "en": "Outstanding receivables"
+  },
+  "/pages/0/elements/2/config/label": {
+    "de": "Stunden diese Woche",
+    "en": "Hours this week"
+  },
+  "/pages/0/elements/2/config/subtitle": {
+    "de": "seit Montag, ${row.seit}",
+    "en": "since Monday, ${row.seit}"
+  },
+  "/pages/0/elements/3/config/title": {
+    "de": "Jetzt abrechnen – fertige Aufträge und bestätigte Zusatzarbeiten",
+    "en": "Invoice now – finished jobs and confirmed extra work"
+  },
+  "/pages/0/elements/3/config/columns/0/title": {
+    "de": "Auftrag",
+    "en": "Job"
+  },
+  "/pages/0/elements/3/config/columns/1/title": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/pages/0/elements/3/config/columns/2/title": {
+    "de": "Titel / Beschreibung",
+    "en": "Title / description"
+  },
+  "/pages/0/elements/3/config/columns/3/title": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/pages/0/elements/3/config/columns/4/title": {
+    "de": "Netto / Aufwand",
+    "en": "Net / effort"
+  },
+  "/pages/0/elements/3/config/options/emptyText": {
+    "de": "Nichts zum Abrechnen – alles erledigt.",
+    "en": "Nothing to invoice – all done."
+  },
+  "/pages/0/elements/4/config/title": {
+    "de": "Überfällige Rechnungen",
+    "en": "Overdue invoices"
+  },
+  "/pages/0/elements/4/config/columns/0/title": {
+    "de": "Rechnung",
+    "en": "Invoice"
+  },
+  "/pages/0/elements/4/config/columns/1/title": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/pages/0/elements/4/config/columns/2/title": {
+    "de": "Fällig",
+    "en": "Due"
+  },
+  "/pages/0/elements/4/config/columns/3/title": {
+    "de": "Tage",
+    "en": "Days"
+  },
+  "/pages/0/elements/4/config/columns/4/title": {
+    "de": "Brutto",
+    "en": "Gross"
+  },
+  "/pages/0/elements/4/config/columns/5/title": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/0/elements/4/config/options/emptyText": {
+    "de": "Keine überfälligen Rechnungen.",
+    "en": "No overdue invoices."
+  },
+  "/pages/0/elements/5/config/title": {
+    "de": "Fristen in den nächsten 30 Tagen (und abgelaufen)",
+    "en": "Deadlines in the next 30 days (and expired)"
+  },
+  "/pages/0/elements/5/config/columns/0/title": {
+    "de": "Was",
+    "en": "What"
+  },
+  "/pages/0/elements/5/config/columns/1/title": {
+    "de": "Wer / Welches",
+    "en": "Who / what"
+  },
+  "/pages/0/elements/5/config/columns/2/title": {
+    "de": "Fällig",
+    "en": "Due"
+  },
+  "/pages/0/elements/5/config/columns/3/title": {
+    "de": "Tage",
+    "en": "Days"
+  },
+  "/pages/0/elements/5/config/options/emptyText": {
+    "de": "Keine Frist in den nächsten 30 Tagen.",
+    "en": "No deadline in the next 30 days."
+  },
+  "/pages/0/elements/6/config/title": {
+    "de": "Material nachbestellen",
+    "en": "Reorder material"
+  },
+  "/pages/0/elements/6/config/columns/0/title": {
+    "de": "Artikel",
+    "en": "Item"
+  },
+  "/pages/0/elements/6/config/columns/1/title": {
+    "de": "Bezeichnung",
+    "en": "Name"
+  },
+  "/pages/0/elements/6/config/columns/2/title": {
+    "de": "Bestand",
+    "en": "Stock"
+  },
+  "/pages/0/elements/6/config/columns/3/title": {
+    "de": "Min.",
+    "en": "Min."
+  },
+  "/pages/0/elements/6/config/columns/4/title": {
+    "de": "Fehlt",
+    "en": "Missing"
+  },
+  "/pages/0/elements/6/config/options/emptyText": {
+    "de": "Alles auf Lager – nichts nachzubestellen.",
+    "en": "Everything in stock – nothing to reorder."
+  },
+  "/pages/0/elements/7/config/label": {
+    "de": "Fristen in 30 Tagen",
+    "en": "Deadlines in 30 days"
+  },
+  "/pages/0/elements/7/config/subtitle": {
+    "de": "davon ${row.abgelaufen} bereits abgelaufen",
+    "en": "${row.abgelaufen} of them already expired"
+  },
+  "/pages/0/elements/8/config/title": {
+    "de": "Wochenabschluss",
+    "en": "Weekly close"
+  },
+  "/pages/0/elements/8/config/description": {
+    "de": "Was diese Woche noch zu tun ist und wo Geld liegt – mit dem heutigen Datum gerechnet.",
+    "en": "What still needs doing this week and where the money is – calculated as of today."
+  },
+  "/pages/0/elements/8/config/primaryAction/label": {
+    "de": "Rechnung erstellen",
+    "en": "Create invoice"
+  },
+  "/pages/0/elements/9/config/tabs/0/label": {
+    "de": "Jetzt abrechnen",
+    "en": "Invoice now"
+  },
+  "/pages/0/elements/9/config/tabs/1/label": {
+    "de": "Überfällige Rechnungen",
+    "en": "Overdue invoices"
+  },
+  "/pages/0/elements/9/config/tabs/2/label": {
+    "de": "Fristen",
+    "en": "Deadlines"
+  },
+  "/pages/0/elements/9/config/tabs/3/label": {
+    "de": "Material nachbestellen",
+    "en": "Reorder material"
+  },
+  "/pages/1/meta/title": {
+    "de": "Kunden",
+    "en": "Customers"
+  },
+  "/pages/1/meta/help": {
+    "de": "Hier pflegen Sie Ihre Kunden. Mit „Kunde anlegen“ oben rechts erfassen Sie einen neuen Kunden; die Kunden-Nr. (K-1001 …) wird automatisch vergeben. In der Liste können Sie über die Filter nach Name, Ort oder Kundenart suchen. Zeile anklicken, dann erscheinen die Angaben zum Bearbeiten und Speichern. Am Tablet zeigt die Liste nur die wichtigsten Spalten, die übrigen öffnen Sie mit dem Pfeil vor der Zeile. Für Geschäftskunden und öffentliche Auftraggeber werden USt-IdNr. und Leitweg-ID für die E-Rechnung gepflegt.",
+    "en": "This is where you maintain your customers. Use “Add customer” at the top right to record a new customer; the customer no. (K-1001 …) is assigned automatically. In the list, use the filters to search by name, place or customer type. Click a row to show its details for editing and saving. On a tablet the list shows only the most important columns; open the others with the arrow in front of the row. For business customers and public clients, the VAT ID and Leitweg-ID for e-invoicing are maintained."
+  },
+  "/pages/1/elements/0/config/columns/0/title": {
+    "de": "Nr.",
+    "en": "No."
+  },
+  "/pages/1/elements/0/config/columns/1/title": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "/pages/1/elements/0/config/columns/2/title": {
+    "de": "Name / Firma",
+    "en": "Name / company"
+  },
+  "/pages/1/elements/0/config/columns/3/title": {
+    "de": "Ort",
+    "en": "Location"
+  },
+  "/pages/1/elements/0/config/columns/4/title": {
+    "de": "Telefon",
+    "en": "Phone"
+  },
+  "/pages/1/elements/0/config/options/emptyText": {
+    "de": "Noch keine Kunden angelegt – „Kunde anlegen“ erfasst den ersten.",
+    "en": "No customers yet – “Add customer” records the first one."
+  },
+  "/pages/1/elements/1/config/title": {
+    "de": "Details",
+    "en": "Details"
+  },
+  "/pages/1/elements/2/config/title": {
+    "de": "Kunden",
+    "en": "Customers"
+  },
+  "/pages/1/elements/2/config/description": {
+    "de": "Auftraggeber mit Anschrift und Kontakt – Zeile anklicken zum Bearbeiten.",
+    "en": "Clients with address and contact – click a row to edit."
+  },
+  "/pages/1/elements/2/config/primaryAction/label": {
+    "de": "Kunde anlegen",
+    "en": "Add customer"
+  },
+  "/pages/1/elements/3/config/title": {
+    "de": "Kunde anlegen",
+    "en": "Add customer"
+  },
+  "/pages/2/meta/title": {
+    "de": "Dachobjekte",
+    "en": "Properties"
+  },
+  "/pages/2/meta/help": {
+    "de": "Hier verwalten Sie die Dachobjekte Ihrer Kunden. Links die Liste (über die Filter unter den Spaltenköpfen nach Kunde, Ort, Dachform oder Eindeckung suchen). Zeile anklicken, dann erscheint rechts das Objekt zum Bearbeiten und Speichern. Ohne Auswahl legt das Formular ein neues Objekt an; die Objekt-Nr. (O-1001 …) wird automatisch vergeben. Ein Kunde kann mehrere Objekte haben.",
+    "en": "This is where you manage your customers' properties. The list is on the left (use the filters under the column headers to search by customer, place, roof shape or roofing). Click a row and the property appears on the right for editing and saving. With no selection, the form creates a new property; the property no. (O-1001 …) is assigned automatically. A customer can have several properties."
+  },
+  "/pages/2/elements/0/config/columns/0/title": {
+    "de": "Nr.",
+    "en": "No."
+  },
+  "/pages/2/elements/0/config/columns/1/title": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/pages/2/elements/0/config/columns/2/title": {
+    "de": "Bezeichnung",
+    "en": "Name"
+  },
+  "/pages/2/elements/0/config/columns/3/title": {
+    "de": "Ort",
+    "en": "Location"
+  },
+  "/pages/2/elements/0/config/columns/4/title": {
+    "de": "Dachform",
+    "en": "Roof shape"
+  },
+  "/pages/2/elements/0/config/columns/5/title": {
+    "de": "Eindeckung",
+    "en": "Roofing"
+  },
+  "/pages/2/elements/0/config/columns/6/title": {
+    "de": "Fläche (m²)",
+    "en": "Area (m²)"
+  },
+  "/pages/2/elements/0/config/options/emptyText": {
+    "de": "Noch keine Dachobjekte – „Dachobjekt anlegen“ erfasst das erste.",
+    "en": "No properties yet – “Add property” records the first one."
+  },
+  "/pages/2/elements/1/config/title": {
+    "de": "Details",
+    "en": "Details"
+  },
+  "/pages/2/elements/2/config/title": {
+    "de": "Dachobjekte",
+    "en": "Properties"
+  },
+  "/pages/2/elements/2/config/description": {
+    "de": "Die Dächer Ihrer Kunden mit Dachform, Eindeckung und Fläche.",
+    "en": "Your customers' roofs with roof shape, roofing and area."
+  },
+  "/pages/2/elements/2/config/primaryAction/label": {
+    "de": "Dachobjekt anlegen",
+    "en": "Add property"
+  },
+  "/pages/2/elements/3/config/title": {
+    "de": "Dachobjekt anlegen",
+    "en": "Add property"
+  },
+  "/pages/3/meta/title": {
+    "de": "Baustelle",
+    "en": "Job site"
+  },
+  "/pages/3/meta/help": {
+    "de": "**Baustelle – Erfassung für die Kolonne**\n\n1. Oben den **Auftrag antippen** (die Zeile wird markiert). Ohne Auftrag sind die Knöpfe gesperrt.\n2. **Kolonne: 8 Std. Arbeit buchen**: bucht für heute allen aktiven Mitarbeitern der Kolonne 8 Std. auf den Auftrag. Wer schon gebucht ist, wird übersprungen.\n3. **Regen-Abbruch**: je Mitarbeiter 3 Std. Arbeit auf den Auftrag und 5 Std. Schlechtwetter.\n4. Reiter **Zeiten**: Einzelbuchung (Mitarbeiter, Art, Stunden – leer heißt Arbeit und 8 Std.).\n5. Reiter **Material**: Material wählen, Menge eintragen, speichern.\n6. Reiter **Tagesbericht**: Wetter, Tätigkeit, Fortschritt in %, Mängel (leer = keine), Name. Ein Foto ist freiwillig.\n7. Reiter **Zusatzarbeit**: Beschreibung Pflicht. Stunden und Material € nur eintragen, wenn es sie gibt. Bei „Vom Kunden bestätigt = Ja“ bitte den Namen des Kunden eintragen.\n8. Unten sehen Sie, was heute für den Auftrag schon an Zeiten gebucht ist.\n\nDatum ist immer heute, der Auftrag kommt aus der Auswahl oben.",
+    "en": "**Job site – recording for the crew**\n\n1. At the top, **tap the job** (the row is highlighted). Without a job the buttons are locked.\n2. **Crew: book 8 h work**: books 8 h on the job for today for all active crew members. Anyone already booked is skipped.\n3. **Rainout**: per employee 3 h work on the job and 5 h bad weather.\n4. **Times** tab: single entry (employee, type, hours – empty means work and 8 h).\n5. **Material** tab: choose the material, enter the quantity, save.\n6. **Daily report** tab: weather, activity, progress in %, defects (empty = none), name. A photo is optional.\n7. **Extra work** tab: description is required. Enter hours and material € only if there are any. If “Confirmed by customer = Yes”, please enter the customer's name.\n8. Below you can see what times are already booked for the job today.\n\nThe date is always today; the job comes from the selection at the top."
+  },
+  "/pages/3/elements/0/config/title": {
+    "de": "Auftrag wählen",
+    "en": "Choose job"
+  },
+  "/pages/3/elements/0/config/columns/0/title": {
+    "de": "Nr.",
+    "en": "No."
+  },
+  "/pages/3/elements/0/config/columns/1/title": {
+    "de": "Titel",
+    "en": "Title"
+  },
+  "/pages/3/elements/0/config/columns/2/title": {
+    "de": "Kolonne",
+    "en": "Crew"
+  },
+  "/pages/3/elements/0/config/options/emptyText": {
+    "de": "Keine Aufträge in Arbeit oder beauftragt.",
+    "en": "No jobs in progress or awarded."
+  },
+  "/pages/3/elements/1/config/tabs/0/label": {
+    "de": "Zeiten",
+    "en": "Times"
+  },
+  "/pages/3/elements/1/config/tabs/1/label": {
+    "de": "Material",
+    "en": "Material"
+  },
+  "/pages/3/elements/1/config/tabs/2/label": {
+    "de": "Tagesbericht",
+    "en": "Daily report"
+  },
+  "/pages/3/elements/1/config/tabs/3/label": {
+    "de": "Zusatzarbeit",
+    "en": "Extra work"
+  },
+  "/pages/3/elements/2/config/title": {
+    "de": "Einzelbuchung",
+    "en": "Single entry"
+  },
+  "/pages/3/elements/2/config/fields/0/label": {
+    "de": "Mitarbeiter",
+    "en": "Employee"
+  },
+  "/pages/3/elements/2/config/fields/1/label": {
+    "de": "Art (leer = Arbeit)",
+    "en": "Type (empty = work)"
+  },
+  "/pages/3/elements/2/config/fields/2/label": {
+    "de": "Stunden (leer = 8)",
+    "en": "Hours (empty = 8)"
+  },
+  "/pages/3/elements/2/config/submitLabel": {
+    "de": "Zeit speichern",
+    "en": "Save time"
+  },
+  "/pages/3/elements/2/config/successMessage": {
+    "de": "Zeit gespeichert.",
+    "en": "Time saved."
+  },
+  "/pages/3/elements/3/config/title": {
+    "de": "Heute für diesen Auftrag erfasst (Zeiten)",
+    "en": "Recorded today for this job (times)"
+  },
+  "/pages/3/elements/3/config/columns/0/title": {
+    "de": "Mitarbeiter",
+    "en": "Employee"
+  },
+  "/pages/3/elements/3/config/columns/1/title": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "/pages/3/elements/3/config/columns/2/title": {
+    "de": "Std.",
+    "en": "h"
+  },
+  "/pages/3/elements/3/config/columns/3/title": {
+    "de": "über",
+    "en": "on"
+  },
+  "/pages/3/elements/3/config/options/emptyText": {
+    "de": "Für diesen Auftrag ist heute noch nichts erfasst.",
+    "en": "Nothing has been recorded for this job today."
+  },
+  "/pages/3/elements/3/config/options/pendingParamsMessage": {
+    "de": "Bitte oben einen Auftrag antippen.",
+    "en": "Please tap a job at the top."
+  },
+  "/pages/3/elements/4/config/label": {
+    "de": "Regen-Abbruch",
+    "en": "Rainout"
+  },
+  "/pages/3/elements/4/config/confirm/text": {
+    "de": "Je Mitarbeiter der Kolonne: 3 Std. Arbeit auf den Auftrag und 5 Std. Schlechtwetter. Wer schon gebucht ist, wird übersprungen.",
+    "en": "For each crew member: 3 h work on the job and 5 h bad weather. Anyone already booked is skipped."
+  },
+  "/pages/3/elements/4/config/confirm/title": {
+    "de": "Regen-Abbruch buchen?",
+    "en": "Book rainout?"
+  },
+  "/pages/3/elements/5/config/title": {
+    "de": "Material verbraucht",
+    "en": "Material used"
+  },
+  "/pages/3/elements/5/config/fields/0/label": {
+    "de": "Material",
+    "en": "Material"
+  },
+  "/pages/3/elements/5/config/fields/1/label": {
+    "de": "Menge",
+    "en": "Quantity"
+  },
+  "/pages/3/elements/5/config/submitLabel": {
+    "de": "Material speichern",
+    "en": "Save material"
+  },
+  "/pages/3/elements/5/config/successMessage": {
+    "de": "Material gebucht.",
+    "en": "Material booked."
+  },
+  "/pages/3/elements/6/config/label": {
+    "de": "Foto zum Tagesbericht (optional)",
+    "en": "Photo for the daily report (optional)"
+  },
+  "/pages/3/elements/7/config/title": {
+    "de": "Tagesbericht",
+    "en": "Daily report"
+  },
+  "/pages/3/elements/7/config/fields/0/label": {
+    "de": "Wetter",
+    "en": "Weather"
+  },
+  "/pages/3/elements/7/config/fields/1/label": {
+    "de": "Tätigkeit (was wurde gemacht)",
+    "en": "Activity (what was done)"
+  },
+  "/pages/3/elements/7/config/fields/2/label": {
+    "de": "Fortschritt (%)",
+    "en": "Progress (%)"
+  },
+  "/pages/3/elements/7/config/fields/3/label": {
+    "de": "Mängel / Auffälligkeiten (leer = keine)",
+    "en": "Defects / irregularities (empty = none)"
+  },
+  "/pages/3/elements/7/config/fields/4/label": {
+    "de": "Erfasst von",
+    "en": "Recorded by"
+  },
+  "/pages/3/elements/7/config/submitLabel": {
+    "de": "Tagesbericht speichern",
+    "en": "Save daily report"
+  },
+  "/pages/3/elements/7/config/successMessage": {
+    "de": "Tagesbericht gespeichert.",
+    "en": "Daily report saved."
+  },
+  "/pages/3/elements/8/config/title": {
+    "de": "Zusatzarbeit",
+    "en": "Extra work"
+  },
+  "/pages/3/elements/8/config/fields/0/label": {
+    "de": "Beschreibung (was wurde zusätzlich gemacht)",
+    "en": "Description (what was additionally done)"
+  },
+  "/pages/3/elements/8/config/fields/1/label": {
+    "de": "Stunden",
+    "en": "Hours"
+  },
+  "/pages/3/elements/8/config/fields/2/label": {
+    "de": "Material (€)",
+    "en": "Material (€)"
+  },
+  "/pages/3/elements/8/config/fields/3/label": {
+    "de": "Vom Kunden bestätigt",
+    "en": "Confirmed by customer"
+  },
+  "/pages/3/elements/8/config/fields/4/label": {
+    "de": "Bestätigt durch (Name des Kunden)",
+    "en": "Confirmed by (customer's name)"
+  },
+  "/pages/3/elements/8/config/submitLabel": {
+    "de": "Zusatzarbeit speichern",
+    "en": "Save extra work"
+  },
+  "/pages/3/elements/8/config/successMessage": {
+    "de": "Zusatzarbeit gespeichert.",
+    "en": "Extra work saved."
+  },
+  "/pages/3/elements/9/config/title": {
+    "de": "Baustelle",
+    "en": "Job site"
+  },
+  "/pages/3/elements/9/config/description": {
+    "de": "Auftrag antippen, dann Zeiten, Material, Tagesbericht oder Zusatzarbeit für die Kolonne erfassen.",
+    "en": "Tap a job, then record times, material, daily report or extra work for the crew."
+  },
+  "/pages/3/elements/10/config/label": {
+    "de": "Kolonne: 8 Std. Arbeit buchen",
+    "en": "Crew: book 8 h work"
+  },
+  "/pages/3/elements/10/config/confirm/text": {
+    "de": "Für heute wird jedem aktiven Mitarbeiter der Kolonne des gewählten Auftrags 8 Std. Arbeit gebucht. Wer schon gebucht ist, wird übersprungen.",
+    "en": "For today, 8 h work is booked for every active crew member of the selected job. Anyone already booked is skipped."
+  },
+  "/pages/3/elements/10/config/confirm/title": {
+    "de": "8 Std. für die Kolonne buchen?",
+    "en": "Book 8 h for the crew?"
+  },
+  "/pages/4/meta/title": {
+    "de": "Aufträge",
+    "en": "Jobs"
+  },
+  "/pages/4/meta/help": {
+    "de": "Hier bearbeitet das Büro alle Aufträge von der Anfrage bis zur Bezahlung. Oben die Liste (neueste Anfragen zuerst); mit den Filtern unter den Spaltenköpfen suchen Sie nach Nummer, Kunde, Leistungsart, Status, Kolonne oder Termin. Mit „Neue Anfrage“ oben rechts nehmen Sie eine Anfrage auf (Kunde, Titel, Leistungsart, Notiz); die Auftragsnummer wird automatisch vergeben. Zeile anklicken, dann erscheint unten rechts der Auftrag mit allen Feldern zum Bearbeiten und Speichern. Daneben stehen in Reitern die Positionen und weitere Listen zum Auftrag. Kunde, Titel und Status sind Pflicht.",
+    "en": "This is where the office handles all jobs from inquiry to payment. At the top is the list (newest inquiries first); use the filters under the column headers to search by number, customer, service type, status, crew or date. With “New inquiry” at the top right you record an inquiry (customer, title, service type, note); the job number is assigned automatically. Click a row and the job appears at the bottom right with all fields for editing and saving. Next to it, tabs show the line items and further lists for the job. Customer, title and status are required."
+  },
+  "/pages/4/elements/0/config/title": {
+    "de": "Alle Aufträge",
+    "en": "All jobs"
+  },
+  "/pages/4/elements/0/config/columns/0/title": {
+    "de": "Nr.",
+    "en": "No."
+  },
+  "/pages/4/elements/0/config/columns/1/title": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/pages/4/elements/0/config/columns/2/title": {
+    "de": "Titel",
+    "en": "Title"
+  },
+  "/pages/4/elements/0/config/columns/3/title": {
+    "de": "Leistungsart",
+    "en": "Service type"
+  },
+  "/pages/4/elements/0/config/columns/4/title": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/4/elements/0/config/columns/5/title": {
+    "de": "Kolonne",
+    "en": "Crew"
+  },
+  "/pages/4/elements/0/config/columns/6/title": {
+    "de": "Termin Beginn",
+    "en": "Start date"
+  },
+  "/pages/4/elements/0/config/options/emptyText": {
+    "de": "Keine Aufträge gefunden.",
+    "en": "No jobs found."
+  },
+  "/pages/4/elements/1/config/title": {
+    "de": "Auftrag",
+    "en": "Job"
+  },
+  "/pages/4/elements/2/config/title": {
+    "de": "Positionen des Auftrags",
+    "en": "Line items of the job"
+  },
+  "/pages/4/elements/2/config/columns/0/title": {
+    "de": "Schlüssel",
+    "en": "Key"
+  },
+  "/pages/4/elements/2/config/columns/1/title": {
+    "de": "Pos.",
+    "en": "Item"
+  },
+  "/pages/4/elements/2/config/columns/2/title": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "/pages/4/elements/2/config/columns/3/title": {
+    "de": "Beschreibung",
+    "en": "Description"
+  },
+  "/pages/4/elements/2/config/columns/4/title": {
+    "de": "Menge",
+    "en": "Quantity"
+  },
+  "/pages/4/elements/2/config/columns/5/title": {
+    "de": "Einheit",
+    "en": "Unit"
+  },
+  "/pages/4/elements/2/config/columns/6/title": {
+    "de": "EP netto",
+    "en": "Unit price net"
+  },
+  "/pages/4/elements/2/config/columns/7/title": {
+    "de": "Gesamt",
+    "en": "Total"
+  },
+  "/pages/4/elements/2/config/options/emptyText": {
+    "de": "Dieser Auftrag hat noch keine Positionen.",
+    "en": "This job has no positions yet."
+  },
+  "/pages/4/elements/2/config/options/pendingParamsMessage": {
+    "de": "Bitte oben einen Auftrag wählen.",
+    "en": "Please choose a job at the top."
+  },
+  "/pages/4/elements/3/config/tabs/0/label": {
+    "de": "Positionen",
+    "en": "Line items"
+  },
+  "/pages/4/elements/3/config/tabs/1/label": {
+    "de": "Nachkalkulation",
+    "en": "Job costing"
+  },
+  "/pages/4/elements/3/config/tabs/2/label": {
+    "de": "Baustellen-Doku",
+    "en": "Site documentation"
+  },
+  "/pages/4/elements/3/config/tabs/3/label": {
+    "de": "Zusatzarbeiten",
+    "en": "Extra work"
+  },
+  "/pages/4/elements/4/config/title": {
+    "de": "Soll/Ist-Vergleich des Auftrags",
+    "en": "Target/actual comparison of the job"
+  },
+  "/pages/4/elements/4/config/columns/0/title": {
+    "de": "Kennzahl",
+    "en": "Metric"
+  },
+  "/pages/4/elements/4/config/columns/1/title": {
+    "de": "Einheit",
+    "en": "Unit"
+  },
+  "/pages/4/elements/4/config/columns/2/title": {
+    "de": "Soll",
+    "en": "Target"
+  },
+  "/pages/4/elements/4/config/columns/3/title": {
+    "de": "Ist",
+    "en": "Actual"
+  },
+  "/pages/4/elements/4/config/columns/4/title": {
+    "de": "Differenz",
+    "en": "Difference"
+  },
+  "/pages/4/elements/4/config/columns/5/title": {
+    "de": "Abweichung %",
+    "en": "Deviation %"
+  },
+  "/pages/4/elements/4/config/options/emptyText": {
+    "de": "Für diesen Auftrag liegen keine Daten vor.",
+    "en": "There is no data for this job."
+  },
+  "/pages/4/elements/4/config/options/pendingParamsMessage": {
+    "de": "Bitte oben einen Auftrag wählen.",
+    "en": "Please choose a job at the top."
+  },
+  "/pages/4/elements/5/config/title": {
+    "de": "Tagesberichte des Auftrags",
+    "en": "Daily reports of the job"
+  },
+  "/pages/4/elements/5/config/columns/0/title": {
+    "de": "Schlüssel",
+    "en": "Key"
+  },
+  "/pages/4/elements/5/config/columns/1/title": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/pages/4/elements/5/config/columns/2/title": {
+    "de": "Wetter",
+    "en": "Weather"
+  },
+  "/pages/4/elements/5/config/columns/2/formatter/params/labels/sonnig": {
+    "de": "Sonnig",
+    "en": "Sunny"
+  },
+  "/pages/4/elements/5/config/columns/2/formatter/params/labels/bewölkt": {
+    "de": "Bewölkt",
+    "en": "Cloudy"
+  },
+  "/pages/4/elements/5/config/columns/2/formatter/params/labels/Regen": {
+    "de": "Regen",
+    "en": "Rain"
+  },
+  "/pages/4/elements/5/config/columns/2/formatter/params/labels/Sturm": {
+    "de": "Sturm",
+    "en": "Storm"
+  },
+  "/pages/4/elements/5/config/columns/2/formatter/params/labels/Frost": {
+    "de": "Frost",
+    "en": "Frost"
+  },
+  "/pages/4/elements/5/config/columns/2/formatter/params/labels/Schnee": {
+    "de": "Schnee",
+    "en": "Snow"
+  },
+  "/pages/4/elements/5/config/columns/3/title": {
+    "de": "Tätigkeit",
+    "en": "Activity"
+  },
+  "/pages/4/elements/5/config/columns/4/title": {
+    "de": "Fortschritt",
+    "en": "Progress"
+  },
+  "/pages/4/elements/5/config/columns/5/title": {
+    "de": "Mängel",
+    "en": "Defects"
+  },
+  "/pages/4/elements/5/config/options/emptyText": {
+    "de": "Für diesen Auftrag gibt es noch keine Tagesberichte.",
+    "en": "There are no daily reports for this job yet."
+  },
+  "/pages/4/elements/5/config/options/pendingParamsMessage": {
+    "de": "Bitte oben einen Auftrag wählen.",
+    "en": "Please choose a job at the top."
+  },
+  "/pages/4/elements/6/config/title": {
+    "de": "Zusatzarbeiten des Auftrags",
+    "en": "Extra work of the job"
+  },
+  "/pages/4/elements/6/config/columns/0/title": {
+    "de": "Schlüssel",
+    "en": "Key"
+  },
+  "/pages/4/elements/6/config/columns/1/title": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/pages/4/elements/6/config/columns/2/title": {
+    "de": "Beschreibung",
+    "en": "Description"
+  },
+  "/pages/4/elements/6/config/columns/3/title": {
+    "de": "Stunden",
+    "en": "Hours"
+  },
+  "/pages/4/elements/6/config/columns/4/title": {
+    "de": "Material",
+    "en": "Material"
+  },
+  "/pages/4/elements/6/config/columns/5/title": {
+    "de": "Bestätigt",
+    "en": "Confirmed"
+  },
+  "/pages/4/elements/6/config/columns/6/title": {
+    "de": "Bestätigt durch",
+    "en": "Confirmed by"
+  },
+  "/pages/4/elements/6/config/columns/7/title": {
+    "de": "Abgerechnet",
+    "en": "Invoiced"
+  },
+  "/pages/4/elements/6/config/options/emptyText": {
+    "de": "Für diesen Auftrag gibt es keine Zusatzarbeiten.",
+    "en": "There is no extra work for this job."
+  },
+  "/pages/4/elements/6/config/options/pendingParamsMessage": {
+    "de": "Bitte oben einen Auftrag wählen.",
+    "en": "Please choose a job at the top."
+  },
+  "/pages/4/elements/7/config/title": {
+    "de": "Neue Anfrage aufnehmen",
+    "en": "Record new inquiry"
+  },
+  "/pages/4/elements/8/config/label": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/pages/4/elements/8/config/placeholder": {
+    "de": "Kunde wählen …",
+    "en": "Choose customer …"
+  },
+  "/pages/4/elements/9/config/label": {
+    "de": "Worum geht es?",
+    "en": "What is it about?"
+  },
+  "/pages/4/elements/9/config/placeholder": {
+    "de": "z. B. Dach undicht über dem Bad",
+    "en": "e.g. roof leaking above the bathroom"
+  },
+  "/pages/4/elements/10/config/label": {
+    "de": "Leistungsart (optional)",
+    "en": "Service type (optional)"
+  },
+  "/pages/4/elements/10/config/staticData/0/label": {
+    "de": "Reparatur",
+    "en": "Repair"
+  },
+  "/pages/4/elements/10/config/staticData/1/label": {
+    "de": "Sturmschaden",
+    "en": "Storm damage"
+  },
+  "/pages/4/elements/10/config/staticData/2/label": {
+    "de": "Wartung",
+    "en": "Maintenance"
+  },
+  "/pages/4/elements/10/config/staticData/3/label": {
+    "de": "Neueindeckung",
+    "en": "Reroofing"
+  },
+  "/pages/4/elements/10/config/staticData/4/label": {
+    "de": "Dachfenster",
+    "en": "Roof window"
+  },
+  "/pages/4/elements/10/config/staticData/5/label": {
+    "de": "Dämmung",
+    "en": "Insulation"
+  },
+  "/pages/4/elements/10/config/staticData/6/label": {
+    "de": "Klempnerarbeiten",
+    "en": "Sheet metal work"
+  },
+  "/pages/4/elements/10/config/staticData/7/label": {
+    "de": "Flachdachsanierung",
+    "en": "Flat roof renovation"
+  },
+  "/pages/4/elements/11/config/label": {
+    "de": "Notiz (optional)",
+    "en": "Note (optional)"
+  },
+  "/pages/4/elements/11/config/placeholder": {
+    "de": "z. B. Wunschtermin, Rückrufnummer",
+    "en": "e.g. preferred date, callback number"
+  },
+  "/pages/4/elements/12/config/label": {
+    "de": "Anfrage aufnehmen",
+    "en": "Record inquiry"
+  },
+  "/pages/4/elements/13/config/title": {
+    "de": "Aufträge",
+    "en": "Jobs"
+  },
+  "/pages/4/elements/13/config/description": {
+    "de": "Alle Vorgänge von der Anfrage bis zur Bezahlung – Zeile wählen, um den Auftrag zu bearbeiten.",
+    "en": "All cases from inquiry to payment – choose a row to edit the job."
+  },
+  "/pages/4/elements/13/config/primaryAction/label": {
+    "de": "Neue Anfrage",
+    "en": "New inquiry"
+  },
+  "/pages/5/meta/title": {
+    "de": "Material & Lager",
+    "en": "Material & stock"
+  },
+  "/pages/5/meta/help": {
+    "de": "Hier pflegen Sie den Artikelstamm mit Lagerbestand. Links die Liste: über die Filter unter den Spaltenköpfen suchen, per Klick auf eine Zeile den Artikel rechts im Formular öffnen und ändern. Für einen neuen Artikel keine Zeile auswählen, das Formular ausfüllen (Artikelnr. wie „Z-101“ von Hand vergeben) und speichern. Bestand und Mindestbestand zeigen, wann nachbestellt werden muss.",
+    "en": "This is where you maintain the item master with stock levels. The list is on the left: search with the filters under the column headers, and click a row to open and change the item in the form on the right. For a new item, select no row, fill in the form (assign the item no. such as “Z-101” by hand) and save. Stock and minimum stock show when to reorder."
+  },
+  "/pages/5/elements/0/config/columns/0/title": {
+    "de": "Nr.",
+    "en": "No."
+  },
+  "/pages/5/elements/0/config/columns/1/title": {
+    "de": "Bezeichnung",
+    "en": "Name"
+  },
+  "/pages/5/elements/0/config/columns/2/title": {
+    "de": "Kategorie",
+    "en": "Category"
+  },
+  "/pages/5/elements/0/config/columns/3/title": {
+    "de": "Einheit",
+    "en": "Unit"
+  },
+  "/pages/5/elements/0/config/columns/4/title": {
+    "de": "VK (€)",
+    "en": "Price (€)"
+  },
+  "/pages/5/elements/0/config/columns/5/title": {
+    "de": "Bestand",
+    "en": "Stock"
+  },
+  "/pages/5/elements/0/config/columns/6/title": {
+    "de": "Mindest.",
+    "en": "Min."
+  },
+  "/pages/5/elements/0/config/options/emptyText": {
+    "de": "Noch keine Artikel im Stamm – „Artikel anlegen“ erfasst den ersten.",
+    "en": "No items in the master yet – “Add item” records the first one."
+  },
+  "/pages/5/elements/1/config/title": {
+    "de": "Details",
+    "en": "Details"
+  },
+  "/pages/5/elements/2/config/title": {
+    "de": "Material & Lager",
+    "en": "Material & stock"
+  },
+  "/pages/5/elements/2/config/description": {
+    "de": "Artikelstamm mit Preisen und Lagerbestand – unter Mindestbestand nachbestellen.",
+    "en": "Item master with prices and stock – reorder when below minimum stock."
+  },
+  "/pages/5/elements/2/config/primaryAction/label": {
+    "de": "Artikel anlegen",
+    "en": "Add item"
+  },
+  "/pages/5/elements/3/config/title": {
+    "de": "Artikel anlegen",
+    "en": "Add item"
+  },
+  "/pages/6/meta/title": {
+    "de": "Mitarbeiter",
+    "en": "Employees"
+  },
+  "/pages/6/meta/help": {
+    "de": "Hier pflegen Sie die Mitarbeiter. Links steht die Liste mit Filtern pro Spalte. Die Fristen für G41 (Höhentauglichkeit) und die Absturz-Unterweisung sehen Sie direkt in der Liste. Zeile anklicken, dann erscheinen rechts alle Angaben zum Bearbeiten und Speichern. Ohne Auswahl legt das Formular einen neuen Mitarbeiter an. Die Personalnummer (z. B. M01) vergeben Sie von Hand.",
+    "en": "This is where you maintain the employees. The list with per-column filters is on the left. The deadlines for G41 (fitness for work at heights) and fall-protection training are visible directly in the list. Click a row and all details appear on the right for editing and saving. With no selection, the form creates a new employee. You assign the personnel number (e.g. M01) by hand."
+  },
+  "/pages/6/elements/0/config/columns/0/title": {
+    "de": "Nr.",
+    "en": "No."
+  },
+  "/pages/6/elements/0/config/columns/1/title": {
+    "de": "Name",
+    "en": "Name"
+  },
+  "/pages/6/elements/0/config/columns/2/title": {
+    "de": "Rolle",
+    "en": "Role"
+  },
+  "/pages/6/elements/0/config/columns/3/title": {
+    "de": "Kolonne",
+    "en": "Crew"
+  },
+  "/pages/6/elements/0/config/columns/4/title": {
+    "de": "G41 bis",
+    "en": "G41 until"
+  },
+  "/pages/6/elements/0/config/columns/5/title": {
+    "de": "Unterw. bis",
+    "en": "Training until"
+  },
+  "/pages/6/elements/0/config/options/emptyText": {
+    "de": "Noch keine Mitarbeiter angelegt.",
+    "en": "No employees yet."
+  },
+  "/pages/6/elements/1/config/title": {
+    "de": "Details",
+    "en": "Details"
+  },
+  "/pages/6/elements/2/config/title": {
+    "de": "Mitarbeiter",
+    "en": "Employees"
+  },
+  "/pages/6/elements/2/config/description": {
+    "de": "Kolonnen, Stundensätze und Fristen für G41 und Absturz-Unterweisung.",
+    "en": "Crews, hourly rates and deadlines for G41 and fall-protection training."
+  },
+  "/pages/6/elements/2/config/primaryAction/label": {
+    "de": "Mitarbeiter anlegen",
+    "en": "Add employee"
+  },
+  "/pages/6/elements/3/config/title": {
+    "de": "Mitarbeiter anlegen",
+    "en": "Add employee"
+  },
+  "/pages/7/meta/title": {
+    "de": "Einsatzplanung",
+    "en": "Crew scheduling"
+  },
+  "/pages/7/meta/help": {
+    "de": "**Einsatzplanung** – Der Kalender öffnet als Wochenplan: je Kolonne eine Zeile, die Tage Montag bis Sonntag als Spalten, jeder Auftrag mit Termin als Balken von Termin Beginn bis Termin Ende; Wochenenden sind grau und werden ausgespart. Mit ‹ › blättern Sie um eine Woche, „Heute“ springt zurück; oben rechts schalten Sie auf Woche (alle Kolonnen zusammen) oder Monat um. Ein Klick auf einen Balken öffnet den Auftrag in einem Fenster – dort ändern Sie Termin, Kolonne oder Status und speichern; der Kalender zieht sofort nach. Ein Klick auf einen freien Tag legt einen neuen Auftrag an: Tag und Kolonne der Zeile sind schon eingetragen, Kunde und Titel ergänzen Sie, Status ist „Beauftragt“. Zum Umplanen ziehen Sie einen Balken mit der Maus auf einen anderen Tag – die Zahl der Arbeitstage bleibt dabei gleich, ein Wochenende wird übersprungen. In eine andere Kolonnen-Zeile gezogen, geht der Auftrag an diese Kolonne. Am rechten Rand des Balkens verlängern oder kürzen Sie den Einsatz. Auf dem Tablet erst kurz auf den Balken drücken, dann ziehen. Gespeichert wird sofort; klappt das nicht (etwa ohne Bearbeiten-Recht), springt der Balken zurück und eine Meldung nennt den Grund. Anlegen, Umplanen und Ändern dürfen Büro und Meister; wer die Seite nur lesen darf – etwa die Gesellen –, sieht denselben Plan, öffnet Aufträge ohne Speichern, und ein Klick auf einen freien Tag tut nichts. Gesetzliche Feiertage in Niedersachsen sind im Kalender benannt und frei wie das Wochenende: Ein Einsatz wird dort unterbrochen, und beim Ziehen zählt ein Feiertag nicht als Arbeitstag. Der Plan lädt nur die Aufträge der angezeigten Woche bzw. des Monats und beim Blättern die nächsten – so bleibt er auch nach Jahren mit vielen Aufträgen schnell und vollständig. Aufträge ohne Kolonne stehen in der Zeile „ohne Zuordnung“. Darunter listet „Noch nicht eingeplant“ Aufträge ohne Termin, die Status Beauftragt oder Angebot haben.",
+    "en": "**Crew scheduling** – The calendar opens as a weekly plan: one row per crew, the days Monday to Sunday as columns, and every job with a date as a bar from start date to end date; weekends are gray and left out. Use ‹ › to move by one week, “Today” jumps back; at the top right you switch to week (all crews together) or month. Clicking a bar opens the job in a window – there you change date, crew or status and save; the calendar updates immediately. Clicking a free day creates a new job: the day and the row's crew are already filled in, you add customer and title, and the status is “Awarded”. To reschedule, drag a bar with the mouse to another day – the number of working days stays the same, a weekend is skipped. Dragged into another crew's row, the job goes to that crew. At the right edge of the bar you lengthen or shorten the assignment. On a tablet, press the bar briefly first, then drag. Changes are saved immediately; if that fails (for example without edit permission), the bar jumps back and a message gives the reason. Office and master roofers may create, reschedule and change; anyone who may only read the page – such as the journeymen – sees the same plan, opens jobs without saving, and a click on a free day does nothing. Public holidays in Lower Saxony are named in the calendar and are off like the weekend: an assignment is interrupted there, and when dragging, a holiday does not count as a working day. The plan loads only the jobs of the displayed week or month and, when paging, the next ones – so it stays fast and complete even after years with many jobs. Jobs without a crew appear in the row “unassigned”. Below it, “Not yet scheduled” lists jobs without a date that have the status Awarded or Quote."
+  },
+  "/pages/7/elements/1/config/title": {
+    "de": "Noch nicht eingeplant",
+    "en": "Not yet scheduled"
+  },
+  "/pages/7/elements/1/config/columns/0/title": {
+    "de": "Auftrag",
+    "en": "Job"
+  },
+  "/pages/7/elements/1/config/columns/1/title": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/pages/7/elements/1/config/columns/2/title": {
+    "de": "Titel",
+    "en": "Title"
+  },
+  "/pages/7/elements/1/config/columns/3/title": {
+    "de": "Leistungsart",
+    "en": "Service type"
+  },
+  "/pages/7/elements/1/config/columns/4/title": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/7/elements/1/config/columns/5/title": {
+    "de": "Angebot am",
+    "en": "Quote date"
+  },
+  "/pages/7/elements/1/config/columns/6/title": {
+    "de": "Angebot netto",
+    "en": "Quote net"
+  },
+  "/pages/7/elements/1/config/options/emptyText": {
+    "de": "Alles eingeplant – keine offenen Aufträge ohne Termin.",
+    "en": "Everything scheduled – no open jobs without a date."
+  },
+  "/pages/7/elements/2/config/title": {
+    "de": "Auftrag",
+    "en": "Job"
+  },
+  "/pages/7/elements/3/config/fields/0/label": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/pages/7/elements/3/config/fields/1/label": {
+    "de": "Titel",
+    "en": "Title"
+  },
+  "/pages/7/elements/3/config/fields/2/label": {
+    "de": "Leistungsart",
+    "en": "Service type"
+  },
+  "/pages/7/elements/3/config/fields/3/label": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/7/elements/3/config/fields/4/label": {
+    "de": "Termin Beginn",
+    "en": "Start date"
+  },
+  "/pages/7/elements/3/config/fields/5/label": {
+    "de": "Termin Ende",
+    "en": "End date"
+  },
+  "/pages/7/elements/3/config/fields/6/label": {
+    "de": "Kolonne",
+    "en": "Crew"
+  },
+  "/pages/7/elements/3/config/fields/7/label": {
+    "de": "Notiz",
+    "en": "Note"
+  },
+  "/pages/7/elements/4/config/title": {
+    "de": "Einsatzplanung",
+    "en": "Crew scheduling"
+  },
+  "/pages/7/elements/4/config/description": {
+    "de": "Je Kolonne eine Zeile. Balken anklicken öffnet den Auftrag, Balken ziehen plant um, ein freier Tag legt einen neuen Auftrag an.",
+    "en": "One row per crew. Clicking a bar opens the job, dragging a bar reschedules, a free day creates a new job."
+  },
+  "/pages/7/elements/4/config/primaryAction/label": {
+    "de": "Auftrag anlegen",
+    "en": "Create job"
+  },
+  "/pages/8/meta/title": {
+    "de": "Rechnungen",
+    "en": "Invoices"
+  },
+  "/pages/8/meta/help": {
+    "de": "**Rechnungen** – Im Reiter **Alle Rechnungen** stehen alle Rechnungen, neueste zuerst; überfällige (fällig vor heute, nicht bezahlt oder storniert) sind rot hinterlegt. Am Tablet zeigt die Liste nur Nummer und Kunde, die übrigen Angaben öffnen Sie mit dem Pfeil vor der Zeile. Zeile anklicken, dann erscheint darunter das Formular: dort Status, „Bezahlt am“ und Bemerkung ändern und speichern. Rechnungen werden nie gelöscht, damit die Nummern lückenlos bleiben – stornieren Sie über den Status „Storniert“.\n\n**Rechnung aus Auftrag erzeugen:** Oben rechts auf „Rechnung aus Auftrag erzeugen“ klicken (oder den Reiter **Fertige Aufträge** öffnen), beim gewünschten Auftrag auf „Rechnung erzeugen“ klicken und bestätigen. Es entsteht eine Rechnung als Entwurf (Datum heute, fällig in 14 Tagen); der Auftrag steht danach auf „Abgerechnet“.\n\n**Festschreiben und PDF:** Bei einem Entwurf schreibt „Festschreiben“ die Rechnung fest (E-Rechnung wird geprüft, Beleg acht Jahre aufbewahrt, danach sind Beträge, Kunde und Datum unveränderlich). „Als PDF“ erzeugt die druckbare Rechnung.",
+    "en": "**Invoices** – The **All invoices** tab lists all invoices, newest first; overdue ones (due before today, not paid or canceled) are highlighted in red. On a tablet the list shows only number and customer; open the other details with the arrow in front of the row. Click a row and the form appears below: change and save status, “Paid on” and remark there. Invoices are never deleted so that the numbers stay gap-free – cancel via the status “Canceled”.\n\n**Create invoice from job:** Click “Create invoice from job” at the top right (or open the **Finished jobs** tab), click “Create invoice” on the desired job and confirm. An invoice is created as a draft (date today, due in 14 days); the job is then set to “Invoiced”.\n\n**Lock and PDF:** For a draft, “Lock” locks the invoice (the e-invoice is checked and the document is retained for eight years; after that, amounts, customer and date can no longer be changed). “As PDF” creates the printable invoice."
+  },
+  "/pages/8/elements/0/config/title": {
+    "de": "Alle Rechnungen",
+    "en": "All invoices"
+  },
+  "/pages/8/elements/0/config/columns/0/title": {
+    "de": "Schlüssel",
+    "en": "Key"
+  },
+  "/pages/8/elements/0/config/columns/1/title": {
+    "de": "Nr.",
+    "en": "No."
+  },
+  "/pages/8/elements/0/config/columns/2/title": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/pages/8/elements/0/config/columns/3/title": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/pages/8/elements/0/config/columns/4/title": {
+    "de": "Auftrag",
+    "en": "Job"
+  },
+  "/pages/8/elements/0/config/columns/5/title": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "/pages/8/elements/0/config/columns/6/title": {
+    "de": "Brutto",
+    "en": "Gross"
+  },
+  "/pages/8/elements/0/config/columns/7/title": {
+    "de": "Fällig am",
+    "en": "Due on"
+  },
+  "/pages/8/elements/0/config/columns/8/title": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/8/elements/0/config/columns/9/title": {
+    "de": "E-Rechnung",
+    "en": "E-invoice"
+  },
+  "/pages/8/elements/0/config/columns/10/title": {
+    "de": "Beleg-Adresse",
+    "en": "Document address"
+  },
+  "/pages/8/elements/0/config/columns/11/title": {
+    "de": "Festgeschrieben",
+    "en": "Locked"
+  },
+  "/pages/8/elements/0/config/columns/12/title": {
+    "de": "Überfällig",
+    "en": "Overdue"
+  },
+  "/pages/8/elements/0/config/options/emptyText": {
+    "de": "Noch keine Rechnungen.",
+    "en": "No invoices yet."
+  },
+  "/pages/8/elements/0/config/options/rowActions/0/label": {
+    "de": "Als PDF",
+    "en": "As PDF"
+  },
+  "/pages/8/elements/0/config/options/rowActions/1/label": {
+    "de": "Festschreiben",
+    "en": "Lock"
+  },
+  "/pages/8/elements/0/config/options/rowActions/1/confirm/text": {
+    "de": "Sie wird als E-Rechnung geprüft und acht Jahre aufbewahrt. Danach lassen sich Beträge, Kunde und Datum nicht mehr ändern; korrigiert wird per Storno.",
+    "en": "It is checked as an e-invoice and kept for eight years. After that, amounts, customer and date can no longer be changed; corrections are made by credit note."
+  },
+  "/pages/8/elements/0/config/options/rowActions/1/confirm/title": {
+    "de": "Rechnung ${row.rechnung_nr} festschreiben?",
+    "en": "Lock invoice ${row.rechnung_nr}?"
+  },
+  "/pages/8/elements/1/config/title": {
+    "de": "Rechnung bearbeiten",
+    "en": "Edit invoice"
+  },
+  "/pages/8/elements/2/config/title": {
+    "de": "Rechnung aus Auftrag erzeugen – fertige Aufträge",
+    "en": "Create invoice from job – finished jobs"
+  },
+  "/pages/8/elements/2/config/columns/0/title": {
+    "de": "Schlüssel",
+    "en": "Key"
+  },
+  "/pages/8/elements/2/config/columns/1/title": {
+    "de": "Auftrag",
+    "en": "Job"
+  },
+  "/pages/8/elements/2/config/columns/2/title": {
+    "de": "Titel",
+    "en": "Title"
+  },
+  "/pages/8/elements/2/config/columns/3/title": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/pages/8/elements/2/config/columns/4/title": {
+    "de": "Abnahme",
+    "en": "Acceptance"
+  },
+  "/pages/8/elements/2/config/columns/5/title": {
+    "de": "Offene Zusatzarbeiten",
+    "en": "Open extra work"
+  },
+  "/pages/8/elements/2/config/options/emptyText": {
+    "de": "Keine fertigen Aufträge – alles abgerechnet.",
+    "en": "No finished jobs – everything invoiced."
+  },
+  "/pages/8/elements/2/config/options/rowActions/0/label": {
+    "de": "Rechnung erzeugen",
+    "en": "Create invoice"
+  },
+  "/pages/8/elements/2/config/options/rowActions/0/confirm/text": {
+    "de": "Für Auftrag ${row.auftrag_nr} wird eine Rechnung (Entwurf) angelegt und der Auftrag auf Abgerechnet gesetzt.",
+    "en": "An invoice (draft) is created for job ${row.auftrag_nr} and the job is set to Invoiced."
+  },
+  "/pages/8/elements/2/config/options/rowActions/0/confirm/title": {
+    "de": "Rechnung erzeugen?",
+    "en": "Create invoice?"
+  },
+  "/pages/8/elements/3/config/title": {
+    "de": "Rechnungen",
+    "en": "Invoices"
+  },
+  "/pages/8/elements/3/config/description": {
+    "de": "Alle Rechnungen, neueste zuerst – überfällige sind rot. Storniert wird über den Status, gelöscht wird nie.",
+    "en": "All invoices, newest first – overdue ones are red. Cancel via the status; nothing is ever deleted."
+  },
+  "/pages/8/elements/3/config/primaryAction/label": {
+    "de": "Rechnung aus Auftrag erzeugen",
+    "en": "Create invoice from job"
+  },
+  "/pages/8/elements/4/config/tabs/0/label": {
+    "de": "Alle Rechnungen",
+    "en": "All invoices"
+  },
+  "/pages/8/elements/4/config/tabs/1/label": {
+    "de": "Fertige Aufträge",
+    "en": "Finished jobs"
+  },
+  "/pages/9/meta/title": {
+    "de": "Fahrzeuge & Geräte",
+    "en": "Vehicles & equipment"
+  },
+  "/pages/9/meta/help": {
+    "de": "Hier verwalten Sie Fahrzeuge, Leitern, Gerüste, Aufzüge, PSA und Maschinen. Links die Liste (über die Spaltenköpfe filtern): Zeile anklicken, dann erscheint rechts das Gerät zum Bearbeiten. Ohne Auswahl legt das Formular ein neues Gerät an. Achten Sie auf die nächste Prüfung (TÜV, UVV, Sachkundigenprüfung) und den Zustand.",
+    "en": "This is where you manage vehicles, ladders, scaffolding, hoists, PPE and machines. The list is on the left (filter via the column headers): click a row and the item appears on the right for editing. With no selection, the form creates a new item. Keep an eye on the next inspection (TÜV, UVV, expert inspection) and the condition."
+  },
+  "/pages/9/elements/0/config/columns/0/title": {
+    "de": "Nr.",
+    "en": "No."
+  },
+  "/pages/9/elements/0/config/columns/1/title": {
+    "de": "Bezeichnung",
+    "en": "Name"
+  },
+  "/pages/9/elements/0/config/columns/2/title": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "/pages/9/elements/0/config/columns/3/title": {
+    "de": "Nächste Prüfung",
+    "en": "Next inspection"
+  },
+  "/pages/9/elements/0/config/columns/4/title": {
+    "de": "Zustand",
+    "en": "Condition"
+  },
+  "/pages/9/elements/0/config/columns/4/formatter/params/labels/gut": {
+    "de": "Gut",
+    "en": "Good"
+  },
+  "/pages/9/elements/0/config/columns/4/formatter/params/labels/reparaturbedürftig": {
+    "de": "Reparaturbedürftig",
+    "en": "Needs repair"
+  },
+  "/pages/9/elements/0/config/columns/4/formatter/params/labels/gesperrt": {
+    "de": "Gesperrt",
+    "en": "Out of service"
+  },
+  "/pages/9/elements/0/config/options/emptyText": {
+    "de": "Noch keine Fahrzeuge oder Geräte erfasst.",
+    "en": "No vehicles or equipment recorded yet."
+  },
+  "/pages/9/elements/1/config/title": {
+    "de": "Details",
+    "en": "Details"
+  },
+  "/pages/9/elements/2/config/title": {
+    "de": "Fahrzeuge & Geräte",
+    "en": "Vehicles & equipment"
+  },
+  "/pages/9/elements/2/config/description": {
+    "de": "Fahrzeuge, Leitern, Gerüste und PSA mit nächster Prüfung und Zustand.",
+    "en": "Vehicles, ladders, scaffolding and PPE with next inspection and condition."
+  },
+  "/pages/9/elements/2/config/primaryAction/label": {
+    "de": "Gerät anlegen",
+    "en": "Add equipment"
+  },
+  "/pages/9/elements/3/config/title": {
+    "de": "Gerät anlegen",
+    "en": "Add equipment"
+  },
+  "/pages/10/meta/title": {
+    "de": "Zeiten & Zeitkonten",
+    "en": "Times & time accounts"
+  },
+  "/pages/10/meta/help": {
+    "de": "**Zeiten & Zeitkonten** – Oben wählen Sie den **Monat** (ohne Auswahl gilt der aktuelle Monat). Die Übersicht zeigt je aktivem Mitarbeiter die Stunden nach Art (Arbeit, Fahrt, Regie, Schlechtwetter, Urlaub, Krank, Berufsschule), die Summe (Ist), das Soll (Wochenstunden ÷ 5 × Arbeitstage Mo–Fr des Monats, ohne Feiertage) und den Saldo (Ist − Soll); ein negativer Saldo ist rot. Die Kennzahl daneben weist die **Schlechtwetterstunden** des Monats aus – die Grundlage für das Saison-Kurzarbeitergeld. Darunter stehen alle Zeitbuchungen: über die Filter in den Spaltenköpfen suchen (Datum, Mitarbeiter, Auftrag, Art, Stunden, Erfasst über); Datum, Art, Stunden, Erfasst über und Notiz lassen sich direkt in der Zelle korrigieren.",
+    "en": "**Times & time accounts** – At the top you choose the **month** (with no selection, the current month applies). The overview shows for each active employee the hours by type (work, travel, time and materials (T&M), bad weather, vacation, sick, vocational school), the total (actual), the target (weekly hours ÷ 5 × working days Mon–Fri of the month, excluding public holidays) and the balance (actual − target); a negative balance is red. The figure next to it shows the month's **bad-weather hours** – the basis for seasonal short-time work allowance. Below are all time entries: search with the filters in the column headers (date, employee, job, type, hours, recorded via); date, type, hours, recorded via and note can be corrected directly in the cell."
+  },
+  "/pages/10/elements/0/config/label": {
+    "de": "Monat",
+    "en": "Month"
+  },
+  "/pages/10/elements/0/config/placeholder": {
+    "de": "Aktueller Monat",
+    "en": "Current month"
+  },
+  "/pages/10/elements/1/config/title": {
+    "de": "Zeitkonto je Mitarbeiter im Monat (Stunden)",
+    "en": "Time account per employee in the month (hours)"
+  },
+  "/pages/10/elements/1/config/columns/0/title": {
+    "de": "Mitarbeiter",
+    "en": "Employee"
+  },
+  "/pages/10/elements/1/config/columns/1/title": {
+    "de": "Arbeit",
+    "en": "Work"
+  },
+  "/pages/10/elements/1/config/columns/2/title": {
+    "de": "Fahrt",
+    "en": "Travel"
+  },
+  "/pages/10/elements/1/config/columns/3/title": {
+    "de": "Regie",
+    "en": "T&M"
+  },
+  "/pages/10/elements/1/config/columns/4/title": {
+    "de": "Schlechtwetter",
+    "en": "Bad weather"
+  },
+  "/pages/10/elements/1/config/columns/5/title": {
+    "de": "Urlaub",
+    "en": "Vacation"
+  },
+  "/pages/10/elements/1/config/columns/6/title": {
+    "de": "Krank",
+    "en": "Sick"
+  },
+  "/pages/10/elements/1/config/columns/7/title": {
+    "de": "Berufsschule",
+    "en": "School"
+  },
+  "/pages/10/elements/1/config/columns/8/title": {
+    "de": "Summe (Ist)",
+    "en": "Total (actual)"
+  },
+  "/pages/10/elements/1/config/columns/9/title": {
+    "de": "Soll",
+    "en": "Target"
+  },
+  "/pages/10/elements/1/config/columns/10/title": {
+    "de": "Saldo",
+    "en": "Balance"
+  },
+  "/pages/10/elements/1/config/options/emptyText": {
+    "de": "Keine aktiven Mitarbeiter.",
+    "en": "No active employees."
+  },
+  "/pages/10/elements/2/config/label": {
+    "de": "Schlechtwetterstunden im Monat",
+    "en": "Bad-weather hours in the month"
+  },
+  "/pages/10/elements/2/config/subtitle": {
+    "de": "Grundlage für das Saison-Kurzarbeitergeld",
+    "en": "Basis for the seasonal short-time work allowance"
+  },
+  "/pages/10/elements/3/config/title": {
+    "de": "Alle Zeitbuchungen",
+    "en": "All time entries"
+  },
+  "/pages/10/elements/3/config/columns/0/title": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/pages/10/elements/3/config/columns/1/title": {
+    "de": "Mitarbeiter",
+    "en": "Employee"
+  },
+  "/pages/10/elements/3/config/columns/2/title": {
+    "de": "Auftrag",
+    "en": "Job"
+  },
+  "/pages/10/elements/3/config/columns/3/title": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "/pages/10/elements/3/config/columns/4/title": {
+    "de": "Stunden",
+    "en": "Hours"
+  },
+  "/pages/10/elements/3/config/columns/5/title": {
+    "de": "Erfasst über",
+    "en": "Recorded via"
+  },
+  "/pages/10/elements/3/config/columns/6/title": {
+    "de": "Notiz",
+    "en": "Note"
+  },
+  "/pages/10/elements/3/config/options/emptyText": {
+    "de": "Keine Zeitbuchungen gefunden.",
+    "en": "No time entries found."
+  },
+  "/pages/10/elements/4/config/title": {
+    "de": "Zeiten & Zeitkonten",
+    "en": "Times & time accounts"
+  },
+  "/pages/10/elements/4/config/description": {
+    "de": "Stunden je Mitarbeiter und Art im gewählten Monat mit Soll und Saldo – dazu alle Zeitbuchungen.",
+    "en": "Hours per employee and type in the selected month with target and balance – plus all time entries."
+  },
+  "/pages/10/elements/4/config/primaryAction/label": {
+    "de": "Zeiten buchen",
+    "en": "Book times"
+  },
+  "/pages/10/elements/5/config/tabs/0/label": {
+    "de": "Zeitkonto im Monat",
+    "en": "Time account in the month"
+  },
+  "/pages/10/elements/5/config/tabs/1/label": {
+    "de": "Alle Zeitbuchungen",
+    "en": "All time entries"
+  },
+  "/pages/11/meta/title": {
+    "de": "Wartungsverträge",
+    "en": "Maintenance"
+  },
+  "/pages/11/meta/help": {
+    "de": "Hier verwalten Sie die Wartungsverträge. Links steht die Liste; mit den Filtern über den Spalten suchen Sie nach Nummer, Kunde, Leistung, Fälligkeit oder Preis. Ein Klick auf eine Zeile lädt den Vertrag rechts ins Formular, dort ändern Sie ihn und speichern. Ohne Auswahl legt das Formular einen neuen Vertrag an; die Nummer (W-001 …) wird automatisch vergeben.",
+    "en": "This is where you manage the maintenance contracts. The list is on the left; use the filters above the columns to search by number, customer, service, due date or price. Clicking a row loads the contract into the form on the right, where you change it and save. With no selection, the form creates a new contract; the number (W-001 …) is assigned automatically."
+  },
+  "/pages/11/elements/0/config/columns/0/title": {
+    "de": "Nr.",
+    "en": "No."
+  },
+  "/pages/11/elements/0/config/columns/1/title": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/pages/11/elements/0/config/columns/2/title": {
+    "de": "Leistung",
+    "en": "Service"
+  },
+  "/pages/11/elements/0/config/columns/3/title": {
+    "de": "Nächste Fälligkeit",
+    "en": "Next due date"
+  },
+  "/pages/11/elements/0/config/columns/4/title": {
+    "de": "Preis netto (€)",
+    "en": "Price net (€)"
+  },
+  "/pages/11/elements/0/config/options/emptyText": {
+    "de": "Noch keine Wartungsverträge – „Vertrag anlegen“ erfasst den ersten.",
+    "en": "No maintenance contracts yet – “Add contract” records the first one."
+  },
+  "/pages/11/elements/1/config/title": {
+    "de": "Details",
+    "en": "Details"
+  },
+  "/pages/11/elements/2/config/title": {
+    "de": "Wartungsverträge",
+    "en": "Maintenance contracts"
+  },
+  "/pages/11/elements/2/config/description": {
+    "de": "Laufende Verträge mit nächster Fälligkeit und Preis.",
+    "en": "Running contracts with next due date and price."
+  },
+  "/pages/11/elements/2/config/primaryAction/label": {
+    "de": "Vertrag anlegen",
+    "en": "Add contract"
+  },
+  "/pages/11/elements/3/config/title": {
+    "de": "Wartungsvertrag anlegen",
+    "en": "Add maintenance contract"
+  },
+  "/pages/12/meta/title": {
+    "de": "Auswertung",
+    "en": "Reports"
+  },
+  "/pages/12/meta/help": {
+    "de": "**Auswertung** – Oben der Umsatz je Rechnungsmonat (netto, ohne stornierte Rechnungen) und die Aufträge nach Status (Balken = Summe Angebot netto, die Anzahl steht in Klammern am Status). Die Tabelle „Nachkalkulation“ vergleicht für fertige, abgerechnete und bezahlte Aufträge Soll und Ist: Stunden (Arbeit, Fahrt, Regie), Material zu EK-Preisen und Lohnkosten (Ist-Stunden × Kostensatz des Mitarbeiters). Deckungsbeitrag = Angebot netto − Lohnkosten − Ist-Material. Aufträge mit mehr als 10 % Stundenüberschreitung sind rot. Das letzte Diagramm zeigt die gebuchten Stunden je Monat nach Arbeit, Schlechtwetter und Urlaub/Krank.",
+    "en": "**Reports** – At the top are the revenue per invoice month (net, excluding canceled invoices) and the jobs by status (bar = total quote net, the count is in brackets next to the status). The “Job costing” table compares target and actual for finished, invoiced and paid jobs: hours (work, travel, time and materials), material at purchase prices and labor costs (actual hours × the employee's cost rate). Contribution margin = quote net − labor costs − actual material. Jobs with more than 10 % hours overrun are red. The last chart shows the hours booked per month by work, bad weather and vacation/sick."
+  },
+  "/pages/12/elements/0/config/title": {
+    "de": "Umsatz je Monat (netto, ohne Stornierte)",
+    "en": "Revenue per month (net, excluding canceled)"
+  },
+  "/pages/12/elements/0/config/datasetColumns/0/label": {
+    "de": "Umsatz netto (€)",
+    "en": "Revenue net (€)"
+  },
+  "/pages/12/elements/1/config/title": {
+    "de": "Aufträge nach Status (Anzahl) · Summe Angebot netto",
+    "en": "Jobs by status (count) · total quote net"
+  },
+  "/pages/12/elements/1/config/datasetColumns/0/label": {
+    "de": "Summe Angebot netto (€)",
+    "en": "Total quote net (€)"
+  },
+  "/pages/12/elements/2/config/title": {
+    "de": "Nachkalkulation abgeschlossener Aufträge",
+    "en": "Job costing for completed jobs"
+  },
+  "/pages/12/elements/2/config/columns/0/title": {
+    "de": "Nr.",
+    "en": "No."
+  },
+  "/pages/12/elements/2/config/columns/1/title": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/pages/12/elements/2/config/columns/2/title": {
+    "de": "Leistungsart",
+    "en": "Service type"
+  },
+  "/pages/12/elements/2/config/columns/3/title": {
+    "de": "Angebot netto",
+    "en": "Quote net"
+  },
+  "/pages/12/elements/2/config/columns/4/title": {
+    "de": "Soll-Std.",
+    "en": "Target h"
+  },
+  "/pages/12/elements/2/config/columns/5/title": {
+    "de": "Ist-Std.",
+    "en": "Actual h"
+  },
+  "/pages/12/elements/2/config/columns/6/title": {
+    "de": "Abw.",
+    "en": "Dev."
+  },
+  "/pages/12/elements/2/config/columns/7/title": {
+    "de": "Soll-Material",
+    "en": "Target material"
+  },
+  "/pages/12/elements/2/config/columns/8/title": {
+    "de": "Ist-Material",
+    "en": "Actual material"
+  },
+  "/pages/12/elements/2/config/columns/9/title": {
+    "de": "Lohnkosten Ist",
+    "en": "Labor (actual)"
+  },
+  "/pages/12/elements/2/config/columns/10/title": {
+    "de": "Deckungsbeitrag",
+    "en": "Contribution margin"
+  },
+  "/pages/12/elements/2/config/options/emptyText": {
+    "de": "Noch keine abgeschlossenen Aufträge.",
+    "en": "No completed jobs yet."
+  },
+  "/pages/12/elements/3/config/title": {
+    "de": "Stunden nach Art je Monat",
+    "en": "Hours by type per month"
+  },
+  "/pages/12/elements/3/config/datasetColumns/0/label": {
+    "de": "Arbeit (inkl. Fahrt/Regie)",
+    "en": "Work (incl. travel/time & materials)"
+  },
+  "/pages/12/elements/3/config/datasetColumns/1/label": {
+    "de": "Schlechtwetter",
+    "en": "Bad weather"
+  },
+  "/pages/12/elements/3/config/datasetColumns/2/label": {
+    "de": "Urlaub/Krank",
+    "en": "Vacation/sick"
+  },
+  "/pages/12/elements/4/config/title": {
+    "de": "Auswertung",
+    "en": "Reports"
+  },
+  "/pages/12/elements/4/config/description": {
+    "de": "Umsatz, Auftragsbestand, Nachkalkulation und Stunden – was der Betrieb tatsächlich verdient hat.",
+    "en": "Revenue, order backlog, job costing and hours – what the business has actually earned."
+  },
+  "/pages/12/elements/4/config/primaryAction/label": {
+    "de": "Zu den Rechnungen",
+    "en": "To the invoices"
+  },
+  "/pages/13/meta/title": {
+    "de": "Stammdaten",
+    "en": "Master data"
+  },
+  "/pages/13/meta/help": {
+    "de": "Kunden, Dachobjekte, Material, Mitarbeiter, Fahrzeuge & Geräte und Wartungsverträge.",
+    "en": "Customers, properties, material, employees, vehicles & equipment and maintenance contracts."
+  },
+  "/pages/13/elements/0/config/title": {
+    "de": "Stammdaten",
+    "en": "Master data"
+  },
+  "/pages/13/elements/0/config/description": {
+    "de": "Die Grunddaten des Betriebs – die Kacheln zeigen, wo etwas zu tun ist, die Liste darunter führt in jeden Bereich.",
+    "en": "The business's basic data – the tiles show where something needs doing, the list below leads into each area."
+  },
+  "/pages/13/elements/0/config/primaryAction/label": {
+    "de": "Kunden pflegen",
+    "en": "Maintain customers"
+  },
+  "/pages/13/elements/1/config/label": {
+    "de": "Material knapp",
+    "en": "Material running low"
+  },
+  "/pages/13/elements/1/config/subtitle": {
+    "de": "unter Mindestbestand, von ${row.gesamt} Artikeln",
+    "en": "below minimum stock, of ${row.gesamt} items"
+  },
+  "/pages/13/elements/2/config/label": {
+    "de": "Nachweise fällig",
+    "en": "Certificates due"
+  },
+  "/pages/13/elements/2/config/subtitle": {
+    "de": "in 30 Tagen, ${row.abgelaufen} abgelaufen",
+    "en": "in 30 days, ${row.abgelaufen} expired"
+  },
+  "/pages/13/elements/3/config/label": {
+    "de": "Geräteprüfungen",
+    "en": "Equipment inspections"
+  },
+  "/pages/13/elements/3/config/subtitle": {
+    "de": "in 30 Tagen, ${row.abgelaufen} überfällig",
+    "en": "in 30 days, ${row.abgelaufen} overdue"
+  },
+  "/pages/13/elements/4/config/label": {
+    "de": "Wartungen fällig",
+    "en": "Maintenance due"
+  },
+  "/pages/13/elements/4/config/subtitle": {
+    "de": "in 30 Tagen, ${row.abgelaufen} überfällig",
+    "en": "in 30 days, ${row.abgelaufen} overdue"
+  },
+  "/pages/13/elements/5/config/title": {
+    "de": "Bereiche der Stammdaten – Zeile anklicken, um sie zu öffnen",
+    "en": "Master data areas – click a row to open"
+  },
+  "/pages/13/elements/5/config/columns/0/title": {
+    "de": "Bereich",
+    "en": "Area"
+  },
+  "/pages/13/elements/5/config/columns/1/title": {
+    "de": "Einträge",
+    "en": "Entries"
+  },
+  "/pages/13/elements/5/config/columns/2/title": {
+    "de": "Stand",
+    "en": "Status"
+  },
+  "/pages/13/elements/5/config/columns/3/title": {
+    "de": "Ziel",
+    "en": "Target"
+  },
+  "/pages/13/elements/5/config/options/emptyText": {
+    "de": "Keine Stammdaten vorhanden.",
+    "en": "No master data available."
+  },
+  "/recordSchemas/0/fields/0/label": {
+    "de": "Auftrags-Nr.",
+    "en": "Job no."
+  },
+  "/recordSchemas/0/fields/1/label": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/recordSchemas/0/fields/2/label": {
+    "de": "Dachobjekt",
+    "en": "Property"
+  },
+  "/recordSchemas/0/fields/3/label": {
+    "de": "Titel",
+    "en": "Title"
+  },
+  "/recordSchemas/0/fields/4/label": {
+    "de": "Leistungsart",
+    "en": "Service type"
+  },
+  "/recordSchemas/0/fields/5/label": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/recordSchemas/0/fields/6/label": {
+    "de": "Eingang am",
+    "en": "Received on"
+  },
+  "/recordSchemas/0/fields/7/label": {
+    "de": "Angebot am",
+    "en": "Quote date"
+  },
+  "/recordSchemas/0/fields/8/label": {
+    "de": "Termin Beginn",
+    "en": "Start date"
+  },
+  "/recordSchemas/0/fields/9/label": {
+    "de": "Termin Ende",
+    "en": "End date"
+  },
+  "/recordSchemas/0/fields/10/label": {
+    "de": "Abnahme am",
+    "en": "Accepted on"
+  },
+  "/recordSchemas/0/fields/11/label": {
+    "de": "Kolonne",
+    "en": "Crew"
+  },
+  "/recordSchemas/0/fields/12/label": {
+    "de": "Angebot netto (EUR)",
+    "en": "Quote net (EUR)"
+  },
+  "/recordSchemas/0/fields/13/label": {
+    "de": "Soll-Stunden",
+    "en": "Target hours"
+  },
+  "/recordSchemas/0/fields/14/label": {
+    "de": "Soll-Material (EUR)",
+    "en": "Target material (EUR)"
+  },
+  "/recordSchemas/0/fields/15/label": {
+    "de": "Gewährleistung bis",
+    "en": "Warranty until"
+  },
+  "/recordSchemas/0/fields/16/label": {
+    "de": "Lohnanteil nach §35a ausweisen",
+    "en": "Show labor share under §35a"
+  },
+  "/recordSchemas/0/fields/17/label": {
+    "de": "Notiz",
+    "en": "Note"
+  },
+  "/recordSchemas/1/fields/0/label": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/recordSchemas/1/fields/1/label": {
+    "de": "Auftrag",
+    "en": "Job"
+  },
+  "/recordSchemas/1/fields/2/label": {
+    "de": "Kolonne",
+    "en": "Crew"
+  },
+  "/recordSchemas/1/fields/3/label": {
+    "de": "Wetter",
+    "en": "Weather"
+  },
+  "/recordSchemas/1/fields/3/valueMeanings/sonnig": {
+    "de": "Sonnig",
+    "en": "Sunny"
+  },
+  "/recordSchemas/1/fields/3/valueMeanings/bewölkt": {
+    "de": "Bewölkt",
+    "en": "Cloudy"
+  },
+  "/recordSchemas/1/fields/3/valueMeanings/Regen": {
+    "de": "Regen",
+    "en": "Rain"
+  },
+  "/recordSchemas/1/fields/3/valueMeanings/Sturm": {
+    "de": "Sturm",
+    "en": "Storm"
+  },
+  "/recordSchemas/1/fields/3/valueMeanings/Frost": {
+    "de": "Frost",
+    "en": "Frost"
+  },
+  "/recordSchemas/1/fields/3/valueMeanings/Schnee": {
+    "de": "Schnee",
+    "en": "Snow"
+  },
+  "/recordSchemas/1/fields/4/label": {
+    "de": "Tätigkeit (was wurde gemacht)",
+    "en": "Activity (what was done)"
+  },
+  "/recordSchemas/1/fields/5/label": {
+    "de": "Baufortschritt (%)",
+    "en": "Construction progress (%)"
+  },
+  "/recordSchemas/1/fields/6/label": {
+    "de": "Mängel / Auffälligkeiten am Dach",
+    "en": "Defects / irregularities on the roof"
+  },
+  "/recordSchemas/1/fields/7/label": {
+    "de": "Fotos (Dateiname / Link)",
+    "en": "Photos (file name / link)"
+  },
+  "/recordSchemas/1/fields/8/label": {
+    "de": "Erfasst von",
+    "en": "Recorded by"
+  },
+  "/recordSchemas/2/fields/0/label": {
+    "de": "Inventar-Nr.",
+    "en": "Inventory no."
+  },
+  "/recordSchemas/2/fields/1/label": {
+    "de": "Bezeichnung",
+    "en": "Name"
+  },
+  "/recordSchemas/2/fields/2/label": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "/recordSchemas/2/fields/3/label": {
+    "de": "Kennzeichen",
+    "en": "License plate"
+  },
+  "/recordSchemas/2/fields/4/label": {
+    "de": "Nächste Prüfung (TÜV / UVV / Sachkundigenprüfung)",
+    "en": "Next inspection (TÜV / UVV / expert inspection)"
+  },
+  "/recordSchemas/2/fields/5/label": {
+    "de": "Prüfart",
+    "en": "Inspection type"
+  },
+  "/recordSchemas/2/fields/6/label": {
+    "de": "Zustand",
+    "en": "Condition"
+  },
+  "/recordSchemas/2/fields/6/valueMeanings/gut": {
+    "de": "Gut",
+    "en": "Good"
+  },
+  "/recordSchemas/2/fields/6/valueMeanings/reparaturbedürftig": {
+    "de": "Reparaturbedürftig",
+    "en": "Needs repair"
+  },
+  "/recordSchemas/2/fields/6/valueMeanings/gesperrt": {
+    "de": "Gesperrt",
+    "en": "Out of service"
+  },
+  "/recordSchemas/2/fields/7/label": {
+    "de": "Standort",
+    "en": "Location"
+  },
+  "/recordSchemas/3/fields/0/label": {
+    "de": "Kunden-Nr.",
+    "en": "Customer no."
+  },
+  "/recordSchemas/3/fields/1/label": {
+    "de": "Kundenart",
+    "en": "Customer type"
+  },
+  "/recordSchemas/3/fields/2/label": {
+    "de": "Name / Firma",
+    "en": "Name / company"
+  },
+  "/recordSchemas/3/fields/3/label": {
+    "de": "Ansprechpartner",
+    "en": "Contact person"
+  },
+  "/recordSchemas/3/fields/4/label": {
+    "de": "Straße und Hausnummer",
+    "en": "Street and house number"
+  },
+  "/recordSchemas/3/fields/5/label": {
+    "de": "PLZ",
+    "en": "Postal code"
+  },
+  "/recordSchemas/3/fields/6/label": {
+    "de": "Ort",
+    "en": "Location"
+  },
+  "/recordSchemas/3/fields/7/label": {
+    "de": "Telefon",
+    "en": "Phone"
+  },
+  "/recordSchemas/3/fields/8/label": {
+    "de": "E-Mail",
+    "en": "Email"
+  },
+  "/recordSchemas/3/fields/9/label": {
+    "de": "Notiz",
+    "en": "Note"
+  },
+  "/recordSchemas/3/fields/10/label": {
+    "de": "USt-IdNr.",
+    "en": "VAT ID"
+  },
+  "/recordSchemas/3/fields/11/label": {
+    "de": "Leitweg-ID (öffentliche Auftraggeber)",
+    "en": "Leitweg-ID (public clients)"
+  },
+  "/recordSchemas/4/fields/0/label": {
+    "de": "Artikelnr.",
+    "en": "Item no."
+  },
+  "/recordSchemas/4/fields/1/label": {
+    "de": "Bezeichnung",
+    "en": "Name"
+  },
+  "/recordSchemas/4/fields/2/label": {
+    "de": "Kategorie",
+    "en": "Category"
+  },
+  "/recordSchemas/4/fields/3/label": {
+    "de": "Einheit",
+    "en": "Unit"
+  },
+  "/recordSchemas/4/fields/4/label": {
+    "de": "EK-Preis (EUR)",
+    "en": "Purchase price (EUR)"
+  },
+  "/recordSchemas/4/fields/5/label": {
+    "de": "VK-Preis (EUR)",
+    "en": "Sales price (EUR)"
+  },
+  "/recordSchemas/4/fields/6/label": {
+    "de": "Lagerbestand",
+    "en": "Stock"
+  },
+  "/recordSchemas/4/fields/7/label": {
+    "de": "Mindestbestand",
+    "en": "Minimum stock"
+  },
+  "/recordSchemas/4/fields/8/label": {
+    "de": "Lieferant",
+    "en": "Supplier"
+  },
+  "/recordSchemas/5/fields/0/label": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/recordSchemas/5/fields/1/label": {
+    "de": "Auftrag",
+    "en": "Job"
+  },
+  "/recordSchemas/5/fields/2/label": {
+    "de": "Material",
+    "en": "Material"
+  },
+  "/recordSchemas/5/fields/3/label": {
+    "de": "Menge",
+    "en": "Quantity"
+  },
+  "/recordSchemas/5/fields/4/label": {
+    "de": "Notiz",
+    "en": "Note"
+  },
+  "/recordSchemas/6/fields/0/label": {
+    "de": "Personalnr.",
+    "en": "Personnel no."
+  },
+  "/recordSchemas/6/fields/1/label": {
+    "de": "Name",
+    "en": "Name"
+  },
+  "/recordSchemas/6/fields/2/label": {
+    "de": "Rolle",
+    "en": "Role"
+  },
+  "/recordSchemas/6/fields/3/label": {
+    "de": "Kolonne",
+    "en": "Crew"
+  },
+  "/recordSchemas/6/fields/4/label": {
+    "de": "Telefon",
+    "en": "Phone"
+  },
+  "/recordSchemas/6/fields/5/label": {
+    "de": "Eintritt",
+    "en": "Joined"
+  },
+  "/recordSchemas/6/fields/6/label": {
+    "de": "Wochenstunden (Soll)",
+    "en": "Weekly hours (target)"
+  },
+  "/recordSchemas/6/fields/7/label": {
+    "de": "Kostensatz (EUR/Std)",
+    "en": "Cost rate (EUR/h)"
+  },
+  "/recordSchemas/6/fields/8/label": {
+    "de": "Verrechnungssatz (EUR/Std)",
+    "en": "Billing rate (EUR/h)"
+  },
+  "/recordSchemas/6/fields/9/label": {
+    "de": "G41 Höhentauglichkeit gültig bis",
+    "en": "G41 fitness for work at heights valid until"
+  },
+  "/recordSchemas/6/fields/10/label": {
+    "de": "Unterweisung Absturzsicherung bis",
+    "en": "Fall-protection training until"
+  },
+  "/recordSchemas/6/fields/11/label": {
+    "de": "Asbest-Sachkunde",
+    "en": "Asbestos expertise"
+  },
+  "/recordSchemas/6/fields/12/label": {
+    "de": "Führerschein",
+    "en": "Driver's license"
+  },
+  "/recordSchemas/6/fields/13/label": {
+    "de": "Aktiv",
+    "en": "Active"
+  },
+  "/recordSchemas/7/fields/0/label": {
+    "de": "Objekt-Nr.",
+    "en": "Property no."
+  },
+  "/recordSchemas/7/fields/1/label": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/recordSchemas/7/fields/2/label": {
+    "de": "Bezeichnung",
+    "en": "Name"
+  },
+  "/recordSchemas/7/fields/3/label": {
+    "de": "Straße und Hausnummer",
+    "en": "Street and house number"
+  },
+  "/recordSchemas/7/fields/4/label": {
+    "de": "PLZ",
+    "en": "Postal code"
+  },
+  "/recordSchemas/7/fields/5/label": {
+    "de": "Ort",
+    "en": "Location"
+  },
+  "/recordSchemas/7/fields/6/label": {
+    "de": "Dachform",
+    "en": "Roof shape"
+  },
+  "/recordSchemas/7/fields/7/label": {
+    "de": "Eindeckung",
+    "en": "Roofing"
+  },
+  "/recordSchemas/7/fields/8/label": {
+    "de": "Dachfläche (m²)",
+    "en": "Roof area (m²)"
+  },
+  "/recordSchemas/7/fields/9/label": {
+    "de": "Baujahr des Dachs",
+    "en": "Year roof built"
+  },
+  "/recordSchemas/7/fields/10/label": {
+    "de": "Letzte Inspektion",
+    "en": "Last inspection"
+  },
+  "/recordSchemas/7/fields/11/label": {
+    "de": "Notiz",
+    "en": "Note"
+  },
+  "/recordSchemas/8/fields/0/label": {
+    "de": "Auftrag",
+    "en": "Job"
+  },
+  "/recordSchemas/8/fields/1/label": {
+    "de": "Pos.-Nr.",
+    "en": "Pos. no."
+  },
+  "/recordSchemas/8/fields/2/label": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "/recordSchemas/8/fields/3/label": {
+    "de": "Beschreibung",
+    "en": "Description"
+  },
+  "/recordSchemas/8/fields/4/label": {
+    "de": "Menge",
+    "en": "Quantity"
+  },
+  "/recordSchemas/8/fields/5/label": {
+    "de": "Einheit",
+    "en": "Unit"
+  },
+  "/recordSchemas/8/fields/6/label": {
+    "de": "Einzelpreis netto (EUR)",
+    "en": "Unit price net (EUR)"
+  },
+  "/recordSchemas/8/fields/7/label": {
+    "de": "Material",
+    "en": "Material"
+  },
+  "/recordSchemas/9/fields/0/label": {
+    "de": "Rechnungs-Nr.",
+    "en": "Invoice no."
+  },
+  "/recordSchemas/9/fields/1/label": {
+    "de": "Auftrag",
+    "en": "Job"
+  },
+  "/recordSchemas/9/fields/2/label": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/recordSchemas/9/fields/3/label": {
+    "de": "Rechnungsart",
+    "en": "Invoice type"
+  },
+  "/recordSchemas/9/fields/4/label": {
+    "de": "Rechnungsdatum",
+    "en": "Invoice date"
+  },
+  "/recordSchemas/9/fields/5/label": {
+    "de": "Fällig am",
+    "en": "Due on"
+  },
+  "/recordSchemas/9/fields/6/label": {
+    "de": "Netto (EUR)",
+    "en": "Net (EUR)"
+  },
+  "/recordSchemas/9/fields/7/label": {
+    "de": "MwSt.-Satz (%)",
+    "en": "VAT rate (%)"
+  },
+  "/recordSchemas/9/fields/8/label": {
+    "de": "Brutto (EUR)",
+    "en": "Gross (EUR)"
+  },
+  "/recordSchemas/9/fields/9/label": {
+    "de": "Lohnanteil §35a (EUR)",
+    "en": "Labor share §35a (EUR)"
+  },
+  "/recordSchemas/9/fields/10/label": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/recordSchemas/9/fields/11/label": {
+    "de": "Bezahlt am",
+    "en": "Paid on"
+  },
+  "/recordSchemas/9/fields/12/label": {
+    "de": "Bemerkung",
+    "en": "Remarks"
+  },
+  "/recordSchemas/9/fields/13/label": {
+    "de": "Festgeschrieben",
+    "en": "Locked"
+  },
+  "/recordSchemas/9/fields/14/label": {
+    "de": "E-Rechnung",
+    "en": "E-invoice"
+  },
+  "/recordSchemas/9/fields/15/label": {
+    "de": "Beleg",
+    "en": "Document"
+  },
+  "/recordSchemas/9/fields/16/label": {
+    "de": "Versendet am",
+    "en": "Sent on"
+  },
+  "/recordSchemas/10/fields/0/label": {
+    "de": "Vertrags-Nr.",
+    "en": "Contract no."
+  },
+  "/recordSchemas/10/fields/1/label": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/recordSchemas/10/fields/2/label": {
+    "de": "Dachobjekt",
+    "en": "Property"
+  },
+  "/recordSchemas/10/fields/3/label": {
+    "de": "Leistung",
+    "en": "Service"
+  },
+  "/recordSchemas/10/fields/4/label": {
+    "de": "Intervall (Monate)",
+    "en": "Interval (months)"
+  },
+  "/recordSchemas/10/fields/5/label": {
+    "de": "Nächste Fälligkeit",
+    "en": "Next due date"
+  },
+  "/recordSchemas/10/fields/6/label": {
+    "de": "Preis netto (EUR)",
+    "en": "Price net (EUR)"
+  },
+  "/recordSchemas/10/fields/7/label": {
+    "de": "Aktiv",
+    "en": "Active"
+  },
+  "/recordSchemas/11/fields/0/label": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/recordSchemas/11/fields/1/label": {
+    "de": "Mitarbeiter",
+    "en": "Employee"
+  },
+  "/recordSchemas/11/fields/2/label": {
+    "de": "Auftrag",
+    "en": "Job"
+  },
+  "/recordSchemas/11/fields/3/label": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "/recordSchemas/11/fields/4/label": {
+    "de": "Stunden",
+    "en": "Hours"
+  },
+  "/recordSchemas/11/fields/5/label": {
+    "de": "Beginn (z. B. 07:00)",
+    "en": "Start (e.g. 07:00)"
+  },
+  "/recordSchemas/11/fields/6/label": {
+    "de": "Ende (z. B. 16:00)",
+    "en": "End (e.g. 16:00)"
+  },
+  "/recordSchemas/11/fields/7/label": {
+    "de": "Erfasst über",
+    "en": "Recorded via"
+  },
+  "/recordSchemas/11/fields/8/label": {
+    "de": "Notiz",
+    "en": "Note"
+  },
+  "/recordSchemas/12/fields/0/label": {
+    "de": "Auftrag",
+    "en": "Job"
+  },
+  "/recordSchemas/12/fields/1/label": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/recordSchemas/12/fields/2/label": {
+    "de": "Beschreibung",
+    "en": "Description"
+  },
+  "/recordSchemas/12/fields/3/label": {
+    "de": "Stunden",
+    "en": "Hours"
+  },
+  "/recordSchemas/12/fields/4/label": {
+    "de": "Material (EUR)",
+    "en": "Material (EUR)"
+  },
+  "/recordSchemas/12/fields/5/label": {
+    "de": "Vom Kunden bestätigt",
+    "en": "Confirmed by customer"
+  },
+  "/recordSchemas/12/fields/6/label": {
+    "de": "Bestätigt durch (Name des Kunden)",
+    "en": "Confirmed by (customer's name)"
+  },
+  "/recordSchemas/12/fields/7/label": {
+    "de": "Abgerechnet",
+    "en": "Invoiced"
+  },
+  "/sampleRecords/0/rows/0/name": {
+    "de": "Familie Brenner",
+    "en": "Brenner family"
+  },
+  "/sampleRecords/0/rows/0/ansprechpartner": {
+    "de": "Thomas Brenner",
+    "en": "Thomas Brenner"
+  },
+  "/sampleRecords/0/rows/0/strasse": {
+    "de": "Gartenweg 41",
+    "en": "Gartenweg 41"
+  },
+  "/sampleRecords/0/rows/0/ort": {
+    "de": "Kirchheim",
+    "en": "Kirchheim"
+  },
+  "/sampleRecords/0/rows/1/name": {
+    "de": "Ingrid Vogel",
+    "en": "Ingrid Vogel"
+  },
+  "/sampleRecords/0/rows/1/strasse": {
+    "de": "Lindenstraße 44",
+    "en": "Lindenstraße 44"
+  },
+  "/sampleRecords/0/rows/2/name": {
+    "de": "Familie Kaiser",
+    "en": "Kaiser family"
+  },
+  "/sampleRecords/0/rows/2/ansprechpartner": {
+    "de": "Martina Kaiser",
+    "en": "Martina Kaiser"
+  },
+  "/sampleRecords/0/rows/2/strasse": {
+    "de": "Am Kirchberg 6",
+    "en": "Am Kirchberg 6"
+  },
+  "/sampleRecords/0/rows/2/ort": {
+    "de": "Bergheim",
+    "en": "Bergheim"
+  },
+  "/sampleRecords/0/rows/3/name": {
+    "de": "Rolf Ehrhardt",
+    "en": "Rolf Ehrhardt"
+  },
+  "/sampleRecords/0/rows/3/strasse": {
+    "de": "Schulstraße 15",
+    "en": "Schulstraße 15"
+  },
+  "/sampleRecords/0/rows/3/ort": {
+    "de": "Waldstetten",
+    "en": "Waldstetten"
+  },
+  "/sampleRecords/0/rows/4/name": {
+    "de": "Familie Yilmaz",
+    "en": "Yilmaz family"
+  },
+  "/sampleRecords/0/rows/4/ansprechpartner": {
+    "de": "Mehmet Yilmaz",
+    "en": "Mehmet Yilmaz"
+  },
+  "/sampleRecords/0/rows/4/strasse": {
+    "de": "Bahnhofstraße 18",
+    "en": "Bahnhofstraße 18"
+  },
+  "/sampleRecords/0/rows/4/ort": {
+    "de": "Neudorf",
+    "en": "Neudorf"
+  },
+  "/sampleRecords/0/rows/5/name": {
+    "de": "Gerda Schuster",
+    "en": "Gerda Schuster"
+  },
+  "/sampleRecords/0/rows/5/strasse": {
+    "de": "Talweg 23",
+    "en": "Talweg 23"
+  },
+  "/sampleRecords/0/rows/5/ort": {
+    "de": "Owingen",
+    "en": "Owingen"
+  },
+  "/sampleRecords/0/rows/6/name": {
+    "de": "Familie Nowak",
+    "en": "Nowak family"
+  },
+  "/sampleRecords/0/rows/6/ansprechpartner": {
+    "de": "Andreas Nowak",
+    "en": "Andreas Nowak"
+  },
+  "/sampleRecords/0/rows/6/strasse": {
+    "de": "Mühlgasse 25",
+    "en": "Mühlgasse 25"
+  },
+  "/sampleRecords/0/rows/6/ort": {
+    "de": "Kirchheim",
+    "en": "Kirchheim"
+  },
+  "/sampleRecords/0/rows/7/name": {
+    "de": "Peter und Ute Seidel",
+    "en": "Peter und Ute Seidel"
+  },
+  "/sampleRecords/0/rows/7/ansprechpartner": {
+    "de": "Ute Seidel",
+    "en": "Ute Seidel"
+  },
+  "/sampleRecords/0/rows/7/strasse": {
+    "de": "Hauptstraße 46",
+    "en": "Hauptstraße 46"
+  },
+  "/sampleRecords/0/rows/8/name": {
+    "de": "Familie Hoffmann",
+    "en": "Hoffmann family"
+  },
+  "/sampleRecords/0/rows/8/ansprechpartner": {
+    "de": "Kai Hoffmann",
+    "en": "Kai Hoffmann"
+  },
+  "/sampleRecords/0/rows/8/strasse": {
+    "de": "Rosenweg 25",
+    "en": "Rosenweg 25"
+  },
+  "/sampleRecords/0/rows/8/ort": {
+    "de": "Bergheim",
+    "en": "Bergheim"
+  },
+  "/sampleRecords/0/rows/9/name": {
+    "de": "Klaus Dietrich",
+    "en": "Klaus Dietrich"
+  },
+  "/sampleRecords/0/rows/9/strasse": {
+    "de": "Wiesenstraße 43",
+    "en": "Wiesenstraße 43"
+  },
+  "/sampleRecords/0/rows/9/ort": {
+    "de": "Waldstetten",
+    "en": "Waldstetten"
+  },
+  "/sampleRecords/0/rows/10/name": {
+    "de": "Familie Albrecht",
+    "en": "Albrecht family"
+  },
+  "/sampleRecords/0/rows/10/ansprechpartner": {
+    "de": "Sandra Albrecht",
+    "en": "Sandra Albrecht"
+  },
+  "/sampleRecords/0/rows/10/strasse": {
+    "de": "Eichendorffstraße 11",
+    "en": "Eichendorffstraße 11"
+  },
+  "/sampleRecords/0/rows/10/ort": {
+    "de": "Neudorf",
+    "en": "Neudorf"
+  },
+  "/sampleRecords/0/rows/11/name": {
+    "de": "Werner Fuchs",
+    "en": "Werner Fuchs"
+  },
+  "/sampleRecords/0/rows/11/strasse": {
+    "de": "Bergstraße 4",
+    "en": "Bergstraße 4"
+  },
+  "/sampleRecords/0/rows/11/ort": {
+    "de": "Owingen",
+    "en": "Owingen"
+  },
+  "/sampleRecords/0/rows/12/name": {
+    "de": "Familie Lorenz",
+    "en": "Lorenz family"
+  },
+  "/sampleRecords/0/rows/12/ansprechpartner": {
+    "de": "Jan Lorenz",
+    "en": "Jan Lorenz"
+  },
+  "/sampleRecords/0/rows/12/strasse": {
+    "de": "Kelterweg 37",
+    "en": "Kelterweg 37"
+  },
+  "/sampleRecords/0/rows/12/ort": {
+    "de": "Kirchheim",
+    "en": "Kirchheim"
+  },
+  "/sampleRecords/0/rows/13/name": {
+    "de": "Bäckerei Hofmeister GmbH",
+    "en": "Bäckerei Hofmeister GmbH"
+  },
+  "/sampleRecords/0/rows/13/ansprechpartner": {
+    "de": "Stefan Hofmeister",
+    "en": "Stefan Hofmeister"
+  },
+  "/sampleRecords/0/rows/13/strasse": {
+    "de": "Uhlandstraße 10",
+    "en": "Uhlandstraße 10"
+  },
+  "/sampleRecords/0/rows/14/name": {
+    "de": "Autohaus Berger KG",
+    "en": "Autohaus Berger KG"
+  },
+  "/sampleRecords/0/rows/14/ansprechpartner": {
+    "de": "Claudia Berger",
+    "en": "Claudia Berger"
+  },
+  "/sampleRecords/0/rows/14/strasse": {
+    "de": "Brunnenstraße 38",
+    "en": "Brunnenstraße 38"
+  },
+  "/sampleRecords/0/rows/14/ort": {
+    "de": "Bergheim",
+    "en": "Bergheim"
+  },
+  "/sampleRecords/0/rows/15/name": {
+    "de": "Schreinerei Holzwerk Lang",
+    "en": "Schreinerei Holzwerk Lang"
+  },
+  "/sampleRecords/0/rows/15/ansprechpartner": {
+    "de": "Michael Lang",
+    "en": "Michael Lang"
+  },
+  "/sampleRecords/0/rows/15/strasse": {
+    "de": "Sonnenhalde 44",
+    "en": "Sonnenhalde 44"
+  },
+  "/sampleRecords/0/rows/15/ort": {
+    "de": "Waldstetten",
+    "en": "Waldstetten"
+  },
+  "/sampleRecords/0/rows/16/name": {
+    "de": "Landgasthof Zum Hirsch",
+    "en": "Landgasthof Zum Hirsch"
+  },
+  "/sampleRecords/0/rows/16/ansprechpartner": {
+    "de": "Petra Engel",
+    "en": "Petra Engel"
+  },
+  "/sampleRecords/0/rows/16/strasse": {
+    "de": "Gartenweg 39",
+    "en": "Gartenweg 39"
+  },
+  "/sampleRecords/0/rows/16/ort": {
+    "de": "Neudorf",
+    "en": "Neudorf"
+  },
+  "/sampleRecords/0/rows/17/name": {
+    "de": "HV Sonnenhof Immobilien GmbH",
+    "en": "HV Sonnenhof Immobilien GmbH"
+  },
+  "/sampleRecords/0/rows/17/ansprechpartner": {
+    "de": "Frau Rieger",
+    "en": "Ms. Rieger"
+  },
+  "/sampleRecords/0/rows/17/strasse": {
+    "de": "Lindenstraße 30",
+    "en": "Lindenstraße 30"
+  },
+  "/sampleRecords/0/rows/17/ort": {
+    "de": "Owingen",
+    "en": "Owingen"
+  },
+  "/sampleRecords/0/rows/18/name": {
+    "de": "Wohnbau Lindenau eG",
+    "en": "Wohnbau Lindenau eG"
+  },
+  "/sampleRecords/0/rows/18/ansprechpartner": {
+    "de": "Herr Kessler",
+    "en": "Mr. Kessler"
+  },
+  "/sampleRecords/0/rows/18/strasse": {
+    "de": "Am Kirchberg 4",
+    "en": "Am Kirchberg 4"
+  },
+  "/sampleRecords/0/rows/18/ort": {
+    "de": "Kirchheim",
+    "en": "Kirchheim"
+  },
+  "/sampleRecords/0/rows/19/name": {
+    "de": "Gemeinde Waldstetten – Bauamt",
+    "en": "Gemeinde Waldstetten – Building Department"
+  },
+  "/sampleRecords/0/rows/19/ansprechpartner": {
+    "de": "Herr Pfister",
+    "en": "Mr. Pfister"
+  },
+  "/sampleRecords/0/rows/19/strasse": {
+    "de": "Schulstraße 26",
+    "en": "Schulstraße 26"
+  },
+  "/sampleRecords/0/rows/20/name": {
+    "de": "Evangelische Kirchengemeinde Bergheim",
+    "en": "Evangelische Kirchengemeinde Bergheim"
+  },
+  "/sampleRecords/0/rows/20/ansprechpartner": {
+    "de": "Pfarrerin Roth",
+    "en": "Pastor Roth"
+  },
+  "/sampleRecords/0/rows/20/strasse": {
+    "de": "Bahnhofstraße 16",
+    "en": "Bahnhofstraße 16"
+  },
+  "/sampleRecords/0/rows/20/ort": {
+    "de": "Bergheim",
+    "en": "Bergheim"
+  },
+  "/sampleRecords/0/rows/21/name": {
+    "de": "Familie Wagner",
+    "en": "Wagner family"
+  },
+  "/sampleRecords/0/rows/21/ansprechpartner": {
+    "de": "Sven Wagner",
+    "en": "Sven Wagner"
+  },
+  "/sampleRecords/0/rows/21/strasse": {
+    "de": "Talweg 3",
+    "en": "Talweg 3"
+  },
+  "/sampleRecords/0/rows/21/ort": {
+    "de": "Waldstetten",
+    "en": "Waldstetten"
+  },
+  "/sampleRecords/1/rows/0/bezeichnung": {
+    "de": "Einfamilienhaus Gartenweg 41",
+    "en": "Detached house Gartenweg 41"
+  },
+  "/sampleRecords/1/rows/0/strasse": {
+    "de": "Gartenweg 41",
+    "en": "Gartenweg 41"
+  },
+  "/sampleRecords/1/rows/0/ort": {
+    "de": "Kirchheim",
+    "en": "Kirchheim"
+  },
+  "/sampleRecords/1/rows/1/bezeichnung": {
+    "de": "Einfamilienhaus mit Garage Lindenstraße 44",
+    "en": "Detached house with garage Lindenstraße 44"
+  },
+  "/sampleRecords/1/rows/1/strasse": {
+    "de": "Lindenstraße 44",
+    "en": "Lindenstraße 44"
+  },
+  "/sampleRecords/1/rows/2/bezeichnung": {
+    "de": "Einfamilienhaus mit Garage Am Kirchberg 6",
+    "en": "Detached house with garage Am Kirchberg 6"
+  },
+  "/sampleRecords/1/rows/2/strasse": {
+    "de": "Am Kirchberg 6",
+    "en": "Am Kirchberg 6"
+  },
+  "/sampleRecords/1/rows/2/ort": {
+    "de": "Bergheim",
+    "en": "Bergheim"
+  },
+  "/sampleRecords/1/rows/3/bezeichnung": {
+    "de": "Einfamilienhaus Schulstraße 15",
+    "en": "Detached house Schulstraße 15"
+  },
+  "/sampleRecords/1/rows/3/strasse": {
+    "de": "Schulstraße 15",
+    "en": "Schulstraße 15"
+  },
+  "/sampleRecords/1/rows/3/ort": {
+    "de": "Waldstetten",
+    "en": "Waldstetten"
+  },
+  "/sampleRecords/1/rows/4/bezeichnung": {
+    "de": "Einfamilienhaus Bahnhofstraße 18",
+    "en": "Detached house Bahnhofstraße 18"
+  },
+  "/sampleRecords/1/rows/4/strasse": {
+    "de": "Bahnhofstraße 18",
+    "en": "Bahnhofstraße 18"
+  },
+  "/sampleRecords/1/rows/4/ort": {
+    "de": "Neudorf",
+    "en": "Neudorf"
+  },
+  "/sampleRecords/1/rows/5/bezeichnung": {
+    "de": "Einfamilienhaus Talweg 23",
+    "en": "Detached house Talweg 23"
+  },
+  "/sampleRecords/1/rows/5/strasse": {
+    "de": "Talweg 23",
+    "en": "Talweg 23"
+  },
+  "/sampleRecords/1/rows/5/ort": {
+    "de": "Owingen",
+    "en": "Owingen"
+  },
+  "/sampleRecords/1/rows/6/bezeichnung": {
+    "de": "Einfamilienhaus mit Garage Mühlgasse 25",
+    "en": "Detached house with garage Mühlgasse 25"
+  },
+  "/sampleRecords/1/rows/6/strasse": {
+    "de": "Mühlgasse 25",
+    "en": "Mühlgasse 25"
+  },
+  "/sampleRecords/1/rows/6/ort": {
+    "de": "Kirchheim",
+    "en": "Kirchheim"
+  },
+  "/sampleRecords/1/rows/7/bezeichnung": {
+    "de": "Doppelhaushälfte Hauptstraße 46",
+    "en": "Semi-detached house Hauptstraße 46"
+  },
+  "/sampleRecords/1/rows/7/strasse": {
+    "de": "Hauptstraße 46",
+    "en": "Hauptstraße 46"
+  },
+  "/sampleRecords/1/rows/8/bezeichnung": {
+    "de": "Einfamilienhaus Rosenweg 25",
+    "en": "Detached house Rosenweg 25"
+  },
+  "/sampleRecords/1/rows/8/strasse": {
+    "de": "Rosenweg 25",
+    "en": "Rosenweg 25"
+  },
+  "/sampleRecords/1/rows/8/ort": {
+    "de": "Bergheim",
+    "en": "Bergheim"
+  },
+  "/sampleRecords/1/rows/9/bezeichnung": {
+    "de": "Einfamilienhaus mit Garage Wiesenstraße 43",
+    "en": "Detached house with garage Wiesenstraße 43"
+  },
+  "/sampleRecords/1/rows/9/strasse": {
+    "de": "Wiesenstraße 43",
+    "en": "Wiesenstraße 43"
+  },
+  "/sampleRecords/1/rows/9/ort": {
+    "de": "Waldstetten",
+    "en": "Waldstetten"
+  },
+  "/sampleRecords/1/rows/10/bezeichnung": {
+    "de": "Einfamilienhaus mit Garage Eichendorffstraße 11",
+    "en": "Detached house with garage Eichendorffstraße 11"
+  },
+  "/sampleRecords/1/rows/10/strasse": {
+    "de": "Eichendorffstraße 11",
+    "en": "Eichendorffstraße 11"
+  },
+  "/sampleRecords/1/rows/10/ort": {
+    "de": "Neudorf",
+    "en": "Neudorf"
+  },
+  "/sampleRecords/1/rows/11/bezeichnung": {
+    "de": "Doppelhaushälfte Bergstraße 4",
+    "en": "Semi-detached house Bergstraße 4"
+  },
+  "/sampleRecords/1/rows/11/strasse": {
+    "de": "Bergstraße 4",
+    "en": "Bergstraße 4"
+  },
+  "/sampleRecords/1/rows/11/ort": {
+    "de": "Owingen",
+    "en": "Owingen"
+  },
+  "/sampleRecords/1/rows/12/bezeichnung": {
+    "de": "Einfamilienhaus mit Garage Kelterweg 37",
+    "en": "Detached house with garage Kelterweg 37"
+  },
+  "/sampleRecords/1/rows/12/strasse": {
+    "de": "Kelterweg 37",
+    "en": "Kelterweg 37"
+  },
+  "/sampleRecords/1/rows/12/ort": {
+    "de": "Kirchheim",
+    "en": "Kirchheim"
+  },
+  "/sampleRecords/1/rows/13/bezeichnung": {
+    "de": "Betriebsgebäude Uhlandstraße 10",
+    "en": "Commercial building Uhlandstraße 10"
+  },
+  "/sampleRecords/1/rows/13/strasse": {
+    "de": "Uhlandstraße 10",
+    "en": "Uhlandstraße 10"
+  },
+  "/sampleRecords/1/rows/14/bezeichnung": {
+    "de": "Betriebsgebäude Brunnenstraße 38",
+    "en": "Commercial building Brunnenstraße 38"
+  },
+  "/sampleRecords/1/rows/14/strasse": {
+    "de": "Brunnenstraße 38",
+    "en": "Brunnenstraße 38"
+  },
+  "/sampleRecords/1/rows/14/ort": {
+    "de": "Bergheim",
+    "en": "Bergheim"
+  },
+  "/sampleRecords/1/rows/15/bezeichnung": {
+    "de": "Lagerhalle Lindenstraße 56",
+    "en": "Warehouse Lindenstraße 56"
+  },
+  "/sampleRecords/1/rows/15/strasse": {
+    "de": "Lindenstraße 56",
+    "en": "Lindenstraße 56"
+  },
+  "/sampleRecords/1/rows/15/ort": {
+    "de": "Bergheim",
+    "en": "Bergheim"
+  },
+  "/sampleRecords/1/rows/16/bezeichnung": {
+    "de": "Betriebsgebäude Sonnenhalde 44",
+    "en": "Commercial building Sonnenhalde 44"
+  },
+  "/sampleRecords/1/rows/16/strasse": {
+    "de": "Sonnenhalde 44",
+    "en": "Sonnenhalde 44"
+  },
+  "/sampleRecords/1/rows/16/ort": {
+    "de": "Waldstetten",
+    "en": "Waldstetten"
+  },
+  "/sampleRecords/1/rows/17/bezeichnung": {
+    "de": "Betriebsgebäude Gartenweg 39",
+    "en": "Commercial building Gartenweg 39"
+  },
+  "/sampleRecords/1/rows/17/strasse": {
+    "de": "Gartenweg 39",
+    "en": "Gartenweg 39"
+  },
+  "/sampleRecords/1/rows/17/ort": {
+    "de": "Neudorf",
+    "en": "Neudorf"
+  },
+  "/sampleRecords/1/rows/18/bezeichnung": {
+    "de": "Lagerhalle Eichendorffstraße 8",
+    "en": "Warehouse Eichendorffstraße 8"
+  },
+  "/sampleRecords/1/rows/18/strasse": {
+    "de": "Eichendorffstraße 8",
+    "en": "Eichendorffstraße 8"
+  },
+  "/sampleRecords/1/rows/18/ort": {
+    "de": "Neudorf",
+    "en": "Neudorf"
+  },
+  "/sampleRecords/1/rows/19/bezeichnung": {
+    "de": "MFH Lindenstraße 30",
+    "en": "Apartment block Lindenstraße 30"
+  },
+  "/sampleRecords/1/rows/19/strasse": {
+    "de": "Lindenstraße 30",
+    "en": "Lindenstraße 30"
+  },
+  "/sampleRecords/1/rows/19/ort": {
+    "de": "Owingen",
+    "en": "Owingen"
+  },
+  "/sampleRecords/1/rows/20/bezeichnung": {
+    "de": "MFH Bahnhofstraße 24",
+    "en": "Apartment block Bahnhofstraße 24"
+  },
+  "/sampleRecords/1/rows/20/strasse": {
+    "de": "Bahnhofstraße 24",
+    "en": "Bahnhofstraße 24"
+  },
+  "/sampleRecords/1/rows/20/ort": {
+    "de": "Owingen",
+    "en": "Owingen"
+  },
+  "/sampleRecords/1/rows/21/bezeichnung": {
+    "de": "MFH Gartenweg 8",
+    "en": "Apartment block Gartenweg 8"
+  },
+  "/sampleRecords/1/rows/21/strasse": {
+    "de": "Gartenweg 8",
+    "en": "Gartenweg 8"
+  },
+  "/sampleRecords/1/rows/21/ort": {
+    "de": "Owingen",
+    "en": "Owingen"
+  },
+  "/sampleRecords/1/rows/22/bezeichnung": {
+    "de": "MFH Am Kirchberg 4",
+    "en": "Apartment block Am Kirchberg 4"
+  },
+  "/sampleRecords/1/rows/22/strasse": {
+    "de": "Am Kirchberg 4",
+    "en": "Am Kirchberg 4"
+  },
+  "/sampleRecords/1/rows/22/ort": {
+    "de": "Kirchheim",
+    "en": "Kirchheim"
+  },
+  "/sampleRecords/1/rows/23/bezeichnung": {
+    "de": "MFH Bahnhofstraße 9",
+    "en": "Apartment block Bahnhofstraße 9"
+  },
+  "/sampleRecords/1/rows/23/strasse": {
+    "de": "Bahnhofstraße 9",
+    "en": "Bahnhofstraße 9"
+  },
+  "/sampleRecords/1/rows/23/ort": {
+    "de": "Kirchheim",
+    "en": "Kirchheim"
+  },
+  "/sampleRecords/1/rows/24/bezeichnung": {
+    "de": "MFH Uhlandstraße 14",
+    "en": "Apartment block Uhlandstraße 14"
+  },
+  "/sampleRecords/1/rows/24/strasse": {
+    "de": "Uhlandstraße 14",
+    "en": "Uhlandstraße 14"
+  },
+  "/sampleRecords/1/rows/24/ort": {
+    "de": "Kirchheim",
+    "en": "Kirchheim"
+  },
+  "/sampleRecords/1/rows/25/bezeichnung": {
+    "de": "Grundschule Lindenau",
+    "en": "Lindenau primary school"
+  },
+  "/sampleRecords/1/rows/25/strasse": {
+    "de": "Schulstraße 26",
+    "en": "Schulstraße 26"
+  },
+  "/sampleRecords/1/rows/26/bezeichnung": {
+    "de": "Kirche Bergheim",
+    "en": "Bergheim church"
+  },
+  "/sampleRecords/1/rows/26/strasse": {
+    "de": "Bahnhofstraße 16",
+    "en": "Bahnhofstraße 16"
+  },
+  "/sampleRecords/1/rows/26/ort": {
+    "de": "Bergheim",
+    "en": "Bergheim"
+  },
+  "/sampleRecords/1/rows/27/bezeichnung": {
+    "de": "Kirche Bergheim",
+    "en": "Bergheim church"
+  },
+  "/sampleRecords/1/rows/27/strasse": {
+    "de": "Gartenweg 5",
+    "en": "Gartenweg 5"
+  },
+  "/sampleRecords/1/rows/27/ort": {
+    "de": "Bergheim",
+    "en": "Bergheim"
+  },
+  "/sampleRecords/1/rows/28/bezeichnung": {
+    "de": "Doppelhaushälfte Talweg 3",
+    "en": "Semi-detached house Talweg 3"
+  },
+  "/sampleRecords/1/rows/28/strasse": {
+    "de": "Talweg 3",
+    "en": "Talweg 3"
+  },
+  "/sampleRecords/1/rows/28/ort": {
+    "de": "Waldstetten",
+    "en": "Waldstetten"
+  },
+  "/sampleRecords/2/rows/0/titel": {
+    "de": "Neueindeckung Satteldach inkl. Aufsparrendämmung (Kirchheim)",
+    "en": "New gable roof covering incl. above-rafter insulation (Kirchheim)"
+  },
+  "/sampleRecords/2/rows/1/titel": {
+    "de": "Flachdachsanierung Betriebsgebäude (Lindenau)",
+    "en": "Flat roof renovation of commercial building (Lindenau)"
+  },
+  "/sampleRecords/2/rows/2/titel": {
+    "de": "Einbau zwei Dachfenster Kinderzimmer (Bergheim)",
+    "en": "Install two roof windows in children's room (Bergheim)"
+  },
+  "/sampleRecords/2/rows/3/titel": {
+    "de": "Sturmschaden: Ziegel und First neu verlegen (Lindenau)",
+    "en": "Storm damage: relay roof tiles and ridge (Lindenau)"
+  },
+  "/sampleRecords/2/rows/4/titel": {
+    "de": "Dachrinnen und Fallrohre erneuern (Owingen)",
+    "en": "Replace gutters and downpipes (Owingen)"
+  },
+  "/sampleRecords/2/rows/5/titel": {
+    "de": "Kaminverwahrung undicht (Waldstetten)",
+    "en": "Chimney flashing leaking (Waldstetten)"
+  },
+  "/sampleRecords/2/rows/6/titel": {
+    "de": "Ortgang und Firstanschluss erneuern (Owingen)",
+    "en": "Renew verge and ridge connection (Owingen)"
+  },
+  "/sampleRecords/2/rows/7/titel": {
+    "de": "Neueindeckung Bauhof inkl. Asbestsanierung (Lindenau)",
+    "en": "New roof covering for depot incl. asbestos removal (Lindenau)"
+  },
+  "/sampleRecords/2/rows/8/titel": {
+    "de": "Flachdach Werkstatt abdichten (Bergheim)",
+    "en": "Seal workshop flat roof (Bergheim)"
+  },
+  "/sampleRecords/2/rows/9/titel": {
+    "de": "Kehlbleche in Kupfer erneuern (Waldstetten)",
+    "en": "Renew copper valley flashings (Waldstetten)"
+  },
+  "/sampleRecords/2/rows/10/titel": {
+    "de": "Zwischensparrendämmung und Dampfbremse (Neudorf)",
+    "en": "Between-rafter insulation and vapor barrier (Neudorf)"
+  },
+  "/sampleRecords/2/rows/11/titel": {
+    "de": "Sturmschaden Gastraum-Anbau (Neudorf)",
+    "en": "Storm damage to dining-room extension (Neudorf)"
+  },
+  "/sampleRecords/2/rows/12/titel": {
+    "de": "Neueindeckung Doppelhaushälfte (Kirchheim)",
+    "en": "New roof covering for semi-detached house (Kirchheim)"
+  },
+  "/sampleRecords/2/rows/13/titel": {
+    "de": "Neueindeckung MFH Lindenstraße (Kirchheim)",
+    "en": "New roof covering for apartment block Lindenstraße (Kirchheim)"
+  },
+  "/sampleRecords/2/rows/14/titel": {
+    "de": "Kirchendach: Schieferschäden Turm (Bergheim)",
+    "en": "Church roof: slate damage on tower (Bergheim)"
+  },
+  "/sampleRecords/2/rows/15/titel": {
+    "de": "Garagendächer MFH Talweg abdichten (Owingen)",
+    "en": "Seal garage roofs of apartment block Talweg (Owingen)"
+  },
+  "/sampleRecords/2/rows/16/titel": {
+    "de": "Dachfenster tauschen + Innenfutter (Bergheim)",
+    "en": "Replace roof windows + inner lining (Bergheim)"
+  },
+  "/sampleRecords/2/rows/17/titel": {
+    "de": "Neueindeckung Satteldach mit Schneefang (Lindenau)",
+    "en": "New gable roof covering with snow guard (Lindenau)"
+  },
+  "/sampleRecords/2/rows/18/titel": {
+    "de": "Jahreswartung Flachdach + Lichtkuppeln (Lindenau)",
+    "en": "Annual flat roof maintenance + skylights (Lindenau)"
+  },
+  "/sampleRecords/2/rows/19/titel": {
+    "de": "Rinnenreinigung und Dachcheck (Bergheim)",
+    "en": "Gutter cleaning and roof check (Bergheim)"
+  },
+  "/sampleRecords/2/rows/20/titel": {
+    "de": "Sturmschaden nach Unwetter (Waldstetten)",
+    "en": "Storm damage after severe weather (Waldstetten)"
+  },
+  "/sampleRecords/2/rows/20/notiz": {
+    "de": "Kunde hat angerufen: Ziegel auf der Terrasse, Wasser im Dachboden. Bitte zeitnah ansehen!",
+    "en": "Customer called: roof tiles on the terrace, water in the loft. Please take a look soon!"
+  },
+  "/sampleRecords/2/rows/21/titel": {
+    "de": "Aufsparrendämmung Anbau (Waldstetten)",
+    "en": "Above-rafter insulation for extension (Waldstetten)"
+  },
+  "/sampleRecords/2/rows/22/titel": {
+    "de": "Neueindeckung Walmdach (Waldstetten)",
+    "en": "New hip roof covering (Waldstetten)"
+  },
+  "/sampleRecords/2/rows/23/titel": {
+    "de": "Undichte Stelle am Schornstein (Owingen)",
+    "en": "Leak at the chimney (Owingen)"
+  },
+  "/sampleRecords/2/rows/24/titel": {
+    "de": "Lichtband undicht Halle 2 (Bergheim)",
+    "en": "Rooflight strip leaking, hall 2 (Bergheim)"
+  },
+  "/sampleRecords/2/rows/25/titel": {
+    "de": "Neueindeckung Garage (Waldstetten)",
+    "en": "New roof covering for garage (Waldstetten)"
+  },
+  "/sampleRecords/2/rows/25/notiz": {
+    "de": "Kunde hat sich für günstigeren Anbieter entschieden.",
+    "en": "Customer chose a cheaper provider."
+  },
+  "/sampleRecords/2/rows/26/titel": {
+    "de": "Dachfenster nachrüsten (Kirchheim)",
+    "en": "Retrofit roof windows (Kirchheim)"
+  },
+  "/sampleRecords/2/rows/27/titel": {
+    "de": "Neueindeckung Satteldach inkl. Dämmung (Neudorf)",
+    "en": "New gable roof covering incl. insulation (Neudorf)"
+  },
+  "/sampleRecords/2/rows/28/titel": {
+    "de": "Dachentwässerung Wohnanlage (Kirchheim)",
+    "en": "Roof drainage of residential complex (Kirchheim)"
+  },
+  "/sampleRecords/2/rows/29/titel": {
+    "de": "Dach über dem Bad undicht",
+    "en": "Roof above the bathroom leaking"
+  },
+  "/sampleRecords/2/rows/29/notiz": {
+    "de": "Besichtigung nächste Woche vereinbaren.",
+    "en": "Arrange a site visit next week."
+  },
+  "/sampleRecords/3/rows/0/taetigkeit": {
+    "de": "Eindeckung Südseite fertig",
+    "en": "South side roofing finished"
+  },
+  "/sampleRecords/3/rows/0/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/1/taetigkeit": {
+    "de": "Gerüst gestellt, Altdeckung abgenommen",
+    "en": "Scaffolding erected, old roofing removed"
+  },
+  "/sampleRecords/3/rows/1/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/2/taetigkeit": {
+    "de": "Fenster eingebaut, Eindeckrahmen",
+    "en": "Window installed, roofing frame"
+  },
+  "/sampleRecords/3/rows/2/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/3/taetigkeit": {
+    "de": "Eindeckung Südseite fertig",
+    "en": "South side roofing finished"
+  },
+  "/sampleRecords/3/rows/3/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/4/taetigkeit": {
+    "de": "Ortgang und First",
+    "en": "Verge and ridge"
+  },
+  "/sampleRecords/3/rows/4/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/5/taetigkeit": {
+    "de": "Traglattung, Beginn Eindeckung Südseite",
+    "en": "Roof battens, start of south side roofing"
+  },
+  "/sampleRecords/3/rows/5/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/6/taetigkeit": {
+    "de": "Fallrohre montiert, Dichtheitsprobe",
+    "en": "Downpipes fitted, leak test"
+  },
+  "/sampleRecords/3/rows/6/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/7/taetigkeit": {
+    "de": "Unterdeckbahn verlegt, Konterlattung",
+    "en": "Underlay laid, counter battens"
+  },
+  "/sampleRecords/3/rows/7/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/8/taetigkeit": {
+    "de": "Unterlagsbahn verschweißt",
+    "en": "Underlay membrane welded"
+  },
+  "/sampleRecords/3/rows/8/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/9/taetigkeit": {
+    "de": "Unterlagsbahn verschweißt",
+    "en": "Underlay membrane welded"
+  },
+  "/sampleRecords/3/rows/9/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/10/taetigkeit": {
+    "de": "Eindeckung Nordseite",
+    "en": "North side roofing"
+  },
+  "/sampleRecords/3/rows/10/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/11/taetigkeit": {
+    "de": "Altabdichtung geöffnet, Fehlstellen markiert",
+    "en": "Old waterproofing opened, defects marked"
+  },
+  "/sampleRecords/3/rows/11/maengel": {
+    "de": "Kaminkopf Fugen ausgewaschen — Angebot für Kaminsanierung empfohlen",
+    "en": "Chimney head joints washed out — quote for chimney repair recommended"
+  },
+  "/sampleRecords/3/rows/11/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/12/taetigkeit": {
+    "de": "Schadstelle geöffnet",
+    "en": "Damaged area opened"
+  },
+  "/sampleRecords/3/rows/12/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/13/taetigkeit": {
+    "de": "Traglattung, Beginn Eindeckung Südseite",
+    "en": "Roof battens, start of south side roofing"
+  },
+  "/sampleRecords/3/rows/13/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/14/taetigkeit": {
+    "de": "Fallrohre montiert, Dichtheitsprobe",
+    "en": "Downpipes fitted, leak test"
+  },
+  "/sampleRecords/3/rows/14/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/15/taetigkeit": {
+    "de": "Restarbeiten, Baustelle geräumt",
+    "en": "Remaining work, site cleared"
+  },
+  "/sampleRecords/3/rows/15/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/16/taetigkeit": {
+    "de": "Oberlage verschweißt",
+    "en": "Top layer welded"
+  },
+  "/sampleRecords/3/rows/16/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/17/taetigkeit": {
+    "de": "Dampfbremse verklebt, Luftdichtheit geprüft",
+    "en": "Vapor barrier bonded, airtightness tested"
+  },
+  "/sampleRecords/3/rows/17/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/18/taetigkeit": {
+    "de": "Restarbeiten, Baustelle geräumt",
+    "en": "Remaining work, site cleared"
+  },
+  "/sampleRecords/3/rows/18/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/19/taetigkeit": {
+    "de": "Restarbeiten, Baustelle geräumt",
+    "en": "Remaining work, site cleared"
+  },
+  "/sampleRecords/3/rows/19/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/20/taetigkeit": {
+    "de": "Eindeckung Nordseite",
+    "en": "North side roofing"
+  },
+  "/sampleRecords/3/rows/20/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/21/taetigkeit": {
+    "de": "Ziegel und First neu verlegt, dicht",
+    "en": "Roof tiles and ridge relaid, watertight"
+  },
+  "/sampleRecords/3/rows/21/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/22/taetigkeit": {
+    "de": "Ortgang und First",
+    "en": "Verge and ridge"
+  },
+  "/sampleRecords/3/rows/22/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/23/taetigkeit": {
+    "de": "Unterdeckbahn verlegt, Konterlattung",
+    "en": "Underlay laid, counter battens"
+  },
+  "/sampleRecords/3/rows/23/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/24/taetigkeit": {
+    "de": "Anschlüsse mit Flüssigabdichtung",
+    "en": "Connections with liquid waterproofing"
+  },
+  "/sampleRecords/3/rows/24/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/25/taetigkeit": {
+    "de": "Gerüst gestellt, Altdeckung abgenommen",
+    "en": "Scaffolding erected, old roofing removed"
+  },
+  "/sampleRecords/3/rows/25/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/26/taetigkeit": {
+    "de": "Restarbeiten, Baustelle geräumt",
+    "en": "Remaining work, site cleared"
+  },
+  "/sampleRecords/3/rows/26/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/27/taetigkeit": {
+    "de": "Traglattung, Beginn Eindeckung Südseite",
+    "en": "Roof battens, start of south side roofing"
+  },
+  "/sampleRecords/3/rows/27/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/28/taetigkeit": {
+    "de": "Eindeckung Nordseite",
+    "en": "North side roofing"
+  },
+  "/sampleRecords/3/rows/28/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/29/taetigkeit": {
+    "de": "Gerüst gestellt, Altdeckung abgenommen",
+    "en": "Scaffolding erected, old roofing removed"
+  },
+  "/sampleRecords/3/rows/29/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/30/taetigkeit": {
+    "de": "Altabdichtung geöffnet, Fehlstellen markiert",
+    "en": "Old waterproofing opened, defects marked"
+  },
+  "/sampleRecords/3/rows/30/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/31/taetigkeit": {
+    "de": "Gerüst gestellt, Altdeckung abgenommen",
+    "en": "Scaffolding erected, old roofing removed"
+  },
+  "/sampleRecords/3/rows/31/maengel": {
+    "de": "Schneefang fehlt über Hauseingang (Verkehrssicherung!)",
+    "en": "Snow guard missing above house entrance (safety hazard!)"
+  },
+  "/sampleRecords/3/rows/31/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/32/taetigkeit": {
+    "de": "Unterlagsbahn verschweißt",
+    "en": "Underlay membrane welded"
+  },
+  "/sampleRecords/3/rows/32/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/33/taetigkeit": {
+    "de": "Ziegel und First neu verlegt, dicht",
+    "en": "Roof tiles and ridge relaid, watertight"
+  },
+  "/sampleRecords/3/rows/33/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/34/taetigkeit": {
+    "de": "Ortgang und First",
+    "en": "Verge and ridge"
+  },
+  "/sampleRecords/3/rows/34/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/35/taetigkeit": {
+    "de": "Gefälledämmung verlegt",
+    "en": "Tapered insulation laid"
+  },
+  "/sampleRecords/3/rows/35/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/36/taetigkeit": {
+    "de": "Alte Dämmung entfernt",
+    "en": "Old insulation removed"
+  },
+  "/sampleRecords/3/rows/36/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/37/taetigkeit": {
+    "de": "Schadstelle geöffnet",
+    "en": "Damaged area opened"
+  },
+  "/sampleRecords/3/rows/37/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/38/taetigkeit": {
+    "de": "Gerüst gestellt, Altdeckung abgenommen",
+    "en": "Scaffolding erected, old roofing removed"
+  },
+  "/sampleRecords/3/rows/38/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/39/taetigkeit": {
+    "de": "Restarbeiten, Baustelle geräumt",
+    "en": "Remaining work, site cleared"
+  },
+  "/sampleRecords/3/rows/39/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/40/taetigkeit": {
+    "de": "Traglattung, Beginn Eindeckung Südseite",
+    "en": "Roof battens, start of south side roofing"
+  },
+  "/sampleRecords/3/rows/40/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/41/taetigkeit": {
+    "de": "Innenanschluss Dampfbremse",
+    "en": "Vapor barrier interior connection"
+  },
+  "/sampleRecords/3/rows/41/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/42/taetigkeit": {
+    "de": "Unterlagsbahn verschweißt",
+    "en": "Underlay membrane welded"
+  },
+  "/sampleRecords/3/rows/42/maengel": {
+    "de": "Kaminkopf Fugen ausgewaschen — Angebot für Kaminsanierung empfohlen",
+    "en": "Chimney head joints washed out — quote for chimney repair recommended"
+  },
+  "/sampleRecords/3/rows/42/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/43/taetigkeit": {
+    "de": "Ortgang und First",
+    "en": "Verge and ridge"
+  },
+  "/sampleRecords/3/rows/43/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/44/taetigkeit": {
+    "de": "Traglattung, Beginn Eindeckung Südseite",
+    "en": "Roof battens, start of south side roofing"
+  },
+  "/sampleRecords/3/rows/44/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/45/taetigkeit": {
+    "de": "Unterdeckbahn verlegt, Konterlattung",
+    "en": "Underlay laid, counter battens"
+  },
+  "/sampleRecords/3/rows/45/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/46/taetigkeit": {
+    "de": "Unterlagsbahn verschweißt",
+    "en": "Underlay membrane welded"
+  },
+  "/sampleRecords/3/rows/46/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/47/taetigkeit": {
+    "de": "Alte Rinnen demontiert",
+    "en": "Old gutters dismantled"
+  },
+  "/sampleRecords/3/rows/47/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/48/taetigkeit": {
+    "de": "Ziegel und First neu verlegt, dicht",
+    "en": "Roof tiles and ridge relaid, watertight"
+  },
+  "/sampleRecords/3/rows/48/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/49/taetigkeit": {
+    "de": "Schadstelle geöffnet",
+    "en": "Damaged area opened"
+  },
+  "/sampleRecords/3/rows/49/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/50/taetigkeit": {
+    "de": "Eindeckung Nordseite",
+    "en": "North side roofing"
+  },
+  "/sampleRecords/3/rows/50/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/51/taetigkeit": {
+    "de": "Gerüst gestellt, Altdeckung abgenommen",
+    "en": "Scaffolding erected, old roofing removed"
+  },
+  "/sampleRecords/3/rows/51/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/52/taetigkeit": {
+    "de": "Unterdeckbahn verlegt, Konterlattung",
+    "en": "Underlay laid, counter battens"
+  },
+  "/sampleRecords/3/rows/52/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/53/taetigkeit": {
+    "de": "Ziegel und First neu verlegt, dicht",
+    "en": "Roof tiles and ridge relaid, watertight"
+  },
+  "/sampleRecords/3/rows/53/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/54/taetigkeit": {
+    "de": "Traglattung, Beginn Eindeckung Südseite",
+    "en": "Roof battens, start of south side roofing"
+  },
+  "/sampleRecords/3/rows/54/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/55/taetigkeit": {
+    "de": "Oberlage verschweißt",
+    "en": "Top layer welded"
+  },
+  "/sampleRecords/3/rows/55/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/56/taetigkeit": {
+    "de": "Gerüst gestellt, Altdeckung abgenommen",
+    "en": "Scaffolding erected, old roofing removed"
+  },
+  "/sampleRecords/3/rows/56/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/57/taetigkeit": {
+    "de": "Altabdichtung geöffnet, Fehlstellen markiert",
+    "en": "Old waterproofing opened, defects marked"
+  },
+  "/sampleRecords/3/rows/57/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/58/taetigkeit": {
+    "de": "Gerüst gestellt, Altdeckung abgenommen",
+    "en": "Scaffolding erected, old roofing removed"
+  },
+  "/sampleRecords/3/rows/58/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/59/taetigkeit": {
+    "de": "Eindeckung Südseite fertig",
+    "en": "South side roofing finished"
+  },
+  "/sampleRecords/3/rows/59/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/60/taetigkeit": {
+    "de": "Gerüst gestellt, Altdeckung abgenommen",
+    "en": "Scaffolding erected, old roofing removed"
+  },
+  "/sampleRecords/3/rows/60/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/61/taetigkeit": {
+    "de": "Eindeckung Nordseite",
+    "en": "North side roofing"
+  },
+  "/sampleRecords/3/rows/61/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/62/taetigkeit": {
+    "de": "Mineralwolle eingebaut",
+    "en": "Mineral wool installed"
+  },
+  "/sampleRecords/3/rows/62/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/63/taetigkeit": {
+    "de": "Eindeckung Nordseite",
+    "en": "North side roofing"
+  },
+  "/sampleRecords/3/rows/63/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/64/taetigkeit": {
+    "de": "Restarbeiten, Baustelle geräumt",
+    "en": "Remaining work, site cleared"
+  },
+  "/sampleRecords/3/rows/64/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/65/taetigkeit": {
+    "de": "Ziegel und First neu verlegt, dicht",
+    "en": "Roof tiles and ridge relaid, watertight"
+  },
+  "/sampleRecords/3/rows/65/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/66/taetigkeit": {
+    "de": "Traglattung, Beginn Eindeckung Südseite",
+    "en": "Roof battens, start of south side roofing"
+  },
+  "/sampleRecords/3/rows/66/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/67/taetigkeit": {
+    "de": "Alte Dämmung entfernt",
+    "en": "Old insulation removed"
+  },
+  "/sampleRecords/3/rows/67/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/68/taetigkeit": {
+    "de": "Eindeckung Nordseite",
+    "en": "North side roofing"
+  },
+  "/sampleRecords/3/rows/68/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/69/taetigkeit": {
+    "de": "Schadstelle geöffnet",
+    "en": "Damaged area opened"
+  },
+  "/sampleRecords/3/rows/69/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/70/taetigkeit": {
+    "de": "Ziegel und First neu verlegt, dicht",
+    "en": "Roof tiles and ridge relaid, watertight"
+  },
+  "/sampleRecords/3/rows/70/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/71/taetigkeit": {
+    "de": "Gefälledämmung verlegt",
+    "en": "Tapered insulation laid"
+  },
+  "/sampleRecords/3/rows/71/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/72/taetigkeit": {
+    "de": "Oberlage verschweißt",
+    "en": "Top layer welded"
+  },
+  "/sampleRecords/3/rows/72/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/73/taetigkeit": {
+    "de": "Rinnenhaken gesetzt, Rinnen montiert",
+    "en": "Gutter brackets set, gutters fitted"
+  },
+  "/sampleRecords/3/rows/73/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/74/taetigkeit": {
+    "de": "Schadstelle geöffnet",
+    "en": "Damaged area opened"
+  },
+  "/sampleRecords/3/rows/74/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/75/taetigkeit": {
+    "de": "Eindeckung Südseite fertig",
+    "en": "South side roofing finished"
+  },
+  "/sampleRecords/3/rows/75/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/76/taetigkeit": {
+    "de": "Eindeckung Südseite fertig",
+    "en": "South side roofing finished"
+  },
+  "/sampleRecords/3/rows/76/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/77/taetigkeit": {
+    "de": "Ortgang und First",
+    "en": "Verge and ridge"
+  },
+  "/sampleRecords/3/rows/77/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/78/taetigkeit": {
+    "de": "Unterdeckbahn verlegt, Konterlattung",
+    "en": "Underlay laid, counter battens"
+  },
+  "/sampleRecords/3/rows/78/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/79/taetigkeit": {
+    "de": "Schadstelle geöffnet",
+    "en": "Damaged area opened"
+  },
+  "/sampleRecords/3/rows/79/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/80/taetigkeit": {
+    "de": "Altabdichtung geöffnet, Fehlstellen markiert",
+    "en": "Old waterproofing opened, defects marked"
+  },
+  "/sampleRecords/3/rows/80/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/81/taetigkeit": {
+    "de": "Ortgang und First",
+    "en": "Verge and ridge"
+  },
+  "/sampleRecords/3/rows/81/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/82/taetigkeit": {
+    "de": "Unterdeckbahn verlegt, Konterlattung",
+    "en": "Underlay laid, counter battens"
+  },
+  "/sampleRecords/3/rows/82/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/83/taetigkeit": {
+    "de": "Ausschnitt und Wechsel",
+    "en": "Cut-out and trimmer"
+  },
+  "/sampleRecords/3/rows/83/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/84/taetigkeit": {
+    "de": "Unterdeckbahn verlegt, Konterlattung",
+    "en": "Underlay laid, counter battens"
+  },
+  "/sampleRecords/3/rows/84/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/85/taetigkeit": {
+    "de": "Traglattung, Beginn Eindeckung Südseite",
+    "en": "Roof battens, start of south side roofing"
+  },
+  "/sampleRecords/3/rows/85/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/86/taetigkeit": {
+    "de": "Traglattung, Beginn Eindeckung Südseite",
+    "en": "Roof battens, start of south side roofing"
+  },
+  "/sampleRecords/3/rows/86/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/87/taetigkeit": {
+    "de": "Restarbeiten, Baustelle geräumt",
+    "en": "Remaining work, site cleared"
+  },
+  "/sampleRecords/3/rows/87/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/88/taetigkeit": {
+    "de": "Schadstelle geöffnet",
+    "en": "Damaged area opened"
+  },
+  "/sampleRecords/3/rows/88/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/89/taetigkeit": {
+    "de": "Rinnenhaken gesetzt, Rinnen montiert",
+    "en": "Gutter brackets set, gutters fitted"
+  },
+  "/sampleRecords/3/rows/89/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/90/taetigkeit": {
+    "de": "Ortgang und First",
+    "en": "Verge and ridge"
+  },
+  "/sampleRecords/3/rows/90/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/91/taetigkeit": {
+    "de": "Alte Rinnen demontiert",
+    "en": "Old gutters dismantled"
+  },
+  "/sampleRecords/3/rows/91/maengel": {
+    "de": "Zwei Sparren am Traufpunkt morsch — Kunde informiert, Zusatzarbeit nötig",
+    "en": "Two rafters rotten at the eaves — customer informed, extra work needed"
+  },
+  "/sampleRecords/3/rows/91/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/92/taetigkeit": {
+    "de": "Ortgang und First",
+    "en": "Verge and ridge"
+  },
+  "/sampleRecords/3/rows/92/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/93/taetigkeit": {
+    "de": "Eindeckung Südseite fertig",
+    "en": "South side roofing finished"
+  },
+  "/sampleRecords/3/rows/93/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/94/taetigkeit": {
+    "de": "Eindeckung Südseite fertig",
+    "en": "South side roofing finished"
+  },
+  "/sampleRecords/3/rows/94/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/95/taetigkeit": {
+    "de": "Alte Rinnen demontiert",
+    "en": "Old gutters dismantled"
+  },
+  "/sampleRecords/3/rows/95/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/96/taetigkeit": {
+    "de": "Anschlüsse mit Flüssigabdichtung",
+    "en": "Connections with liquid waterproofing"
+  },
+  "/sampleRecords/3/rows/96/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/97/taetigkeit": {
+    "de": "Gerüst gestellt, Altdeckung abgenommen",
+    "en": "Scaffolding erected, old roofing removed"
+  },
+  "/sampleRecords/3/rows/97/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/98/taetigkeit": {
+    "de": "Unterdeckbahn verlegt, Konterlattung",
+    "en": "Underlay laid, counter battens"
+  },
+  "/sampleRecords/3/rows/98/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/99/taetigkeit": {
+    "de": "Schadstelle geöffnet",
+    "en": "Damaged area opened"
+  },
+  "/sampleRecords/3/rows/99/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/100/taetigkeit": {
+    "de": "Mineralwolle eingebaut",
+    "en": "Mineral wool installed"
+  },
+  "/sampleRecords/3/rows/100/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/101/taetigkeit": {
+    "de": "Eindeckung Nordseite",
+    "en": "North side roofing"
+  },
+  "/sampleRecords/3/rows/101/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/102/taetigkeit": {
+    "de": "Gerüst gestellt, Altdeckung abgenommen",
+    "en": "Scaffolding erected, old roofing removed"
+  },
+  "/sampleRecords/3/rows/102/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/103/taetigkeit": {
+    "de": "Eindeckung Südseite fertig",
+    "en": "South side roofing finished"
+  },
+  "/sampleRecords/3/rows/103/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/104/taetigkeit": {
+    "de": "Ortgang und First",
+    "en": "Verge and ridge"
+  },
+  "/sampleRecords/3/rows/104/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/105/taetigkeit": {
+    "de": "Ziegel und First neu verlegt, dicht",
+    "en": "Roof tiles and ridge relaid, watertight"
+  },
+  "/sampleRecords/3/rows/105/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/106/taetigkeit": {
+    "de": "Eindeckung Nordseite",
+    "en": "North side roofing"
+  },
+  "/sampleRecords/3/rows/106/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/107/taetigkeit": {
+    "de": "Schadstelle geöffnet",
+    "en": "Damaged area opened"
+  },
+  "/sampleRecords/3/rows/107/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/108/taetigkeit": {
+    "de": "Traglattung, Beginn Eindeckung Südseite",
+    "en": "Roof battens, start of south side roofing"
+  },
+  "/sampleRecords/3/rows/108/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/3/rows/109/taetigkeit": {
+    "de": "Unterdeckbahn verlegt, Konterlattung",
+    "en": "Underlay laid, counter battens"
+  },
+  "/sampleRecords/3/rows/109/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/110/taetigkeit": {
+    "de": "Eindeckung Nordseite",
+    "en": "North side roofing"
+  },
+  "/sampleRecords/3/rows/110/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/111/taetigkeit": {
+    "de": "Altabdichtung geöffnet, Fehlstellen markiert",
+    "en": "Old waterproofing opened, defects marked"
+  },
+  "/sampleRecords/3/rows/111/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/112/taetigkeit": {
+    "de": "Gefälledämmung verlegt",
+    "en": "Tapered insulation laid"
+  },
+  "/sampleRecords/3/rows/112/erfasst_von": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/3/rows/113/taetigkeit": {
+    "de": "Eindeckung Nordseite, Ortgang links fertig",
+    "en": "North side roofing, left verge finished"
+  },
+  "/sampleRecords/3/rows/113/erfasst_von": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/4/rows/0/bezeichnung": {
+    "de": "Schrägaufzug 18 m mit Plattform",
+    "en": "Inclined hoist 18 m with platform"
+  },
+  "/sampleRecords/4/rows/0/pruefart": {
+    "de": "UVV-Prüfung (jährlich)",
+    "en": "UVV inspection (annual)"
+  },
+  "/sampleRecords/4/rows/1/bezeichnung": {
+    "de": "Pritschenwagen Doppelkabine 3,5 t",
+    "en": "Pickup truck double cab 3.5 t"
+  },
+  "/sampleRecords/4/rows/2/bezeichnung": {
+    "de": "Kastenwagen mit Dachträger",
+    "en": "Panel van with roof rack"
+  },
+  "/sampleRecords/4/rows/3/bezeichnung": {
+    "de": "Anhänger 2,7 t Tieflader",
+    "en": "Trailer 2.7 t low loader"
+  },
+  "/sampleRecords/4/rows/3/standort": {
+    "de": "Hof",
+    "en": "Yard"
+  },
+  "/sampleRecords/4/rows/4/bezeichnung": {
+    "de": "Fassadengerüst 300 m² mit Fanggerüst",
+    "en": "Facade scaffolding 300 m² with catch scaffold"
+  },
+  "/sampleRecords/4/rows/4/pruefart": {
+    "de": "Sichtprüfung befähigte Person",
+    "en": "Visual inspection by competent person"
+  },
+  "/sampleRecords/4/rows/4/standort": {
+    "de": "Lager",
+    "en": "Warehouse"
+  },
+  "/sampleRecords/4/rows/5/bezeichnung": {
+    "de": "Anlegeleiter Alu 12 Sprossen",
+    "en": "Aluminum leaning ladder 12 rungs"
+  },
+  "/sampleRecords/4/rows/5/pruefart": {
+    "de": "Leiterprüfung (jährlich)",
+    "en": "Ladder inspection (annual)"
+  },
+  "/sampleRecords/4/rows/6/bezeichnung": {
+    "de": "Schiebeleiter 3-teilig",
+    "en": "Extension ladder 3-section"
+  },
+  "/sampleRecords/4/rows/6/pruefart": {
+    "de": "Leiterprüfung (jährlich)",
+    "en": "Ladder inspection (annual)"
+  },
+  "/sampleRecords/4/rows/6/standort": {
+    "de": "Lager",
+    "en": "Warehouse"
+  },
+  "/sampleRecords/4/rows/7/bezeichnung": {
+    "de": "Dachleiter Holz 5 m",
+    "en": "Roof ladder wood 5 m"
+  },
+  "/sampleRecords/4/rows/7/pruefart": {
+    "de": "Leiterprüfung (jährlich)",
+    "en": "Ladder inspection (annual)"
+  },
+  "/sampleRecords/4/rows/8/bezeichnung": {
+    "de": "Schweißgerät Propan Flachdach",
+    "en": "Propane welding torch flat roof"
+  },
+  "/sampleRecords/4/rows/8/pruefart": {
+    "de": "Gasprüfung",
+    "en": "Gas inspection"
+  },
+  "/sampleRecords/4/rows/9/bezeichnung": {
+    "de": "Auffanggurte (6 Stk.) mit Falldämpfer",
+    "en": "Safety harnesses (6 pcs) with shock absorber"
+  },
+  "/sampleRecords/4/rows/9/pruefart": {
+    "de": "Sachkundigenprüfung PSAgA",
+    "en": "Expert inspection PPE against falls"
+  },
+  "/sampleRecords/4/rows/9/standort": {
+    "de": "Lager",
+    "en": "Warehouse"
+  },
+  "/sampleRecords/5/rows/0/bezeichnung": {
+    "de": "Firstrolle belüftet 5 m",
+    "en": "Ventilated ridge roll 5 m"
+  },
+  "/sampleRecords/5/rows/0/lieferant": {
+    "de": "Dachbaustoffe Neckar",
+    "en": "Dachbaustoffe Neckar"
+  },
+  "/sampleRecords/5/rows/1/bezeichnung": {
+    "de": "Flüssigabdichtung PMMA 10 kg",
+    "en": "Liquid waterproofing PMMA 10 kg"
+  },
+  "/sampleRecords/5/rows/1/lieferant": {
+    "de": "Abdichtungstechnik Mayer",
+    "en": "Abdichtungstechnik Mayer"
+  },
+  "/sampleRecords/5/rows/2/bezeichnung": {
+    "de": "Dachfenster 78x118 Schwingfenster komplett",
+    "en": "Roof window 78x118 center-pivot, complete"
+  },
+  "/sampleRecords/5/rows/2/lieferant": {
+    "de": "Fenstertechnik Ost",
+    "en": "Fenstertechnik Ost"
+  },
+  "/sampleRecords/5/rows/3/bezeichnung": {
+    "de": "Unterdeckbahn diffusionsoffen 1,5x50 m",
+    "en": "Breathable underlay 1.5x50 m"
+  },
+  "/sampleRecords/5/rows/3/lieferant": {
+    "de": "Dachbaustoffe Neckar",
+    "en": "Dachbaustoffe Neckar"
+  },
+  "/sampleRecords/5/rows/4/bezeichnung": {
+    "de": "Dampfbremse feuchtevariabel 1,5x40 m",
+    "en": "Humidity-variable vapor barrier 1.5x40 m"
+  },
+  "/sampleRecords/5/rows/4/lieferant": {
+    "de": "Dachbaustoffe Neckar",
+    "en": "Dachbaustoffe Neckar"
+  },
+  "/sampleRecords/5/rows/5/bezeichnung": {
+    "de": "Bitumen-Schweißbahn V60 S4 Oberlage",
+    "en": "Bitumen welding membrane V60 S4 top layer"
+  },
+  "/sampleRecords/5/rows/5/lieferant": {
+    "de": "Abdichtungstechnik Mayer",
+    "en": "Abdichtungstechnik Mayer"
+  },
+  "/sampleRecords/5/rows/6/bezeichnung": {
+    "de": "Bitumen-Unterlagsbahn G200 DD",
+    "en": "Bitumen underlay membrane G200 DD"
+  },
+  "/sampleRecords/5/rows/6/lieferant": {
+    "de": "Abdichtungstechnik Mayer",
+    "en": "Abdichtungstechnik Mayer"
+  },
+  "/sampleRecords/5/rows/7/bezeichnung": {
+    "de": "Kunststoff-Dachbahn FPO 1,5 mm",
+    "en": "Plastic roof membrane FPO 1.5 mm"
+  },
+  "/sampleRecords/5/rows/7/lieferant": {
+    "de": "Abdichtungstechnik Mayer",
+    "en": "Abdichtungstechnik Mayer"
+  },
+  "/sampleRecords/5/rows/8/bezeichnung": {
+    "de": "Aufsparrendämmung PIR 140 mm",
+    "en": "Above-rafter insulation PIR 140 mm"
+  },
+  "/sampleRecords/5/rows/8/lieferant": {
+    "de": "Dämmstoffe Weiß",
+    "en": "Dämmstoffe Weiß"
+  },
+  "/sampleRecords/5/rows/9/bezeichnung": {
+    "de": "Mineralwolle Zwischensparren 180 mm",
+    "en": "Mineral wool between rafters 180 mm"
+  },
+  "/sampleRecords/5/rows/9/lieferant": {
+    "de": "Dämmstoffe Weiß",
+    "en": "Dämmstoffe Weiß"
+  },
+  "/sampleRecords/5/rows/10/bezeichnung": {
+    "de": "Gefälledämmung EPS Flachdach",
+    "en": "Tapered insulation EPS flat roof"
+  },
+  "/sampleRecords/5/rows/10/lieferant": {
+    "de": "Dämmstoffe Weiß",
+    "en": "Dämmstoffe Weiß"
+  },
+  "/sampleRecords/5/rows/11/bezeichnung": {
+    "de": "Sturmklammern Edelstahl (100 St.)",
+    "en": "Storm clips stainless steel (100 pcs)"
+  },
+  "/sampleRecords/5/rows/11/lieferant": {
+    "de": "Dachbaustoffe Neckar",
+    "en": "Dachbaustoffe Neckar"
+  },
+  "/sampleRecords/5/rows/12/bezeichnung": {
+    "de": "Schrauben 5x80 Edelstahl (250 St.)",
+    "en": "Screws 5x80 stainless steel (250 pcs)"
+  },
+  "/sampleRecords/5/rows/12/lieferant": {
+    "de": "Dachbaustoffe Neckar",
+    "en": "Dachbaustoffe Neckar"
+  },
+  "/sampleRecords/5/rows/13/bezeichnung": {
+    "de": "Schneefanggitter mit Stützen",
+    "en": "Snow guard grid with supports"
+  },
+  "/sampleRecords/5/rows/13/lieferant": {
+    "de": "Dachbaustoffe Neckar",
+    "en": "Dachbaustoffe Neckar"
+  },
+  "/sampleRecords/5/rows/14/bezeichnung": {
+    "de": "Dachlatte 30x50 imprägniert",
+    "en": "Roof batten 30x50 impregnated"
+  },
+  "/sampleRecords/5/rows/14/lieferant": {
+    "de": "Holzhandel Brandt",
+    "en": "Holzhandel Brandt"
+  },
+  "/sampleRecords/5/rows/15/bezeichnung": {
+    "de": "Konterlatte 40x60",
+    "en": "Counter batten 40x60"
+  },
+  "/sampleRecords/5/rows/15/lieferant": {
+    "de": "Holzhandel Brandt",
+    "en": "Holzhandel Brandt"
+  },
+  "/sampleRecords/5/rows/16/bezeichnung": {
+    "de": "Rauspund 24 mm",
+    "en": "Tongue-and-groove boarding 24 mm"
+  },
+  "/sampleRecords/5/rows/16/lieferant": {
+    "de": "Holzhandel Brandt",
+    "en": "Holzhandel Brandt"
+  },
+  "/sampleRecords/5/rows/17/bezeichnung": {
+    "de": "Dachrinne Titanzink halbrund 333",
+    "en": "Gutter titanium zinc half-round 333"
+  },
+  "/sampleRecords/5/rows/17/lieferant": {
+    "de": "Metallbau Klein",
+    "en": "Metallbau Klein"
+  },
+  "/sampleRecords/5/rows/18/bezeichnung": {
+    "de": "Fallrohr Titanzink DN 100",
+    "en": "Downpipe titanium zinc DN 100"
+  },
+  "/sampleRecords/5/rows/18/lieferant": {
+    "de": "Metallbau Klein",
+    "en": "Metallbau Klein"
+  },
+  "/sampleRecords/5/rows/19/bezeichnung": {
+    "de": "Rinnenhaken verzinkt",
+    "en": "Gutter brackets galvanized"
+  },
+  "/sampleRecords/5/rows/19/lieferant": {
+    "de": "Metallbau Klein",
+    "en": "Metallbau Klein"
+  },
+  "/sampleRecords/5/rows/20/bezeichnung": {
+    "de": "Kupfer-Kehlblech 0,6 mm",
+    "en": "Copper valley flashing 0.6 mm"
+  },
+  "/sampleRecords/5/rows/20/lieferant": {
+    "de": "Metallbau Klein",
+    "en": "Metallbau Klein"
+  },
+  "/sampleRecords/5/rows/21/bezeichnung": {
+    "de": "Kaminverwahrung Blei/Alu Set",
+    "en": "Chimney flashing lead/aluminum set"
+  },
+  "/sampleRecords/5/rows/21/lieferant": {
+    "de": "Metallbau Klein",
+    "en": "Metallbau Klein"
+  },
+  "/sampleRecords/5/rows/22/bezeichnung": {
+    "de": "Entsorgung Bauschutt/Altziegel (Container 7 m³)",
+    "en": "Disposal of rubble/old roof tiles (7 m³ container)"
+  },
+  "/sampleRecords/5/rows/22/lieferant": {
+    "de": "Entsorgung Huber",
+    "en": "Entsorgung Huber"
+  },
+  "/sampleRecords/5/rows/23/bezeichnung": {
+    "de": "Entsorgung asbesthaltige Platten (Big Bag)",
+    "en": "Disposal of asbestos-containing sheets (big bag)"
+  },
+  "/sampleRecords/5/rows/23/lieferant": {
+    "de": "Entsorgung Huber",
+    "en": "Entsorgung Huber"
+  },
+  "/sampleRecords/5/rows/24/bezeichnung": {
+    "de": "Tondachziegel Doppelmuldenfalz naturrot",
+    "en": "Clay roof tile double-groove natural red"
+  },
+  "/sampleRecords/5/rows/24/lieferant": {
+    "de": "Baustoff-Union Süd",
+    "en": "Baustoff-Union Süd"
+  },
+  "/sampleRecords/5/rows/25/bezeichnung": {
+    "de": "Tondachziegel Flachdachpfanne anthrazit",
+    "en": "Clay roof tile flat pantile anthracite"
+  },
+  "/sampleRecords/5/rows/25/lieferant": {
+    "de": "Baustoff-Union Süd",
+    "en": "Baustoff-Union Süd"
+  },
+  "/sampleRecords/5/rows/26/bezeichnung": {
+    "de": "Betondachstein Frankfurter Pfanne granit",
+    "en": "Concrete roof tile Frankfurt pantile granite"
+  },
+  "/sampleRecords/5/rows/26/lieferant": {
+    "de": "Dachbaustoffe Neckar",
+    "en": "Dachbaustoffe Neckar"
+  },
+  "/sampleRecords/5/rows/27/bezeichnung": {
+    "de": "Firstziegel naturrot",
+    "en": "Ridge tile natural red"
+  },
+  "/sampleRecords/5/rows/27/lieferant": {
+    "de": "Baustoff-Union Süd",
+    "en": "Baustoff-Union Süd"
+  },
+  "/sampleRecords/5/rows/28/bezeichnung": {
+    "de": "Ortgangziegel links/rechts naturrot",
+    "en": "Verge tile left/right natural red"
+  },
+  "/sampleRecords/5/rows/28/lieferant": {
+    "de": "Baustoff-Union Süd",
+    "en": "Baustoff-Union Süd"
+  },
+  "/sampleRecords/5/rows/29/bezeichnung": {
+    "de": "Naturschiefer Deckung 30x20",
+    "en": "Natural slate covering 30x20"
+  },
+  "/sampleRecords/5/rows/29/lieferant": {
+    "de": "Schieferhandel Mosel",
+    "en": "Schieferhandel Mosel"
+  },
+  "/sampleRecords/7/rows/1/name": {
+    "de": "Jens Hartmann",
+    "en": "Jens Hartmann"
+  },
+  "/sampleRecords/7/rows/2/name": {
+    "de": "Lukas Weber",
+    "en": "Lukas Weber"
+  },
+  "/sampleRecords/7/rows/3/name": {
+    "de": "Tim Schröder",
+    "en": "Tim Schröder"
+  },
+  "/sampleRecords/7/rows/4/name": {
+    "de": "Dennis Krüger",
+    "en": "Dennis Krüger"
+  },
+  "/sampleRecords/7/rows/5/name": {
+    "de": "Florian Maier",
+    "en": "Florian Maier"
+  },
+  "/sampleRecords/7/rows/6/name": {
+    "de": "Sergej Wolf",
+    "en": "Sergej Wolf"
+  },
+  "/sampleRecords/7/rows/7/name": {
+    "de": "Sabine Lindner",
+    "en": "Sabine Lindner"
+  },
+  "/sampleRecords/8/rows/0/beschreibung": {
+    "de": "Rinnenhaken",
+    "en": "Gutter brackets"
+  },
+  "/sampleRecords/8/rows/1/beschreibung": {
+    "de": "Firstziegel mit Firstrolle",
+    "en": "Ridge tiles with ridge roll"
+  },
+  "/sampleRecords/8/rows/2/beschreibung": {
+    "de": "Schadstelle öffnen, Ziegel/First neu verlegen",
+    "en": "Open damaged area, relay roof tiles/ridge"
+  },
+  "/sampleRecords/8/rows/3/beschreibung": {
+    "de": "Dachdeckeraufzug, Anfahrt",
+    "en": "Roofing hoist, travel"
+  },
+  "/sampleRecords/8/rows/4/beschreibung": {
+    "de": "Ersatzziegel und Kleinmaterial",
+    "en": "Replacement tiles and small materials"
+  },
+  "/sampleRecords/8/rows/5/beschreibung": {
+    "de": "Entsorgung Altziegel, Container 7 m³",
+    "en": "Disposal of old roof tiles, 7 m³ container"
+  },
+  "/sampleRecords/8/rows/6/beschreibung": {
+    "de": "Abdichtung zweilagig verschweißen",
+    "en": "Weld waterproofing in two layers"
+  },
+  "/sampleRecords/8/rows/7/beschreibung": {
+    "de": "Dacheindeckung liefern",
+    "en": "Supply roof covering"
+  },
+  "/sampleRecords/8/rows/8/beschreibung": {
+    "de": "Rinnenhaken",
+    "en": "Gutter brackets"
+  },
+  "/sampleRecords/8/rows/9/beschreibung": {
+    "de": "Konter- und Traglattung liefern",
+    "en": "Supply counter and roof battens"
+  },
+  "/sampleRecords/8/rows/10/beschreibung": {
+    "de": "Ortgang, First und Anschlüsse herstellen",
+    "en": "Form verge, ridge and connections"
+  },
+  "/sampleRecords/8/rows/11/beschreibung": {
+    "de": "Fallrohr Titanzink DN 100",
+    "en": "Downpipe titanium zinc DN 100"
+  },
+  "/sampleRecords/8/rows/12/beschreibung": {
+    "de": "Abdichtung zweilagig verschweißen",
+    "en": "Weld waterproofing in two layers"
+  },
+  "/sampleRecords/8/rows/13/beschreibung": {
+    "de": "Altdeckung abnehmen, Lattung entfernen, laden",
+    "en": "Remove old roofing, remove battens, load"
+  },
+  "/sampleRecords/8/rows/14/beschreibung": {
+    "de": "Unterdeckbahn diffusionsoffen liefern",
+    "en": "Supply breathable underlay"
+  },
+  "/sampleRecords/8/rows/15/beschreibung": {
+    "de": "Konter- und Traglattung liefern",
+    "en": "Supply counter and roof battens"
+  },
+  "/sampleRecords/8/rows/16/beschreibung": {
+    "de": "Dachfenster 78x118 komplett mit Eindeckrahmen",
+    "en": "Roof window 78x118 complete with roofing frame"
+  },
+  "/sampleRecords/8/rows/17/beschreibung": {
+    "de": "Altabdichtung prüfen, Fehlstellen öffnen",
+    "en": "Check old waterproofing, open defects"
+  },
+  "/sampleRecords/8/rows/18/beschreibung": {
+    "de": "Dachfenster 78x118 komplett mit Eindeckrahmen",
+    "en": "Roof window 78x118 complete with roofing frame"
+  },
+  "/sampleRecords/8/rows/19/beschreibung": {
+    "de": "Unterdeckbahn diffusionsoffen liefern",
+    "en": "Supply breathable underlay"
+  },
+  "/sampleRecords/8/rows/20/beschreibung": {
+    "de": "Dampfbremse feuchtevariabel",
+    "en": "Humidity-variable vapor barrier"
+  },
+  "/sampleRecords/8/rows/21/beschreibung": {
+    "de": "Ersatzziegel und Kleinmaterial",
+    "en": "Replacement tiles and small materials"
+  },
+  "/sampleRecords/8/rows/22/beschreibung": {
+    "de": "Firstziegel",
+    "en": "Ridge tiles"
+  },
+  "/sampleRecords/8/rows/23/beschreibung": {
+    "de": "Gerüststellung inkl. Fanggerüst, 4 Wochen",
+    "en": "Scaffolding incl. catch scaffold, 4 weeks"
+  },
+  "/sampleRecords/8/rows/24/beschreibung": {
+    "de": "Firstziegel",
+    "en": "Ridge tiles"
+  },
+  "/sampleRecords/8/rows/25/beschreibung": {
+    "de": "Schadstelle öffnen, Ziegel/First neu verlegen",
+    "en": "Open damaged area, relay roof tiles/ridge"
+  },
+  "/sampleRecords/8/rows/26/beschreibung": {
+    "de": "Konter- und Traglattung liefern",
+    "en": "Supply counter and roof battens"
+  },
+  "/sampleRecords/8/rows/27/beschreibung": {
+    "de": "Ausschnitt, Wechsel, Einbau, Anschluss",
+    "en": "Cut-out, trimmer, installation, connection"
+  },
+  "/sampleRecords/8/rows/28/beschreibung": {
+    "de": "Altdeckung abnehmen, Lattung entfernen, laden",
+    "en": "Remove old roofing, remove battens, load"
+  },
+  "/sampleRecords/8/rows/29/beschreibung": {
+    "de": "Entsorgung Altziegel, Container 7 m³",
+    "en": "Disposal of old roof tiles, 7 m³ container"
+  },
+  "/sampleRecords/8/rows/30/beschreibung": {
+    "de": "Ausschnitt, Wechsel, Einbau, Anschluss",
+    "en": "Cut-out, trimmer, installation, connection"
+  },
+  "/sampleRecords/8/rows/31/beschreibung": {
+    "de": "Dacheindeckung liefern",
+    "en": "Supply roof covering"
+  },
+  "/sampleRecords/8/rows/32/beschreibung": {
+    "de": "Schadstelle öffnen, Ziegel/First neu verlegen",
+    "en": "Open damaged area, relay roof tiles/ridge"
+  },
+  "/sampleRecords/8/rows/33/beschreibung": {
+    "de": "Ortgang, First und Anschlüsse herstellen",
+    "en": "Form verge, ridge and connections"
+  },
+  "/sampleRecords/8/rows/34/beschreibung": {
+    "de": "Alte Entwässerung demontieren, neue montieren",
+    "en": "Dismantle old drainage, install new"
+  },
+  "/sampleRecords/8/rows/35/beschreibung": {
+    "de": "Konter- und Traglattung liefern",
+    "en": "Supply counter and roof battens"
+  },
+  "/sampleRecords/8/rows/36/beschreibung": {
+    "de": "Entsorgung Altziegel, Container 7 m³",
+    "en": "Disposal of old roof tiles, 7 m³ container"
+  },
+  "/sampleRecords/8/rows/37/beschreibung": {
+    "de": "Ortgang, First und Anschlüsse herstellen",
+    "en": "Form verge, ridge and connections"
+  },
+  "/sampleRecords/8/rows/38/beschreibung": {
+    "de": "Unterdeckbahn diffusionsoffen liefern",
+    "en": "Supply breathable underlay"
+  },
+  "/sampleRecords/8/rows/39/beschreibung": {
+    "de": "Firstziegel mit Firstrolle",
+    "en": "Ridge tiles with ridge roll"
+  },
+  "/sampleRecords/8/rows/40/beschreibung": {
+    "de": "Ersatzziegel und Kleinmaterial",
+    "en": "Replacement tiles and small materials"
+  },
+  "/sampleRecords/8/rows/41/beschreibung": {
+    "de": "Dämmung einbauen, Dampfbremse luftdicht verkleben",
+    "en": "Install insulation, bond vapor barrier airtight"
+  },
+  "/sampleRecords/8/rows/42/beschreibung": {
+    "de": "Schadstelle öffnen, Ziegel/First neu verlegen",
+    "en": "Open damaged area, relay roof tiles/ridge"
+  },
+  "/sampleRecords/8/rows/43/beschreibung": {
+    "de": "Neueindeckung inkl. Unterdeckung und Lattung",
+    "en": "New roof covering incl. underlay and battens"
+  },
+  "/sampleRecords/8/rows/44/beschreibung": {
+    "de": "Dacheindeckung liefern",
+    "en": "Supply roof covering"
+  },
+  "/sampleRecords/8/rows/45/beschreibung": {
+    "de": "Dacheindeckung liefern",
+    "en": "Supply roof covering"
+  },
+  "/sampleRecords/8/rows/46/beschreibung": {
+    "de": "Konter- und Traglattung liefern",
+    "en": "Supply counter and roof battens"
+  },
+  "/sampleRecords/8/rows/47/beschreibung": {
+    "de": "Bitumen-Unterlagsbahn",
+    "en": "Bitumen underlay membrane"
+  },
+  "/sampleRecords/8/rows/48/beschreibung": {
+    "de": "Dachdeckeraufzug, Anfahrt",
+    "en": "Roofing hoist, travel"
+  },
+  "/sampleRecords/8/rows/49/beschreibung": {
+    "de": "Entsorgung Altziegel, Container 7 m³",
+    "en": "Disposal of old roof tiles, 7 m³ container"
+  },
+  "/sampleRecords/8/rows/50/beschreibung": {
+    "de": "Firstziegel mit Firstrolle",
+    "en": "Ridge tiles with ridge roll"
+  },
+  "/sampleRecords/8/rows/51/beschreibung": {
+    "de": "Dacheindeckung liefern",
+    "en": "Supply roof covering"
+  },
+  "/sampleRecords/8/rows/52/beschreibung": {
+    "de": "Ortgang, First und Anschlüsse herstellen",
+    "en": "Form verge, ridge and connections"
+  },
+  "/sampleRecords/8/rows/53/beschreibung": {
+    "de": "Altdeckung abnehmen, Lattung entfernen, laden",
+    "en": "Remove old roofing, remove battens, load"
+  },
+  "/sampleRecords/8/rows/54/beschreibung": {
+    "de": "Mineralwolle Zwischensparren 180 mm",
+    "en": "Mineral wool between rafters 180 mm"
+  },
+  "/sampleRecords/8/rows/55/beschreibung": {
+    "de": "Dacheindeckung liefern",
+    "en": "Supply roof covering"
+  },
+  "/sampleRecords/8/rows/56/beschreibung": {
+    "de": "Firstziegel mit Firstrolle",
+    "en": "Ridge tiles with ridge roll"
+  },
+  "/sampleRecords/8/rows/57/beschreibung": {
+    "de": "Konter- und Traglattung liefern",
+    "en": "Supply counter and roof battens"
+  },
+  "/sampleRecords/8/rows/58/beschreibung": {
+    "de": "Firstziegel mit Firstrolle",
+    "en": "Ridge tiles with ridge roll"
+  },
+  "/sampleRecords/8/rows/59/beschreibung": {
+    "de": "Abdichtung zweilagig verschweißen",
+    "en": "Weld waterproofing in two layers"
+  },
+  "/sampleRecords/8/rows/60/beschreibung": {
+    "de": "Unterdeckbahn diffusionsoffen liefern",
+    "en": "Supply breathable underlay"
+  },
+  "/sampleRecords/8/rows/61/beschreibung": {
+    "de": "Firstziegel",
+    "en": "Ridge tiles"
+  },
+  "/sampleRecords/8/rows/62/beschreibung": {
+    "de": "Dachdeckeraufzug, Anfahrt",
+    "en": "Roofing hoist, travel"
+  },
+  "/sampleRecords/8/rows/63/beschreibung": {
+    "de": "Firstziegel",
+    "en": "Ridge tiles"
+  },
+  "/sampleRecords/8/rows/64/beschreibung": {
+    "de": "Ortgang, First und Anschlüsse herstellen",
+    "en": "Form verge, ridge and connections"
+  },
+  "/sampleRecords/8/rows/65/beschreibung": {
+    "de": "Unterdeckbahn diffusionsoffen liefern",
+    "en": "Supply breathable underlay"
+  },
+  "/sampleRecords/8/rows/66/beschreibung": {
+    "de": "Unterdeckbahn diffusionsoffen liefern",
+    "en": "Supply breathable underlay"
+  },
+  "/sampleRecords/8/rows/67/beschreibung": {
+    "de": "Firstziegel mit Firstrolle",
+    "en": "Ridge tiles with ridge roll"
+  },
+  "/sampleRecords/8/rows/68/beschreibung": {
+    "de": "Altdeckung abnehmen, Lattung entfernen, laden",
+    "en": "Remove old roofing, remove battens, load"
+  },
+  "/sampleRecords/8/rows/69/beschreibung": {
+    "de": "Alte Entwässerung demontieren, neue montieren",
+    "en": "Dismantle old drainage, install new"
+  },
+  "/sampleRecords/8/rows/70/beschreibung": {
+    "de": "Neueindeckung inkl. Unterdeckung und Lattung",
+    "en": "New roof covering incl. underlay and battens"
+  },
+  "/sampleRecords/8/rows/71/beschreibung": {
+    "de": "Konter- und Traglattung liefern",
+    "en": "Supply counter and roof battens"
+  },
+  "/sampleRecords/8/rows/72/beschreibung": {
+    "de": "Schadstelle öffnen, Ziegel/First neu verlegen",
+    "en": "Open damaged area, relay roof tiles/ridge"
+  },
+  "/sampleRecords/8/rows/73/beschreibung": {
+    "de": "Entsorgung Altziegel, Container 7 m³",
+    "en": "Disposal of old roof tiles, 7 m³ container"
+  },
+  "/sampleRecords/8/rows/74/beschreibung": {
+    "de": "Dachdeckeraufzug, Anfahrt",
+    "en": "Roofing hoist, travel"
+  },
+  "/sampleRecords/8/rows/75/beschreibung": {
+    "de": "Gerüststellung inkl. Fanggerüst, 4 Wochen",
+    "en": "Scaffolding incl. catch scaffold, 4 weeks"
+  },
+  "/sampleRecords/8/rows/76/beschreibung": {
+    "de": "Firstziegel",
+    "en": "Ridge tiles"
+  },
+  "/sampleRecords/8/rows/77/beschreibung": {
+    "de": "Dampfbremse Anschluss",
+    "en": "Vapor barrier connection"
+  },
+  "/sampleRecords/8/rows/78/beschreibung": {
+    "de": "Gerüststellung inkl. Fanggerüst, 4 Wochen",
+    "en": "Scaffolding incl. catch scaffold, 4 weeks"
+  },
+  "/sampleRecords/8/rows/79/beschreibung": {
+    "de": "Rinnen und Abläufe reinigen",
+    "en": "Clean gutters and outlets"
+  },
+  "/sampleRecords/8/rows/80/beschreibung": {
+    "de": "Entsorgung Altziegel, Container 7 m³",
+    "en": "Disposal of old roof tiles, 7 m³ container"
+  },
+  "/sampleRecords/8/rows/81/beschreibung": {
+    "de": "Gerüststellung inkl. Fanggerüst, 4 Wochen",
+    "en": "Scaffolding incl. catch scaffold, 4 weeks"
+  },
+  "/sampleRecords/8/rows/82/beschreibung": {
+    "de": "Neueindeckung inkl. Unterdeckung und Lattung",
+    "en": "New roof covering incl. underlay and battens"
+  },
+  "/sampleRecords/8/rows/83/beschreibung": {
+    "de": "Ortgang, First und Anschlüsse herstellen",
+    "en": "Form verge, ridge and connections"
+  },
+  "/sampleRecords/8/rows/84/beschreibung": {
+    "de": "Rinnenhaken",
+    "en": "Gutter brackets"
+  },
+  "/sampleRecords/8/rows/85/beschreibung": {
+    "de": "Dämmung einbauen, Dampfbremse luftdicht verkleben",
+    "en": "Install insulation, bond vapor barrier airtight"
+  },
+  "/sampleRecords/8/rows/86/beschreibung": {
+    "de": "Altdeckung abnehmen, Lattung entfernen, laden",
+    "en": "Remove old roofing, remove battens, load"
+  },
+  "/sampleRecords/8/rows/87/beschreibung": {
+    "de": "Neueindeckung inkl. Unterdeckung und Lattung",
+    "en": "New roof covering incl. underlay and battens"
+  },
+  "/sampleRecords/8/rows/88/beschreibung": {
+    "de": "Ersatzziegel und Kleinmaterial",
+    "en": "Replacement tiles and small materials"
+  },
+  "/sampleRecords/8/rows/89/beschreibung": {
+    "de": "Altabdichtung prüfen, Fehlstellen öffnen",
+    "en": "Check old waterproofing, open defects"
+  },
+  "/sampleRecords/8/rows/90/beschreibung": {
+    "de": "Gerüststellung inkl. Fanggerüst, 4 Wochen",
+    "en": "Scaffolding incl. catch scaffold, 4 weeks"
+  },
+  "/sampleRecords/8/rows/91/beschreibung": {
+    "de": "Bitumen-Schweißbahn Oberlage",
+    "en": "Bitumen welding membrane top layer"
+  },
+  "/sampleRecords/8/rows/92/beschreibung": {
+    "de": "Gefälledämmung EPS",
+    "en": "Tapered insulation EPS"
+  },
+  "/sampleRecords/8/rows/93/beschreibung": {
+    "de": "Altdeckung abnehmen, Lattung entfernen, laden",
+    "en": "Remove old roofing, remove battens, load"
+  },
+  "/sampleRecords/8/rows/94/beschreibung": {
+    "de": "Alte Entwässerung demontieren, neue montieren",
+    "en": "Dismantle old drainage, install new"
+  },
+  "/sampleRecords/8/rows/95/beschreibung": {
+    "de": "Flüssigabdichtung Anschlüsse",
+    "en": "Liquid waterproofing connections"
+  },
+  "/sampleRecords/8/rows/96/beschreibung": {
+    "de": "Mineralwolle Zwischensparren 180 mm",
+    "en": "Mineral wool between rafters 180 mm"
+  },
+  "/sampleRecords/8/rows/97/beschreibung": {
+    "de": "Bitumen-Unterlagsbahn",
+    "en": "Bitumen underlay membrane"
+  },
+  "/sampleRecords/8/rows/98/beschreibung": {
+    "de": "Dachdeckeraufzug, Anfahrt",
+    "en": "Roofing hoist, travel"
+  },
+  "/sampleRecords/8/rows/99/beschreibung": {
+    "de": "Bitumen-Schweißbahn Oberlage",
+    "en": "Bitumen welding membrane top layer"
+  },
+  "/sampleRecords/8/rows/100/beschreibung": {
+    "de": "Gefälledämmung EPS",
+    "en": "Tapered insulation EPS"
+  },
+  "/sampleRecords/8/rows/101/beschreibung": {
+    "de": "Dachinspektion inkl. Protokoll",
+    "en": "Roof inspection incl. report"
+  },
+  "/sampleRecords/8/rows/102/beschreibung": {
+    "de": "Gefälledämmung EPS",
+    "en": "Tapered insulation EPS"
+  },
+  "/sampleRecords/8/rows/103/beschreibung": {
+    "de": "Fallrohr Titanzink DN 100",
+    "en": "Downpipe titanium zinc DN 100"
+  },
+  "/sampleRecords/8/rows/104/beschreibung": {
+    "de": "Altdeckung abnehmen, Lattung entfernen, laden",
+    "en": "Remove old roofing, remove battens, load"
+  },
+  "/sampleRecords/8/rows/105/beschreibung": {
+    "de": "Dacheindeckung liefern",
+    "en": "Supply roof covering"
+  },
+  "/sampleRecords/8/rows/106/beschreibung": {
+    "de": "Fallrohr Titanzink DN 100",
+    "en": "Downpipe titanium zinc DN 100"
+  },
+  "/sampleRecords/8/rows/107/beschreibung": {
+    "de": "Konter- und Traglattung liefern",
+    "en": "Supply counter and roof battens"
+  },
+  "/sampleRecords/8/rows/108/beschreibung": {
+    "de": "Dampfbremse Anschluss",
+    "en": "Vapor barrier connection"
+  },
+  "/sampleRecords/8/rows/109/beschreibung": {
+    "de": "Dampfbremse feuchtevariabel",
+    "en": "Humidity-variable vapor barrier"
+  },
+  "/sampleRecords/8/rows/110/beschreibung": {
+    "de": "Neueindeckung inkl. Unterdeckung und Lattung",
+    "en": "New roof covering incl. underlay and battens"
+  },
+  "/sampleRecords/8/rows/111/beschreibung": {
+    "de": "Unterdeckbahn diffusionsoffen liefern",
+    "en": "Supply breathable underlay"
+  },
+  "/sampleRecords/8/rows/112/beschreibung": {
+    "de": "Unterdeckbahn diffusionsoffen liefern",
+    "en": "Supply breathable underlay"
+  },
+  "/sampleRecords/8/rows/113/beschreibung": {
+    "de": "Dachrinne Titanzink halbrund 333",
+    "en": "Gutter titanium zinc half-round 333"
+  },
+  "/sampleRecords/8/rows/114/beschreibung": {
+    "de": "Altabdichtung prüfen, Fehlstellen öffnen",
+    "en": "Check old waterproofing, open defects"
+  },
+  "/sampleRecords/8/rows/115/beschreibung": {
+    "de": "Bitumen-Unterlagsbahn",
+    "en": "Bitumen underlay membrane"
+  },
+  "/sampleRecords/8/rows/116/beschreibung": {
+    "de": "Gerüststellung inkl. Fanggerüst, 4 Wochen",
+    "en": "Scaffolding incl. catch scaffold, 4 weeks"
+  },
+  "/sampleRecords/8/rows/117/beschreibung": {
+    "de": "Dachrinne Titanzink halbrund 333",
+    "en": "Gutter titanium zinc half-round 333"
+  },
+  "/sampleRecords/8/rows/118/beschreibung": {
+    "de": "Firstziegel mit Firstrolle",
+    "en": "Ridge tiles with ridge roll"
+  },
+  "/sampleRecords/8/rows/119/beschreibung": {
+    "de": "Dachrinne Titanzink halbrund 333",
+    "en": "Gutter titanium zinc half-round 333"
+  },
+  "/sampleRecords/8/rows/120/beschreibung": {
+    "de": "Ersatzziegel und Kleinmaterial",
+    "en": "Replacement tiles and small materials"
+  },
+  "/sampleRecords/8/rows/121/beschreibung": {
+    "de": "Ortgang, First und Anschlüsse herstellen",
+    "en": "Form verge, ridge and connections"
+  },
+  "/sampleRecords/8/rows/122/beschreibung": {
+    "de": "Neueindeckung inkl. Unterdeckung und Lattung",
+    "en": "New roof covering incl. underlay and battens"
+  },
+  "/sampleRecords/8/rows/123/beschreibung": {
+    "de": "Bitumen-Schweißbahn Oberlage",
+    "en": "Bitumen welding membrane top layer"
+  },
+  "/sampleRecords/8/rows/124/beschreibung": {
+    "de": "Hubsteiger",
+    "en": "Cherry picker"
+  },
+  "/sampleRecords/8/rows/125/beschreibung": {
+    "de": "Flüssigabdichtung Anschlüsse",
+    "en": "Liquid waterproofing connections"
+  },
+  "/sampleRecords/8/rows/126/beschreibung": {
+    "de": "Flüssigabdichtung Anschlüsse",
+    "en": "Liquid waterproofing connections"
+  },
+  "/sampleRecords/8/rows/127/beschreibung": {
+    "de": "Gerüststellung inkl. Fanggerüst, 4 Wochen",
+    "en": "Scaffolding incl. catch scaffold, 4 weeks"
+  },
+  "/sampleRecords/8/rows/128/beschreibung": {
+    "de": "Ortgang, First und Anschlüsse herstellen",
+    "en": "Form verge, ridge and connections"
+  },
+  "/sampleRecords/8/rows/129/beschreibung": {
+    "de": "Altdeckung abnehmen, Lattung entfernen, laden",
+    "en": "Remove old roofing, remove battens, load"
+  },
+  "/sampleRecords/8/rows/130/beschreibung": {
+    "de": "Neueindeckung inkl. Unterdeckung und Lattung",
+    "en": "New roof covering incl. underlay and battens"
+  },
+  "/sampleRecords/8/rows/131/beschreibung": {
+    "de": "Firstziegel mit Firstrolle",
+    "en": "Ridge tiles with ridge roll"
+  },
+  "/sampleRecords/8/rows/132/beschreibung": {
+    "de": "Neueindeckung inkl. Unterdeckung und Lattung",
+    "en": "New roof covering incl. underlay and battens"
+  },
+  "/sampleRecords/8/rows/133/beschreibung": {
+    "de": "Dacheindeckung liefern",
+    "en": "Supply roof covering"
+  },
+  "/sampleRecords/8/rows/134/beschreibung": {
+    "de": "Entsorgung Altziegel, Container 7 m³",
+    "en": "Disposal of old roof tiles, 7 m³ container"
+  },
+  "/sampleRecords/8/rows/135/beschreibung": {
+    "de": "Entsorgung Altziegel, Container 7 m³",
+    "en": "Disposal of old roof tiles, 7 m³ container"
+  },
+  "/sampleRecords/8/rows/136/beschreibung": {
+    "de": "Gerüststellung inkl. Fanggerüst, 4 Wochen",
+    "en": "Scaffolding incl. catch scaffold, 4 weeks"
+  },
+  "/sampleRecords/9/rows/0/bemerkung": {
+    "de": "1. Abschlag 40 %",
+    "en": "1st interim payment 40 %"
+  },
+  "/sampleRecords/9/rows/1/bemerkung": {
+    "de": "1. Abschlag 40 %",
+    "en": "1st interim payment 40 %"
+  },
+  "/sampleRecords/9/rows/6/bemerkung": {
+    "de": "1. Abschlag 40 %",
+    "en": "1st interim payment 40 %"
+  },
+  "/sampleRecords/9/rows/9/bemerkung": {
+    "de": "1. Abschlag 40 %",
+    "en": "1st interim payment 40 %"
+  },
+  "/sampleRecords/9/rows/13/bemerkung": {
+    "de": "1. Abschlag 40 %",
+    "en": "1st interim payment 40 %"
+  },
+  "/sampleRecords/10/rows/0/leistung": {
+    "de": "Jährliche Dachinspektion + Rinnenreinigung (3 Gebäude)",
+    "en": "Annual roof inspection + gutter cleaning (3 buildings)"
+  },
+  "/sampleRecords/10/rows/1/leistung": {
+    "de": "Halbjährliche Rinnen- und Laubfangreinigung",
+    "en": "Half-yearly gutter and leaf-guard cleaning"
+  },
+  "/sampleRecords/10/rows/2/leistung": {
+    "de": "Flachdach-Wartung inkl. Lichtkuppeln und Abläufe",
+    "en": "Flat roof maintenance incl. skylights and outlets"
+  },
+  "/sampleRecords/10/rows/3/leistung": {
+    "de": "Flachdach-Wartung Werkstatt",
+    "en": "Flat roof maintenance workshop"
+  },
+  "/sampleRecords/10/rows/4/leistung": {
+    "de": "Jährliche Sichtprüfung Kirchendach (Hubsteiger)",
+    "en": "Annual visual inspection of church roof (cherry picker)"
+  },
+  "/sampleRecords/10/rows/5/leistung": {
+    "de": "Dachcheck Grundschule und Bauhof",
+    "en": "Roof check primary school and depot"
+  },
+  "/sampleRecords/10/rows/6/leistung": {
+    "de": "Dachcheck alle 2 Jahre (Gewährleistungsbegleitung)",
+    "en": "Roof check every 2 years (warranty support)"
+  },
+  "/sampleRecords/10/rows/7/leistung": {
+    "de": "Rinnenreinigung Herbst",
+    "en": "Autumn gutter cleaning"
+  },
+  "/sampleRecords/11/rows/6/notiz": {
+    "de": "Abbruch wegen Regen",
+    "en": "Stopped due to rain"
+  },
+  "/sampleRecords/11/rows/13/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/21/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/23/notiz": {
+    "de": "Abbruch wegen Regen",
+    "en": "Stopped due to rain"
+  },
+  "/sampleRecords/11/rows/27/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/31/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/33/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/34/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/38/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/43/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/46/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/50/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/53/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/60/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/65/notiz": {
+    "de": "Abbruch wegen Regen",
+    "en": "Stopped due to rain"
+  },
+  "/sampleRecords/11/rows/68/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/74/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/75/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/90/notiz": {
+    "de": "Abbruch wegen Regen",
+    "en": "Stopped due to rain"
+  },
+  "/sampleRecords/11/rows/92/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/96/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/105/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/110/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/112/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/122/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/132/notiz": {
+    "de": "Abbruch wegen Regen",
+    "en": "Stopped due to rain"
+  },
+  "/sampleRecords/11/rows/134/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/135/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/136/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/145/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/150/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/151/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/156/notiz": {
+    "de": "Abbruch wegen Regen",
+    "en": "Stopped due to rain"
+  },
+  "/sampleRecords/11/rows/157/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/166/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/169/notiz": {
+    "de": "Abbruch wegen Regen",
+    "en": "Stopped due to rain"
+  },
+  "/sampleRecords/11/rows/170/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/173/notiz": {
+    "de": "Abbruch wegen Regen",
+    "en": "Stopped due to rain"
+  },
+  "/sampleRecords/11/rows/175/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/176/notiz": {
+    "de": "Abbruch wegen Regen",
+    "en": "Stopped due to rain"
+  },
+  "/sampleRecords/11/rows/180/notiz": {
+    "de": "Abbruch wegen Regen",
+    "en": "Stopped due to rain"
+  },
+  "/sampleRecords/11/rows/184/notiz": {
+    "de": "Abbruch wegen Regen",
+    "en": "Stopped due to rain"
+  },
+  "/sampleRecords/11/rows/193/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/195/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/197/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/200/notiz": {
+    "de": "Abbruch wegen Regen",
+    "en": "Stopped due to rain"
+  },
+  "/sampleRecords/11/rows/203/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/207/notiz": {
+    "de": "Abbruch wegen Regen",
+    "en": "Stopped due to rain"
+  },
+  "/sampleRecords/11/rows/214/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/215/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/219/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/222/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/223/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/226/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/227/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/232/notiz": {
+    "de": "Abbruch wegen Regen",
+    "en": "Stopped due to rain"
+  },
+  "/sampleRecords/11/rows/238/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/244/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/248/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/250/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/257/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/266/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/268/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/273/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/275/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/283/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/292/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/305/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/310/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/312/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/323/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/325/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/327/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/328/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/336/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/345/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/347/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/348/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/358/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/360/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/362/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/364/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/365/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/370/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/376/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/389/notiz": {
+    "de": "Abbruch wegen Regen",
+    "en": "Stopped due to rain"
+  },
+  "/sampleRecords/11/rows/397/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/399/notiz": {
+    "de": "Abbruch wegen Regen",
+    "en": "Stopped due to rain"
+  },
+  "/sampleRecords/11/rows/401/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/409/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/421/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/422/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/423/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/427/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/429/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/436/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/438/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/11/rows/439/notiz": {
+    "de": "Lager, Werkstatt, Fahrzeugpflege",
+    "en": "Warehouse, workshop, vehicle care"
+  },
+  "/sampleRecords/12/rows/0/beschreibung": {
+    "de": "Zusätzliche Dachrinne am Nebengebäude erneuert",
+    "en": "Additional gutter renewed on outbuilding"
+  },
+  "/sampleRecords/12/rows/0/bestaetigt_durch": {
+    "de": "Herr Kessler",
+    "en": "Mr. Kessler"
+  },
+  "/sampleRecords/12/rows/1/beschreibung": {
+    "de": "Kaminkopf neu verfugt und Abdeckplatte gesetzt",
+    "en": "Chimney head repointed and cover plate set"
+  },
+  "/sampleRecords/12/rows/1/bestaetigt_durch": {
+    "de": "Michael Lang",
+    "en": "Michael Lang"
+  },
+  "/sampleRecords/12/rows/2/beschreibung": {
+    "de": "Asbestverdächtige Wellplatten am Anbau zusätzlich ausgebaut und entsorgt",
+    "en": "Suspected asbestos corrugated sheets on extension additionally removed and disposed of"
+  },
+  "/sampleRecords/12/rows/2/bestaetigt_durch": {
+    "de": "Herr Pfister",
+    "en": "Mr. Pfister"
+  },
+  "/sampleRecords/12/rows/3/beschreibung": {
+    "de": "Zwei morsche Sparrenköpfe ersetzt und angelascht",
+    "en": "Two rotten rafter ends replaced and spliced"
+  },
+  "/sampleRecords/12/rows/3/bestaetigt_durch": {
+    "de": "Thomas Brenner",
+    "en": "Thomas Brenner"
+  },
+  "/sampleRecords/12/rows/4/beschreibung": {
+    "de": "Dachbodenluke abgedichtet",
+    "en": "Loft hatch sealed"
+  },
+  "/sampleRecords/12/rows/4/bestaetigt_durch": {
+    "de": "Ingrid Vogel",
+    "en": "Ingrid Vogel"
+  },
+  "/sampleRecords/12/rows/5/beschreibung": {
+    "de": "Turmkugel-Anschluss mit Blei neu eingefasst",
+    "en": "Tower ball connection re-flashed with lead"
+  },
+  "/sampleRecords/12/rows/6/beschreibung": {
+    "de": "Morsche Traglattung im Bereich Kehle komplett erneuert",
+    "en": "Rotten roof battens in the valley area completely renewed"
+  },
+  "/sampleRecords/12/rows/7/beschreibung": {
+    "de": "Schneefanggitter über Eingang zusätzlich montiert",
+    "en": "Snow guard grid additionally installed above entrance"
+  },
+  "/sampleRecords/12/rows/7/bestaetigt_durch": {
+    "de": "Ute Seidel",
+    "en": "Ute Seidel"
+  }
+}

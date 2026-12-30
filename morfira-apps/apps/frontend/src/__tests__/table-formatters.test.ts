@@ -143,6 +143,22 @@ describe('formatCell', () => {
     expect(text('orphan')).toBe('orphan');
   });
 
+  it('badge ohne Wert zeichnet nichts, ein benannter leerer Wert zeigt seinen Namen (ADR 0639)', () => {
+    for (const generation of [1, 2] as const) {
+      const show = (v: unknown, params?: Record<string, unknown>) =>
+        formatCell(v, { type: 'badge', ...(params ? { params } : {}) }, { ...ctx, generation });
+      for (const empty of [null, undefined, '']) {
+        expect(show(empty)).toBe('');
+        expect(show(empty, { colors: { 30: 'info' }, labels: { 30: '30 % reduziert' } })).toBe('');
+        expect(show(empty, { labels: { '': 'nicht reduziert' } })).toMatchObject({
+          props: { children: 'nicht reduziert' },
+        });
+      }
+      // Zero is a value.
+      expect(show(0)).toMatchObject({ props: { children: '0' } });
+    }
+  });
+
   it('badge nimmt als Farbe ein benanntes Preset — dieselben Klassen wie die bedingte Formatierung', () => {
     const badge = { type: 'badge', params: { colors: { stale: 'yellow', alt: 'bg-x' } } };
     const cls = (v: string) =>

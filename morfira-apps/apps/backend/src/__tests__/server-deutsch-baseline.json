@@ -64,7 +64,6 @@
   "services/startup-checks.ts": 1,
   "services/stylesheet-compile.ts": 15,
   "services/stylesheet-service.ts": 2,
-  "services/template-share.ts": 1,
   "services/texte/en/betrieb.ts": 2,
   "services/transkription/vorlesen-text.ts": 13,
   "services/vorlagen.ts": 5,

@@ -10,6 +10,7 @@ import {
   GRID_COLS,
   defaultSlotSize,
   clampToConstraints,
+  sizeConstraints,
   fitsSideColumn,
 } from './layout-defaults.js';
 
@@ -146,11 +147,34 @@ function packTiles(
   return { items, nextY: elements.length > 0 ? rowY + tileH : y };
 }
 
+/** Forms: a readable centered column of their own — but as wide as the rest in a full-width stack. */
+const FORMULAR_TYPEN: ReadonlySet<string> = new Set(['record-form', 'form']);
+
+/**
+ * Does a full-width list, board or tab card stand on the page beside this form section? Then a form of
+ * 10 of 12 columns on the tablet looks like a mistake below it (ADR 0637): one run tried four layouts
+ * against that bound, in vain.
+ */
+function stehtBeiVollerBreite(sections: PageSection[], formular: PageSection): boolean {
+  return sections.some(
+    (s) =>
+      s !== formular &&
+      (s.kind === 'full' || s.kind === 'lists' || s.kind === 'main') &&
+      s.elements.some(
+        (e) => e.elementType === 'tabs' || sizeConstraints(e.elementType).minW >= BREITE_LISTE_AB
+      )
+  );
+}
+
+/** From this minimum width on a type counts as a full-width list (table, board, calendar …). */
+const BREITE_LISTE_AB = 8;
+
 /**
  * Stack elements vertically in a column, each with its type-default height (clamped). With
  * `clampWidth` (desktop/tablet), an element narrower by constraint (a KPI's maxW) keeps its
  * bounded width left-aligned in the column; the mobile stack ignores maxW — full width IS the
- * responsive behavior there.
+ * responsive behavior there. A form in a stack over the whole page takes the whole width (ADR 0637):
+ * `full` says so, and left-aligned at 10 of 12 columns it lined up with nothing.
  */
 function stackColumn(
   elements: SectionElement[],
@@ -163,7 +187,8 @@ function stackColumn(
   let cursor = y;
   for (const el of elements) {
     const size = clampToConstraints(el.elementType, w, slotHoehe(el));
-    const itemW = clampWidth ? Math.min(w, size.w) : w;
+    const volleBreite = w === GRID_COLS && FORMULAR_TYPEN.has(el.elementType);
+    const itemW = clampWidth && !volleBreite ? Math.min(w, size.w) : w;
     items.push({ elementId: el.elementId, x, y: cursor, w: itemW, h: size.h });
     cursor += size.h;
   }
@@ -374,15 +399,18 @@ function composeBreakpoint(sections: PageSection[], breakpoint: Breakpoint): Gri
         break;
       }
       case 'form': {
-        // Centered readable column; width from the type's constraints (6–10 columns).
+        // Centered readable column; width from the type's constraints (6–10 columns). On the tablet
+        // below a full-width list the whole width (ADR 0637).
+        const ganzeBreite = breakpoint === 'tablet' && stehtBeiVollerBreite(sections, section);
         for (const el of els) {
           const size = clampToConstraints(
             el.elementType,
             breakpoint === 'tablet' ? 10 : defaultSlotSize(el.elementType).w,
             slotHoehe(el)
           );
-          const x = Math.floor((GRID_COLS - size.w) / 2);
-          items.push({ elementId: el.elementId, x, y, w: size.w, h: size.h });
+          const w = ganzeBreite ? GRID_COLS : size.w;
+          const x = Math.floor((GRID_COLS - w) / 2);
+          items.push({ elementId: el.elementId, x, y, w, h: size.h });
           y += size.h;
         }
         break;

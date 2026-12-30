@@ -312,13 +312,23 @@ export function AiAgentChat({ appId, pageSlug }: AiAgentChatProps) {
       }),
     onError: async (err, vars) => {
       const losses = schemaLossOf(err);
-      if (!losses || vars.confirmLoss) return;
+      if (!losses || vars.confirmLoss) {
+        // Not a loss to confirm: the reason stands at the button (ADR 0642) — before, nothing happened.
+        setRevertHinweis((h) => ({ ...h, [vars.versionId]: apiErrorLine(err, t) }));
+        return;
+      }
       const ok = await confirm({
-        text: t('manageApps.versionRestoreLoss', { list: formatSchemaLosses(losses) }),
+        text: t('manageApps.versionRestoreLoss', { list: formatSchemaLosses(losses, t) }),
         confirmLabel: t('manageApps.versionRestoreLossConfirm'),
       });
       if (ok) revert.mutate({ ...vars, confirmLoss: true });
     },
+    onMutate: (vars) =>
+      setRevertHinweis((h) => {
+        const rest = { ...h };
+        delete rest[vars.versionId];
+        return rest;
+      }),
     onSuccess: (r, vars) => {
       setReverted((s) => new Set(s).add(vars.versionId));
       const satz = verbundeneKontenSatz(r, t);
@@ -756,14 +766,21 @@ export function AiAgentChat({ appId, pageSlug }: AiAgentChatProps) {
                           {revertHinweis[cp.id] ? ` ${revertHinweis[cp.id]}` : ''}
                         </p>
                       ) : (
-                        <button
-                          data-testid="ai-agent-revert"
-                          onClick={() => revert.mutate({ appId, versionId: cp.id })}
-                          disabled={revert.isPending}
-                          className="px-2 py-1 rounded border border-edge-strong text-content-muted hover:bg-surface-muted disabled:opacity-50"
-                        >
-                          {revert.isPending ? t('ai.build.reverting') : t('ai.build.revert')}
-                        </button>
+                        <>
+                          <button
+                            data-testid="ai-agent-revert"
+                            onClick={() => revert.mutate({ appId, versionId: cp.id })}
+                            disabled={revert.isPending}
+                            className="px-2 py-1 rounded border border-edge-strong text-content-muted hover:bg-surface-muted disabled:opacity-50"
+                          >
+                            {revert.isPending ? t('ai.build.reverting') : t('ai.build.revert')}
+                          </button>
+                          {revertHinweis[cp.id] && (
+                            <p role="alert" className="mt-1 text-red-600 dark:text-red-400">
+                              {revertHinweis[cp.id]}
+                            </p>
+                          )}
+                        </>
                       ))}
                   </div>
                 </div>

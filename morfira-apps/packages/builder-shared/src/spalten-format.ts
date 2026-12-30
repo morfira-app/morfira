@@ -28,6 +28,8 @@ export interface FormatFeld {
   unit?: string | undefined;
   /** Meaning of individual values (`{ "X": "storniert" }`) — short entries serve as the label. */
   valueMeanings?: Readonly<Record<string, string>> | undefined;
+  /** Target of a `reference` field: the table and the field a person knows its records by. */
+  reference?: { collection?: string | undefined; display?: string | undefined } | undefined;
 }
 
 /** A column format in the form the table reads (`columns[].formatter`). */
@@ -142,10 +144,16 @@ function siehtNachKennungenAus(werte: readonly string[]): boolean {
   );
 }
 
-/** The labels from `valueMeanings`, as far as they are short enough for a badge. */
-function beschriftungen(feld: FormatFeld): Record<string, string> {
+/**
+ * The labels from `valueMeanings`, as far as they are short enough for a badge: value → label. A longer
+ * entry is an explanation, not a name — its value keeps showing as stored. The one rule for the table's
+ * badge and the form's choice (finding BA18): `in_arbeit` reads "In Arbeit" in both places, or in neither.
+ */
+export function auswahlBeschriftungen(
+  valueMeanings: Readonly<Record<string, unknown>> | null | undefined
+): Record<string, string> {
   const aus: Record<string, string> = {};
-  for (const [wert, text] of Object.entries(feld.valueMeanings ?? {})) {
+  for (const [wert, text] of Object.entries(valueMeanings ?? {})) {
     const t = typeof text === 'string' ? text.trim() : '';
     if (t !== '' && t.length <= BESCHRIFTUNG_MAX && !t.includes('\n')) aus[wert] = t;
   }
@@ -167,7 +175,7 @@ function auswahlFormat(feld: FormatFeld): FeldFormat {
   // A unit stays text — without format, without badge (ADR 0491).
   if (istEinheitenFeld(feld)) return {};
   const werte = (feld.options ?? []).filter((w): w is string => typeof w === 'string');
-  const labels = beschriftungen(feld);
+  const labels = auswahlBeschriftungen(feld.valueMeanings);
   const formatter: SpaltenFormat =
     Object.keys(labels).length > 0 ? { type: 'badge', params: { labels } } : { type: 'badge' };
   if (!siehtNachKennungenAus(werte)) return { formatter };

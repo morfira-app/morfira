@@ -67,6 +67,28 @@ t install.waehrung
 
 [[ -f "$ENV_FILE" ]] && { t install.env_existiert "$ENV_FILE"; exit 1; }
 
+# Data of another installation on this machine (finding L-Inst1, 2026-12): the project name is fixed
+# (`name:` in the compose file), so the volumes of an earlier or second installation belong to the SAME
+# project. This run writes new passwords that the existing database does not know — the start then
+# failed only in apps-migrate with "password authentication failed". Checked before the first question,
+# while nothing is written yet. Not with INSTALL_SKIP_UP: nothing is started then.
+if [[ "${INSTALL_SKIP_UP:-0}" != "1" ]] && command -v docker >/dev/null 2>&1; then
+  PROJEKT="${COMPOSE_PROJECT_NAME:-$(sed -n 's/^name:[[:space:]]*//p' "$BASE" | head -1)}"
+  PROJEKT="${PROJEKT,,}"
+  DB_NAME="${DB_CONTAINER_NAME:-morfira-db}"
+  REST_VOLUMES="$(docker volume ls -q --filter "label=com.docker.compose.project=$PROJEKT" 2>/dev/null | xargs || true)"
+  REST_DB="$(docker ps -aq --filter "name=^/${DB_NAME}\$" 2>/dev/null | xargs || true)"
+  if [[ -n "$REST_VOLUMES" || -n "$REST_DB" ]]; then
+    t install.reste_titel "$PROJEKT"
+    [[ -n "$REST_VOLUMES" ]] && t install.reste_volumes "$REST_VOLUMES"
+    [[ -n "$REST_DB" ]] && t install.reste_container "$DB_NAME"
+    t install.reste_warum
+    t install.reste_weiterarbeiten
+    t install.reste_loeschen "$PROJEKT" "$DB_NAME" "${REST_VOLUMES:-…}"
+    exit 1
+  fi
+fi
+
 rnd() { openssl rand -hex 32; }
 fernet() { openssl rand -base64 32 | tr '+/' '-_'; }
 interactive() { [[ -t 0 && "${INSTALL_NONINTERACTIVE:-0}" != "1" ]]; }

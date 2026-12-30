@@ -202,6 +202,10 @@ describe('Tabelle als Karten', () => {
       b.textContent?.includes('cardsMore')
     );
     expect(mehr?.textContent).toBe('table.cardsMore:3');
+    // 38 px on the desktop, a 44 px target on the tablet (BA13).
+    expect(mehr?.className.split(' ')).toEqual(
+      expect.arrayContaining(['py-2', 'max-lg:min-h-11', 'pointer-coarse:min-h-11'])
+    );
     act(() => mehr?.dispatchEvent(new MouseEvent('click', { bubbles: true })));
     expect(karten(el)).toHaveLength(4);
   });
@@ -272,6 +276,31 @@ describe('Filter über den Karten (ADR 0397)', () => {
     });
     expect(karten(el)).toHaveLength(0);
     expect(el.textContent).toContain('table.cardsNoMatch');
+  });
+
+  // Two date fields shared one 11rem column: 83 px each, the date was cut off after the month (ADR 0639).
+  it('Datum von … bis bekommt zwei Spalten und bricht um, statt das Datum abzuschneiden', () => {
+    const el = render({}, drei, [
+      ...gefiltert,
+      { field: 'menge', title: 'Menge', filter: { type: 'number' } },
+    ]);
+    const field = (type: string) =>
+      leiste(el)!.querySelector<HTMLInputElement>(`input[type="${type}"]`)!;
+    const classes = (n: Element | null) => n?.className.split(' ') ?? [];
+    const dateField = field('date');
+    // The label is measured against the filter bar, not the window — hence a container around the grid.
+    expect(classes(leiste(el)!.parentElement)).toContain('@container');
+    expect(classes(dateField.closest('label'))).toContain('@min-[22.5rem]:col-span-2');
+    expect(classes(dateField.parentElement)).toContain('flex-wrap');
+    expect(classes(dateField)).toEqual(
+      expect.arrayContaining(['flex-1', 'min-w-[min(100%,7.5rem)]'])
+    );
+    // A number is short: one column suffices, the fields still wrap instead of shrinking to nothing.
+    const numberField = field('number');
+    expect(classes(numberField.closest('label'))).not.toContain('@min-[22.5rem]:col-span-2');
+    expect(classes(numberField)).toEqual(
+      expect.arrayContaining(['flex-1', 'min-w-[min(100%,5rem)]'])
+    );
   });
 
   it('serverseitige Tabellen bekommen keine Leiste — die Karten zeigen nur eine Seite', () => {

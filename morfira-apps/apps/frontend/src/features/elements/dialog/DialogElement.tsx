@@ -104,19 +104,26 @@ export default function DialogElement({ element, appId, pageId }: ElementProps) 
     } as never);
   }, [cfg.openIfParam, ctx, navigate]);
 
-  // Bus-driven open/close: reacts to `custom` events with a matching name.
+  // Bus-driven open: the dialog is the receiver of its `openEvent` — a click that came before this
+  // module was loaded waits for it (ADR 0641).
   useEffect(() => {
-    const off = ctx.bus.on('custom', (evt) => {
-      if (cfg.openEvent && evt.name === cfg.openEvent) {
-        setPayload(
-          evt.payload && typeof evt.payload === 'object'
-            ? (evt.payload as Record<string, unknown>)
-            : null
-        );
-        setOpen(true);
-      } else if (cfg.closeEvent && evt.name === cfg.closeEvent) close();
+    if (!cfg.openEvent) return;
+    return ctx.bus.receive(cfg.openEvent, (evt) => {
+      setPayload(
+        evt.payload && typeof evt.payload === 'object'
+          ? (evt.payload as Record<string, unknown>)
+          : null
+      );
+      setOpen(true);
     });
-    return off;
+  }, [ctx.bus, cfg.openEvent]);
+
+  // Closing only listens: what is not open yet has nothing to close later.
+  useEffect(() => {
+    if (!cfg.closeEvent || cfg.closeEvent === cfg.openEvent) return;
+    return ctx.bus.on('custom', (evt) => {
+      if (evt.name === cfg.closeEvent) close();
+    });
   }, [ctx.bus, cfg.openEvent, cfg.closeEvent, close]);
 
   // Escape closes (only if open).

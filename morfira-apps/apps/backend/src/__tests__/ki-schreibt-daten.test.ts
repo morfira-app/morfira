@@ -618,4 +618,21 @@ describe('die App fragt vor jeder Aktion nach (ADR 0615)', () => {
     );
     expect(anlegen).toMatchObject({ executed: false, confirmationRequired: true });
   });
+
+  it('derselbe Datensatz in anderer Feldreihenfolge gilt als derselbe (ADR 0642)', async () => {
+    app(true, []);
+    const ruf = (data: Record<string, unknown>, ctx: Ctx) =>
+      imLauf(() =>
+        tool('write_record').handler(
+          { collection: 'rechnungen', operation: 'create', records: [{ data }] },
+          ctx
+        )
+      ).then((r) => JSON.parse(r) as Record<string, unknown>);
+    const ctx = basis();
+    await ruf({ status: 'offen', nr: 'R-9' }, ctx);
+    const ja = { ...basis(), humanMessage: `AUSFÜHREN ${ctx.confirmations![0]!.code}` };
+    // The run log gives the input back as `jsonb`: shorter keys first.
+    expect(await ruf({ nr: 'R-9', status: 'offen' }, ja)).toMatchObject({ executed: true });
+    expect(upsertMock).toHaveBeenCalledTimes(1);
+  });
 });

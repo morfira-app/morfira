@@ -91,7 +91,7 @@ export function AppVersionsPanel({ apps, appId, onAppChange }: Props) {
     const losses = schemaLossOf(err);
     if (!losses) return false;
     const ok = await confirm({
-      text: t('manageApps.versionRestoreLoss', { list: formatSchemaLosses(losses) }),
+      text: t('manageApps.versionRestoreLoss', { list: formatSchemaLosses(losses, t) }),
       confirmLabel: t('manageApps.versionRestoreLossConfirm'),
     });
     if (ok) restoreMutation.mutate({ version, confirmLoss: true });

@@ -12,28 +12,10 @@
 
 import { tonKlassen } from '../ton.js';
 
-export type RowFormatOp =
-  | '=='
-  | '!='
-  | '>'
-  | '<'
-  | '>='
-  | '<='
-  | 'contains'
-  | 'empty'
-  | 'not_empty'
-  | 'in'
-  | 'not_in';
-
-export type RowFormatStyle =
-  | 'red'
-  | 'green'
-  | 'yellow'
-  | 'blue'
-  | 'gray'
-  | 'bold'
-  | 'strike'
-  | 'muted';
+// The vocabulary lives in `@morfira/builder-shared` (ADR 0635): the problems panel and `check_app`
+// warn about anything outside it — a type here of its own would drift apart unnoticed.
+import type { RowFormatOp, RowFormatStyle } from '@morfira/builder-shared';
+export type { RowFormatOp, RowFormatStyle };
 
 export interface RowFormatRule {
   /** Row field whose value is tested. */

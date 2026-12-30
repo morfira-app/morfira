@@ -1,5 +1,6 @@
 import type { BuilderProblem } from './builder-problems.js';
 import { containerKinder } from './container-kinder.js';
+import { formFieldName } from './form-fields.js';
 import {
   imMenue,
   menueIconSchluessel,
@@ -67,10 +68,17 @@ export interface OberflaechenKontext {
   generation?: number;
   /**
    * The fields per table of the data model (`collection` → fields). Without them the rules
-   * "Auswahl ohne Plakette" (select without badge), "Spalte ohne Format" (column without format) and
-   * "Auswahl mit Kennungen" (select with identifiers) stay silent.
+   * "Auswahl ohne Plakette" (select without badge), "Spalte ohne Format" (column without format),
+   * "Auswahl mit Kennungen" (select with identifiers) and "Verweis als Schlüssel" (reference shown as
+   * its key) stay silent.
    */
   felder?: ReadonlyMap<string, readonly FormatFeld[]>;
+  /**
+   * The key field per table (`collection` → field name, `null` without one). A table without a key
+   * field names its records by an assigned identifier; the rule “Spalte zeigt technischen Schlüssel”
+   * (column shows a technical key) needs to know that and stays silent for a table that is missing here.
+   */
+  keyFields?: ReadonlyMap<string, string | null>;
   /** The app's database schema (`application.db_schema`) — SQL sources name `<schema>.<table>`. */
   dbSchema?: string | null;
   /** The page's UI rules — their `navigate` targets can also choose a tab. */
@@ -397,6 +405,39 @@ export function plaketteErwartet(feld: FormatFeld): boolean {
   );
 }
 
+/**
+ * Does the column put the stored value on the screen? A link with its own label, a hand-written label
+ * per value and the short identifier (someone chose it on purpose) do not.
+ */
+function showsStoredValue(s: Spalte): boolean {
+  const format = konfig(s.formatter ?? s.format);
+  const params = konfig(format['params']);
+  return (
+    sichtbar(s) &&
+    format['type'] !== 'shortId' &&
+    text(params['labelField']) === '' &&
+    text(params['labelTemplate']) === '' &&
+    Object.keys(konfig(params['labels'])).length === 0
+  );
+}
+
+/**
+ * Does this field store the assigned identifier of another record (ADR 0639)? Only if the target table
+ * is known and has **no** key field — with one, the reference holds an article or customer number that
+ * people read. Unknown tables (another app, not loaded yet) stay silent.
+ */
+function storesTechnicalKey(feld: FormatFeld | undefined, kontext: OberflaechenKontext): boolean {
+  if (feld?.type !== 'reference') return false;
+  return kontext.keyFields?.get(text(feld.reference?.collection)) === null;
+}
+
+/** What stands on a card: without `cardFields` every column, otherwise only the named ones (ADR 0392). */
+function onCard(s: Spalte, opts: Konfig): boolean {
+  const names = (key: string) => (Array.isArray(opts[key]) ? (opts[key] as unknown[]) : []);
+  if (names('cardFields').length === 0) return true;
+  return [opts['cardTitle'], ...names('cardBadges'), ...names('cardFields')].includes(s.field);
+}
+
 function tabellenHinweise(
   el: OberflaechenElement,
   kontext: OberflaechenKontext,
@@ -428,6 +469,27 @@ function tabellenHinweise(
           `surface-select-badge:${el.id}`,
           'problems.surfaceSelectWithoutBadge',
           { element: n, count: ohne.length, columns: liste(ohne.map(spaltenName)) },
+          el.id
+        )
+      );
+    }
+  }
+
+  // 1b) A reference shown as its key: “sample-7” or a UUID where users look for the order. Cards count too —
+  //     a card shows the same cell.
+  if (tabelle || sql) {
+    const keys = spalten.filter(
+      (s) =>
+        showsStoredValue(s) &&
+        (!karten || onCard(s, opts)) &&
+        storesTechnicalKey(feldDerSpalte(s, { tabelle, sql }, kontext), kontext)
+    );
+    if (keys.length > 0) {
+      aus.push(
+        hinweis(
+          `surface-reference-keys:${el.id}`,
+          'problems.surfaceReferenceKeys',
+          { element: n, count: keys.length, columns: liste(keys.map(spaltenName)) },
           el.id
         )
       );
@@ -932,12 +994,13 @@ function kennungsFelderAmElement(
     const tabelle = text(c['collection']);
     const schema = tabelle ? (felder.get(tabelle) ?? []) : [];
     // With its own field list the form shows only those — and brings its own choice values.
-    const eigene = Array.isArray(c['fields']) ? (c['fields'] as unknown[]).map(konfig) : null;
+    const eigene = Array.isArray(c['fields']) ? (c['fields'] as unknown[]) : null;
     return schema
       .filter((f) => {
         if (!eigene) return true;
-        const e = eigene.find((x) => text(x['name']) === f.name);
-        return !!e && !Array.isArray(e['options']);
+        // A plain name counts as well: it takes the choice values from the data model (ADR 0641).
+        const e = eigene.find((x) => formFieldName(x) === f.name);
+        return e !== undefined && !Array.isArray(konfig(e)['options']);
       })
       .map(auswahlMitKennungen)
       .filter((h): h is FormatHinweis => h !== null);
@@ -995,6 +1058,11 @@ export const OBERFLAECHEN_REGELN: readonly OberflaechenRegel[] = [
     messageKey: 'problems.surfaceAnchorUnknownTab',
     leitfaden: 'design.feinschliff #8',
     fix: 'The target selects no tab: the tabs element with that urlKey has no tab with this key (nor that position). update_element: set tabs[].key on the intended tab, or correct the url.',
+  },
+  {
+    messageKey: 'problems.surfaceReferenceKeys',
+    leitfaden: 'design.feinschliff #1',
+    fix: 'Columns (messageParams.columns) show the technical key of a referenced record ("sample-7", a UUID). update_element: on a record source set dataSource.resolveReferences: true and let the column show "<field>_label" instead of the field (the reference field needs a display field: define_collection, reference.display); on an SQL source JOIN the target table and select its display column. Keep the key itself only as a hidden column (visible: false) if creating a row needs it.',
   },
   {
     messageKey: 'problems.surfaceSelectCodes',

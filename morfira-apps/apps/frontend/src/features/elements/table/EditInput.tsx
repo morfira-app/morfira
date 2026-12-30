@@ -1,13 +1,14 @@
 import type { KeyboardEvent, MouseEvent } from 'react';
 import { useAkzent } from '../akzent.js';
+import EditReferenceField from './EditReferenceField.js';
 import EditSelectField from './EditSelectField.js';
 import { toDateInputValue } from './cell-date.js';
-import { fromDatetimeLocal, toDatetimeLocal, type EditConfigDef } from './table-edit.js';
+import { fromDatetimeLocal, toDatetimeLocal, type RuntimeEdit } from './table-edit.js';
 
 /**
  * The input field of an editable column — **once**.
  *
- * The same case distinction (choice · checkbox · multi-line · timestamp · single-line,
+ * The same case distinction (choice · relation · checkbox · multi-line · timestamp · single-line,
  * the latter with `number`/`date` type) stood in three places until now: in the cell (`EditableCell`), in the
  * “Neue Zeile” (new row) window (`AddRowModal`) and — with inline creation — almost a third time.
  * Three copies means: a new input type is followed up in two and forgotten in the third.
@@ -18,8 +19,10 @@ import { fromDatetimeLocal, toDatetimeLocal, type EditConfigDef } from './table-
  * otherwise even the Tab key into the second field would commit the half row (ADR 0261).
  */
 export default function EditInput({
+  appId,
   edit,
   value,
+  valueLabel,
   onChange,
   onCommit,
   onCancel,
@@ -31,8 +34,12 @@ export default function EditInput({
   onClick,
   commitOnLeave = true,
 }: {
-  edit: EditConfigDef;
+  /** The app whose records a relation offers. */
+  appId: number;
+  edit: RuntimeEdit;
   value: string;
+  /** Relation only: how the row already shows the current value (see `EditReferenceField`). */
+  valueLabel?: string;
   onChange: (value: string) => void;
   /**
    * Complete: Enter (except in the multi-line field) or leaving the field. Choice and
@@ -81,6 +88,26 @@ export default function EditInput({
         {...(autoFocus !== undefined ? { autoFocus } : {})}
         searchable={edit.inputType === 'autocomplete'}
         {...(onCancel ? { onCancel } : {})}
+        {...(onClick ? { onClick } : {})}
+        onKeyDown={keyDown}
+      />
+    );
+  }
+
+  if (edit.inputType === 'reference') {
+    return (
+      <EditReferenceField
+        appId={appId}
+        target={edit.reference}
+        value={value}
+        {...(valueLabel !== undefined ? { valueLabel } : {})}
+        onChange={(v) => {
+          onChange(v);
+          leave?.(v);
+        }}
+        {...(className !== undefined ? { className } : {})}
+        {...(disabled !== undefined ? { disabled } : {})}
+        {...(autoFocus !== undefined ? { autoFocus } : {})}
         {...(onClick ? { onClick } : {})}
         onKeyDown={keyDown}
       />

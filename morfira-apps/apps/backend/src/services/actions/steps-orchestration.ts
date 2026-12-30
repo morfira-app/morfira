@@ -2,7 +2,7 @@ import { normalizeActionConfig, type ActionConfig } from '@morfira/zod-schemas';
 import { pool } from '../../db/pool.js';
 import { executeActionSubgraph } from './graph-executor.js';
 import { registerStep } from './registry.js';
-import { ohneGegenstelle, schrittFehlerInfo, type SchrittFehlerInfo } from '../schritt-fehler.js';
+import { errorForVariables, schrittFehlerInfo, type SchrittFehlerInfo } from '../schritt-fehler.js';
 import type { ForEachStep, InvokeActionStep, TryStep } from './step-types.js';
 import type { StepContext, StepResult } from './types.js';
 
@@ -44,8 +44,7 @@ function gefangen(err: unknown): {
   const info = schrittFehlerInfo(err);
   const message = err instanceof Error ? err.message : String(err);
   return {
-    error: message,
-    ...(info ? { errorInfo: ohneGegenstelle(info) } : {}),
+    ...errorForVariables(message, info),
     // The full parts for the log line (only admins see them, `StepResult.gefangen`).
     protokoll: { message, ...(info ? { info } : {}) },
   };

@@ -3,6 +3,8 @@ import type { ConfigSchemaField } from '@morfira/types';
 import type { ConnectorCallLookup } from './connector-call-problems.js';
 import { collectConfigFieldIssues } from './config-field-rules.js';
 import { collectCalendarProblems } from './calendar-problems.js';
+import { collectCreateProblems, type CollectionModels } from './create-problems.js';
+import { collectRowFormatProblems } from './zeilen-format.js';
 import { collectInvoiceProblems } from './invoice-problems.js';
 import { huellenPfadeKorrigieren } from './http-huelle.js';
 
@@ -59,7 +61,9 @@ export function collectPageProblems(
   collections?: KnownCollection[],
   schemaByType?: Record<string, ConfigSchemaField[]>,
   /** The UI rules of the page — they can receive events (calendar click, ADR 0308). */
-  uiRules?: unknown
+  uiRules?: unknown,
+  /** The data model per table — without it nobody can say what the server will reject (ADR 0641). */
+  models?: CollectionModels
 ): BuilderProblem[] {
   const problems: BuilderProblem[] = [];
 
@@ -150,8 +154,11 @@ export function collectPageProblems(
   problems.push(...collectRowValueAsScalar(elements));
   // Calendars whose setting silently has no effect (ADR 0308).
   problems.push(...collectCalendarProblems(elements, uiRules));
+  problems.push(...collectRowFormatProblems(elements));
   problems.push(...collectRedundantReloads(elements, uiRules));
   if (collections) problems.push(...collectSchemalessWrites(elements, collections));
+  // Windows and forms whose save can never succeed (ADR 0641).
+  if (models) problems.push(...collectCreateProblems(elements, models));
   return problems;
 }
 

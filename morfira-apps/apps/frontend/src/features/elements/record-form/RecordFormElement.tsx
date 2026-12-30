@@ -16,6 +16,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { api } from '../../../lib/api-client.js';
 import { apiErrorLine } from '../../../lib/api-error-text.js';
+import { istSchrittFehler, schrittFehlerSatz } from '../../shared/schritt-fehler-satz.js';
 import { usePageContext } from '../../page-context/use-page-context.js';
 import { useReloadContext } from '../../page-viewer/reload-context.js';
 import { jsonError } from '../../json-editor/JsonEditor.js';
@@ -23,6 +24,14 @@ import { useDialogPrefill } from '../dialog-prefill-context.js';
 import { erlaubteWerte, regelPflicht, regelVerstoesse, regelWerte } from './fachregeln.js';
 import { feldVorgabe } from './feld-vorgabe.js';
 import type { CollectionRule, CollectionTransitions } from '@morfira/zod-schemas';
+import {
+  auswahlBeschriftungen,
+  completeFormFields,
+  formCreatesRecords,
+  formFieldIsOpen,
+  missingFormFields,
+  type RowPersonRule,
+} from '@morfira/builder-shared';
 import { useAkzent } from '../akzent.js';
 import { useOptikGeneration } from '../../shell/optik-generation.js';
 import {
@@ -37,6 +46,7 @@ import {
   AUSWAHL_G2,
   EINGABE_G2,
   EINZEILIG_G2,
+  FORM_CLIP,
   FORMULAR_LEISTE,
   GRUPPE_TITEL_G2,
   KNOPF_G2,
@@ -47,6 +57,7 @@ import {
   ZWEI_SPALTEN,
 } from './formular-optik.js';
 import type { ElementProps } from '../registry.js';
+import { useReferenceOptions } from '../reference-options.js';
 import { useEigeneKarte, useAufKarteMitInnenabstand } from '../abschnitt.js';
 // The form of the selection values lies with the table building block, because it arose there
 // (ADR 0072). Only the type and a **pure** function are imported — no UI. If a
@@ -99,6 +110,12 @@ interface FormField {
   type: FieldType;
   required?: boolean;
   options?: string[];
+  /**
+   * Meaning of the stored values from the data model (`fields[].valueMeanings`, ADR 0245). Short entries
+   * label the choice — `in_arbeit` reads "In Arbeit" as in the table's badge (BA18); the stored value
+   * stays the code.
+   */
+  valueMeanings?: Record<string, string>;
   /**
    * Selection values from **live data** instead of a fixed list (A7): the rows of
    * another page element, mapped through value and display field.
@@ -163,8 +180,12 @@ interface RecordFormConfig {
   title?: string;
   submitLabel?: string;
   successMessage?: string;
-  /** Explicit field list; if empty, the form generates itself from the collection schema. */
-  fields?: FormField[];
+  /**
+   * Explicit field list; if empty, the form generates itself from the collection schema. An entry
+   * says only what it wants to differ: a plain name takes everything else from the data model, and a
+   * required field the list leaves out is asked for on create anyway (ADR 0641).
+   */
+  fields?: Array<FormField | string>;
   /** Element refs to reload after a successful save (e.g. the table showing the collection).
    * Accepts a string[] or a comma-separated string (config_schema text field). */
   reloadRefs?: string[] | string;
@@ -246,12 +267,15 @@ interface SchemaResponse {
   /** Rules and status chains of the table (ADR 0405/0406) — the form computes them in advance. */
   rules?: CollectionRule[];
   transitions?: CollectionTransitions;
+  /** Who sees and changes which rows — a new row names its person by itself (ADR 0627). */
+  rowAccess?: RowPersonRule;
 }
 
 /**
  * record-form (A1): a declarative create/edit form that writes a record into the App-Record-Store
  * **without a built action** (`POST /api/apps/:appId/records/:collection`). It generates its fields
- * from the collection's typed schema (Schema-Driven) unless an explicit `fields` list overrides it.
+ * from the collection's typed schema (Schema-Driven) unless an explicit `fields` list overrides it —
+ * and even then it takes from the schema what the list leaves open.
  * Bound to a `record` data source it pre-fills from the first row → edit mode (`record_key`); without
  * one it is a create form. The server validates against the schema (required/unique).
  */
@@ -291,7 +315,20 @@ export default function RecordFormElement({ element, initialData, appId, pageId 
 
   // Field source: explicit config override, else the collection schema fetched at runtime.
   const hasExplicitFields = Array.isArray(cfg.fields) && cfg.fields.length > 0;
-  const { data: schema } = useQuery({
+  // A choice of its own list without labels takes them from the data model (BA18) — the schema is then
+  // needed even where the form submits through an action.
+  const brauchtBeschriftung =
+    hasExplicitFields &&
+    cfg.fields!.some(
+      (f) =>
+        typeof f === 'object' &&
+        (f.type === 'select' || f.type === 'multiselect') &&
+        !f.optionsSource &&
+        f.valueMeanings === undefined
+    );
+  // An entry that does not say what the field is takes it from the data model (ADR 0641).
+  const brauchtFelder = hasExplicitFields && cfg.fields!.some(formFieldIsOpen);
+  const { data: schema, isLoading: modellLaedt } = useQuery({
     queryKey: ['record-schema', appId, collection],
     queryFn: () =>
       api.get<{ data: SchemaResponse }>(
@@ -299,20 +336,48 @@ export default function RecordFormElement({ element, initialData, appId, pageId 
       ),
     select: (r) => r.data,
     // With a field list of its own, the schema is needed only for the rules — and they apply only where the
-    // form itself writes into the table, not through an action.
-    enabled: collection.length > 0 && (!hasExplicitFields || !cfg.submitActionId),
+    // form itself writes into the table, not through an action — and for what the list leaves open.
+    enabled:
+      collection.length > 0 &&
+      (!hasExplicitFields || !cfg.submitActionId || brauchtBeschriftung || brauchtFelder),
   });
   const regeln = useMemo(
     () => (cfg.submitActionId ? [] : (schema?.rules ?? [])),
     [cfg.submitActionId, schema]
   );
   const ketten = cfg.submitActionId ? undefined : schema?.transitions;
+  // The configured fields. As long as the data model has to say what they are, there are none: text
+  // boxes that turn into choices a moment later would take the typed value with them.
+  // Until then the form cannot be sent either: without fields nothing is missing, and an empty record
+  // (or an action without its values) would go out.
+  const wartetAufModell = modellLaedt && (brauchtFelder || !hasExplicitFields);
+  const eigeneFelder = useMemo<FormField[]>(() => {
+    if (wartetAufModell) return [];
+    if (!hasExplicitFields) return schema?.fields ?? [];
+    return mitBeschriftungAusSchema(
+      completeFormFields<FormField>(cfg.fields!, schema?.fields),
+      schema?.fields
+    );
+  }, [hasExplicitFields, wartetAufModell, cfg.fields, schema]);
+  // What the list leaves out although no record comes into being without it (ADR 0641).
+  const ergaenzteFelder = useMemo<FormField[]>(
+    () =>
+      hasExplicitFields && !isEdit && formCreatesRecords(cfg, element.data_source)
+        ? missingFormFields(cfg.fields!, schema)
+        : [],
+    [hasExplicitFields, isEdit, cfg, element.data_source, schema]
+  );
   // On create, auto fields are missing (ADR 0259): the database assigns the value — an input field
   // for it would be a required entry nobody has to make. On editing they are there.
-  const fields = useMemo<FormField[]>(() => {
-    const all = hasExplicitFields ? cfg.fields! : (schema?.fields ?? []);
-    return isEdit ? all : all.filter((f) => !(f as FormField & { auto?: unknown }).auto);
-  }, [hasExplicitFields, cfg.fields, schema, isEdit]);
+  const fields = useMemo<FormField[]>(
+    () =>
+      isEdit
+        ? eigeneFelder
+        : [...eigeneFelder, ...ergaenzteFelder].filter(
+            (f) => !(f as FormField & { auto?: unknown }).auto
+          ),
+    [isEdit, eigeneFelder, ergaenzteFelder]
+  );
 
   const [values, setValues] = useState<Record<string, unknown>>({});
   // The values of the loaded record — a status chain starts from them, not from what was typed.
@@ -351,7 +416,7 @@ export default function RecordFormElement({ element, initialData, appId, pageId 
   // (Re)seed the field values from the pre-fill row (data source) — or, if configured, from the
   // page `params` (edit flow: a table row navigates with its values as query params).
   const dialogRow = cfg.prefillFromDialog ? dialogPrefill.payload : null;
-  useEffect(() => {
+  const startwerte = (von: readonly FormField[]): Record<string, unknown> => {
     const params = (ctx.getTree().params ?? {}) as Record<string, unknown>;
     // Prefill source for a data field: dialog payload (F8) > data-source row (record store) > param.
     const raw = (name: string): unknown =>
@@ -363,7 +428,7 @@ export default function RecordFormElement({ element, initialData, appId, pageId 
             ? params[name]
             : undefined;
     const seed: Record<string, unknown> = {};
-    for (const f of fields) {
+    for (const f of von) {
       const empty = f.type === 'boolean' ? false : ''; // boolean default false (not '') ⇒ valid submit
       // `password` fields are NEVER prefilled (write-only secret) — leaving empty = unchanged.
       if (f.type === 'password') seed[f.name] = '';
@@ -384,13 +449,26 @@ export default function RecordFormElement({ element, initialData, appId, pageId 
             : wert;
       }
     }
+    return seed;
+  };
+  useEffect(() => {
+    const seed = startwerte(fields);
     gesetzteVorgaben.current = !dialogRow && !existing ? { ...vorgaben } : {};
     setValues(seed);
     setAusgang(recordKey !== undefined ? seed : {});
     setMessage('');
     setError('');
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [recordKey, fields.length, cfg.prefillFromParams, cfg.prefillFromDialog, dialogRow]);
+  }, [recordKey, eigeneFelder.length, cfg.prefillFromParams, cfg.prefillFromDialog, dialogRow]);
+
+  // The added fields arrive with the data model, possibly after the first keystroke: only they are
+  // seeded then — a fresh seed of the whole form would take what has been typed with it.
+  const ergaenzteNamen = ergaenzteFelder.map((f) => f.name).join(' ');
+  useEffect(() => {
+    if (ergaenzteFelder.length === 0) return;
+    setValues((prev) => ({ ...startwerte(ergaenzteFelder), ...prev }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ergaenzteNamen]);
 
   // Live defaults (ADR 0273): if a default changes, every field that still carries the old one
   // follows. Only on create — a loaded record belongs to the record.
@@ -538,6 +616,7 @@ export default function RecordFormElement({ element, initialData, appId, pageId 
           data: {
             status: string;
             error?: string;
+            errorInfo?: unknown;
             vars?: Record<string, unknown>;
             events?: Array<{ eventName: string; payload?: unknown }>;
           };
@@ -549,8 +628,17 @@ export default function RecordFormElement({ element, initialData, appId, pageId 
           return;
         }
         // Make action errors (e.g. http_request expectOk → API 4xx) visible in the form.
-        if (run.data.status !== 'success')
-          throw new Error(run.data.error || t('recordForm.saveFailed'));
+        if (run.data.status !== 'success') {
+          const info = istSchrittFehler(run.data.errorInfo) ? run.data.errorInfo : null;
+          const reason = run.data.error ? schrittFehlerSatz(run.data.error, info, t) : '';
+          // What the data model has against the entries reads the same whether the form saves by
+          // itself or through an action (ADR 0641).
+          if (info?.issues && reason) {
+            setError(`${t('errors.code.VALIDATION_FAILED.message')} ${reason}`);
+            return;
+          }
+          throw new Error(reason || t('recordForm.saveFailed'));
+        }
         // Pass events of the action on to the page — as `runElementServerAction` does for
         // buttons. Without that, no dialog closed after saving: the documented pattern
         // (“the submit action emits the `closeEvent`”) never reached the bus, every edit
@@ -683,7 +771,7 @@ export default function RecordFormElement({ element, initialData, appId, pageId 
 
   const rasterStil =
     art === 'raster' ? { gridTemplateColumns: `repeat(${cfg.gridCols ?? 2}, minmax(0, 1fr))` } : {};
-  const leer = fields.length === 0 && (
+  const leer = fields.length === 0 && !modellLaedt && (
     <p className="text-xs text-gray-400 dark:text-gray-500">{t('recordForm.noFields')}</p>
   );
 
@@ -752,7 +840,7 @@ export default function RecordFormElement({ element, initialData, appId, pageId 
         ref={wurzel}
         data-testid="record-form"
         data-formular-aufbau={art}
-        className={`flex max-h-full min-h-0 flex-col ${karte.flaeche}`}
+        className={`flex max-h-full min-h-0 flex-col ${FORM_CLIP} ${karte.flaeche}`}
         {...karte.attribut}
       >
         {cfg.title && (
@@ -787,7 +875,7 @@ export default function RecordFormElement({ element, initialData, appId, pageId 
         </div>
         <div
           data-formular-leiste=""
-          className={`${FORMULAR_LEISTE} ${eingerueckt ? 'px-0.5 pb-0.5 pt-3' : 'px-4 py-3'}`}
+          className={`${FORMULAR_LEISTE} ${eingerueckt ? 'px-0.5 pb-1 pt-3' : 'px-4 py-3'}`}
         >
           {cfg.readOnly ? (
             <p className="text-xs text-content-faint" data-testid="record-readonly">
@@ -816,7 +904,7 @@ export default function RecordFormElement({ element, initialData, appId, pageId 
                 type="button"
                 data-testid="record-submit"
                 onClick={() => void submit()}
-                disabled={busy}
+                disabled={busy || wartetAufModell}
                 className={`${KNOPF_G2} border-[var(--accent-linie,var(--app-accent,#2563eb))] px-3.5 ${akzent('knopf')}`}
               >
                 <Check size={16} aria-hidden />
@@ -887,7 +975,7 @@ export default function RecordFormElement({ element, initialData, appId, pageId 
             type="button"
             data-testid="record-submit"
             onClick={() => void submit()}
-            disabled={busy}
+            disabled={busy || wartetAufModell}
             className={`min-h-11 px-4 py-2 ${akzent('knopf')} text-sm rounded-lg transition-colors disabled:opacity-50`}
           >
             {absendeText}
@@ -1236,18 +1324,7 @@ function ReferenceFieldControl({
   const target = field.reference?.collection ?? '';
   const display = field.reference?.display ?? '';
 
-  const { data: options = [], isLoading } = useQuery({
-    queryKey: ['reference-options', appId, target, display],
-    queryFn: () =>
-      api.get<{ data: Array<{ key: string; label: string }> }>(
-        `/api/apps/${appId}/records/${encodeURIComponent(target)}/options${
-          display ? `?display=${encodeURIComponent(display)}` : ''
-        }`
-      ),
-    select: (r) => r.data,
-    enabled: target.length > 0,
-    staleTime: 30_000,
-  });
+  const { options, isLoading } = useReferenceOptions(appId, target, display);
 
   // A value that the selection does not know (target deleted or from an import) must not
   // silently disappear — it stays visible as an entry of its own.
@@ -1351,7 +1428,25 @@ function useFieldOptions(
       ...(src.labelField !== undefined ? { labelField: src.labelField } : {}),
     });
   }
-  return (field.options ?? []).map((o) => ({ value: o, label: o }));
+  // The fixed list reads like the table's badge: a short meaning from the data model, else the value.
+  const labels = auswahlBeschriftungen(field.valueMeanings);
+  return (field.options ?? []).map((o) => ({ value: o, label: labels[o] ?? o }));
+}
+
+/**
+ * An explicit field list does not repeat the data model: a field without `valueMeanings` of its own takes
+ * those of the same-named field of the table schema (BA18). Its own entry wins — even an empty one.
+ */
+function mitBeschriftungAusSchema(
+  felder: FormField[],
+  schemaFelder: readonly FormField[] | undefined
+): FormField[] {
+  if (!schemaFelder?.length) return felder;
+  const bedeutung = new Map(schemaFelder.map((f) => [f.name, f.valueMeanings]));
+  return felder.map((f) => {
+    const vm = f.valueMeanings === undefined ? bedeutung.get(f.name) : undefined;
+    return vm ? { ...f, valueMeanings: vm } : f;
+  });
 }
 
 function SelectFieldControl({

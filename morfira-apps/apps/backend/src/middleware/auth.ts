@@ -93,6 +93,12 @@ export interface JwtPayload {
    * with it (`requireAuth` checks the revocation of both), and it never carries admin rights.
    */
   dev?: { id: number; login: string };
+  /**
+   * Minted only by the backend for the "Blick" (look) service (`tools-blick.ts`, BA20). It opens
+   * **nothing**: no path, no right — the rate limiter alone reads it, after checking the signature,
+   * and counts the look's page loads in a budget per person instead of the service's one address.
+   */
+  blick?: true;
 }
 
 /**
@@ -126,6 +132,19 @@ declare global {
   }
 }
 
+/**
+ * Signature and expiry of a session token — nothing more: no revocation, no privileges. `null` if
+ * either does not hold. `requireAuth` builds on it; the rate limiter uses it to trust a claim
+ * (`blick`) only from a token the server itself signed, never from a header (BA20).
+ */
+export function verifyTokenSignature(token: string): JwtPayload | null {
+  try {
+    return jwt.verify(token, JWT_SECRET, { algorithms: [JWT_ALGORITHM] }) as JwtPayload;
+  } catch {
+    return null;
+  }
+}
+
 export function requireAuth(req: Request, _res: Response, next: NextFunction): void {
   // Bearer-only by design: the session token never travels as a cookie, so a browser cannot
   // auto-attach it to cross-site requests. This closes the latent CSRF vector that a cookie
@@ -138,12 +157,8 @@ export function requireAuth(req: Request, _res: Response, next: NextFunction): v
     throw new AppError(401, 'UNAUTHORIZED', 'Authentication required');
   }
 
-  let payload: JwtPayload;
-  try {
-    payload = jwt.verify(token, JWT_SECRET, { algorithms: [JWT_ALGORITHM] }) as JwtPayload;
-  } catch {
-    throw new AppError(401, 'INVALID_TOKEN', 'Invalid or expired token');
-  }
+  const payload = verifyTokenSignature(token);
+  if (!payload) throw new AppError(401, 'INVALID_TOKEN', 'Invalid or expired token');
   // Reject tokens revoked before their natural expiry (logout / lockout) — individually per `jti` or
   // all of the user's sessions at once (ADR 0171).
   if (payload.jti && isTokenRevoked(payload.jti)) {

@@ -1,6 +1,7 @@
 import { createHmac, randomBytes } from 'node:crypto';
 import type { AgentToolContext } from './tools.js';
 import { betriebsSprache, text, type TextKey } from '../texte/index.js';
+import { kapsleFremddaten } from './fremddaten.js';
 
 /**
  * **Deleting needs the consent of the human, not of the model** (ADR 0169).
@@ -154,6 +155,62 @@ export function verlangeBestaetigung(
       'done; tell the user you are waiting for their confirmation. If they confirm, call this ' +
       'tool again with the SAME input in the next run.',
   });
+}
+
+/**
+ * The inputs behind the open requests (ADR 0642). The assistant's next run knows only the texts of the
+ * conversation, not the input it had sent. It used to look the input up in the run log, which shortens
+ * long entries, and typed the records again — any difference meant a new code. Kept in memory like the
+ * key of the codes: a restart invalidates both together.
+ */
+const EINGABEN = new Map<string, { werkzeug: string; eingabe: unknown }>();
+/** Oldest first out — a request nobody answered must not stay forever. */
+const MAX_EINGABEN = 200;
+/** An input longer than this is not handed over: it would cost more in every step than it saves. */
+const MAX_EINGABE_ZEICHEN = 40_000;
+
+const eingabeSchluessel = (username: string, code: string) => `${username}\n${code}`;
+
+/** Keeps the input of a call that ended in a request, for the run after the consent. */
+export function merkeEingabe(
+  username: string,
+  code: string,
+  werkzeug: string,
+  eingabe: unknown
+): void {
+  const json = JSON.stringify(eingabe ?? {});
+  if (json.length > MAX_EINGABE_ZEICHEN) return;
+  const k = eingabeSchluessel(username, code);
+  EINGABEN.delete(k);
+  EINGABEN.set(k, { werkzeug, eingabe: JSON.parse(json) as unknown });
+  for (const alt of EINGABEN.keys()) {
+    if (EINGABEN.size <= MAX_EINGABEN) break;
+    EINGABEN.delete(alt);
+  }
+}
+
+/**
+ * What the human just confirmed, for the model: tool and input as they were when the server asked. Empty
+ * without a known code in their message. This grants nothing — the tool still checks the code against
+ * the input it gets. The values may come from records, so they travel encapsulated (ADR 0169).
+ */
+export function bestaetigteEingaben(
+  ctx: Pick<AgentToolContext, 'username' | 'humanMessage'>
+): string {
+  const nachricht = ctx.humanMessage?.toUpperCase();
+  if (!nachricht) return '';
+  const treffer = [...EINGABEN].flatMap(([k, v]) => {
+    const [username, code] = k.split('\n') as [string, string];
+    return username === ctx.username && nachricht.includes(code)
+      ? [{ tool: v.werkzeug, input: v.eingabe }]
+      : [];
+  });
+  if (treffer.length === 0) return '';
+  return (
+    'The user has just confirmed the call(s) below. Make each of them again now with EXACTLY this ' +
+    'input — copy it, change no value, add or drop no field; you do not need to look it up in the run ' +
+    `log. A different input needs a new confirmation.\n${kapsleFremddaten(JSON.stringify(treffer))}`
+  );
 }
 
 /**

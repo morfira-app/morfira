@@ -29,7 +29,6 @@ vi.mock('../services/ai/builder-validate.js', () => ({
 }));
 
 const { AGENT_TOOLS } = await import('../services/ai/tools.js');
-const { bestaetigungsCode } = await import('../services/ai/bestaetigung.js');
 
 const CONNECTOR = {
   id: 4,
@@ -96,20 +95,16 @@ describe('update_workflow: Einschalten eines Abfrage-Workflows', () => {
     ) as { executed?: boolean; confirmationRequired?: boolean };
     expect(erst).toMatchObject({ executed: false, confirmationRequired: true });
     expect(schreibt()).toHaveLength(0);
-    const anfrage = (ctx.confirmations as Array<{ wort?: string; beschreibung: string }>)[0]!;
+    const anfrage = (
+      ctx.confirmations as Array<{ code: string; wort?: string; beschreibung: string }>
+    )[0]!;
     expect(anfrage.wort).toBe('AKTIVIEREN');
     expect(anfrage.beschreibung).toMatch(/Abfrage|Abruf im Takt/);
 
-    const code = bestaetigungsCode(
-      { username: 'admin' },
-      7,
-      'update_workflow',
-      `9\n${JSON.stringify(TRIGGER)}\n${JSON.stringify(workflowZeile['config'])}`
-    );
     const zweit = JSON.parse(
       await tool('update_workflow').handler({ workflowId: 9, isActive: true }, {
         ...ctx,
-        humanMessage: `AKTIVIEREN ${code}`,
+        humanMessage: `AKTIVIEREN ${anfrage.code}`,
         confirmations: [],
       } as never)
     ) as { updated?: boolean };

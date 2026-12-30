@@ -30,6 +30,7 @@ import {
 } from '../records/demo-daten.js';
 import { folgeWorkflowPruefer } from '../workflows/folge-workflows.js';
 import { anfrageSprache, verlangeBestaetigung, type Bestaetigungswort } from './bestaetigung.js';
+import { kanonisch } from './kanonisch.js';
 import { text } from '../texte/index.js';
 import { capJson, reqAppId } from './tools-helfer.js';
 import type { ContextTree } from '@morfira/types';
@@ -232,11 +233,12 @@ const writeRecord: AgentTool = {
       if (offen) return offen;
     } else if (await appFragtImmer(appId)) {
       // The app asks before every change (ADR 0615) — creating and changing too, not only deleting.
-      // The target carries the data: a confirmation covers exactly the records that were shown.
+      // The target carries the data: a confirmation covers exactly the records that were shown — in
+      // whatever order their fields arrive the second time (ADR 0642).
       const offen = verlangeBestaetigung(ctx, {
         werkzeug: 'write_record',
         appId,
-        ziel: `${collection}\n${op}\n${JSON.stringify(auftraege)}`,
+        ziel: `${collection}\n${op}\n${kanonisch(auftraege)}`,
         beschreibung: text(
           anfrageSprache(ctx),
           op === 'create' ? 'bau.anlegenDatensaetze' : 'bau.aendernDatensaetze',
@@ -415,7 +417,7 @@ const removeDemoData: AgentTool = {
     const offen = verlangeBestaetigung(ctx, {
       werkzeug: 'remove_demo_data',
       appId,
-      ziel: JSON.stringify(bestand),
+      ziel: kanonisch(bestand),
       beschreibung: text(anfrageSprache(ctx), 'bau.demoLoeschen', {
         n: anzahl,
         liste: Object.entries(bestand)

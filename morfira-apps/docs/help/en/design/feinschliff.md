@@ -8,11 +8,17 @@ A page can be built correctly and still be raw: `in_arbeit` in the status column
 
 **How to work through it:** `check_app` calls the UI linter. Its findings appear under `surface`, grouped by rule, the most important first — per rule **one** way (`fix`), the locations (`at`) and the item of this list (`guide`, e.g. `design.feinschliff #4`); plus `dataModel` (item 1) and `menu` (item 11). The findings are not errors: what is meant to stay as it is, stays — with one sentence of justification to the user. Items without a linter rule (main action, form, theme) are checked against this list by whoever builds. What structures a page — header, tiles, tabs — is governed by `design.seiten-anatomie`, which building block by `design.element-wahl`; this page only covers how it looks when finished.
 
-**1. Create select values in readable form.** A select field stores what users are meant to read: “In Arbeit”, not `in_arbeit`. Rules, queries, row formats and status chains then compare against the readable value (`status = 'In Arbeit'`). An identifier is seen raw by everyone — in the form, in the filter, in the badge. Never rename existing data: there the column shows readable texts via `params.labels`, and a person maintains the meaning of the values (`valueMeanings`) in the data model editor.
+**1. Create select values in readable form, resolve references.** A select field stores what users are meant to read: “In Arbeit”, not `in_arbeit`. Rules, queries, row formats and status chains then compare against the readable value (`status = 'In Arbeit'`). An identifier is seen raw by everyone — in the form, in the filter, in the badge. Never rename existing data: there the column shows readable texts via `params.labels`, and a person maintains the meaning of the values (`valueMeanings`) in the data model editor.
 
 ```jsonc
 // define_collection: one field
 { "name": "status", "type": "select", "label": "Status", "options": ["Offen", "In Arbeit", "Erledigt"] }
+```
+
+A **reference** stores an identifier as well: the key of the target record. If the target table has no key field, that key is technical (`sample-7`, a UUID) and belongs in no visible column. Show `<feld>_label` there: a `record` source resolves it with `resolveReferences: true` if the reference field has a display field (`reference.display`); an SQL source fetches the display field with a `JOIN`. If creating a row needs the key, its column stays hidden (`visible: false`).
+
+```jsonc
+{ "type": "table", "config": { "columns": [{ "field": "auftrag_label", "title": "Auftrag" }] }, "dataSource": { "type": "record", "collection": "stundenzettel", "resolveReferences": true } }
 ```
 
 **2. Status as a badge, colored by meaning.** A column that names a state (status, result, urgency, phase) carries the format `badge` with a readable label; the colors are tones by meaning (`params.colors`: `gut`, `warnung`, `kritisch`, `info`); without a color the badge is neutral. With a `record` source, `add_element` sets the badge itself (`formatsFromDataModel`), but not the colors. Categories (“Satteldach”) and units (“Stk”) stay text — as a badge they read worse.

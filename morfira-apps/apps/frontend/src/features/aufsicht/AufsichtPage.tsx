@@ -422,7 +422,7 @@ function Laeufe({
       const losses = schemaLossOf(e);
       if (losses && !confirmLoss) {
         const ok = await confirm({
-          text: t('aufsicht.zurueckVerlust', { list: formatSchemaLosses(losses) }),
+          text: t('aufsicht.zurueckVerlust', { list: formatSchemaLosses(losses, t) }),
           confirmLabel: t('aufsicht.zurueck'),
         });
         if (ok) await zumStandVorher(runId, version, true);

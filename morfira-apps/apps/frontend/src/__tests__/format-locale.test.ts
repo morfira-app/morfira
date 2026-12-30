@@ -17,7 +17,9 @@ import { toFormatLocale, useRegionalStore } from '../lib/format-locale.js';
  * - no `i18n.language` as the locale of a formatting call (language only: `en` means US formats),
  * - no fixed `'EUR'` (the instance currency applies),
  * - no `i18n.language` handed on to a formatting helper (`locale: i18n.language`, `formatDate(…,
- *   i18n.language)`) — the language alone, one step removed.
+ *   i18n.language)`) — the language alone, one step removed,
+ * - no list of month or weekday names (`['Mo', 'Di', …]`): `Intl` knows them in every language. The
+ *   calendar had two, and showed “Dezember 2026” on an English page.
  * A deliberate exception names its reason on the same line: `format-locale: ok (<reason>)`.
  */
 
@@ -39,6 +41,11 @@ const REGELN: Array<{ name: string; muster: RegExp }> = [
     name: 'i18n.language handed to a formatting helper',
     muster:
       /\blocale\s*[:=]\s*i18n\.language\b|\b(?:format\w*|betrag|diagrammBeschriftungen)\([^)]*\bi18n\.language\b/,
+  },
+  {
+    // One name of each list is enough: month and weekday names never stand alone.
+    name: 'fixed month or weekday names',
+    muster: /['"](?:Januar|Jan|January|Montag|Mo|Monday|Mon)['"]/,
   },
 ];
 
@@ -117,6 +124,8 @@ describe('Guard: formatting takes its locale from lib/format-locale.ts', () => {
     expect(verstoesse('const locale = i18n.language;', 'x')).toHaveLength(1);
     expect(verstoesse('{ locale: i18n.language, row }', 'x')).toHaveLength(1);
     expect(verstoesse('formatDate(v.created_at, i18n.language)', 'x')).toHaveLength(1);
+    expect(verstoesse("const WEEKDAYS = ['Mo', 'Di', 'Mi'];", 'x')).toHaveLength(1);
+    expect(verstoesse("  'January',", 'x')).toHaveLength(1);
     expect(verstoesse("'Accept-Language': i18n.language,", 'x')).toEqual([]);
     expect(verstoesse('sortRows(rows, acc, desc, i18n.language)', 'x')).toEqual([]);
     expect(

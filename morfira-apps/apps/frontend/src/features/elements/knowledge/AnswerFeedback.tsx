@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import { apiErrorLine } from '../../../lib/api-error-text.js';
 import { refOf, sourceLabel, type Fundstelle } from './fundstellen.js';
+import { useAkzent } from '../akzent.js';
 
 /** What the rating passes to the action — the caller turns it into the action parameters. */
 export interface FeedbackInput {
@@ -36,6 +37,7 @@ type Phase =
  * hint on the field says so, so that nobody believes “stimmt nicht” (is wrong) alone already changes something.
  */
 export default function AnswerFeedback({ sources, onSend }: Props) {
+  const akzent = useAkzent();
   const { t } = useTranslation();
   const notes = sources.filter((q) => q.document_id);
   const [phase, setPhase] = useState<Phase>({ kind: 'ask' });
@@ -151,7 +153,7 @@ export default function AnswerFeedback({ sources, onSend }: Props) {
           <button
             type="submit"
             disabled={phase.kind === 'sending' || !comment.trim()}
-            className="rounded bg-blue-600 px-2 py-1 text-white hover:bg-blue-700 disabled:opacity-50"
+            className={`rounded px-2 py-1 disabled:opacity-50 ${akzent('knopf')}`}
           >
             {t('element.knowledge.feedbackSend')}
           </button>

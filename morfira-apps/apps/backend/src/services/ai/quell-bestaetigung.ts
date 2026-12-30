@@ -3,6 +3,7 @@ import { ohneSteuerzeichen } from '@morfira/zod-schemas';
 
 import type { AgentToolContext } from './tools.js';
 import { anfrageSprache, verlangeBestaetigung } from './bestaetigung.js';
+import { kanonisch } from './kanonisch.js';
 import { text } from '../texte/index.js';
 
 /**
@@ -17,17 +18,6 @@ function sendendeFreieQuellen(wert: unknown): Record<string, unknown>[] {
   );
 }
 
-/** JSON with sorted keys — the same source should look the same, regardless of the order. */
-function stabil(v: unknown): string {
-  if (Array.isArray(v)) return `[${v.map(stabil).join(',')}]`;
-  if (v && typeof v === 'object')
-    return `{${Object.keys(v as object)
-      .sort()
-      .map((k) => `${JSON.stringify(k)}:${stabil((v as Record<string, unknown>)[k])}`)
-      .join(',')}}`;
-  return JSON.stringify(v) ?? 'null';
-}
-
 /**
  * Asks back when this call sets a **new or changed** free source that does not read via `GET`.
  * One saved unchanged stays editable without a follow-up question. `null` = continue.
@@ -39,8 +29,8 @@ export function verlangeFreiePostBestaetigung(
   neu: unknown,
   alt?: unknown
 ): string | null {
-  const bestand = new Set(sendendeFreieQuellen(alt ?? null).map(stabil));
-  const neue = sendendeFreieQuellen(neu).filter((q) => !bestand.has(stabil(q)));
+  const bestand = new Set(sendendeFreieQuellen(alt ?? null).map(kanonisch));
+  const neue = sendendeFreieQuellen(neu).filter((q) => !bestand.has(kanonisch(q)));
   if (neue.length === 0) return null;
   const nenne = (q: Record<string, unknown>) =>
     ohneSteuerzeichen(
@@ -51,7 +41,7 @@ export function verlangeFreiePostBestaetigung(
   return verlangeBestaetigung(ctx, {
     werkzeug,
     appId,
-    ziel: neue.map(stabil).join('\n'),
+    ziel: neue.map(kanonisch).join('\n'),
     wort: 'SENDEN',
     beschreibung: text(anfrageSprache(ctx), 'bau.quelleSendet', {
       quellen: neue.map(nenne).join('; '),

@@ -1,0 +1,2546 @@
+{
+  "/pages/0/meta/title": {
+    "de": "Start",
+    "en": "Start"
+  },
+  "/pages/0/meta/help": {
+    "de": "Die Startseite für den Morgen: oben die Kennzahlen des Tages (Termine heute, dringende und offene Störungen, in den nächsten 30 Tagen fällige Prüfungen). Darunter die heutigen Termine, die offenen Störungsmeldungen — über die Zeilen-Aktionen direkt auf „Unterwegs“, „Vor Ort“ oder „Erledigt“ setzen — und die bald fälligen Prüfgeräte. Für die vollständige Bearbeitung die jeweilige Fachseite (Aufträge, Störungsdienst, Prüfgeräte) öffnen.",
+    "en": "The start page for the morning: at the top the day's key figures (appointments today, urgent and open faults, tests due in the next 30 days). Below are today's appointments, the open fault reports — set them straight to “On the way”, “On site” or “Done” with the row actions — and the test devices due soon. Open the respective page (jobs, emergency service, test devices) for full editing."
+  },
+  "/pages/0/elements/0/config/label": {
+    "de": "Termine heute",
+    "en": "Appointments today"
+  },
+  "/pages/0/elements/0/config/subtitle": {
+    "de": "Aufträge mit Termin heute",
+    "en": "Jobs scheduled for today"
+  },
+  "/pages/0/elements/1/config/label": {
+    "de": "Dringende Störungen",
+    "en": "Urgent faults"
+  },
+  "/pages/0/elements/1/config/subtitle": {
+    "de": "Dringlichkeit hoch, noch nicht erledigt",
+    "en": "Urgency high, not yet done"
+  },
+  "/pages/0/elements/2/config/label": {
+    "de": "Offene Störungen",
+    "en": "Open faults"
+  },
+  "/pages/0/elements/2/config/subtitle": {
+    "de": "Meldungen ohne Erledigt-Status",
+    "en": "Reports without Done status"
+  },
+  "/pages/0/elements/3/config/label": {
+    "de": "Prüfungen fällig (30 Tage)",
+    "en": "Tests due (30 days)"
+  },
+  "/pages/0/elements/3/config/subtitle": {
+    "de": "Geräte mit naher Prüffrist",
+    "en": "Devices with a test due soon"
+  },
+  "/pages/0/elements/4/config/columns/0/title": {
+    "de": "Schlüssel",
+    "en": "Key"
+  },
+  "/pages/0/elements/4/config/columns/1/title": {
+    "de": "Auftrag",
+    "en": "Job"
+  },
+  "/pages/0/elements/4/config/columns/2/title": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/pages/0/elements/4/config/columns/3/title": {
+    "de": "Baustelle",
+    "en": "Job site"
+  },
+  "/pages/0/elements/4/config/columns/4/title": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "/pages/0/elements/4/config/columns/4/formatter/params/labels/altbau": {
+    "de": "Altbau",
+    "en": "Old building"
+  },
+  "/pages/0/elements/4/config/columns/4/formatter/params/labels/neubau": {
+    "de": "Neubau",
+    "en": "New build"
+  },
+  "/pages/0/elements/4/config/columns/4/formatter/params/labels/pruefung": {
+    "de": "Prüfung",
+    "en": "Inspection"
+  },
+  "/pages/0/elements/4/config/columns/4/formatter/params/labels/stoerung": {
+    "de": "Störung",
+    "en": "Fault"
+  },
+  "/pages/0/elements/4/config/columns/5/title": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/0/elements/4/config/columns/5/formatter/params/labels/offen": {
+    "de": "Offen",
+    "en": "Open"
+  },
+  "/pages/0/elements/4/config/columns/5/formatter/params/labels/geplant": {
+    "de": "Geplant",
+    "en": "Planned"
+  },
+  "/pages/0/elements/4/config/columns/5/formatter/params/labels/in_arbeit": {
+    "de": "In Arbeit",
+    "en": "In progress"
+  },
+  "/pages/0/elements/4/config/columns/5/formatter/params/labels/abgerechnet": {
+    "de": "Abgerechnet",
+    "en": "Invoiced"
+  },
+  "/pages/0/elements/4/config/columns/5/formatter/params/labels/abgeschlossen": {
+    "de": "Abgeschlossen",
+    "en": "Completed"
+  },
+  "/pages/0/elements/4/config/columns/6/title": {
+    "de": "Monteur",
+    "en": "Technician"
+  },
+  "/pages/0/elements/4/config/columns/7/title": {
+    "de": "Termin",
+    "en": "Date"
+  },
+  "/pages/0/elements/4/config/options/emptyText": {
+    "de": "Heute stehen keine Termine an.",
+    "en": "No appointments today."
+  },
+  "/pages/0/elements/5/config/columns/0/title": {
+    "de": "Schlüssel",
+    "en": "Key"
+  },
+  "/pages/0/elements/5/config/columns/1/title": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/pages/0/elements/5/config/columns/2/title": {
+    "de": "Anruf",
+    "en": "Call"
+  },
+  "/pages/0/elements/5/config/columns/3/title": {
+    "de": "Dringlichkeit",
+    "en": "Urgency"
+  },
+  "/pages/0/elements/5/config/columns/3/formatter/params/labels/hoch": {
+    "de": "Hoch",
+    "en": "High"
+  },
+  "/pages/0/elements/5/config/columns/3/formatter/params/labels/mittel": {
+    "de": "Mittel",
+    "en": "Medium"
+  },
+  "/pages/0/elements/5/config/columns/3/formatter/params/labels/niedrig": {
+    "de": "Niedrig",
+    "en": "Low"
+  },
+  "/pages/0/elements/5/config/columns/4/title": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/0/elements/5/config/columns/4/formatter/params/labels/vor_ort": {
+    "de": "Vor Ort",
+    "en": "On site"
+  },
+  "/pages/0/elements/5/config/columns/4/formatter/params/labels/erledigt": {
+    "de": "Erledigt",
+    "en": "Done"
+  },
+  "/pages/0/elements/5/config/columns/4/formatter/params/labels/gemeldet": {
+    "de": "Gemeldet",
+    "en": "Reported"
+  },
+  "/pages/0/elements/5/config/columns/4/formatter/params/labels/unterwegs": {
+    "de": "Unterwegs",
+    "en": "On the way"
+  },
+  "/pages/0/elements/5/config/columns/5/title": {
+    "de": "Monteur",
+    "en": "Technician"
+  },
+  "/pages/0/elements/5/config/columns/6/title": {
+    "de": "Beschreibung",
+    "en": "Description"
+  },
+  "/pages/0/elements/5/config/options/emptyText": {
+    "de": "Keine offenen Störungen – alles erledigt.",
+    "en": "No open faults – all done."
+  },
+  "/pages/0/elements/5/config/options/rowActions/0/label": {
+    "de": "Unterwegs",
+    "en": "On the way"
+  },
+  "/pages/0/elements/5/config/options/rowActions/1/label": {
+    "de": "Vor Ort",
+    "en": "On site"
+  },
+  "/pages/0/elements/5/config/options/rowActions/2/label": {
+    "de": "Erledigt",
+    "en": "Done"
+  },
+  "/pages/0/elements/6/config/columns/0/title": {
+    "de": "Schlüssel",
+    "en": "Key"
+  },
+  "/pages/0/elements/6/config/columns/1/title": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/pages/0/elements/6/config/columns/2/title": {
+    "de": "Inventar-Nr.",
+    "en": "Inventory no."
+  },
+  "/pages/0/elements/6/config/columns/3/title": {
+    "de": "Gerät",
+    "en": "Device"
+  },
+  "/pages/0/elements/6/config/columns/4/title": {
+    "de": "Standort",
+    "en": "Location"
+  },
+  "/pages/0/elements/6/config/columns/5/title": {
+    "de": "Letzte Prüfung",
+    "en": "Last test"
+  },
+  "/pages/0/elements/6/config/columns/6/title": {
+    "de": "Nächste Prüfung",
+    "en": "Next test"
+  },
+  "/pages/0/elements/6/config/options/emptyText": {
+    "de": "In den nächsten 30 Tagen ist keine Prüfung fällig.",
+    "en": "No test is due in the next 30 days."
+  },
+  "/pages/0/elements/7/config/title": {
+    "de": "Guten Morgen",
+    "en": "Good morning"
+  },
+  "/pages/0/elements/7/config/description": {
+    "de": "Der Überblick für heute: Termine, offene Störungen und fällige Prüfungen.",
+    "en": "Today's overview: appointments, open faults and tests due."
+  },
+  "/pages/0/elements/7/config/primaryAction/label": {
+    "de": "Störung erfassen",
+    "en": "Record fault"
+  },
+  "/pages/0/elements/7/config/secondaryAction/label": {
+    "de": "Prüfgeräte öffnen",
+    "en": "Open test devices"
+  },
+  "/pages/0/elements/8/config/tabs/0/label": {
+    "de": "Termine heute",
+    "en": "Appointments today"
+  },
+  "/pages/0/elements/8/config/tabs/1/label": {
+    "de": "Offene Störungen",
+    "en": "Open faults"
+  },
+  "/pages/0/elements/8/config/tabs/2/label": {
+    "de": "Fällige Prüfungen",
+    "en": "Tests due"
+  },
+  "/pages/1/meta/title": {
+    "de": "Aufträge",
+    "en": "Jobs"
+  },
+  "/pages/1/meta/help": {
+    "de": "Alle Aufträge mit Kunde, Baustelle, Art, Status und Monteur. Zeile anklicken zeigt darunter die Details zum Bearbeiten. Ohne Auswahl legt das Formular einen neuen Auftrag an.",
+    "en": "All jobs with customer, site, type, status and technician. Clicking a row shows the details below for editing. With no selection, the form creates a new job."
+  },
+  "/pages/1/elements/0/config/columns/0/title": {
+    "de": "Auftrag",
+    "en": "Job"
+  },
+  "/pages/1/elements/0/config/columns/1/title": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/pages/1/elements/0/config/columns/2/title": {
+    "de": "Baustelle",
+    "en": "Job site"
+  },
+  "/pages/1/elements/0/config/columns/3/title": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "/pages/1/elements/0/config/columns/3/formatter/params/labels/altbau": {
+    "de": "Altbau",
+    "en": "Old building"
+  },
+  "/pages/1/elements/0/config/columns/3/formatter/params/labels/neubau": {
+    "de": "Neubau",
+    "en": "New build"
+  },
+  "/pages/1/elements/0/config/columns/3/formatter/params/labels/pruefung": {
+    "de": "Prüfung",
+    "en": "Inspection"
+  },
+  "/pages/1/elements/0/config/columns/3/formatter/params/labels/stoerung": {
+    "de": "Störung",
+    "en": "Fault"
+  },
+  "/pages/1/elements/0/config/columns/4/title": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/1/elements/0/config/columns/4/formatter/params/labels/offen": {
+    "de": "Offen",
+    "en": "Open"
+  },
+  "/pages/1/elements/0/config/columns/4/formatter/params/labels/geplant": {
+    "de": "Geplant",
+    "en": "Planned"
+  },
+  "/pages/1/elements/0/config/columns/4/formatter/params/labels/in_arbeit": {
+    "de": "In Arbeit",
+    "en": "In progress"
+  },
+  "/pages/1/elements/0/config/columns/4/formatter/params/labels/abgerechnet": {
+    "de": "Abgerechnet",
+    "en": "Invoiced"
+  },
+  "/pages/1/elements/0/config/columns/4/formatter/params/labels/abgeschlossen": {
+    "de": "Abgeschlossen",
+    "en": "Completed"
+  },
+  "/pages/1/elements/0/config/columns/5/title": {
+    "de": "Monteur",
+    "en": "Technician"
+  },
+  "/pages/1/elements/0/config/columns/6/title": {
+    "de": "Termin",
+    "en": "Date"
+  },
+  "/pages/1/elements/0/config/columns/7/title": {
+    "de": "Beschreibung",
+    "en": "Description"
+  },
+  "/pages/1/elements/0/config/options/emptyText": {
+    "de": "Noch keine Aufträge angelegt. Mit „Auftrag anlegen“ den ersten Auftrag erfassen.",
+    "en": "No jobs yet. Use “Create job” to record the first one."
+  },
+  "/pages/1/elements/1/config/title": {
+    "de": "Details",
+    "en": "Details"
+  },
+  "/pages/1/elements/2/config/title": {
+    "de": "Aufträge",
+    "en": "Jobs"
+  },
+  "/pages/1/elements/2/config/description": {
+    "de": "Auftrag in der Liste wählen und darunter bearbeiten. Ohne Auswahl legt das Formular einen neuen Auftrag an.",
+    "en": "Select a job in the list and edit it below. With no selection, the form creates a new job."
+  },
+  "/pages/1/elements/2/config/primaryAction/label": {
+    "de": "Auftrag anlegen",
+    "en": "Create job"
+  },
+  "/pages/1/elements/3/config/tabs/0/label": {
+    "de": "Auftrag bearbeiten / anlegen",
+    "en": "Edit / create job"
+  },
+  "/pages/2/meta/title": {
+    "de": "Kunden",
+    "en": "Customers"
+  },
+  "/pages/2/meta/help": {
+    "de": "Kundenstamm: Privat- und Gewerbekunden mit Anschrift, Ansprechpartner, Telefon und E-Mail. Neue Kunden über „Kunde anlegen“ erfassen, vorhandene direkt in der Tabelle bearbeiten.",
+    "en": "Customer master: private and business customers with address, contact person, phone and email. Use “Add customer” to record new customers, edit existing ones directly in the table."
+  },
+  "/pages/2/elements/0/config/columns/0/title": {
+    "de": "Kundentyp",
+    "en": "Customer type"
+  },
+  "/pages/2/elements/0/config/columns/0/formatter/params/labels/privat": {
+    "de": "Privat",
+    "en": "Private"
+  },
+  "/pages/2/elements/0/config/columns/0/formatter/params/labels/gewerbe": {
+    "de": "Gewerbe",
+    "en": "Business"
+  },
+  "/pages/2/elements/0/config/columns/1/title": {
+    "de": "Name / Firma",
+    "en": "Name / company"
+  },
+  "/pages/2/elements/0/config/columns/2/title": {
+    "de": "Straße, Nr.",
+    "en": "Street, no."
+  },
+  "/pages/2/elements/0/config/columns/3/title": {
+    "de": "PLZ",
+    "en": "Postal code"
+  },
+  "/pages/2/elements/0/config/columns/4/title": {
+    "de": "Ort",
+    "en": "Location"
+  },
+  "/pages/2/elements/0/config/columns/5/title": {
+    "de": "Ansprechpartner",
+    "en": "Contact person"
+  },
+  "/pages/2/elements/0/config/columns/6/title": {
+    "de": "Telefon",
+    "en": "Phone"
+  },
+  "/pages/2/elements/0/config/columns/7/title": {
+    "de": "E-Mail",
+    "en": "Email"
+  },
+  "/pages/2/elements/0/config/options/editing/addRow/title": {
+    "de": "Kunde anlegen",
+    "en": "Add customer"
+  },
+  "/pages/2/elements/0/config/options/emptyText": {
+    "de": "Noch keine Kunden angelegt. Über „Kunde anlegen“ den ersten Kunden erfassen.",
+    "en": "No customers yet. Use “Add customer” to record the first one."
+  },
+  "/pages/2/elements/1/config/title": {
+    "de": "Kunden",
+    "en": "Customers"
+  },
+  "/pages/2/elements/1/config/description": {
+    "de": "Privat- und Gewerbekunden mit Anschrift und Ansprechpartner.",
+    "en": "Private and business customers with address and contact person."
+  },
+  "/pages/2/elements/1/config/primaryAction/label": {
+    "de": "Kunde anlegen",
+    "en": "Add customer"
+  },
+  "/pages/3/meta/title": {
+    "de": "Mitarbeitende",
+    "en": "Staff"
+  },
+  "/pages/3/meta/help": {
+    "de": "Team des Betriebs mit Rolle (Meister, Geselle, Azubi, Büro). Das Feld „Benutzer“ ist der Login-Name für die Zuordnung „meine Aufträge“.",
+    "en": "The company's team with role (master electrician, journeyman, apprentice, office). The “User” field is the login name used for the “my jobs” assignment."
+  },
+  "/pages/3/elements/0/config/columns/0/title": {
+    "de": "Name",
+    "en": "Name"
+  },
+  "/pages/3/elements/0/config/columns/1/title": {
+    "de": "Rolle",
+    "en": "Role"
+  },
+  "/pages/3/elements/0/config/columns/1/formatter/params/labels/azubi": {
+    "de": "Azubi",
+    "en": "Apprentice"
+  },
+  "/pages/3/elements/0/config/columns/1/formatter/params/labels/buero": {
+    "de": "Büro",
+    "en": "Office"
+  },
+  "/pages/3/elements/0/config/columns/1/formatter/params/labels/geselle": {
+    "de": "Geselle",
+    "en": "Journeyman"
+  },
+  "/pages/3/elements/0/config/columns/1/formatter/params/labels/meister": {
+    "de": "Meister",
+    "en": "Master electrician"
+  },
+  "/pages/3/elements/0/config/columns/2/title": {
+    "de": "Benutzer (Login)",
+    "en": "User (login)"
+  },
+  "/pages/3/elements/0/config/columns/3/title": {
+    "de": "Telefon",
+    "en": "Phone"
+  },
+  "/pages/3/elements/0/config/columns/4/title": {
+    "de": "E-Mail",
+    "en": "Email"
+  },
+  "/pages/3/elements/0/config/options/editing/addRow/title": {
+    "de": "Mitarbeiter anlegen",
+    "en": "Add employee"
+  },
+  "/pages/3/elements/0/config/options/emptyText": {
+    "de": "Noch keine Mitarbeitenden angelegt.",
+    "en": "No team members yet."
+  },
+  "/pages/3/elements/1/config/title": {
+    "de": "Mitarbeitende",
+    "en": "Staff"
+  },
+  "/pages/3/elements/1/config/description": {
+    "de": "Das Team mit Rolle und Login für die Zuordnung „meine Aufträge“.",
+    "en": "The team with role and login for the “my jobs” assignment."
+  },
+  "/pages/3/elements/1/config/primaryAction/label": {
+    "de": "Mitarbeiter anlegen",
+    "en": "Add employee"
+  },
+  "/pages/4/meta/title": {
+    "de": "Stundenzettel",
+    "en": "Time sheets"
+  },
+  "/pages/4/meta/help": {
+    "de": "Erfassung der Arbeitsstunden je Auftrag und Mitarbeiter. „Stunden erfassen“ oben rechts öffnet das Formular mit Auftrag, Mitarbeiter, Datum, Stunden, Tätigkeit und Abrechnungsart (Angebot = Festpreis, Regie = nach Aufwand). Datum, Stunden, Tätigkeit und Abrechnungsart lassen sich danach direkt in der Tabelle ändern.",
+    "en": "Record working hours per job and employee. “Record hours” at the top right opens the form with job, employee, date, hours, activity and billing type (Quote = fixed price, Time and materials = by effort). Date, hours, activity and billing type can then be changed directly in the table."
+  },
+  "/pages/4/elements/0/config/columns/0/title": {
+    "de": "Auftrag",
+    "en": "Job"
+  },
+  "/pages/4/elements/0/config/columns/1/title": {
+    "de": "Mitarbeiter",
+    "en": "Employee"
+  },
+  "/pages/4/elements/0/config/columns/2/title": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/pages/4/elements/0/config/columns/3/title": {
+    "de": "Stunden",
+    "en": "Hours"
+  },
+  "/pages/4/elements/0/config/columns/4/title": {
+    "de": "Tätigkeit",
+    "en": "Activity"
+  },
+  "/pages/4/elements/0/config/columns/5/title": {
+    "de": "Abrechnungsart",
+    "en": "Billing type"
+  },
+  "/pages/4/elements/0/config/columns/5/formatter/params/labels/angebot": {
+    "de": "Angebot",
+    "en": "Quote"
+  },
+  "/pages/4/elements/0/config/columns/5/formatter/params/labels/regie": {
+    "de": "Regie",
+    "en": "Time and materials"
+  },
+  "/pages/4/elements/0/config/options/emptyText": {
+    "de": "Noch keine Stunden erfasst. Über „Stunden erfassen“ die erste Zeile anlegen.",
+    "en": "No hours recorded yet. Use “Record hours” to create the first row."
+  },
+  "/pages/4/elements/1/config/title": {
+    "de": "Stundenzettel",
+    "en": "Time sheets"
+  },
+  "/pages/4/elements/1/config/description": {
+    "de": "Arbeitsstunden je Auftrag und Mitarbeiter erfassen.",
+    "en": "Record working hours per job and employee."
+  },
+  "/pages/4/elements/1/config/primaryAction/label": {
+    "de": "Stunden erfassen",
+    "en": "Record hours"
+  },
+  "/pages/4/elements/2/config/fields/0/label": {
+    "de": "Auftrag",
+    "en": "Job"
+  },
+  "/pages/4/elements/2/config/fields/1/label": {
+    "de": "Mitarbeiter",
+    "en": "Employee"
+  },
+  "/pages/4/elements/2/config/fields/2/label": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/pages/4/elements/2/config/fields/3/label": {
+    "de": "Stunden",
+    "en": "Hours"
+  },
+  "/pages/4/elements/2/config/fields/4/label": {
+    "de": "Abrechnungsart",
+    "en": "Billing type"
+  },
+  "/pages/4/elements/2/config/fields/5/label": {
+    "de": "Tätigkeit",
+    "en": "Activity"
+  },
+  "/pages/4/elements/2/config/successMessage": {
+    "de": "Stunden erfasst.",
+    "en": "Hours recorded."
+  },
+  "/pages/4/elements/3/config/title": {
+    "de": "Stunden erfassen",
+    "en": "Record hours"
+  },
+  "/pages/5/meta/title": {
+    "de": "Materialstamm",
+    "en": "Material master"
+  },
+  "/pages/5/meta/help": {
+    "de": "Artikelstamm mit Einkaufs- und Verkaufspreis sowie Lagerbestand je Artikel. Grundlage für die Materialverbrauchs-Erfassung auf Aufträgen.",
+    "en": "Item master with purchase and sales price and stock level per item. Basis for recording material consumption on jobs."
+  },
+  "/pages/5/elements/0/config/columns/0/title": {
+    "de": "Artikel-Nr.",
+    "en": "Item no."
+  },
+  "/pages/5/elements/0/config/columns/1/title": {
+    "de": "Bezeichnung",
+    "en": "Name"
+  },
+  "/pages/5/elements/0/config/columns/2/title": {
+    "de": "Einheit",
+    "en": "Unit"
+  },
+  "/pages/5/elements/0/config/columns/2/formatter/params/labels/stk": {
+    "de": "Stk.",
+    "en": "pcs."
+  },
+  "/pages/5/elements/0/config/columns/2/formatter/params/labels/pkg": {
+    "de": "Pkg.",
+    "en": "pkg."
+  },
+  "/pages/5/elements/0/config/columns/3/title": {
+    "de": "Einkaufspreis",
+    "en": "Purchase price"
+  },
+  "/pages/5/elements/0/config/columns/4/title": {
+    "de": "Verkaufspreis",
+    "en": "Sales price"
+  },
+  "/pages/5/elements/0/config/columns/5/title": {
+    "de": "Lagerbestand",
+    "en": "Stock"
+  },
+  "/pages/5/elements/0/config/options/emptyText": {
+    "de": "Noch keine Artikel im Stamm. Über „Artikel anlegen“ den ersten erfassen.",
+    "en": "No items in the master yet. Use “Add item” to record the first one."
+  },
+  "/pages/5/elements/1/config/title": {
+    "de": "Materialstamm",
+    "en": "Material master"
+  },
+  "/pages/5/elements/1/config/description": {
+    "de": "Artikel mit Einkaufs- und Verkaufspreis und Lagerbestand.",
+    "en": "Items with purchase and sales price and stock level."
+  },
+  "/pages/5/elements/1/config/primaryAction/label": {
+    "de": "Artikel anlegen",
+    "en": "Add item"
+  },
+  "/pages/6/meta/title": {
+    "de": "Materialverbrauch",
+    "en": "Material consumption"
+  },
+  "/pages/6/meta/help": {
+    "de": "Verbrauchtes Material je Auftrag erfassen. „Verbrauch buchen“ oben rechts öffnet das Formular (Auftrag, Artikel, Menge, Datum) — beim Buchen wird die Menge automatisch vom Lagerbestand des Artikels im Materialstamm abgebucht. Reicht der Bestand nicht, lehnt die Buchung ab und der Lagerbestand bleibt unverändert. Zeilen lassen sich löschen; der Bestand wird dabei nicht automatisch zurückgebucht. Ein falsches Datum ändern Sie per Doppelklick in der Zelle.",
+    "en": "Record material used per job. “Book consumption” at the top right opens the form (job, item, quantity, date) — on booking, the quantity is automatically deducted from the item's stock level in the material master. If the stock is not sufficient, the booking is rejected and the stock level stays unchanged. Rows can be deleted; the stock is not automatically restored in that case. Correct a wrong date by double-clicking the cell."
+  },
+  "/pages/6/elements/0/config/columns/0/title": {
+    "de": "Auftrag",
+    "en": "Job"
+  },
+  "/pages/6/elements/0/config/columns/1/title": {
+    "de": "Artikel",
+    "en": "Item"
+  },
+  "/pages/6/elements/0/config/columns/2/title": {
+    "de": "Menge",
+    "en": "Quantity"
+  },
+  "/pages/6/elements/0/config/columns/3/title": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/pages/6/elements/0/config/options/emptyText": {
+    "de": "Noch kein Material verbucht. Über „Verbrauch buchen“ die erste Buchung anlegen.",
+    "en": "No material booked yet. Use “Book consumption” to create the first booking."
+  },
+  "/pages/6/elements/1/config/title": {
+    "de": "Materialverbrauch",
+    "en": "Material consumption"
+  },
+  "/pages/6/elements/1/config/description": {
+    "de": "Verbrauchtes Material je Auftrag buchen – der Lagerbestand wird automatisch abgebucht.",
+    "en": "Book material used per job – the stock level is deducted automatically."
+  },
+  "/pages/6/elements/1/config/primaryAction/label": {
+    "de": "Verbrauch buchen",
+    "en": "Book consumption"
+  },
+  "/pages/6/elements/2/config/fields/0/label": {
+    "de": "Auftrag",
+    "en": "Job"
+  },
+  "/pages/6/elements/2/config/fields/1/label": {
+    "de": "Artikel",
+    "en": "Item"
+  },
+  "/pages/6/elements/2/config/fields/2/label": {
+    "de": "Menge",
+    "en": "Quantity"
+  },
+  "/pages/6/elements/2/config/fields/3/label": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/pages/6/elements/2/config/submitLabel": {
+    "de": "Verbrauch buchen",
+    "en": "Book consumption"
+  },
+  "/pages/6/elements/2/config/successMessage": {
+    "de": "Verbrauch gebucht, Bestand angepasst.",
+    "en": "Consumption booked, stock adjusted."
+  },
+  "/pages/6/elements/3/config/title": {
+    "de": "Verbrauch buchen",
+    "en": "Book consumption"
+  },
+  "/pages/7/meta/title": {
+    "de": "Aufmaß",
+    "en": "Measurement"
+  },
+  "/pages/7/meta/help": {
+    "de": "Aufmaß-Positionen je Auftrag — pauschal oder nach Einheitspreis mit Menge und Einheit. Grundlage für den Aufmaß-Anteil auf der Rechnung. „Position erfassen“ oben rechts legt eine Position an, Zellen ändern Sie per Doppelklick.",
+    "en": "Measurement items per job — lump sum or by unit price with quantity and unit. Basis for the measurement portion of the invoice. “Record item” at the top right creates an item, change cells by double-clicking."
+  },
+  "/pages/7/elements/0/config/columns/0/title": {
+    "de": "Auftrag",
+    "en": "Job"
+  },
+  "/pages/7/elements/0/config/columns/1/title": {
+    "de": "Position",
+    "en": "Item"
+  },
+  "/pages/7/elements/0/config/columns/2/title": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "/pages/7/elements/0/config/columns/2/formatter/params/labels/pauschal": {
+    "de": "Pauschal",
+    "en": "Lump sum"
+  },
+  "/pages/7/elements/0/config/columns/2/formatter/params/labels/einheitspreis": {
+    "de": "Einheitspreis",
+    "en": "Unit price"
+  },
+  "/pages/7/elements/0/config/columns/3/title": {
+    "de": "Menge",
+    "en": "Quantity"
+  },
+  "/pages/7/elements/0/config/columns/4/title": {
+    "de": "Einheit",
+    "en": "Unit"
+  },
+  "/pages/7/elements/0/config/columns/5/title": {
+    "de": "Einheitspreis",
+    "en": "Unit price"
+  },
+  "/pages/7/elements/0/config/options/emptyText": {
+    "de": "Noch keine Aufmaß-Positionen. Über „Position erfassen“ die erste anlegen.",
+    "en": "No measurement items yet. Use “Record item” to create the first one."
+  },
+  "/pages/7/elements/1/config/title": {
+    "de": "Aufmaß",
+    "en": "Measurement"
+  },
+  "/pages/7/elements/1/config/description": {
+    "de": "Aufmaß-Positionen je Auftrag – Grundlage für den Aufmaß-Anteil der Rechnung.",
+    "en": "Measurement items per job – basis for the measurement portion of the invoice."
+  },
+  "/pages/7/elements/1/config/primaryAction/label": {
+    "de": "Position erfassen",
+    "en": "Record item"
+  },
+  "/pages/7/elements/2/config/fields/0/label": {
+    "de": "Auftrag",
+    "en": "Job"
+  },
+  "/pages/7/elements/2/config/fields/1/label": {
+    "de": "Position",
+    "en": "Item"
+  },
+  "/pages/7/elements/2/config/fields/2/label": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "/pages/7/elements/2/config/fields/3/label": {
+    "de": "Menge",
+    "en": "Quantity"
+  },
+  "/pages/7/elements/2/config/fields/4/label": {
+    "de": "Einheit",
+    "en": "Unit"
+  },
+  "/pages/7/elements/2/config/fields/5/label": {
+    "de": "Einheitspreis",
+    "en": "Unit price"
+  },
+  "/pages/7/elements/2/config/successMessage": {
+    "de": "Position erfasst.",
+    "en": "Item recorded."
+  },
+  "/pages/7/elements/3/config/title": {
+    "de": "Position erfassen",
+    "en": "Record item"
+  },
+  "/pages/8/meta/title": {
+    "de": "Rechnungen",
+    "en": "Invoices"
+  },
+  "/pages/8/meta/help": {
+    "de": "Rechnungen je Auftrag. Über „Rechnung anlegen“ im Seitenkopf entsteht ein Entwurf mit Auftrag, Kunde und Datum. Eine Zeile anklicken öffnet die Details in einem Fenster am rechten Rand zum Bearbeiten. Über die Zeilen-Aktion „Rechnung stellen“ werden Lohnanteil (Regiestunden × Stundensatz), Materialanteil (Verbrauch × Verkaufspreis) und Aufmaß-Anteil aus dem Auftrag berechnet; die Rechnung bekommt ihre fortlaufende Nummer und wird auf „gestellt“ gesetzt. Danach ist sie festgeschrieben, nur das Bezahldatum lässt sich noch ändern. Der Auftrag wird dabei automatisch auf „abgerechnet“ gesetzt. Am Tablet stehen weniger Spalten in der Zeile, der Rest in der Detailzeile.",
+    "en": "Invoices per job. “Create invoice” in the page header creates a draft with job, customer and date. Clicking a row opens the details in a panel on the right edge for editing. The row action “Issue invoice” calculates the labor portion (time-and-materials hours × hourly rate), material portion (consumption × sales price) and measurement portion from the job; the invoice gets its sequential number and is set to “issued”. After that it is locked, only the payment date can still be changed. The job is automatically set to “invoiced”. On a tablet the row shows fewer columns, the rest is in the detail row."
+  },
+  "/pages/8/elements/0/config/columns/0/title": {
+    "de": "Nr.",
+    "en": "No."
+  },
+  "/pages/8/elements/0/config/columns/1/title": {
+    "de": "Auftrag",
+    "en": "Job"
+  },
+  "/pages/8/elements/0/config/columns/2/title": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/pages/8/elements/0/config/columns/3/title": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/pages/8/elements/0/config/columns/4/title": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/8/elements/0/config/columns/4/formatter/params/labels/bezahlt": {
+    "de": "Bezahlt",
+    "en": "Paid"
+  },
+  "/pages/8/elements/0/config/columns/4/formatter/params/labels/entwurf": {
+    "de": "Entwurf",
+    "en": "Draft"
+  },
+  "/pages/8/elements/0/config/columns/4/formatter/params/labels/gestellt": {
+    "de": "Gestellt",
+    "en": "Issued"
+  },
+  "/pages/8/elements/0/config/columns/4/formatter/params/labels/storniert": {
+    "de": "Storniert",
+    "en": "Canceled"
+  },
+  "/pages/8/elements/0/config/columns/5/title": {
+    "de": "Lohn (netto)",
+    "en": "Labor (net)"
+  },
+  "/pages/8/elements/0/config/columns/6/title": {
+    "de": "Material (netto)",
+    "en": "Material (net)"
+  },
+  "/pages/8/elements/0/config/columns/7/title": {
+    "de": "Aufmaß (netto)",
+    "en": "Measurement (net)"
+  },
+  "/pages/8/elements/0/config/columns/8/title": {
+    "de": "Netto",
+    "en": "Net"
+  },
+  "/pages/8/elements/0/config/columns/9/title": {
+    "de": "MwSt.",
+    "en": "VAT"
+  },
+  "/pages/8/elements/0/config/columns/10/title": {
+    "de": "Brutto",
+    "en": "Gross"
+  },
+  "/pages/8/elements/0/config/columns/11/title": {
+    "de": "Bezahlt am",
+    "en": "Paid on"
+  },
+  "/pages/8/elements/0/config/options/emptyText": {
+    "de": "Noch keine Rechnungen. „Rechnung anlegen“ erstellt einen Entwurf, der in der Zeile mit „Rechnung stellen“ festgeschrieben wird.",
+    "en": "No invoices yet. “Create invoice” creates a draft, which is locked with “Issue invoice” in the row."
+  },
+  "/pages/8/elements/0/config/options/rowActions/0/label": {
+    "de": "Rechnung stellen",
+    "en": "Issue invoice"
+  },
+  "/pages/8/elements/0/config/options/rowActions/0/confirm/text": {
+    "de": "Lohn-, Material- und Aufmaßanteil werden aus Auftrag ${row.auftrag} berechnet, die Rechnung erhält eine Nummer und wird danach festgeschrieben.",
+    "en": "The labor, material and measurement portions are calculated from job ${row.auftrag}; the invoice gets a number and is then locked."
+  },
+  "/pages/8/elements/0/config/options/rowActions/0/confirm/title": {
+    "de": "Rechnung stellen?",
+    "en": "Issue invoice?"
+  },
+  "/pages/8/elements/1/config/title": {
+    "de": "Details",
+    "en": "Details"
+  },
+  "/pages/8/elements/2/config/title": {
+    "de": "Rechnungen",
+    "en": "Invoices"
+  },
+  "/pages/8/elements/2/config/description": {
+    "de": "Entwürfe stellen, Rechnungen nach Auftrag im Blick behalten und Zahlungen nachhalten.",
+    "en": "Issue drafts, keep track of invoices by job and follow up on payments."
+  },
+  "/pages/8/elements/2/config/primaryAction/label": {
+    "de": "Rechnung anlegen",
+    "en": "Create invoice"
+  },
+  "/pages/8/elements/3/config/fields/0/label": {
+    "de": "Auftrag",
+    "en": "Job"
+  },
+  "/pages/8/elements/3/config/fields/1/label": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/pages/8/elements/3/config/fields/2/label": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/pages/8/elements/3/config/successMessage": {
+    "de": "Entwurf angelegt.",
+    "en": "Draft created."
+  },
+  "/pages/8/elements/4/config/title": {
+    "de": "Rechnung anlegen",
+    "en": "Create invoice"
+  },
+  "/pages/8/elements/5/config/title": {
+    "de": "Rechnung ansehen und bearbeiten",
+    "en": "View and edit invoice"
+  },
+  "/pages/9/meta/title": {
+    "de": "Prüfgeräte",
+    "en": "Test devices"
+  },
+  "/pages/9/meta/help": {
+    "de": "Prüfgeräte je Kunde mit DGUV-V3-Prüfdaten. Ein Klick auf eine Kachel filtert die Liste (überfällig, in 30 Tagen fällig, nicht bestanden); „Geräte gesamt“ zeigt wieder alle. Mit „Gerät erfassen“ im Seitenkopf legen Sie ein neues Gerät an. „Nächste Prüfung“ wird automatisch aus Prüfintervall und letzter Prüfung berechnet — zum Verschieben „Letzte Prüfung“ oder „Prüfintervall“ in der Tabelle anpassen. Prüfdatum, Ergebnis und Messwerte lassen sich direkt in der Tabelle pflegen.",
+    "en": "Test devices per customer with DGUV V3 test data. Clicking a tile filters the list (overdue, due in 30 days, failed); “Total devices” shows all again. Use “Record device” in the page header to create a new device. “Next test” is calculated automatically from test interval and last test — to shift it, adjust “Last test” or “Test interval” in the table. Test date, result and measured values can be maintained directly in the table."
+  },
+  "/pages/9/elements/0/config/columns/0/title": {
+    "de": "Schlüssel",
+    "en": "Key"
+  },
+  "/pages/9/elements/0/config/columns/1/title": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/pages/9/elements/0/config/columns/2/title": {
+    "de": "Inventar-Nr.",
+    "en": "Inventory no."
+  },
+  "/pages/9/elements/0/config/columns/3/title": {
+    "de": "Gerät",
+    "en": "Device"
+  },
+  "/pages/9/elements/0/config/columns/4/title": {
+    "de": "Standort",
+    "en": "Location"
+  },
+  "/pages/9/elements/0/config/columns/5/title": {
+    "de": "Intervall (Mon.)",
+    "en": "Interval (months)"
+  },
+  "/pages/9/elements/0/config/columns/6/title": {
+    "de": "Letzte Prüfung",
+    "en": "Last test"
+  },
+  "/pages/9/elements/0/config/columns/7/title": {
+    "de": "Nächste Prüfung",
+    "en": "Next test"
+  },
+  "/pages/9/elements/0/config/columns/8/title": {
+    "de": "Ergebnis",
+    "en": "Outcome"
+  },
+  "/pages/9/elements/0/config/columns/8/formatter/params/labels/bestanden": {
+    "de": "Bestanden",
+    "en": "Passed"
+  },
+  "/pages/9/elements/0/config/columns/8/formatter/params/labels/nicht_bestanden": {
+    "de": "Nicht bestanden",
+    "en": "Failed"
+  },
+  "/pages/9/elements/0/config/columns/9/title": {
+    "de": "Isolation (MΩ)",
+    "en": "Insulation (MΩ)"
+  },
+  "/pages/9/elements/0/config/columns/10/title": {
+    "de": "Schutzleiter (Ω)",
+    "en": "Protective conductor (Ω)"
+  },
+  "/pages/9/elements/0/config/columns/11/title": {
+    "de": "Prüfer",
+    "en": "Tester"
+  },
+  "/pages/9/elements/0/config/options/emptyText": {
+    "de": "Keine Prüfgeräte in dieser Ansicht. Über die Kachel „Geräte gesamt“ wieder alle anzeigen, neue Geräte über „Gerät erfassen“ anlegen.",
+    "en": "No test devices in this view. Use the “Total devices” tile to show all again, and create new devices via “Record device”."
+  },
+  "/pages/9/elements/1/config/label": {
+    "de": "Geräte gesamt",
+    "en": "Total devices"
+  },
+  "/pages/9/elements/1/config/subtitle": {
+    "de": "Alle erfassten Prüfgeräte",
+    "en": "All recorded test devices"
+  },
+  "/pages/9/elements/2/config/label": {
+    "de": "Überfällig",
+    "en": "Overdue"
+  },
+  "/pages/9/elements/2/config/subtitle": {
+    "de": "Prüffrist bereits abgelaufen",
+    "en": "Test deadline already expired"
+  },
+  "/pages/9/elements/3/config/label": {
+    "de": "Fällig in 30 Tagen",
+    "en": "Due in 30 days"
+  },
+  "/pages/9/elements/3/config/subtitle": {
+    "de": "Prüfung in den nächsten 30 Tagen",
+    "en": "Test in the next 30 days"
+  },
+  "/pages/9/elements/4/config/label": {
+    "de": "Nicht bestanden",
+    "en": "Failed"
+  },
+  "/pages/9/elements/4/config/subtitle": {
+    "de": "Letzte Prüfung negativ",
+    "en": "Last test failed"
+  },
+  "/pages/9/elements/5/config/fields/0/label": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/pages/9/elements/5/config/fields/1/label": {
+    "de": "Inventarnummer",
+    "en": "Inventory number"
+  },
+  "/pages/9/elements/5/config/fields/2/label": {
+    "de": "Gerätebezeichnung",
+    "en": "Device name"
+  },
+  "/pages/9/elements/5/config/fields/3/label": {
+    "de": "Standort",
+    "en": "Location"
+  },
+  "/pages/9/elements/5/config/fields/4/label": {
+    "de": "Prüfintervall (Monate)",
+    "en": "Test interval (months)"
+  },
+  "/pages/9/elements/5/config/fields/5/label": {
+    "de": "Letzte Prüfung",
+    "en": "Last test"
+  },
+  "/pages/9/elements/5/config/fields/6/label": {
+    "de": "Ergebnis",
+    "en": "Outcome"
+  },
+  "/pages/9/elements/5/config/fields/7/label": {
+    "de": "Prüfer",
+    "en": "Tester"
+  },
+  "/pages/9/elements/5/config/successMessage": {
+    "de": "Prüfgerät angelegt.",
+    "en": "Test device created."
+  },
+  "/pages/9/elements/6/config/title": {
+    "de": "Prüfgeräte",
+    "en": "Test devices"
+  },
+  "/pages/9/elements/6/config/description": {
+    "de": "DGUV-V3-Prüfungen je Gerät: Fälligkeiten im Blick behalten und Prüfergebnisse erfassen.",
+    "en": "DGUV V3 tests per device: keep track of due dates and record test results."
+  },
+  "/pages/9/elements/6/config/primaryAction/label": {
+    "de": "Gerät erfassen",
+    "en": "Record device"
+  },
+  "/pages/9/elements/7/config/title": {
+    "de": "Prüfgerät erfassen",
+    "en": "Record test device"
+  },
+  "/pages/10/meta/title": {
+    "de": "Störungsdienst",
+    "en": "Emergency service"
+  },
+  "/pages/10/meta/help": {
+    "de": "Eingehende Störungsmeldungen mit Dringlichkeit und Status. Ein Klick auf eine Kachel filtert die Liste (gemeldet, dringend, in Bearbeitung, erledigt); alle Meldungen sehen Sie wieder, wenn Sie die Seite über das Menü neu öffnen. Mit „Störung erfassen“ im Seitenkopf legen Sie eine neue Meldung an (Kunde, Anrufzeit, Dringlichkeit). In der Tabelle schalten Sie über die Zeilen-Aktionen „Unterwegs“ → „Vor Ort“ → „Erledigt“ den Status weiter.",
+    "en": "Incoming fault reports with urgency and status. Clicking a tile filters the list (reported, urgent, in progress, done); you see all reports again when you reopen the page from the menu. Use “Record fault” in the page header to create a new report (customer, call time, urgency). In the table, use the row actions “On the way” → “On site” → “Done” to advance the status."
+  },
+  "/pages/10/elements/0/config/columns/0/title": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/pages/10/elements/0/config/columns/1/title": {
+    "de": "Anrufzeit",
+    "en": "Call time"
+  },
+  "/pages/10/elements/0/config/columns/2/title": {
+    "de": "Dringlichkeit",
+    "en": "Urgency"
+  },
+  "/pages/10/elements/0/config/columns/2/formatter/params/labels/hoch": {
+    "de": "Hoch",
+    "en": "High"
+  },
+  "/pages/10/elements/0/config/columns/2/formatter/params/labels/mittel": {
+    "de": "Mittel",
+    "en": "Medium"
+  },
+  "/pages/10/elements/0/config/columns/2/formatter/params/labels/niedrig": {
+    "de": "Niedrig",
+    "en": "Low"
+  },
+  "/pages/10/elements/0/config/columns/3/title": {
+    "de": "Beschreibung",
+    "en": "Description"
+  },
+  "/pages/10/elements/0/config/columns/4/title": {
+    "de": "Monteur",
+    "en": "Technician"
+  },
+  "/pages/10/elements/0/config/columns/5/title": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/10/elements/0/config/columns/5/formatter/params/labels/vor_ort": {
+    "de": "Vor Ort",
+    "en": "On site"
+  },
+  "/pages/10/elements/0/config/columns/5/formatter/params/labels/erledigt": {
+    "de": "Erledigt",
+    "en": "Done"
+  },
+  "/pages/10/elements/0/config/columns/5/formatter/params/labels/gemeldet": {
+    "de": "Gemeldet",
+    "en": "Reported"
+  },
+  "/pages/10/elements/0/config/columns/5/formatter/params/labels/unterwegs": {
+    "de": "Unterwegs",
+    "en": "On the way"
+  },
+  "/pages/10/elements/0/config/options/emptyText": {
+    "de": "Keine Störungen in dieser Ansicht. Über die Kachel „Gemeldet“ oder „Erledigt“ andere Ansichten wählen, neue Meldungen über „Störung erfassen“ anlegen.",
+    "en": "No faults in this view. Use the “Reported” or “Done” tile to pick other views, and create new reports via “Record fault”."
+  },
+  "/pages/10/elements/0/config/options/rowActions/0/label": {
+    "de": "Unterwegs",
+    "en": "On the way"
+  },
+  "/pages/10/elements/0/config/options/rowActions/1/label": {
+    "de": "Vor Ort",
+    "en": "On site"
+  },
+  "/pages/10/elements/0/config/options/rowActions/2/label": {
+    "de": "Erledigt",
+    "en": "Done"
+  },
+  "/pages/10/elements/1/config/label": {
+    "de": "Gemeldet",
+    "en": "Reported"
+  },
+  "/pages/10/elements/1/config/subtitle": {
+    "de": "Noch nicht angefahren",
+    "en": "Not yet attended"
+  },
+  "/pages/10/elements/2/config/label": {
+    "de": "Dringend offen",
+    "en": "Urgent open"
+  },
+  "/pages/10/elements/2/config/subtitle": {
+    "de": "Dringlichkeit hoch, nicht erledigt",
+    "en": "Urgency high, not done"
+  },
+  "/pages/10/elements/3/config/label": {
+    "de": "In Bearbeitung",
+    "en": "In progress"
+  },
+  "/pages/10/elements/3/config/subtitle": {
+    "de": "Unterwegs oder vor Ort",
+    "en": "On the way or on site"
+  },
+  "/pages/10/elements/4/config/label": {
+    "de": "Erledigt",
+    "en": "Done"
+  },
+  "/pages/10/elements/4/config/subtitle": {
+    "de": "Bereits abgeschlossen",
+    "en": "Already completed"
+  },
+  "/pages/10/elements/5/config/title": {
+    "de": "Störungsdienst",
+    "en": "Emergency service"
+  },
+  "/pages/10/elements/5/config/description": {
+    "de": "Störungsmeldungen nach Dringlichkeit bearbeiten und den Status weiterschalten.",
+    "en": "Handle fault reports by urgency and advance the status."
+  },
+  "/pages/10/elements/5/config/primaryAction/label": {
+    "de": "Störung erfassen",
+    "en": "Record fault"
+  },
+  "/pages/10/elements/6/config/fields/0/label": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/pages/10/elements/6/config/fields/1/label": {
+    "de": "Anrufzeit",
+    "en": "Call time"
+  },
+  "/pages/10/elements/6/config/fields/2/label": {
+    "de": "Dringlichkeit",
+    "en": "Urgency"
+  },
+  "/pages/10/elements/6/config/fields/3/label": {
+    "de": "Beschreibung",
+    "en": "Description"
+  },
+  "/pages/10/elements/6/config/fields/4/label": {
+    "de": "Monteur",
+    "en": "Technician"
+  },
+  "/pages/10/elements/6/config/fields/5/label": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/pages/10/elements/6/config/successMessage": {
+    "de": "Störung erfasst.",
+    "en": "Fault recorded."
+  },
+  "/pages/10/elements/7/config/title": {
+    "de": "Störung erfassen",
+    "en": "Record fault"
+  },
+  "/recordSchemas/0/fields/0/label": {
+    "de": "Auftrag",
+    "en": "Job"
+  },
+  "/recordSchemas/0/fields/1/label": {
+    "de": "Position",
+    "en": "Item"
+  },
+  "/recordSchemas/0/fields/2/label": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "/recordSchemas/0/fields/2/valueMeanings/pauschal": {
+    "de": "Pauschal",
+    "en": "Lump sum"
+  },
+  "/recordSchemas/0/fields/2/valueMeanings/einheitspreis": {
+    "de": "Einheitspreis",
+    "en": "Unit price"
+  },
+  "/recordSchemas/0/fields/3/label": {
+    "de": "Menge",
+    "en": "Quantity"
+  },
+  "/recordSchemas/0/fields/4/label": {
+    "de": "Einheit",
+    "en": "Unit"
+  },
+  "/recordSchemas/0/fields/5/label": {
+    "de": "Einheitspreis",
+    "en": "Unit price"
+  },
+  "/recordSchemas/1/fields/0/label": {
+    "de": "Auftragsnummer",
+    "en": "Job number"
+  },
+  "/recordSchemas/1/fields/1/label": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/recordSchemas/1/fields/2/label": {
+    "de": "Baustellenadresse",
+    "en": "Site address"
+  },
+  "/recordSchemas/1/fields/3/label": {
+    "de": "Art",
+    "en": "Type"
+  },
+  "/recordSchemas/1/fields/3/valueMeanings/neubau": {
+    "de": "Neubau",
+    "en": "New build"
+  },
+  "/recordSchemas/1/fields/3/valueMeanings/altbau": {
+    "de": "Altbau",
+    "en": "Old building"
+  },
+  "/recordSchemas/1/fields/3/valueMeanings/stoerung": {
+    "de": "Störung",
+    "en": "Fault"
+  },
+  "/recordSchemas/1/fields/3/valueMeanings/pruefung": {
+    "de": "Prüfung",
+    "en": "Inspection"
+  },
+  "/recordSchemas/1/fields/4/label": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/recordSchemas/1/fields/4/valueMeanings/offen": {
+    "de": "Offen",
+    "en": "Open"
+  },
+  "/recordSchemas/1/fields/4/valueMeanings/geplant": {
+    "de": "Geplant",
+    "en": "Planned"
+  },
+  "/recordSchemas/1/fields/4/valueMeanings/in_arbeit": {
+    "de": "In Arbeit",
+    "en": "In progress"
+  },
+  "/recordSchemas/1/fields/4/valueMeanings/abgeschlossen": {
+    "de": "Abgeschlossen",
+    "en": "Completed"
+  },
+  "/recordSchemas/1/fields/4/valueMeanings/abgerechnet": {
+    "de": "Abgerechnet",
+    "en": "Invoiced"
+  },
+  "/recordSchemas/1/fields/5/label": {
+    "de": "Verantwortlicher Monteur",
+    "en": "Responsible technician"
+  },
+  "/recordSchemas/1/fields/6/label": {
+    "de": "Geplanter Termin",
+    "en": "Scheduled appointment"
+  },
+  "/recordSchemas/1/fields/7/label": {
+    "de": "Beschreibung",
+    "en": "Description"
+  },
+  "/recordSchemas/1/fields/8/label": {
+    "de": "Angebotssumme netto (EUR)",
+    "en": "Quote total net (EUR)"
+  },
+  "/recordSchemas/1/fields/9/label": {
+    "de": "Rabatt (%)",
+    "en": "Discount (%)"
+  },
+  "/recordSchemas/2/fields/0/label": {
+    "de": "Kundentyp",
+    "en": "Customer type"
+  },
+  "/recordSchemas/2/fields/0/valueMeanings/privat": {
+    "de": "Privat",
+    "en": "Private"
+  },
+  "/recordSchemas/2/fields/0/valueMeanings/gewerbe": {
+    "de": "Gewerbe",
+    "en": "Business"
+  },
+  "/recordSchemas/2/fields/1/label": {
+    "de": "Name / Firma",
+    "en": "Name / company"
+  },
+  "/recordSchemas/2/fields/2/label": {
+    "de": "Straße, Nr.",
+    "en": "Street, no."
+  },
+  "/recordSchemas/2/fields/3/label": {
+    "de": "PLZ",
+    "en": "Postal code"
+  },
+  "/recordSchemas/2/fields/4/label": {
+    "de": "Ort",
+    "en": "Location"
+  },
+  "/recordSchemas/2/fields/5/label": {
+    "de": "Ansprechpartner",
+    "en": "Contact person"
+  },
+  "/recordSchemas/2/fields/6/label": {
+    "de": "Telefon",
+    "en": "Phone"
+  },
+  "/recordSchemas/2/fields/7/label": {
+    "de": "E-Mail",
+    "en": "Email"
+  },
+  "/recordSchemas/3/fields/0/label": {
+    "de": "Artikelnummer",
+    "en": "Item number"
+  },
+  "/recordSchemas/3/fields/1/label": {
+    "de": "Bezeichnung",
+    "en": "Name"
+  },
+  "/recordSchemas/3/fields/2/label": {
+    "de": "Einheit",
+    "en": "Unit"
+  },
+  "/recordSchemas/3/fields/2/valueMeanings/stk": {
+    "de": "Stk.",
+    "en": "pcs."
+  },
+  "/recordSchemas/3/fields/2/valueMeanings/pkg": {
+    "de": "Pkg.",
+    "en": "pkg."
+  },
+  "/recordSchemas/3/fields/3/label": {
+    "de": "Einkaufspreis",
+    "en": "Purchase price"
+  },
+  "/recordSchemas/3/fields/4/label": {
+    "de": "Verkaufspreis",
+    "en": "Sales price"
+  },
+  "/recordSchemas/3/fields/5/label": {
+    "de": "Lagerbestand",
+    "en": "Stock"
+  },
+  "/recordSchemas/4/fields/0/label": {
+    "de": "Auftrag",
+    "en": "Job"
+  },
+  "/recordSchemas/4/fields/1/label": {
+    "de": "Artikel",
+    "en": "Item"
+  },
+  "/recordSchemas/4/fields/2/label": {
+    "de": "Menge",
+    "en": "Quantity"
+  },
+  "/recordSchemas/4/fields/3/label": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/recordSchemas/5/fields/0/label": {
+    "de": "Name",
+    "en": "Name"
+  },
+  "/recordSchemas/5/fields/1/label": {
+    "de": "Rolle",
+    "en": "Role"
+  },
+  "/recordSchemas/5/fields/1/valueMeanings/meister": {
+    "de": "Meister",
+    "en": "Master electrician"
+  },
+  "/recordSchemas/5/fields/1/valueMeanings/geselle": {
+    "de": "Geselle",
+    "en": "Journeyman"
+  },
+  "/recordSchemas/5/fields/1/valueMeanings/azubi": {
+    "de": "Azubi",
+    "en": "Apprentice"
+  },
+  "/recordSchemas/5/fields/1/valueMeanings/buero": {
+    "de": "Büro",
+    "en": "Office"
+  },
+  "/recordSchemas/5/fields/2/label": {
+    "de": "Benutzer (Login)",
+    "en": "User (login)"
+  },
+  "/recordSchemas/5/fields/3/label": {
+    "de": "Telefon",
+    "en": "Phone"
+  },
+  "/recordSchemas/5/fields/4/label": {
+    "de": "E-Mail",
+    "en": "Email"
+  },
+  "/recordSchemas/5/fields/5/label": {
+    "de": "Stundensatz (netto, €)",
+    "en": "Hourly rate (net, €)"
+  },
+  "/recordSchemas/6/fields/0/label": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/recordSchemas/6/fields/1/label": {
+    "de": "Inventarnummer",
+    "en": "Inventory number"
+  },
+  "/recordSchemas/6/fields/2/label": {
+    "de": "Gerätebezeichnung",
+    "en": "Device name"
+  },
+  "/recordSchemas/6/fields/3/label": {
+    "de": "Standort",
+    "en": "Location"
+  },
+  "/recordSchemas/6/fields/4/label": {
+    "de": "Prüfintervall (Monate)",
+    "en": "Test interval (months)"
+  },
+  "/recordSchemas/6/fields/5/label": {
+    "de": "Letzte Prüfung",
+    "en": "Last test"
+  },
+  "/recordSchemas/6/fields/6/label": {
+    "de": "Ergebnis",
+    "en": "Outcome"
+  },
+  "/recordSchemas/6/fields/6/valueMeanings/bestanden": {
+    "de": "Bestanden",
+    "en": "Passed"
+  },
+  "/recordSchemas/6/fields/6/valueMeanings/nicht_bestanden": {
+    "de": "Nicht bestanden",
+    "en": "Failed"
+  },
+  "/recordSchemas/6/fields/7/label": {
+    "de": "Isolationswiderstand (MΩ)",
+    "en": "Insulation resistance (MΩ)"
+  },
+  "/recordSchemas/6/fields/8/label": {
+    "de": "Schutzleiterwiderstand (Ω)",
+    "en": "Protective conductor resistance (Ω)"
+  },
+  "/recordSchemas/6/fields/9/label": {
+    "de": "Prüfer",
+    "en": "Tester"
+  },
+  "/recordSchemas/7/fields/0/label": {
+    "de": "Rechnungsnummer",
+    "en": "Invoice number"
+  },
+  "/recordSchemas/7/fields/1/label": {
+    "de": "Auftrag",
+    "en": "Job"
+  },
+  "/recordSchemas/7/fields/2/label": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/recordSchemas/7/fields/3/label": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/recordSchemas/7/fields/4/label": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/recordSchemas/7/fields/4/valueMeanings/entwurf": {
+    "de": "Entwurf",
+    "en": "Draft"
+  },
+  "/recordSchemas/7/fields/4/valueMeanings/gestellt": {
+    "de": "Gestellt",
+    "en": "Issued"
+  },
+  "/recordSchemas/7/fields/4/valueMeanings/bezahlt": {
+    "de": "Bezahlt",
+    "en": "Paid"
+  },
+  "/recordSchemas/7/fields/4/valueMeanings/storniert": {
+    "de": "Storniert",
+    "en": "Canceled"
+  },
+  "/recordSchemas/7/fields/5/label": {
+    "de": "Lohnanteil (netto)",
+    "en": "Labor portion (net)"
+  },
+  "/recordSchemas/7/fields/6/label": {
+    "de": "Materialanteil (netto)",
+    "en": "Material portion (net)"
+  },
+  "/recordSchemas/7/fields/7/label": {
+    "de": "Aufmaß-Anteil (netto)",
+    "en": "Measurement portion (net)"
+  },
+  "/recordSchemas/7/fields/8/label": {
+    "de": "Netto gesamt",
+    "en": "Total net"
+  },
+  "/recordSchemas/7/fields/9/label": {
+    "de": "MwSt.",
+    "en": "VAT"
+  },
+  "/recordSchemas/7/fields/10/label": {
+    "de": "Brutto gesamt",
+    "en": "Total gross"
+  },
+  "/recordSchemas/7/fields/11/label": {
+    "de": "Bezahlt am",
+    "en": "Paid on"
+  },
+  "/recordSchemas/8/fields/0/label": {
+    "de": "Kunde",
+    "en": "Customer"
+  },
+  "/recordSchemas/8/fields/1/label": {
+    "de": "Anrufzeit",
+    "en": "Call time"
+  },
+  "/recordSchemas/8/fields/2/label": {
+    "de": "Dringlichkeit",
+    "en": "Urgency"
+  },
+  "/recordSchemas/8/fields/2/valueMeanings/hoch": {
+    "de": "Hoch",
+    "en": "High"
+  },
+  "/recordSchemas/8/fields/2/valueMeanings/mittel": {
+    "de": "Mittel",
+    "en": "Medium"
+  },
+  "/recordSchemas/8/fields/2/valueMeanings/niedrig": {
+    "de": "Niedrig",
+    "en": "Low"
+  },
+  "/recordSchemas/8/fields/3/label": {
+    "de": "Beschreibung",
+    "en": "Description"
+  },
+  "/recordSchemas/8/fields/4/label": {
+    "de": "Monteur",
+    "en": "Technician"
+  },
+  "/recordSchemas/8/fields/5/label": {
+    "de": "Status",
+    "en": "Status"
+  },
+  "/recordSchemas/8/fields/5/valueMeanings/gemeldet": {
+    "de": "Gemeldet",
+    "en": "Reported"
+  },
+  "/recordSchemas/8/fields/5/valueMeanings/unterwegs": {
+    "de": "Unterwegs",
+    "en": "On the way"
+  },
+  "/recordSchemas/8/fields/5/valueMeanings/vor_ort": {
+    "de": "Vor Ort",
+    "en": "On site"
+  },
+  "/recordSchemas/8/fields/5/valueMeanings/erledigt": {
+    "de": "Erledigt",
+    "en": "Done"
+  },
+  "/recordSchemas/9/fields/0/label": {
+    "de": "Auftrag",
+    "en": "Job"
+  },
+  "/recordSchemas/9/fields/1/label": {
+    "de": "Mitarbeiter",
+    "en": "Employee"
+  },
+  "/recordSchemas/9/fields/2/label": {
+    "de": "Datum",
+    "en": "Date"
+  },
+  "/recordSchemas/9/fields/3/label": {
+    "de": "Stunden",
+    "en": "Hours"
+  },
+  "/recordSchemas/9/fields/4/label": {
+    "de": "Tätigkeit",
+    "en": "Activity"
+  },
+  "/recordSchemas/9/fields/5/label": {
+    "de": "Abrechnungsart",
+    "en": "Billing type"
+  },
+  "/recordSchemas/9/fields/5/valueMeanings/angebot": {
+    "de": "Angebot",
+    "en": "Quote"
+  },
+  "/recordSchemas/9/fields/5/valueMeanings/regie": {
+    "de": "Regie",
+    "en": "Time and materials"
+  },
+  "/sampleRecords/0/rows/0/name": {
+    "de": "Friseursalon Petra Ott",
+    "en": "Friseursalon Petra Ott"
+  },
+  "/sampleRecords/0/rows/0/strasse": {
+    "de": "Münsterstr. 2",
+    "en": "Münsterstr. 2"
+  },
+  "/sampleRecords/0/rows/0/ort": {
+    "de": "Osnabrück",
+    "en": "Osnabrück"
+  },
+  "/sampleRecords/0/rows/0/ansprechpartner": {
+    "de": "Petra Ott",
+    "en": "Petra Ott"
+  },
+  "/sampleRecords/0/rows/1/name": {
+    "de": "Frau Hinrichs",
+    "en": "Ms. Hinrichs"
+  },
+  "/sampleRecords/0/rows/1/strasse": {
+    "de": "Gartenstr. 18",
+    "en": "Gartenstr. 18"
+  },
+  "/sampleRecords/0/rows/1/ort": {
+    "de": "Osnabrück",
+    "en": "Osnabrück"
+  },
+  "/sampleRecords/0/rows/1/ansprechpartner": {
+    "de": "Lea Hinrichs",
+    "en": "Lea Hinrichs"
+  },
+  "/sampleRecords/0/rows/2/name": {
+    "de": "Logistik Nordhorn GmbH",
+    "en": "Logistik Nordhorn GmbH"
+  },
+  "/sampleRecords/0/rows/2/strasse": {
+    "de": "Gewerbering 3",
+    "en": "Gewerbering 3"
+  },
+  "/sampleRecords/0/rows/2/ort": {
+    "de": "Osnabrück",
+    "en": "Osnabrück"
+  },
+  "/sampleRecords/0/rows/2/ansprechpartner": {
+    "de": "Carsten Nordhorn",
+    "en": "Carsten Nordhorn"
+  },
+  "/sampleRecords/0/rows/3/name": {
+    "de": "Familie Fischer",
+    "en": "Fischer family"
+  },
+  "/sampleRecords/0/rows/3/strasse": {
+    "de": "Hauptstr. 55",
+    "en": "Hauptstr. 55"
+  },
+  "/sampleRecords/0/rows/3/ort": {
+    "de": "Osnabrück",
+    "en": "Osnabrück"
+  },
+  "/sampleRecords/0/rows/3/ansprechpartner": {
+    "de": "Jan Fischer",
+    "en": "Jan Fischer"
+  },
+  "/sampleRecords/0/rows/4/name": {
+    "de": "Familie Albrecht",
+    "en": "Albrecht family"
+  },
+  "/sampleRecords/0/rows/4/strasse": {
+    "de": "Wiesenweg 4",
+    "en": "Wiesenweg 4"
+  },
+  "/sampleRecords/0/rows/4/ort": {
+    "de": "Osnabrück",
+    "en": "Osnabrück"
+  },
+  "/sampleRecords/0/rows/4/ansprechpartner": {
+    "de": "Petra Albrecht",
+    "en": "Petra Albrecht"
+  },
+  "/sampleRecords/0/rows/5/name": {
+    "de": "Autohaus Jansen GmbH",
+    "en": "Autohaus Jansen GmbH"
+  },
+  "/sampleRecords/0/rows/5/strasse": {
+    "de": "Industriestr. 21",
+    "en": "Industriestr. 21"
+  },
+  "/sampleRecords/0/rows/5/ort": {
+    "de": "Osnabrück",
+    "en": "Osnabrück"
+  },
+  "/sampleRecords/0/rows/5/ansprechpartner": {
+    "de": "Dirk Jansen",
+    "en": "Dirk Jansen"
+  },
+  "/sampleRecords/0/rows/6/name": {
+    "de": "Familie Cordes",
+    "en": "Cordes family"
+  },
+  "/sampleRecords/0/rows/6/strasse": {
+    "de": "Am Hang 7",
+    "en": "Am Hang 7"
+  },
+  "/sampleRecords/0/rows/6/ort": {
+    "de": "Osnabrück",
+    "en": "Osnabrück"
+  },
+  "/sampleRecords/0/rows/6/ansprechpartner": {
+    "de": "Nina Cordes",
+    "en": "Nina Cordes"
+  },
+  "/sampleRecords/0/rows/7/name": {
+    "de": "Herr Groth",
+    "en": "Mr. Groth"
+  },
+  "/sampleRecords/0/rows/7/strasse": {
+    "de": "Birkenweg 2",
+    "en": "Birkenweg 2"
+  },
+  "/sampleRecords/0/rows/7/ort": {
+    "de": "Osnabrück",
+    "en": "Osnabrück"
+  },
+  "/sampleRecords/0/rows/7/ansprechpartner": {
+    "de": "Peter Groth",
+    "en": "Peter Groth"
+  },
+  "/sampleRecords/0/rows/8/name": {
+    "de": "Bäckerei Klostermann",
+    "en": "Bäckerei Klostermann"
+  },
+  "/sampleRecords/0/rows/8/strasse": {
+    "de": "Marktplatz 5",
+    "en": "Marktplatz 5"
+  },
+  "/sampleRecords/0/rows/8/ort": {
+    "de": "Osnabrück",
+    "en": "Osnabrück"
+  },
+  "/sampleRecords/0/rows/8/ansprechpartner": {
+    "de": "Anja Klostermann",
+    "en": "Anja Klostermann"
+  },
+  "/sampleRecords/0/rows/9/name": {
+    "de": "Steuerbüro Meinecke",
+    "en": "Steuerbüro Meinecke"
+  },
+  "/sampleRecords/0/rows/9/strasse": {
+    "de": "Bahnhofstr. 14",
+    "en": "Bahnhofstr. 14"
+  },
+  "/sampleRecords/0/rows/9/ort": {
+    "de": "Osnabrück",
+    "en": "Osnabrück"
+  },
+  "/sampleRecords/0/rows/9/ansprechpartner": {
+    "de": "Thorsten Meinecke",
+    "en": "Thorsten Meinecke"
+  },
+  "/sampleRecords/0/rows/10/name": {
+    "de": "Familie Imhoff",
+    "en": "Imhoff family"
+  },
+  "/sampleRecords/0/rows/10/strasse": {
+    "de": "Kirchweg 6",
+    "en": "Kirchweg 6"
+  },
+  "/sampleRecords/0/rows/10/ort": {
+    "de": "Osnabrück",
+    "en": "Osnabrück"
+  },
+  "/sampleRecords/0/rows/10/ansprechpartner": {
+    "de": "Marco Imhoff",
+    "en": "Marco Imhoff"
+  },
+  "/sampleRecords/0/rows/11/name": {
+    "de": "Frau Dietrich",
+    "en": "Ms. Dietrich"
+  },
+  "/sampleRecords/0/rows/11/strasse": {
+    "de": "Rosenweg 3",
+    "en": "Rosenweg 3"
+  },
+  "/sampleRecords/0/rows/11/ort": {
+    "de": "Osnabrück",
+    "en": "Osnabrück"
+  },
+  "/sampleRecords/0/rows/11/ansprechpartner": {
+    "de": "Ute Dietrich",
+    "en": "Ute Dietrich"
+  },
+  "/sampleRecords/0/rows/12/name": {
+    "de": "Herr Engel",
+    "en": "Mr. Engel"
+  },
+  "/sampleRecords/0/rows/12/strasse": {
+    "de": "Buchenallee 9",
+    "en": "Buchenallee 9"
+  },
+  "/sampleRecords/0/rows/12/ort": {
+    "de": "Osnabrück",
+    "en": "Osnabrück"
+  },
+  "/sampleRecords/0/rows/12/ansprechpartner": {
+    "de": "Frank Engel",
+    "en": "Frank Engel"
+  },
+  "/sampleRecords/0/rows/13/name": {
+    "de": "Zahnarztpraxis Dr. Lehmann",
+    "en": "Zahnarztpraxis Dr. Lehmann"
+  },
+  "/sampleRecords/0/rows/13/strasse": {
+    "de": "Poststr. 9",
+    "en": "Poststr. 9"
+  },
+  "/sampleRecords/0/rows/13/ort": {
+    "de": "Osnabrück",
+    "en": "Osnabrück"
+  },
+  "/sampleRecords/0/rows/13/ansprechpartner": {
+    "de": "Dr. Simone Lehmann",
+    "en": "Dr. Simone Lehmann"
+  },
+  "/sampleRecords/0/rows/14/name": {
+    "de": "Herr Bauer",
+    "en": "Mr. Bauer"
+  },
+  "/sampleRecords/0/rows/14/strasse": {
+    "de": "Lindenstr. 12",
+    "en": "Lindenstr. 12"
+  },
+  "/sampleRecords/0/rows/14/ort": {
+    "de": "Osnabrück",
+    "en": "Osnabrück"
+  },
+  "/sampleRecords/0/rows/14/ansprechpartner": {
+    "de": "Klaus Bauer",
+    "en": "Klaus Bauer"
+  },
+  "/sampleRecords/1/rows/0/name": {
+    "de": "Thomas Schmidt",
+    "en": "Thomas Schmidt"
+  },
+  "/sampleRecords/1/rows/1/name": {
+    "de": "Sabine Schmidt",
+    "en": "Sabine Schmidt"
+  },
+  "/sampleRecords/1/rows/2/name": {
+    "de": "Lukas Brandt",
+    "en": "Lukas Brandt"
+  },
+  "/sampleRecords/1/rows/3/name": {
+    "de": "Jonas Weber",
+    "en": "Jonas Weber"
+  },
+  "/sampleRecords/1/rows/4/name": {
+    "de": "Finn Krüger",
+    "en": "Finn Krüger"
+  },
+  "/sampleRecords/1/rows/5/name": {
+    "de": "Mehmet Yildiz",
+    "en": "Mehmet Yildiz"
+  },
+  "/sampleRecords/2/rows/0/baustelle_adresse": {
+    "de": "Gewerbering 3, 49086 Osnabrück",
+    "en": "Gewerbering 3, 49086 Osnabrück"
+  },
+  "/sampleRecords/2/rows/0/beschreibung": {
+    "de": "DGUV V3 Prüfung Lager & Büro",
+    "en": "DGUV V3 test, warehouse & office"
+  },
+  "/sampleRecords/2/rows/1/baustelle_adresse": {
+    "de": "Kirchweg 6, 49080 Osnabrück",
+    "en": "Kirchweg 6, 49080 Osnabrück"
+  },
+  "/sampleRecords/2/rows/1/beschreibung": {
+    "de": "Badsanierung Elektrik",
+    "en": "Bathroom renovation, electrics"
+  },
+  "/sampleRecords/2/rows/2/baustelle_adresse": {
+    "de": "Hauptstr. 55, 49086 Osnabrück",
+    "en": "Hauptstr. 55, 49086 Osnabrück"
+  },
+  "/sampleRecords/2/rows/2/beschreibung": {
+    "de": "Stromausfall Küche",
+    "en": "Power failure in kitchen"
+  },
+  "/sampleRecords/2/rows/3/baustelle_adresse": {
+    "de": "Am Hang 7, 49090 Osnabrück",
+    "en": "Am Hang 7, 49090 Osnabrück"
+  },
+  "/sampleRecords/2/rows/3/beschreibung": {
+    "de": "FI-Schalter löst aus",
+    "en": "RCD trips"
+  },
+  "/sampleRecords/2/rows/4/baustelle_adresse": {
+    "de": "Marktplatz 5, 49074 Osnabrück",
+    "en": "Marktplatz 5, 49074 Osnabrück"
+  },
+  "/sampleRecords/2/rows/4/beschreibung": {
+    "de": "DGUV V3 Prüfung Backstube",
+    "en": "DGUV V3 test, bakery"
+  },
+  "/sampleRecords/2/rows/5/baustelle_adresse": {
+    "de": "Wiesenweg 4, 49074 Osnabrück",
+    "en": "Wiesenweg 4, 49074 Osnabrück"
+  },
+  "/sampleRecords/2/rows/5/beschreibung": {
+    "de": "Elektroinstallation Neubau EFH",
+    "en": "Electrical installation, new-build detached house"
+  },
+  "/sampleRecords/2/rows/6/baustelle_adresse": {
+    "de": "Lindenstr. 12, 49080 Osnabrück",
+    "en": "Lindenstr. 12, 49080 Osnabrück"
+  },
+  "/sampleRecords/2/rows/6/beschreibung": {
+    "de": "Altbausanierung Elektrik EG",
+    "en": "Old-building renovation, electrics ground floor"
+  },
+  "/sampleRecords/2/rows/7/baustelle_adresse": {
+    "de": "Birkenweg 2, 49088 Osnabrück",
+    "en": "Birkenweg 2, 49088 Osnabrück"
+  },
+  "/sampleRecords/2/rows/7/beschreibung": {
+    "de": "Neuverkabelung Erdgeschoss",
+    "en": "Rewiring ground floor"
+  },
+  "/sampleRecords/2/rows/8/baustelle_adresse": {
+    "de": "Buchenallee 9, 49082 Osnabrück",
+    "en": "Buchenallee 9, 49082 Osnabrück"
+  },
+  "/sampleRecords/2/rows/8/beschreibung": {
+    "de": "Neubau Garage, Elektrik",
+    "en": "New garage, electrics"
+  },
+  "/sampleRecords/2/rows/9/baustelle_adresse": {
+    "de": "Industriestr. 21, 49090 Osnabrück",
+    "en": "Industriestr. 21, 49090 Osnabrück"
+  },
+  "/sampleRecords/2/rows/9/beschreibung": {
+    "de": "DGUV V3 Prüfung ortsveränderliche Geräte",
+    "en": "DGUV V3 test of portable equipment"
+  },
+  "/sampleRecords/2/rows/10/baustelle_adresse": {
+    "de": "Rosenweg 3, 49078 Osnabrück",
+    "en": "Rosenweg 3, 49078 Osnabrück"
+  },
+  "/sampleRecords/2/rows/10/beschreibung": {
+    "de": "Komplettsanierung Zählerschrank",
+    "en": "Full meter cabinet renovation"
+  },
+  "/sampleRecords/2/rows/11/baustelle_adresse": {
+    "de": "Gartenstr. 18, 49074 Osnabrück",
+    "en": "Gartenstr. 18, 49074 Osnabrück"
+  },
+  "/sampleRecords/2/rows/11/beschreibung": {
+    "de": "Smart-Home-Verkabelung",
+    "en": "Smart home wiring"
+  },
+  "/sampleRecords/3/rows/0/position": {
+    "de": "Schalter/Steckdosen EG",
+    "en": "Switches/sockets ground floor"
+  },
+  "/sampleRecords/3/rows/0/einheit": {
+    "de": "Stk.",
+    "en": "pcs."
+  },
+  "/sampleRecords/3/rows/1/position": {
+    "de": "Zählerschrank Austausch",
+    "en": "Meter cabinet replacement"
+  },
+  "/sampleRecords/3/rows/2/position": {
+    "de": "Kabelverlegung UG",
+    "en": "Cable laying basement"
+  },
+  "/sampleRecords/3/rows/3/position": {
+    "de": "Neuverkabelung EG komplett",
+    "en": "Complete rewiring ground floor"
+  },
+  "/sampleRecords/3/rows/4/position": {
+    "de": "Installationsplanung Neubau",
+    "en": "Installation planning, new build"
+  },
+  "/sampleRecords/3/rows/5/position": {
+    "de": "Steckdosen nachrüsten",
+    "en": "Retrofit sockets"
+  },
+  "/sampleRecords/3/rows/5/einheit": {
+    "de": "Stk.",
+    "en": "pcs."
+  },
+  "/sampleRecords/4/rows/0/bezeichnung": {
+    "de": "NYM-J 3x1,5mm² Kabel",
+    "en": "NYM-J 3x1.5mm² cable"
+  },
+  "/sampleRecords/4/rows/1/bezeichnung": {
+    "de": "NYM-J 5x1,5mm² Kabel",
+    "en": "NYM-J 5x1.5mm² cable"
+  },
+  "/sampleRecords/4/rows/2/bezeichnung": {
+    "de": "Steckdose UP weiß",
+    "en": "Socket, flush-mounted, white"
+  },
+  "/sampleRecords/4/rows/3/bezeichnung": {
+    "de": "Schalter UP weiß",
+    "en": "Switch, flush-mounted, white"
+  },
+  "/sampleRecords/4/rows/4/bezeichnung": {
+    "de": "LS-Schalter B16 1-polig",
+    "en": "MCB B16 1-pole"
+  },
+  "/sampleRecords/4/rows/5/bezeichnung": {
+    "de": "FI-Schutzschalter 4-polig 40A",
+    "en": "RCD 4-pole 40A"
+  },
+  "/sampleRecords/4/rows/6/bezeichnung": {
+    "de": "LED-Panel 62x62 36W",
+    "en": "LED panel 62x62 36W"
+  },
+  "/sampleRecords/4/rows/7/bezeichnung": {
+    "de": "Verteilerdose UP",
+    "en": "Junction box, flush-mounted"
+  },
+  "/sampleRecords/4/rows/8/bezeichnung": {
+    "de": "NYY-J 5x2,5mm² Erdkabel",
+    "en": "NYY-J 5x2.5mm² underground cable"
+  },
+  "/sampleRecords/4/rows/9/bezeichnung": {
+    "de": "H07V-K 1,5mm² Aderleitung blau",
+    "en": "H07V-K 1.5mm² single core, blue"
+  },
+  "/sampleRecords/4/rows/10/bezeichnung": {
+    "de": "H07V-K 1,5mm² Aderleitung schwarz",
+    "en": "H07V-K 1.5mm² single core, black"
+  },
+  "/sampleRecords/4/rows/11/bezeichnung": {
+    "de": "Cat-7-Netzwerkkabel",
+    "en": "Cat 7 network cable"
+  },
+  "/sampleRecords/4/rows/12/bezeichnung": {
+    "de": "Steckdose UP 2-fach weiß",
+    "en": "Socket, flush-mounted, 2-gang, white"
+  },
+  "/sampleRecords/4/rows/13/bezeichnung": {
+    "de": "Wechselschalter UP weiß",
+    "en": "Two-way switch, flush-mounted, white"
+  },
+  "/sampleRecords/4/rows/14/bezeichnung": {
+    "de": "Taster UP weiß",
+    "en": "Push button, flush-mounted, white"
+  },
+  "/sampleRecords/4/rows/15/bezeichnung": {
+    "de": "Netzwerkdose Cat6 UP",
+    "en": "Network outlet Cat6, flush-mounted"
+  },
+  "/sampleRecords/4/rows/16/bezeichnung": {
+    "de": "CEE-Steckdose 16A 5-polig",
+    "en": "CEE socket 16A 5-pole"
+  },
+  "/sampleRecords/4/rows/17/bezeichnung": {
+    "de": "LS-Schalter B10 1-polig",
+    "en": "MCB B10 1-pole"
+  },
+  "/sampleRecords/4/rows/18/bezeichnung": {
+    "de": "LS-Schalter C16 3-polig",
+    "en": "MCB C16 3-pole"
+  },
+  "/sampleRecords/4/rows/19/bezeichnung": {
+    "de": "FI-Schutzschalter 2-polig 25A",
+    "en": "RCD 2-pole 25A"
+  },
+  "/sampleRecords/4/rows/20/bezeichnung": {
+    "de": "Überspannungsschutz Typ 2",
+    "en": "Surge protection type 2"
+  },
+  "/sampleRecords/4/rows/21/bezeichnung": {
+    "de": "Zählerschrank 3-reihig",
+    "en": "Meter cabinet 3-row"
+  },
+  "/sampleRecords/4/rows/22/bezeichnung": {
+    "de": "Verteilerkasten AP 24 Module",
+    "en": "Distribution box, surface-mounted, 24 modules"
+  },
+  "/sampleRecords/4/rows/23/bezeichnung": {
+    "de": "LED-Einbaustrahler 5W",
+    "en": "LED recessed spotlight 5W"
+  },
+  "/sampleRecords/4/rows/24/bezeichnung": {
+    "de": "LED-Röhre 120cm 18W",
+    "en": "LED tube 120cm 18W"
+  },
+  "/sampleRecords/4/rows/25/bezeichnung": {
+    "de": "Bewegungsmelder 180° Aufputz",
+    "en": "Motion detector 180° surface-mounted"
+  },
+  "/sampleRecords/4/rows/26/bezeichnung": {
+    "de": "Rauchwarnmelder 10 Jahre",
+    "en": "Smoke alarm 10 years"
+  },
+  "/sampleRecords/4/rows/27/bezeichnung": {
+    "de": "Wago-Klemmen 5-fach (100er Pack)",
+    "en": "Wago connectors 5-way (pack of 100)"
+  },
+  "/sampleRecords/4/rows/28/bezeichnung": {
+    "de": "Isolierband 15mm x 10m",
+    "en": "Insulating tape 15mm x 10m"
+  },
+  "/sampleRecords/4/rows/29/bezeichnung": {
+    "de": "Kabelkanal 60x60mm 2m",
+    "en": "Cable duct 60x60mm 2m"
+  },
+  "/sampleRecords/6/rows/0/bezeichnung": {
+    "de": "Serverraum USV",
+    "en": "Server room UPS"
+  },
+  "/sampleRecords/6/rows/0/standort": {
+    "de": "Büro EG",
+    "en": "Office ground floor"
+  },
+  "/sampleRecords/6/rows/1/bezeichnung": {
+    "de": "Kompressor Anschluss",
+    "en": "Compressor connection"
+  },
+  "/sampleRecords/6/rows/1/standort": {
+    "de": "Werkstatt 2",
+    "en": "Workshop 2"
+  },
+  "/sampleRecords/6/rows/2/bezeichnung": {
+    "de": "Ofensteuerung",
+    "en": "Oven control"
+  },
+  "/sampleRecords/6/rows/2/standort": {
+    "de": "Backstube",
+    "en": "Bakery"
+  },
+  "/sampleRecords/6/rows/3/bezeichnung": {
+    "de": "Röntgengerät Verteiler",
+    "en": "X-ray unit distribution"
+  },
+  "/sampleRecords/6/rows/3/standort": {
+    "de": "Behandlungsraum 2",
+    "en": "Treatment room 2"
+  },
+  "/sampleRecords/6/rows/4/bezeichnung": {
+    "de": "Ladekran Steuerung",
+    "en": "Loading crane control"
+  },
+  "/sampleRecords/6/rows/4/standort": {
+    "de": "Lager",
+    "en": "Warehouse"
+  },
+  "/sampleRecords/6/rows/5/bezeichnung": {
+    "de": "Sterilisator Steckdose",
+    "en": "Sterilizer socket"
+  },
+  "/sampleRecords/6/rows/5/standort": {
+    "de": "Behandlungsraum 1",
+    "en": "Treatment room 1"
+  },
+  "/sampleRecords/6/rows/6/bezeichnung": {
+    "de": "Hebebühne Steuerung",
+    "en": "Lift control"
+  },
+  "/sampleRecords/6/rows/6/standort": {
+    "de": "Werkstatt 1",
+    "en": "Workshop 1"
+  },
+  "/sampleRecords/6/rows/7/bezeichnung": {
+    "de": "Fön-Steckdosenleiste",
+    "en": "Hairdryer socket strip"
+  },
+  "/sampleRecords/6/rows/7/standort": {
+    "de": "Salon",
+    "en": "Salon"
+  },
+  "/sampleRecords/6/rows/8/bezeichnung": {
+    "de": "Handscanner-Ladestation",
+    "en": "Handheld scanner charging station"
+  },
+  "/sampleRecords/6/rows/8/standort": {
+    "de": "Versand",
+    "en": "Dispatch"
+  },
+  "/sampleRecords/6/rows/9/bezeichnung": {
+    "de": "Netzwerkschrank USV",
+    "en": "Network cabinet UPS"
+  },
+  "/sampleRecords/6/rows/9/standort": {
+    "de": "Serverraum",
+    "en": "Server room"
+  },
+  "/sampleRecords/6/rows/10/bezeichnung": {
+    "de": "Schweißgerät MIG",
+    "en": "MIG welder"
+  },
+  "/sampleRecords/6/rows/10/standort": {
+    "de": "Werkstatt 1",
+    "en": "Workshop 1"
+  },
+  "/sampleRecords/6/rows/11/bezeichnung": {
+    "de": "Spiralmischer",
+    "en": "Spiral mixer"
+  },
+  "/sampleRecords/6/rows/11/standort": {
+    "de": "Backstube",
+    "en": "Bakery"
+  },
+  "/sampleRecords/6/rows/12/bezeichnung": {
+    "de": "Panorama-Röntgen",
+    "en": "Panoramic X-ray"
+  },
+  "/sampleRecords/6/rows/12/standort": {
+    "de": "Behandlungsraum 3",
+    "en": "Treatment room 3"
+  },
+  "/sampleRecords/6/rows/13/bezeichnung": {
+    "de": "Kopierer",
+    "en": "Copier"
+  },
+  "/sampleRecords/6/rows/13/standort": {
+    "de": "Büro",
+    "en": "Office"
+  },
+  "/sampleRecords/6/rows/14/bezeichnung": {
+    "de": "Solarium",
+    "en": "Tanning bed"
+  },
+  "/sampleRecords/6/rows/14/standort": {
+    "de": "Nebenraum",
+    "en": "Side room"
+  },
+  "/sampleRecords/6/rows/15/bezeichnung": {
+    "de": "Ultraschallreiniger",
+    "en": "Ultrasonic cleaner"
+  },
+  "/sampleRecords/6/rows/15/standort": {
+    "de": "Sterilisation",
+    "en": "Sterilization"
+  },
+  "/sampleRecords/6/rows/16/bezeichnung": {
+    "de": "Gabelstapler-Ladegerät",
+    "en": "Forklift charger"
+  },
+  "/sampleRecords/6/rows/16/standort": {
+    "de": "Halle 1",
+    "en": "Hall 1"
+  },
+  "/sampleRecords/6/rows/17/bezeichnung": {
+    "de": "Aktenvernichter",
+    "en": "Shredder"
+  },
+  "/sampleRecords/6/rows/17/standort": {
+    "de": "Archiv",
+    "en": "Archive"
+  },
+  "/sampleRecords/6/rows/18/bezeichnung": {
+    "de": "Absauganlage",
+    "en": "Extraction system"
+  },
+  "/sampleRecords/6/rows/18/standort": {
+    "de": "Technikraum",
+    "en": "Plant room"
+  },
+  "/sampleRecords/6/rows/19/bezeichnung": {
+    "de": "Teigknetmaschine",
+    "en": "Dough kneading machine"
+  },
+  "/sampleRecords/6/rows/19/standort": {
+    "de": "Backstube",
+    "en": "Bakery"
+  },
+  "/sampleRecords/6/rows/20/bezeichnung": {
+    "de": "Wallbox Kundenparkplatz",
+    "en": "Wallbox customer parking lot"
+  },
+  "/sampleRecords/6/rows/20/standort": {
+    "de": "Parkplatz",
+    "en": "Parking lot"
+  },
+  "/sampleRecords/6/rows/21/bezeichnung": {
+    "de": "Kompressor Praxis",
+    "en": "Compressor practice"
+  },
+  "/sampleRecords/6/rows/21/standort": {
+    "de": "Technikraum",
+    "en": "Plant room"
+  },
+  "/sampleRecords/6/rows/22/bezeichnung": {
+    "de": "Glätteisen-Station",
+    "en": "Flat iron station"
+  },
+  "/sampleRecords/6/rows/22/standort": {
+    "de": "Salon",
+    "en": "Salon"
+  },
+  "/sampleRecords/6/rows/23/bezeichnung": {
+    "de": "Autoklav",
+    "en": "Autoclave"
+  },
+  "/sampleRecords/6/rows/23/standort": {
+    "de": "Sterilisation",
+    "en": "Sterilization"
+  },
+  "/sampleRecords/6/rows/24/bezeichnung": {
+    "de": "Förderband Steuerung",
+    "en": "Conveyor belt control"
+  },
+  "/sampleRecords/6/rows/24/standort": {
+    "de": "Halle 2",
+    "en": "Hall 2"
+  },
+  "/sampleRecords/6/rows/25/bezeichnung": {
+    "de": "Verlängerungsleitung Verkauf",
+    "en": "Extension cable, sales"
+  },
+  "/sampleRecords/6/rows/25/standort": {
+    "de": "Verkaufsraum",
+    "en": "Sales room"
+  },
+  "/sampleRecords/6/rows/26/bezeichnung": {
+    "de": "Hebebühne 2 Steuerung",
+    "en": "Lift 2 control"
+  },
+  "/sampleRecords/6/rows/26/standort": {
+    "de": "Werkstatt 2",
+    "en": "Workshop 2"
+  },
+  "/sampleRecords/6/rows/27/bezeichnung": {
+    "de": "Rolltor-Antrieb",
+    "en": "Roller shutter drive"
+  },
+  "/sampleRecords/6/rows/27/standort": {
+    "de": "Halle 1",
+    "en": "Hall 1"
+  },
+  "/sampleRecords/6/rows/28/bezeichnung": {
+    "de": "Kaffeemaschine Verkaufsraum",
+    "en": "Coffee machine, sales area"
+  },
+  "/sampleRecords/6/rows/28/standort": {
+    "de": "Verkaufsraum",
+    "en": "Sales room"
+  },
+  "/sampleRecords/6/rows/29/bezeichnung": {
+    "de": "Etikettendrucker",
+    "en": "Label printer"
+  },
+  "/sampleRecords/6/rows/29/standort": {
+    "de": "Versand",
+    "en": "Dispatch"
+  },
+  "/sampleRecords/6/rows/30/bezeichnung": {
+    "de": "Brotschneidemaschine",
+    "en": "Bread slicer"
+  },
+  "/sampleRecords/6/rows/30/standort": {
+    "de": "Verkaufsraum",
+    "en": "Sales room"
+  },
+  "/sampleRecords/6/rows/31/bezeichnung": {
+    "de": "Boiler Waschplatz",
+    "en": "Water heater, wash bay"
+  },
+  "/sampleRecords/6/rows/31/standort": {
+    "de": "Salon",
+    "en": "Salon"
+  },
+  "/sampleRecords/6/rows/32/bezeichnung": {
+    "de": "Server Büro OG",
+    "en": "Server, office upper floor"
+  },
+  "/sampleRecords/6/rows/32/standort": {
+    "de": "Büro OG",
+    "en": "Office upper floor"
+  },
+  "/sampleRecords/6/rows/33/bezeichnung": {
+    "de": "Monitorarbeitsplatz 3",
+    "en": "Monitor workstation 3"
+  },
+  "/sampleRecords/6/rows/33/standort": {
+    "de": "Büro 3",
+    "en": "Office 3"
+  },
+  "/sampleRecords/6/rows/34/bezeichnung": {
+    "de": "Behandlungsstuhl Raum 1",
+    "en": "Treatment chair room 1"
+  },
+  "/sampleRecords/6/rows/34/standort": {
+    "de": "Behandlungsraum 1",
+    "en": "Treatment room 1"
+  },
+  "/sampleRecords/6/rows/35/bezeichnung": {
+    "de": "Diagnosetester",
+    "en": "Diagnostic tester"
+  },
+  "/sampleRecords/6/rows/35/standort": {
+    "de": "Werkstatt 1",
+    "en": "Workshop 1"
+  },
+  "/sampleRecords/6/rows/36/bezeichnung": {
+    "de": "Haartrockner-Haube",
+    "en": "Hairdryer hood"
+  },
+  "/sampleRecords/6/rows/36/standort": {
+    "de": "Salon",
+    "en": "Salon"
+  },
+  "/sampleRecords/6/rows/37/bezeichnung": {
+    "de": "Kühlzelle Steuerung",
+    "en": "Cold room control"
+  },
+  "/sampleRecords/6/rows/37/standort": {
+    "de": "Lager",
+    "en": "Warehouse"
+  },
+  "/sampleRecords/6/rows/38/bezeichnung": {
+    "de": "Reifenwuchtmaschine",
+    "en": "Tire balancing machine"
+  },
+  "/sampleRecords/6/rows/38/standort": {
+    "de": "Werkstatt 1",
+    "en": "Workshop 1"
+  },
+  "/sampleRecords/6/rows/39/bezeichnung": {
+    "de": "Kompressor 500 l",
+    "en": "Compressor 500 l"
+  },
+  "/sampleRecords/6/rows/39/standort": {
+    "de": "Werkstatt 2",
+    "en": "Workshop 2"
+  },
+  "/sampleRecords/8/rows/0/beschreibung": {
+    "de": "Beleuchtung Werkstatt fällt aus",
+    "en": "Workshop lighting fails"
+  },
+  "/sampleRecords/8/rows/1/beschreibung": {
+    "de": "FI-Schalter löst ständig aus",
+    "en": "RCD keeps tripping"
+  },
+  "/sampleRecords/8/rows/2/beschreibung": {
+    "de": "Kurzschluss Küche, Brandgeruch",
+    "en": "Short circuit in kitchen, smell of burning"
+  },
+  "/sampleRecords/8/rows/3/beschreibung": {
+    "de": "Steckdose Empfang ohne Funktion",
+    "en": "Reception socket not working"
+  },
+  "/sampleRecords/8/rows/4/beschreibung": {
+    "de": "Kompletter Stromausfall im Haus",
+    "en": "Complete power failure in the house"
+  },
+  "/sampleRecords/8/rows/5/beschreibung": {
+    "de": "Sicherung fällt ständig raus",
+    "en": "Fuse keeps blowing"
+  },
+  "/sampleRecords/9/rows/0/taetigkeit": {
+    "de": "Grundinstallation Verkabelung",
+    "en": "Basic installation, wiring"
+  },
+  "/sampleRecords/9/rows/1/taetigkeit": {
+    "de": "Prüfprotokolle erstellen",
+    "en": "Create test reports"
+  },
+  "/sampleRecords/9/rows/2/taetigkeit": {
+    "de": "Fehlersuche Kurzschluss",
+    "en": "Short circuit troubleshooting"
+  },
+  "/sampleRecords/9/rows/3/taetigkeit": {
+    "de": "Unterstützung Verkabelung",
+    "en": "Wiring support"
+  },
+  "/sampleRecords/9/rows/4/taetigkeit": {
+    "de": "DGUV V3 Prüfung Geräte",
+    "en": "DGUV V3 test of devices"
+  },
+  "/sampleRecords/9/rows/5/taetigkeit": {
+    "de": "Austausch Zählerschrank",
+    "en": "Meter cabinet replacement"
+  },
+  "/sampleRecords/9/rows/6/taetigkeit": {
+    "de": "Zuarbeit Zählerschrank",
+    "en": "Meter cabinet assistance"
+  },
+  "/sampleRecords/9/rows/7/taetigkeit": {
+    "de": "Neuverkabelung Erdgeschoss",
+    "en": "Rewiring ground floor"
+  },
+  "/sampleRecords/9/rows/8/taetigkeit": {
+    "de": "Vorbereitung Installation",
+    "en": "Installation preparation"
+  },
+  "/sampleRecords/9/rows/9/taetigkeit": {
+    "de": "Verkabelung UG",
+    "en": "Wiring basement"
+  },
+  "/sampleRecords/9/rows/10/taetigkeit": {
+    "de": "Störungsbehebung Sicherung",
+    "en": "Fuse fault repair"
+  },
+  "/sampleRecords/9/rows/11/taetigkeit": {
+    "de": "Endabnahme und Prüfung",
+    "en": "Final acceptance and testing"
+  }
+}

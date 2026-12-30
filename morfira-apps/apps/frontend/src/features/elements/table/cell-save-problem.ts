@@ -6,6 +6,7 @@ import {
   recordIssuesOf,
   type ErrorDescription,
 } from '../../../lib/api-error-text.js';
+import { recordIssueField } from '../../../lib/record-issue-text.js';
 
 /**
  * Why a cell was not saved — and what the user can do now (ADR 0266).
@@ -60,7 +61,8 @@ export function describeCellSaveError(
       ? structured
           .map((i) => {
             const text = recordIssueText(i, t);
-            return i.field && i.field !== field ? `${i.field}: ${text}` : text;
+            const other = i.field === field ? '' : recordIssueField(i);
+            return other && text ? `${other}: ${text}` : text;
           })
           .filter(Boolean)
       : (description.issues ?? []);

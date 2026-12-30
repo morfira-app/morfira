@@ -141,6 +141,7 @@ describe('Parameter-Vertrag (ADR 0252)', () => {
     ).toEqual({
       params: { recordKey: 'R1', betrag: '12.5', eilig: 'true', am: '2026-10-10' },
       problems: [],
+      issues: [],
     });
     const schlecht = checkActionParams(vertrag, {
       betrag: 'viel',
@@ -157,13 +158,40 @@ describe('Parameter-Vertrag (ADR 0252)', () => {
     ]);
   });
 
+  it('nennt jeden Mangel auch als Befund — Feld, Beschriftung, Code (ADR 0641)', () => {
+    const vertrag = actionConfigSchema.parse({
+      params: [
+        { key: 'kunde', label: 'Kunde', required: true },
+        { key: 'betrag', type: 'number' },
+      ],
+    }).params;
+    expect(checkActionParams(vertrag, { betrag: 'viel', x: 1 }).issues).toEqual([
+      {
+        field: 'x',
+        code: 'unknown_param',
+        message: 'unknown parameter "x" (declared: kunde, betrag)',
+      },
+      {
+        field: 'kunde',
+        label: 'Kunde',
+        code: 'required',
+        message: 'parameter "kunde" is required',
+      },
+      {
+        field: 'betrag',
+        code: 'not_a_number',
+        message: 'parameter "betrag" must be a number, got "viel"',
+      },
+    ]);
+  });
+
   it('an der Route (ADR 0253) reisen Seiten-Parameter ungeprüft mit, der Vertrag gilt trotzdem', () => {
     const vertrag = actionConfigSchema.parse({
       params: [{ key: 'recordKey', required: true }],
     }).params;
     expect(
       checkActionParams(vertrag, { recordKey: 'R1', kunde: 'K7' }, { unknown: 'ignore' })
-    ).toEqual({ params: { kunde: 'K7', recordKey: 'R1' }, problems: [] });
+    ).toEqual({ params: { kunde: 'K7', recordKey: 'R1' }, problems: [], issues: [] });
     expect(checkActionParams(vertrag, { kunde: 'K7' }, { unknown: 'ignore' }).problems).toEqual([
       'parameter "recordKey" is required',
     ]);
@@ -197,6 +225,7 @@ describe('Parameter-Vertrag (ADR 0252)', () => {
     expect(checkActionParams(mit.params, { kunde: 'K-1004' })).toEqual({
       params: { kunde: 'K-1004' },
       problems: [],
+      issues: [],
     });
   });
 

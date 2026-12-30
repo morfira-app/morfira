@@ -96,6 +96,124 @@ describe('collectOberflaechenHinweise — Tabellen', () => {
     expect(keys([tabelle(1, [{ field: 'status' }])], undefined, {})).toEqual([]);
   });
 
+  describe('1b) Verweis als technischer Schlüssel (ADR 0639)', () => {
+    const REFERENCES: ReadonlyMap<string, readonly FormatFeld[]> = new Map([
+      [
+        'stundenzettel',
+        [
+          {
+            name: 'auftrag',
+            type: 'reference',
+            reference: { collection: 'auftraege', display: 'nummer' },
+          },
+          {
+            name: 'artikel',
+            type: 'reference',
+            reference: { collection: 'artikel', display: 'name' },
+          },
+          { name: 'fremd', type: 'reference', reference: { collection: 'andere_app.kunden' } },
+          { name: 'stunden', type: 'number' },
+        ] as FormatFeld[],
+      ],
+      ['auftraege', [{ name: 'nummer', type: 'text' }] as FormatFeld[]],
+      ['artikel', [{ name: 'name', type: 'text' }] as FormatFeld[]],
+    ]);
+    const k: OberflaechenKontext = {
+      felder: REFERENCES,
+      keyFields: new Map([
+        ['stundenzettel', null],
+        ['auftraege', null],
+        ['artikel', 'nummer'],
+      ]),
+      dbSchema: 'elektro',
+    };
+    const list = (columns: unknown[], options?: Record<string, unknown>) =>
+      tabelle(1, columns, {
+        dataSource: { type: 'record', collection: 'stundenzettel' },
+        ...(options ? { options } : {}),
+      });
+    const sql = (query: string, columns: unknown[]) =>
+      tabelle(1, columns, { dataSource: { type: 'sql', query } });
+
+    it('meldet die Spalte, wenn die Zieltabelle kein Schlüsselfeld hat', () => {
+      const [b, ...rest] = lauf(
+        [list([{ field: 'auftrag', title: 'Auftrag' }, { field: 'stunden' }])],
+        undefined,
+        k
+      );
+      expect(rest).toEqual([]);
+      expect(b).toMatchObject({
+        messageKey: 'problems.surfaceReferenceKeys',
+        severity: 'info',
+        targetId: 1,
+        messageParams: { element: 'liste1', count: 1, columns: 'Auftrag' },
+      });
+    });
+
+    it('auch an einer SQL-Spalte, die das Feld unverändert ausgibt — das Anzeigefeld nicht', () => {
+      expect(
+        keys(
+          [sql('SELECT s.auftrag AS a FROM elektro.stundenzettel s', [{ field: 'a' }])],
+          undefined,
+          k
+        )
+      ).toEqual(['problems.surfaceReferenceKeys']);
+      expect(
+        keys(
+          [
+            sql(
+              'SELECT s.auftrag, a.nummer FROM elektro.stundenzettel s JOIN elektro.auftraege a ON a.record_key = s.auftrag',
+              [{ field: 'nummer' }, { field: 'auftrag', visible: false }]
+            ),
+          ],
+          undefined,
+          k
+        )
+      ).toEqual([]);
+    });
+
+    it('auf einer Karte nur, wenn die Karte die Spalte zeigt', () => {
+      const columns = [{ field: 'stunden' }, { field: 'auftrag' }];
+      expect(keys([list(columns, { cards: true })], undefined, k)).toEqual([
+        'problems.surfaceReferenceKeys',
+      ]);
+      expect(keys([list(columns, { cards: true, cardFields: ['stunden'] })], undefined, k)).toEqual(
+        []
+      );
+      expect(
+        keys(
+          [list(columns, { cards: true, cardTitle: 'auftrag', cardFields: ['stunden'] })],
+          undefined,
+          k
+        )
+      ).toEqual(['problems.surfaceReferenceKeys']);
+    });
+
+    it('schweigt, wo der Mensch etwas Lesbares sieht oder die Plattform es nicht weiß', () => {
+      const silent = [
+        // The resolved label, a hidden key column, a target with a key field (article number).
+        { field: 'auftrag_label', title: 'Auftrag' },
+        { field: 'auftrag', visible: false },
+        { field: 'artikel', title: 'Artikel' },
+        // The table of another app is not in the data model.
+        { field: 'fremd' },
+        // A link with its own label, a hand-written label per value, a short id on purpose.
+        {
+          field: 'auftrag',
+          formatter: { type: 'link', params: { labelField: 'auftrag_label', urlField: 'u' } },
+        },
+        {
+          field: 'auftrag',
+          formatter: { type: 'badge', params: { labels: { 'sample-1': 'Neubau' } } },
+        },
+        { field: 'auftrag', formatter: { type: 'shortId' } },
+      ];
+      expect(keys([list(silent)], undefined, k)).toEqual([]);
+      // Without the key fields the rule does not guess.
+      expect(keys([list([{ field: 'auftrag' }])], undefined, { felder: REFERENCES })).toEqual([]);
+    });
+  });
+
   it('2) Geld, Prozent und Datum ohne Format — Text und Zahl ohne Einheit sind still', () => {
     const [b] = lauf([
       tabelle(1, [
@@ -525,7 +643,8 @@ describe('collectOberflaechenHinweise — Seite, Menü, Anker, Diagramm', () => 
     }
     // What disturbs most comes first: a target that does nothing, before raw values, before measure and color.
     const rang = (k: string) => inTabelle.indexOf(`problems.${k}`);
-    expect(rang('surfaceAnchorUnknownName')).toBeLessThan(rang('surfaceSelectCodes'));
+    expect(rang('surfaceAnchorUnknownName')).toBeLessThan(rang('surfaceReferenceKeys'));
+    expect(rang('surfaceReferenceKeys')).toBeLessThan(rang('surfaceListWithoutEmptyText'));
     expect(rang('surfaceSelectCodes')).toBeLessThan(rang('surfaceListWithoutEmptyText'));
     expect(rang('surfaceListWithoutEmptyText')).toBeLessThan(rang('surfaceManyColumns'));
     expect(rang('surfaceManyColumns')).toBeLessThan(rang('surfaceChartFixedColors'));

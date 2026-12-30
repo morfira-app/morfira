@@ -46,6 +46,16 @@ export interface RunNotice {
   body?: string;
 }
 
+/**
+ * A failure without a run (ADR 0641): the server refused before one began, or its answer never came.
+ * No event reports it over the stream — the caller puts it here itself, otherwise the click has no
+ * visible effect at all.
+ */
+export interface LocalFailure {
+  title: string;
+  detail?: string;
+}
+
 export interface SseState {
   notifications: NotificationItem[];
   runs: Record<number, RunProgress>;
@@ -140,13 +150,20 @@ export function reduceSse(state: SseState, msg: SseMessage): SseState {
 interface NotificationsStore extends SseState {
   connected: boolean;
   started: boolean;
+  /** Failures without a run, oldest first — the same message only once. */
+  failures: LocalFailure[];
   start: () => void;
   stop: () => void;
   apply: (msg: SseMessage) => void;
   markRead: (id: number) => Promise<void>;
   markAllRead: () => Promise<void>;
   dismissRun: (runId: number) => void;
+  reportFailure: (failure: LocalFailure) => void;
+  dismissFailure: (failure: LocalFailure) => void;
 }
+
+const sameFailure = (a: LocalFailure, b: LocalFailure) =>
+  a.title === b.title && a.detail === b.detail;
 
 // Non-serializable connection handles live outside the store state.
 let controller: AbortController | null = null;
@@ -168,6 +185,7 @@ export function subscribeSseMessages(listener: (msg: SseMessage) => void): () =>
 export const useNotificationsStore = create<NotificationsStore>((set, get) => ({
   notifications: [],
   runs: {},
+  failures: [],
   connected: false,
   started: false,
 
@@ -247,7 +265,7 @@ export const useNotificationsStore = create<NotificationsStore>((set, get) => ({
     channel?.close();
     channel = null;
     // Discard the content too: the bell of a signed-out user does not belong to the next one.
-    set({ started: false, connected: false, notifications: [], runs: {} });
+    set({ started: false, connected: false, notifications: [], runs: {}, failures: [] });
   },
 
   markRead: async (id) => {
@@ -273,6 +291,13 @@ export const useNotificationsStore = create<NotificationsStore>((set, get) => ({
       delete runs[runId];
       return { runs };
     }),
+
+  // Pressed again with the same outcome: one message, not a stack of them.
+  reportFailure: (failure) =>
+    set((s) => ({ failures: [...s.failures.filter((f) => !sameFailure(f, failure)), failure] })),
+
+  dismissFailure: (failure) =>
+    set((s) => ({ failures: s.failures.filter((f) => !sameFailure(f, failure)) })),
 }));
 
 // On session end, end the stream (ADR 0171) — otherwise it would keep reading with the revoked token.

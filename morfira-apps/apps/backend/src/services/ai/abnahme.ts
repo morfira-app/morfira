@@ -8,7 +8,7 @@
  * remained open as the server's text under the answer.
  */
 import { logger } from '../../logger.js';
-import type { BlickBefund } from './blick-befunde.js';
+import { nurHinweis, type BlickBefund } from './blick-befunde.js';
 import { blickAufSeite, type BlickTeil } from './tools-blick.js';
 import type { Sitzung } from './tools.js';
 import { text, type TextKey } from '../texte/index.js';
@@ -18,19 +18,6 @@ import { text, type TextKey } from '../texte/index.js';
  * a run that creates ten pages should not wait half a minute for its answer.
  */
 export const MAX_ABNAHME_SEITEN = 4;
-
-/**
- * What the platform only reports but does not feed back: form fields have no height option
- * (ADR 0397), and "not finished" is a caveat of the measurement, not a defect of the page. A round
- * for that would only make the model rebuild without improving anything (ADR 0391).
- */
-// `spalten_eingeklappt` (ADR 0501): columns in the detail row, but data stays visible — the
-// note says so, a round for it would only cause rebuilding.
-const NUR_HINWEIS = new Set<BlickBefund['art']>([
-  'kleines_feld',
-  'nicht_fertig',
-  'spalten_eingeklappt',
-]);
 
 export interface AbnahmeSeite {
   slug: string;
@@ -93,8 +80,7 @@ export async function nimmAb(
 /** Findings for which a round is worthwhile — everything except the pure hints. */
 export function behebbar(a: Abnahme): number {
   return a.seiten.reduce(
-    (n, s) =>
-      n + s.teile.reduce((m, t) => m + t.befunde.filter((b) => !NUR_HINWEIS.has(b.art)).length, 0),
+    (n, s) => n + s.teile.reduce((m, t) => m + t.befunde.filter((b) => !nurHinweis(b)).length, 0),
     0
   );
 }
@@ -108,7 +94,7 @@ export function abnahmeAuftrag(a: Abnahme): string {
   for (const s of a.seiten) {
     for (const t of s.teile) {
       for (const b of t.befunde) {
-        if (!NUR_HINWEIS.has(b.art)) zeilen.push(`- ${s.pfad} (${t.ansicht}): ${b.text}`);
+        if (!nurHinweis(b)) zeilen.push(`- ${s.pfad} (${t.ansicht}): ${b.text}`);
       }
     }
   }
@@ -137,6 +123,7 @@ const ART_TEXT: Record<BlickBefund['art'], TextKey> = {
   konsolenfehler: 'bau.befundKonsolenfehler',
   api_fehler: 'bau.befundApiFehler',
   nicht_fertig: 'bau.befundNichtFertig',
+  seite_nicht_geladen: 'bau.befundSeiteNichtGeladen',
 };
 
 /** A finding as a key across two acceptance checks: page, width, kind, element. */

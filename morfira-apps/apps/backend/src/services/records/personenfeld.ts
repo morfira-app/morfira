@@ -1,3 +1,5 @@
+import { writerFields } from '@morfira/builder-shared';
+
 import { currentRowScope } from '../../db/row-scope.js';
 import type { CollectionTable } from './collection-table.js';
 
@@ -15,15 +17,13 @@ export function personenfeldEintragen(
   table: Pick<CollectionTable, 'appId' | 'schema'>,
   data: Record<string, unknown>
 ): Record<string, unknown> {
-  const regel = table.schema.rowAccess;
-  // Both places can name a person: who sees the row, and who may change it (ADR 0628).
-  const felder = [regel?.see.own?.field, regel?.change?.own?.field].filter(
-    (f): f is string => typeof f === 'string'
-  );
+  // Both places can name a person: who sees the row, and who may change it (ADR 0628). The create
+  // window reads the same list, so that it does not ask for them (ADR 0641).
+  const felder = writerFields(table.schema.rowAccess);
   if (felder.length === 0) return data;
   const scope = currentRowScope();
   let out = data;
-  for (const feld of new Set(felder)) {
+  for (const feld of felder) {
     const gegeben = out[feld];
     if (gegeben !== undefined && gegeben !== null && gegeben !== '') continue;
     const typ = table.schema.fields.find((f) => f.name === feld)?.type;

@@ -175,12 +175,12 @@ export function toUsage(usage: Anthropic.Usage | undefined): LlmUsage | undefine
 }
 
 /**
- * Anthropic's published list prices (USD per 1M tokens, as of 2026-10-06) — the fallback when the
+ * Anthropic's published list prices (USD per 1M tokens, as of 2026-12-21) — the fallback when the
  * operator maintains no price of their own (ADR 0275). Cache write = 1.25 × input (5-minute TTL, as
  * the driver marks it), cache read per model. Only what the source names is included; an unknown
  * model stays "without price" instead of guessed.
  */
-const LISTENPREIS_STAND = '2026-10-06';
+const LISTENPREIS_STAND = '2026-12-21';
 function listenpreis(input: number, output: number, cacheRead: number): LlmListPrice {
   return {
     inputPerMillion: input,
@@ -199,12 +199,23 @@ export const ANTHROPIC_LIST_PRICES: Readonly<Record<string, LlmListPrice>> = {
   'claude-opus-4-8': listenpreis(5, 25, 0.5),
   'claude-opus-4-7': listenpreis(5, 25, 0.5),
   'claude-opus-4-6': listenpreis(5, 25, 0.5),
-  'claude-sonnet-5-5': listenpreis(2, 10, 0.2),
+  // Cache hits on Opus 5.5 and Sonnet 5.5 cost 0.05 × input.
+  'claude-sonnet-5-5': listenpreis(2, 10, 0.1),
   'claude-sonnet-5': listenpreis(2, 10, 0.2),
   'claude-sonnet-4-6': listenpreis(3, 15, 0.3),
-  // Up to 100,000 input tokens per call; above that 0.50/2.50 — the threshold is not modeled here,
-  // an agent turn is almost always below it.
-  'claude-haiku-5-5': listenpreis(0.1, 0.5, 0.01),
+  // Priced by prompt length: above 100,000 tokens (input, cache reads and cache writes of the
+  // request) every price is five times as high. A builder turn with tools and history passes that
+  // threshold more often than expected (15 of 109 calls in a model comparison of 2026-12).
+  'claude-haiku-5-5': {
+    ...listenpreis(0.1, 0.5, 0.01),
+    longPrompt: {
+      aboveInputTokens: 100_000,
+      inputPerMillion: 0.5,
+      outputPerMillion: 2.5,
+      cacheReadPerMillion: 0.05,
+      cacheWritePerMillion: 0.625,
+    },
+  },
   'claude-haiku-4-5': listenpreis(1, 5, 0.1),
 };
 

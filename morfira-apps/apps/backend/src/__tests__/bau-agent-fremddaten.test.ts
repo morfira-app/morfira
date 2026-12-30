@@ -257,9 +257,12 @@ describe('Löschen braucht die Zustimmung des Menschen', () => {
     queryMock.mockImplementation((sql: unknown) => {
       const s = String(sql);
       if (s.includes("meta->'title'")) {
-        return Promise.resolve({ rows: [{ slug: 'kunden', title: 'Kunden' }], rowCount: 1 });
+        return Promise.resolve({
+          rows: [{ id: 3, slug: 'kunden', title: 'Kunden' }],
+          rowCount: 1,
+        });
       }
-      if (s.includes('parent_id')) return Promise.resolve({ rows: [{ count: '0' }], rowCount: 1 });
+      if (s.includes('parent_id')) return Promise.resolve({ rows: [], rowCount: 0 });
       return Promise.resolve({ rows: [], rowCount: 0 });
     });
   }
@@ -327,8 +330,10 @@ describe('Löschen braucht die Zustimmung des Menschen', () => {
   it('gilt für jedes Lösch-Werkzeug — auch Element, Aktion und Variable', async () => {
     queryMock.mockImplementation((sql: unknown) => {
       const s = String(sql);
-      if (s.includes('WHERE e.id = $1')) {
-        return Promise.resolve({ rows: [{ page_id: 1, element_type: 'kpi', ref_name: 'u' }] });
+      if (s.includes('WHERE e.id = ANY')) {
+        return Promise.resolve({
+          rows: [{ id: 4, page_id: 1, element_type: 'kpi', ref_name: 'u' }],
+        });
       }
       if (s.includes('SELECT name FROM app.application_action')) {
         return Promise.resolve({ rows: [{ name: 'Versand' }] });

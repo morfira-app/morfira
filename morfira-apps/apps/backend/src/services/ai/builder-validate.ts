@@ -2,7 +2,9 @@ import { appBundleSchema } from '@morfira/zod-schemas';
 import type { AppBundle } from '@morfira/zod-schemas';
 import {
   collectCalendarProblems,
+  collectCreateProblems,
   collectDesignProblems,
+  collectionModels,
   findIcons,
   isKnownIcon,
   optikGeneration,
@@ -29,6 +31,7 @@ export type BuildIssueKind =
   | 'raw_markdown'
   | 'unknown_icon'
   | 'calendar'
+  | 'create'
   | 'design';
 
 export interface BuildIssue {
@@ -183,6 +186,31 @@ export function findBuildIssues(bundle: AppBundle): BuildIssue[] {
     }
   }
 
+  // Windows and forms whose save can never succeed (ADR 0641) — only what stays broken: a required
+  // field nobody configured is asked for by the window itself and is no order. The mere hint
+  // (`warning`: a field without a label) is taste and stays out as well.
+  const models = collectionModels(bundle.recordSchemas ?? []);
+  for (const page of bundle.pages) {
+    const anlegen = collectCreateProblems(
+      page.elements.map((el, index) => ({
+        id: index,
+        type: el.element_type,
+        ref_name: el.ref_name ?? null,
+        config: el.config ?? {},
+        dataSource: el.data_source ?? undefined,
+      })),
+      models
+    ).filter((p) => p.severity === 'error');
+    for (const problem of anlegen) {
+      issues.push({
+        kind: 'create',
+        page: page.slug,
+        message: createMessage(page.slug, problem),
+        ...fuerDiePerson(problem),
+      });
+    }
+  }
+
   // 5) Design linter (stage A, ADR 0089): the same deterministic rules as the
   // “Problems” panel and check_app — here phrased as a repair order. In the export bundle,
   // layout items reference the elements by their INDEX (app-transfer: layoutRemap).
@@ -269,6 +297,30 @@ function calendarMessage(slug: string, p: BuilderProblem): string {
       return `${wo} has loadVisibleRange: true over an external connection (connectionId) — the server does not filter there. Remove the setting or read the data from a table of the app.`;
     case 'problems.calendarClickWithoutReceiver':
       return `${wo} sends the event "${q('event')}" on ${q('option')}, but nothing on the page waits for it — the click does nothing. Add a dialog with openEvent "${q('event')}" (holding a record-form with where record_key = \${page.elements.${q('element')}.value.record_key}) or align the event name.`;
+    default:
+      return `${wo}: ${p.messageKey}.`;
+  }
+}
+
+/** English repair wording for a window or form that can never save (ADR 0641), for the model. */
+function createMessage(slug: string, p: BuilderProblem): string {
+  const q = (k: string) => String(p.messageParams?.[k] ?? '');
+  const wo = `Page "${slug}": "${q('element')}"`;
+  switch (p.messageKey) {
+    case 'problems.addRowNoTarget':
+      return `${wo} has options.editing.addRow without a target, so "New row" never appears. Set addRow.builtin to "record_create" (writes into the table of the data source) or addRow.actionId to an action of your own — or remove addRow.`;
+    case 'problems.addRowNoCollection':
+      return `${wo} creates records with a built-in action, but no table is known to write to, so "New row" never appears. With an SQL source set options.editing.targetCollection to the table.`;
+    case 'problems.addRowNoUrl':
+      return `${wo} creates on a page of its own (addRow.mode "page") but names no addRow.url, so "New row" never appears. Set the address of the page.`;
+    case 'problems.addRowNoFields':
+      return `${wo} has "New row", but no column takes an input, so it never appears. Give at least one column edit: { editable: true } — required fields of the table are asked for by the window itself.`;
+    case 'problems.editFieldUnknown':
+      return `${wo}: column "${q('column')}" writes the field "${q('field')}", which the table "${q('collection')}" does not have — every save is rejected. For a reference shown by its label (<field>_label) set edit.inputType to "reference"; it then writes the key. Otherwise remove edit from the column.`;
+    case 'problems.formFieldUnknown':
+      return `${wo} asks for the field "${q('field')}", which the table "${q('collection')}" does not have — every save is rejected. Correct the name in config.fields, remove the entry, or add the field to the data model.`;
+    case 'problems.formFieldNameless':
+      return `${wo} has ${q('count')} entries in config.fields without a name — they are not shown. An entry is a field name ("kunde") or an object with "name".`;
     default:
       return `${wo}: ${p.messageKey}.`;
   }

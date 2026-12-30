@@ -12,7 +12,14 @@ describe('parsePairs / formatPairs', () => {
   });
 
   it('überspringt halbe und leere Zeilen', () => {
-    expect(parsePairs('ohne Gleichheitszeichen\n= nur Text\nwert =\n\n')).toEqual({});
+    expect(parsePairs('ohne Gleichheitszeichen\nwert =\n=\n\n')).toEqual({});
+  });
+
+  it('eine Zeile mit Gleichheitszeichen am Anfang benennt den leeren Wert (ADR 0639)', () => {
+    expect(parsePairs('= offen\n30 = reduziert')).toEqual({ '': 'offen', 30: 'reduziert' });
+    // Before, opening the editor and leaving the field dropped a name that came from the JSON.
+    expect(parsePairs(formatPairs({ '': 'offen' }))).toEqual({ '': 'offen' });
+    expect(formatPairs({ '': 'offen' })).toBe('= offen');
   });
 
   it('Hin- und Rückweg sind gleich', () => {

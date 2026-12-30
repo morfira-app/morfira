@@ -501,6 +501,46 @@ describe.skipIf(!URL_ADMIN)('row rules against Postgres (ADR 0625)', () => {
     });
   });
 
+  it('says which entry is there twice, although Postgres withholds the detail (ADR 0641)', async () => {
+    const { explainAuthoredError } = await import('../services/actions/authored-error.js');
+    const { schrittFehlerInfo } = await import('../services/schritt-fehler-sicht.js');
+    await ddl.applyCollectionSchema(
+      appId,
+      'buchungen',
+      {
+        fields: [
+          { name: 'wer', label: 'Person', type: 'text', required: true },
+          { name: 'tag', label: 'Tag', type: 'text' },
+        ],
+        uniqueGroups: [{ fields: ['wer', 'tag'] }],
+        rowAccess: { see: { own: { field: 'wer' } } },
+      },
+      { actor }
+    );
+    const twice = { code: 'unique_combination', bound: 'Person, Tag' };
+    await als('anna', async () => {
+      // The form: without the person — the server enters the writer.
+      await store.writeRecord(appId, 'buchungen', undefined, { tag: 'Mo' }, 'anna');
+      await expect(
+        store.writeRecord(appId, 'buchungen', undefined, { tag: 'Mo' }, 'anna')
+      ).rejects.toMatchObject({ issues: [twice] });
+      // The authored statement of an action, on the connection of the app's own role.
+      const sql = `INSERT INTO buchungen (record_key, wer, tag) VALUES ('b-2', 'anna', 'Mo')`;
+      const writer = (await pools.connectAppWriter(appId))!;
+      await writer.query('BEGIN'); // carries the row scope, as in a run
+      const err: unknown = await writer.query(sql).then(
+        () => null,
+        (e: unknown) => e
+      );
+      writer.release(true);
+      expect(err).toMatchObject({ code: '23505' });
+      expect((err as { detail?: string }).detail).toBeUndefined();
+      expect(schrittFehlerInfo(await explainAuthoredError(err, sql, appId))).toMatchObject({
+        issues: [twice],
+      });
+    });
+  });
+
   it('gives a copy the rule of its original, and keeps search hits closed after rename and drop', async () => {
     await ddl.duplicateCollection(appId, 'zeiten', 'zeiten_kopie', { withData: true, actor });
     await als('anna', async () =>

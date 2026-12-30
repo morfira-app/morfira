@@ -31,8 +31,14 @@ const KACHELN: Item[] = [
 ];
 
 describe('Kachel wächst mit dem Inhalt (B4)', () => {
-  it('kpi und metric-group tragen die Regel', () => {
-    expect([...MINDESTENS_H_ELEMENT_TYPES].sort()).toEqual(['kpi', 'metric-group']);
+  it('kpi, metric-group und button (BA32) tragen die Regel', () => {
+    expect([...MINDESTENS_H_ELEMENT_TYPES].sort()).toEqual(['button', 'kpi', 'metric-group']);
+  });
+
+  it('ein Knopf in einer Rasterzeile: 60 px mindestens, der XL-Knopf (64 px) wächst darüber', () => {
+    const items: Item[] = [{ elementId: 9, x: 0, y: 0, w: 6, h: 1 }];
+    const plan = planGridRows(mitKachelHoehe({ rowHeight: 60, gap: 8, items }, () => 'button'));
+    expect(plan.rowTemplate).toBe('minmax(60px, max-content)');
   });
 
   it('scrollende Seite ohne Füllen: Endzeile der Kacheln minmax(60px, max-content)', () => {

@@ -17,12 +17,17 @@ overrides:
   # Runtime findings of the audit (2026-12, osv-scanner), each within the parent's major version:
   # hono and @hono/node-server (path interpretation in serveStatic, MCP server) — @modelcontextprotocol/node
   # explicitly allows node-server ^2.1.3; webdav pins minimatch 11.0.3 (escape(),
-  # globparts); exceljs stays on uuid 8 (buffer check in v3/v5/v6), uuid 11 has the same
+  # globparts, mergeRows); exceljs stays on uuid 8 (buffer check in v3/v5/v6), uuid 11 has the same
   # require() interface.
-  'hono': '^4.13.16'
+  'hono': '^4.13.28'
   '@modelcontextprotocol/node>@hono/node-server': '^2.1.6'
-  'webdav>minimatch': '^11.0.8'
+  'webdav>minimatch': '^11.0.25'
   'exceljs>uuid': '^11.1.1'
+  # jsonwebtoken 9.0.3 asks for semver ^7.5.4; the slow range parsing is fixed from 7.8.6 (2026-12).
+  'jsonwebtoken>semver': '^7.8.6'
+  # recharts asks for es-toolkit ^1.39.3; the code injection in compat/template is fixed from 1.53.1
+  # (GHSA-mc5p-3gj7-h877, 2026-12). recharts does not call template.
+  'es-toolkit': '^1.54.0'
   # exceljs 4.4.0 asks for unzipper ^0.10.11, which pulls binary → buffers@0.1.1, a package without any
   # license (no license field, no file, repository gone). The released backend image would pass it on
   # (Apps ADR 0633). unzipper 0.12 no longer needs binary; its dependencies are MIT, BSD-3-Clause and ISC.

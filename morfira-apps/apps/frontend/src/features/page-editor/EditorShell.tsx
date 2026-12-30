@@ -16,6 +16,7 @@ import { useEditorStore, isLoadedPageState, applySavedToCache } from './editor-s
 import { elementRefGroup } from '../builder-shell/token-catalog.js';
 import { useTokenCatalog } from '../builder-shell/use-token-catalog.js';
 import {
+  collectionModels,
   collectPageProblems,
   collectDesignProblems,
   collectOberflaechenHinweise,
@@ -392,7 +393,9 @@ export function EditorShell({
         })),
         tokenCatalog?.collections,
         schemaByType,
-        uiRules?.data.map((r) => r.rule)
+        uiRules?.data.map((r) => r.rule),
+        // Windows and forms whose save can never succeed (ADR 0641).
+        collectionModels(recordSchemas ?? [])
       ),
       // Design linter (level A, ADR 0089): the same rules that self-repair and
       // check_app of the builder agent run — advisory, like the other panel warnings.

@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { writtenField, type EditConfigDef } from '@morfira/builder-shared';
 import { INPUT_CLS, Labeled } from './action-fields.js';
 import {
   EDIT_INPUT_TYPES,
@@ -33,9 +34,13 @@ export default function ColumnEditFields({
   const inputType = edit.inputType ?? 'text';
   // Without own values and without a value source the running table offers the values of the data model
   // — that should be stated here, otherwise an empty field looks like an empty selection.
-  const schemaOptions = useCollectionSchema()?.fields.find((f) => f.name === field)?.options ?? [];
+  const schema = useCollectionSchema();
+  const schemaOptions = schema?.fields.find((f) => f.name === field)?.options ?? [];
   const usesSchemaOptions =
     (edit.options ?? []).length === 0 && !edit.optionsSource && schemaOptions.length > 0;
+  // The target of a relation is in the data model, not here (ADR 0641) — so it is only said.
+  const relation = writtenField({ field, edit: edit as EditConfigDef }, schema?.fields);
+  const referenceTarget = schema?.fields.find((f) => f.name === relation)?.reference?.collection;
 
   // `editable: true` travels with every patch — the section exists only for an active column.
   // An empty value deletes the key instead of storing `undefined` (exactOptionalPropertyTypes).
@@ -144,6 +149,21 @@ export default function ColumnEditFields({
               : t('columnsEditor.editDefaultValueHint')}
           </p>
         </Labeled>
+      )}
+
+      {inputType === 'reference' && schema && (
+        <p
+          data-testid="column-edit-reference"
+          className={`text-[10px] leading-relaxed ${
+            referenceTarget
+              ? 'text-gray-400 dark:text-gray-500'
+              : 'text-amber-800 dark:text-amber-300'
+          }`}
+        >
+          {referenceTarget
+            ? t('columnsEditor.editReferenceTarget', { collection: referenceTarget })
+            : t('columnsEditor.editReferenceMissing', { field: relation })}
+        </p>
       )}
 
       {inputType === 'number' && (

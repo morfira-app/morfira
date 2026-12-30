@@ -204,6 +204,35 @@ describe('composePageLayout (semantic layout grammar, Phase 1)', () => {
     expect(itemOf(mobile, 2)).toMatchObject({ x: 0, y: 2, w: 12, h: 7 });
   });
 
+  it('ein Formular bei einer Liste in voller Breite ist am Tablet genauso breit (BA31)', () => {
+    const mit = (liste: PageSection) =>
+      composePageLayout([liste, { kind: 'form', elements: [el(2, 'record-form')] }]);
+    for (const liste of [
+      { kind: 'full', elements: [el(1, 'table')] },
+      { kind: 'full', elements: [el(1, 'tabs')] },
+      { kind: 'lists', elements: [el(1, 'table')] },
+    ] as PageSection[]) {
+      const { default: def, tablet } = mit(liste);
+      expect(itemOf(tablet, 2)).toMatchObject({ x: 0, w: 12 });
+      // On the desktop it stays a readable column.
+      expect(itemOf(def, 2)).toMatchObject({ x: 2, w: 8 });
+    }
+    // Counter-check: next to tiles only, the centered column stays.
+    const kacheln = mit({ kind: 'kpi-row', elements: [el(1, 'kpi')] });
+    expect(itemOf(kacheln.tablet, 2)).toMatchObject({ x: 1, w: 10 });
+  });
+
+  it('ein Formular im Abschnitt `full` nimmt die volle Breite, in der Hauptspalte deren Breite', () => {
+    const voll = composePageLayout([{ kind: 'full', elements: [el(1, 'record-form')] }]);
+    expect(itemOf(voll.default, 1)).toMatchObject({ x: 0, w: 12 });
+    expect(itemOf(voll.tablet, 1)).toMatchObject({ x: 0, w: 12 });
+    const spalte = composePageLayout([
+      { kind: 'main', elements: [el(1, 'record-form')] },
+      { kind: 'side', elements: [el(2, 'detail-card')] },
+    ]);
+    expect(itemOf(spalte.default, 1).w).toBe(8);
+  });
+
   it('never squeezes a data-heavy element below its minimum width — it drops below the split', () => {
     const { default: layout } = composePageLayout([
       { kind: 'main', elements: [el(1, 'chart')] },

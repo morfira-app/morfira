@@ -43,6 +43,14 @@ export interface ServerRowsResult {
   geholtAm: number;
 }
 
+/**
+ * “Nothing loaded yet” is always the **same** value (ADR 0639). The table publishes its rows as soon
+ * as they change; a new empty array per render counted as a change, the table heard its own
+ * registration and rendered again — in an endless loop if the query failed.
+ */
+const NO_ROWS: Record<string, unknown>[] = [];
+const NO_AGGREGATES: Record<string, number | null> = {};
+
 export function useServerRows(opts: {
   appId: number;
   pageId: number;
@@ -110,9 +118,9 @@ export function useServerRows(opts: {
   });
 
   return {
-    rows: query.data?.data.rows ?? [],
+    rows: query.data?.data.rows ?? NO_ROWS,
     total: query.data?.data.total ?? 0,
-    aggregates: query.data?.data.aggregates ?? {},
+    aggregates: query.data?.data.aggregates ?? NO_AGGREGATES,
     isLoading: query.isFetching,
     isError: query.isError,
     bezug: JSON.stringify([elements, context.params ?? {}]),

@@ -246,7 +246,11 @@ describe.skipIf(!URL)('Fachregeln reisen mit (Postgres)', () => {
     const geteilt = templateShareSchema.parse(
       JSON.parse(
         JSON.stringify(
-          buildTemplateShare({ name: 'FR', description: null, category: 'x' }, wieGelesen(abgelegt))
+          buildTemplateShare(
+            { name: 'FR', description: null, category: 'x' },
+            wieGelesen(abgelegt),
+            'v0.9.0'
+          )
         )
       )
     );

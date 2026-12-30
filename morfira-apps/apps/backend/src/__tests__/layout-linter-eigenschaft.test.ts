@@ -18,7 +18,7 @@ import { collectDesignProblems, FILL_DEEP_PX, type DesignLayouts } from '@morfir
  * reports it in the same response with a counter-proposal (`layout-befunde.ts`).
  */
 
- /**
+/**
  * As an element for the design linter. A text carries a heading here: since ADR 0482 the
  * linter checks the header by the shell's rule (`hatSeitenKopf`) — a text without a heading is not one.
  */
@@ -53,6 +53,7 @@ const INHALT: Record<string, string[]> = {
     'container',
     'timeline',
     'notebook',
+    'record-form',
     'button',
     'dialog',
   ],

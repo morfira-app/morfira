@@ -44,7 +44,7 @@ const { registerLlmProvider } = await import('../services/ai/providers/registry.
 const { createMessage } = await import('../services/ai/llm-client.js');
 const { runAgent } = await import('../services/ai/agent.js');
 const { BLICK_TOOLS } = await import('../services/ai/tools-blick.js');
-const { BildKanal, bildFreigabe, MAX_BILDER_JE_LAUF } =
+const { BildKanal, bildFreigabe, MAX_ERSTE_BILDER_JE_LAUF } =
   await import('../services/ai/bild-an-modell.js');
 const { bildRegel } = await import('../services/ai/bild-regel.js');
 const { dateiBloecke } = await import('../services/ai/pii-schutz.js');
@@ -408,10 +408,11 @@ describe('Deckel', () => {
     expect(letzteErgebnisse(empfangen[3]!)[0]!.content).toMatch(/already shown 2 times/);
   });
 
-  it(`höchstens ${MAX_BILDER_JE_LAUF} Bilder je Lauf`, async () => {
+  it(`höchstens ${MAX_ERSTE_BILDER_JE_LAUF} erste Bilder je Lauf — die Bestätigung bleibt frei (BA33)`, async () => {
     const kanal = new BildKanal(async () => bildRegel(VERBINDUNG_AUS));
     const geplant: number[] = [];
-    for (const seite of ['a', 'b', 'c', 'd']) {
+    // Three pages before the rebuild, a fourth, then the check of the three — and a third look.
+    for (const seite of ['a', 'b', 'c', 'd', 'a', 'b', 'c', 'a']) {
       const plan = await kanal.plane(seite, ['desktop', 'tablet']);
       geplant.push(plan.fotos.length);
       kanal.ablegen(
@@ -427,8 +428,8 @@ describe('Deckel', () => {
       );
       if (seite === 'd') expect(plan.ohne).toMatch(/limit per run/);
     }
-    expect(geplant).toEqual([2, 2, 2, 0]);
-    expect(kanal.anzahl).toBe(MAX_BILDER_JE_LAUF);
+    expect(geplant).toEqual([2, 2, 2, 0, 2, 2, 2, 0]);
+    expect(kanal.anzahl).toBe(2 * MAX_ERSTE_BILDER_JE_LAUF);
   });
 });
 

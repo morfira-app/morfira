@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import pg from 'pg';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { applyTemplateOverlay, readPointer, type TemplateOverlay } from '@morfira/builder-shared';
+import { readPointer } from '@morfira/builder-shared';
 
 /**
  * The bilingual factory templates against a real, fully migrated Postgres (Mehrsprachigkeit AP5d,
@@ -14,7 +14,9 @@ import { applyTemplateOverlay, readPointer, type TemplateOverlay } from '@morfir
  *   the fingerprints in Mig. 317 matched a fresh installation, otherwise the replacement did nothing;
  * - the gallery shows a preview of every template, page titles in the reader's language;
  * - an app from a template carries table labels and sample rows in the language the person sees,
- *   the pages stay bilingual.
+ *   the pages stay bilingual;
+ * - a template shared as a file comes back whole (ADR 0638): preview, import and the app from it lose
+ *   nothing — the example apps are offered for download, and every one of them failed in the preview.
  *
  * Runs only with `TEST_PG_URL` (throwaway DB, name with `test`/`wegwerf`), as `app_owner` like the
  * DDL in operation — as superuser the sample rows would hit the search table's rights (ADR 0497, D3).
@@ -35,17 +37,15 @@ vi.mock('../db/pool.js', () => {
 
 const katalog = (await import(resolve(TEMPLATE_DIR, 'katalog.mjs'))) as {
   TEMPLATES: { name: string; slug: string; bundle: object }[];
-  readOverlay: (slug: string) => TemplateOverlay;
+};
+/** The template as shipped: the German source with its translations. */
+const { shippedBundle: ausgeliefert } = (await import(resolve(TEMPLATE_DIR, 'shipped.mjs'))) as {
+  shippedBundle: (slug: string) => object;
 };
 const { createApp } = await import('../app.js');
 const { signToken } = await import('../middleware/auth.js');
 const app = createApp();
 
-/** The template as shipped: the German source with its translation. */
-const ausgeliefert = (slug: string) => {
-  const t = katalog.TEMPLATES.find((x) => x.slug === slug)!;
-  return applyTemplateOverlay(t.bundle, katalog.readOverlay(slug)).bundle;
-};
 const en = (slug: string, pointer: string) =>
   (readPointer(ausgeliefert(slug), pointer) as { $i18n: { en: string } }).$i18n.en;
 
@@ -165,4 +165,63 @@ describe.skipIf(!URL)('Zweisprachige Ab-Werk-Vorlagen (Postgres, Mig. 317)', () 
     expect(seite.meta.title).toHaveProperty('$i18n.en');
     expect(seite.meta.title).toHaveProperty('$i18n.de');
   });
+
+  it.each([
+    ['Dachdeckerei', 'datei-dach'],
+    ['Elektrohandwerk', 'datei-elektro'],
+    ['Garten- und Landschaftsbau', 'datei-galabau'],
+    ['Dorfladen', 'datei-laden'],
+    ['Architekturbüro', 'datei-arch'],
+  ])(
+    '„%s“ als Datei: teilen, Vorschau, importieren, App anlegen — ohne Verlust',
+    async (name, slug) => {
+      const datei = (
+        await request(app)
+          .get(`/api/admin/app-templates/${await vorlageId(name)}/share`)
+          .set(kopf)
+          .expect(200)
+      ).body.data as { morfiraVersion: string; bundle: { sampleRecords: { rows: unknown[] }[] } };
+      expect(datei.morfiraVersion).toBeTruthy();
+
+      const vorschau = await request(app)
+        .post('/api/admin/app-templates/import/preview')
+        .set(kopf)
+        .send(datei)
+        .expect(200);
+      expect(vorschau.body.data).toMatchObject({ template: { name }, unknownSettings: [] });
+
+      const { id } = (
+        await request(app).post('/api/admin/app-templates/import').set(kopf).send(datei).expect(201)
+      ).body.data as { id: number };
+      const { rows: gleich } = await sql(
+        `SELECT (SELECT bundle FROM app.app_template WHERE id = $1)
+            = (SELECT bundle FROM app.app_template WHERE name = $2 AND created_by = 'system') AS ja`,
+        [id, name]
+      );
+      expect(gleich).toEqual([{ ja: true }]);
+
+      const angelegt = await request(app)
+        .post(`/api/admin/app-templates/${id}/instantiate`)
+        .query({ slug })
+        .set(kopf)
+        .expect(201);
+      // Nothing arrives disabled or was left out — except the row rule of the Architekturbüro: this test
+      // connects with one database role only, and there the import says that the rule cannot hold (ADR 0630).
+      const gemeldet = (angelegt.body.data.deactivated as { kind: string; name: string }[]).map(
+        (d) => `${d.kind} ${d.name}`
+      );
+      expect(gemeldet).toEqual(name === 'Architekturbüro' ? ['row_rule zeitbuchungen'] : []);
+      // Every sample row is there.
+      const { rows: tabellen } = await sql(
+        `SELECT format('SELECT count(*)::int AS n FROM %I.%I', a.db_schema, s.collection) AS q
+         FROM app.application_record_schema s JOIN app.application a ON a.id = s.app_id
+        WHERE s.app_id = $1`,
+        [angelegt.body.data.appId]
+      );
+      let zeilen = 0;
+      for (const t of tabellen) zeilen += (await sql(t.q as string)).rows[0]!.n as number;
+      expect(zeilen).toBe(datei.bundle.sampleRecords.reduce((n, s) => n + s.rows.length, 0));
+    },
+    60_000
+  );
 });

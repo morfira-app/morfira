@@ -6,6 +6,9 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 /**
  * The way out of a finding of the create check, through the UI (ADR 0258).
  *
+ * Since ADR 0641 the window of the standard action asks for the missing field itself; the finding is
+ * therefore information (`requiredAdded`) — its ways out are the same.
+ *
  * The occasion: “Pflichtangaben des Datenmodells sind nicht erfassbar: Nr.” (required fields of the data model
  * cannot be captured) — and whoever read that did not know where to set it. What is checked is what the builder now
  * experiences: the finding names its ways out, one click changes the column in the right place (another field
@@ -128,10 +131,10 @@ async function render() {
 const buttonByText = (el: HTMLElement, text: string) =>
   [...el.querySelectorAll('button')].find((b) => b.textContent?.trim() === text);
 
-describe('Befund „Pflichtangabe nicht erfasst“ mit Wegen hinaus', () => {
+describe('Befund „das Fenster fragt zusätzlich nach …“ mit Wegen hinaus', () => {
   it('nennt den Befund samt Knopf und Link ins Datenmodell — ohne Vorbelegung beim Schlüssel', async () => {
     const el = await render();
-    const issue = el.querySelector('[data-testid="add-row-issue-requiredMissing"]');
+    const issue = el.querySelector('[data-testid="add-row-issue-requiredAdded"]');
     expect(issue?.textContent).toContain('Nr');
     expect(buttonByText(issue as HTMLElement, 'Beim Anlegen erfassen')).toBeDefined();
     expect(buttonByText(issue as HTMLElement, 'Vorbelegung setzen')).toBeUndefined();
@@ -145,7 +148,7 @@ describe('Befund „Pflichtangabe nicht erfasst“ mit Wegen hinaus', () => {
 
   it('legt die Spalte per Klick aus der Ableitung an, klappt sie auf — und der Befund ist weg', async () => {
     const el = await render();
-    const issue = el.querySelector('[data-testid="add-row-issue-requiredMissing"]') as HTMLElement;
+    const issue = el.querySelector('[data-testid="add-row-issue-requiredAdded"]') as HTMLElement;
     await act(async () => {
       buttonByText(issue, 'Beim Anlegen erfassen')!.click();
     });
@@ -164,7 +167,7 @@ describe('Befund „Pflichtangabe nicht erfasst“ mit Wegen hinaus', () => {
     expect(useColumnFocusStore.getState().request).toBeNull();
     const card = el.querySelector('[data-column-index="1"]');
     expect(card?.querySelector('[aria-expanded="true"]')).not.toBeNull();
-    expect(el.querySelector('[data-testid="add-row-issue-requiredMissing"]')).toBeNull();
+    expect(el.querySelector('[data-testid="add-row-issue-requiredAdded"]')).toBeNull();
   });
 
   it('erklärt auf Wunsch, wo was einzustellen ist', async () => {

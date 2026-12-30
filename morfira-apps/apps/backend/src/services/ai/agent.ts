@@ -27,8 +27,10 @@ import { checkAppZaehlung } from './check-app-zaehlung.js';
 import type { AiRunToolCall } from './ai-runs.js';
 import { kapsleFremddaten } from './fremddaten.js';
 import {
+  bestaetigteEingaben,
   bestaetigungsBehauptung,
   bestaetigungsHinweis,
+  merkeEingabe,
   type Bestaetigungsanfrage,
 } from './bestaetigung.js';
 import { isAiBudgetExhausted } from './ai-budget.js';
@@ -192,6 +194,9 @@ export async function runAgent(
   // The run's image path (ADR 0490): `look_at_page` stores photos, here they go to the result.
   const bildKanal = ctx.bildKanal ?? BildKanal.fuerLauf(opts?.model, ctx.appId ?? null);
   const toolCtx: AgentToolContext = { ...ctx, confirmations, bildKanal, sprache };
+  // The human answered a request with its code: the input they agreed to comes along (ADR 0642).
+  const bestaetigt = bestaetigteEingaben(ctx);
+  if (bestaetigt) convo.push({ role: 'user', text: bestaetigt });
   let abgeschnittenInFolge = 0;
   // An invented placeholder gets a second chance (ADR 0409) — not arbitrarily many.
   let piiNachfragen = 0;
@@ -394,7 +399,11 @@ export async function runAgent(
           call.input as Record<string, unknown>,
           toolCtx
         );
+        const anfragenVorher = confirmations.length;
         const roh = await tool.handler(call.input as Record<string, unknown>, toolCtx);
+        for (const a of confirmations.slice(anfragenVorher)) {
+          merkeEingabe(ctx.username, a.code, call.name, call.input);
+        }
         // Third-party data travels encapsulated (ADR 0169): what a record, a webhook or a foreign
         // service wrote should not look to the model like a statement of the platform.
         const out = tool.untrustedOutput ? kapsleFremddaten(roh) : roh;

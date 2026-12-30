@@ -101,11 +101,19 @@ export default function SolverInputElement({ element, appId }: ElementProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [entries, data, version, config.rowBindings]);
 
+  /**
+   * Published by content, not by object (ADR 0639): `version` also counts the registration of this
+   * element itself. A new object with the same values registered again, heard itself and never came
+   * to rest.
+   */
+  const published = JSON.stringify(value);
+  useEffect(() => {
+    if (refName) ctx.register(refName, { value: published, _type: 'json' });
+  }, [ctx, refName, published]);
   useEffect(() => {
     if (!refName) return;
-    ctx.register(refName, { value: JSON.stringify(value), _type: 'json' });
     return () => ctx.unregister(refName);
-  }, [ctx, refName, value]);
+  }, [ctx, refName]);
 
   if (!model) {
     return <p className="text-sm text-content-faint">{t('solverInput.noModel')}</p>;

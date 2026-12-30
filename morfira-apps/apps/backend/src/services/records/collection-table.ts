@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import type { PoolClient } from 'pg';
 import pg from 'pg';
-import { rowAccessActive, type CollectionSchemaInput } from '@morfira/zod-schemas';
+import { rowAccessActive, uniqueGroupKey, type CollectionSchemaInput } from '@morfira/zod-schemas';
 
 import { AppError } from '../../middleware/error-handler.js';
 import {
@@ -13,7 +13,7 @@ import {
 } from './collection-meta.js';
 import { formelFelder } from '@morfira/builder-shared';
 import { protectionIssues, transitionIssues } from './protection-error.js';
-import { RecordValidationError } from './record-schema.js';
+import { RecordValidationError, labelIssues } from './record-schema.js';
 
 /**
  * Where a collection lives (ADR 0211): **collection = real table** `<application.db_schema>.<collection>`.
@@ -193,6 +193,19 @@ async function resolveForeignTable(
       `This app has no grant to ${access === 'read' ? 'read' : 'write'} '${schema}' — an admin can grant it under Access → Data access`
     );
   }
+  return collectionTableBySchema(db, schema, name);
+}
+
+/**
+ * The table by its place in the database — **without** asking for a grant. For whoever has already
+ * passed the boundary (`resolveForeignTable`) or only names what Postgres reported (a violated
+ * constraint, ADR 0641); never the way into the record store.
+ */
+export async function collectionTableBySchema(
+  db: Pick<PoolClient, 'query'>,
+  schema: string,
+  name: string
+): Promise<CollectionTable | null> {
   const res = await db.query<RawTableRow & { app_id: number }>(
     `SELECT a.id AS app_id, a.db_schema, rs.collection, rs.fields, rs.key_field, rs.meta
        FROM app.application a
@@ -310,9 +323,17 @@ interface PgError {
 
 /**
  * Translates the table's constraints into the familiar field findings: the database is now the
- * boundary (also for action queries), yet the message should still name the field.
+ * boundary (also for action queries), yet the message should still name the field — with the label a
+ * person knows it by (ADR 0641).
  */
 export function toRecordError(err: unknown, t: CollectionTable): unknown {
+  const translated = translateDatabaseError(err, t);
+  return translated !== err && translated instanceof RecordValidationError
+    ? new RecordValidationError(translated.errors, labelIssues(translated.issues, t.schema.fields))
+    : translated;
+}
+
+function translateDatabaseError(err: unknown, t: CollectionTable): unknown {
   const e = err as PgError;
   if (!e || typeof e.code !== 'string') return err;
   const byConstraint = (kind: string) =>
@@ -326,25 +347,37 @@ export function toRecordError(err: unknown, t: CollectionTable): unknown {
         403,
         'FORBIDDEN',
         `This row of '${t.collection}' would not be one of yours — you can only write rows that you may change`
-      );
+      ).withMessageKey('serverErrors.records.rowWouldNotBeYours');
     }
     case '23505': {
-      // A unique combination (ADR 0302): Postgres names its columns in the `detail`
-      // (“Key (mitarbeiter, datum, auftrag)=(…) already exists”). The finding carries all — which of the
-      // fields is “at fault” cannot be said.
+      // A unique combination (ADR 0302): the constraint tells which one, otherwise the `detail`
+      // (“Key (mitarbeiter, datum, auftrag)=(…) already exists”). On a table with a row rule there is no
+      // `detail` — Postgres withholds it from a role that may not see every row. The finding carries all
+      // fields — which of them is “at fault” cannot be said.
       const spalten = /^Key \(([^)]*)\)=/
         .exec(e.detail ?? '')?.[1]
         ?.split(',')
         .map((x) => x.trim().replace(/^"|"$/g, ''));
-      if (!byConstraint('eindeutig') && spalten && spalten.length > 1) {
-        const bound = spalten.join(', ');
+      const single = byConstraint('eindeutig');
+      const group =
+        t.schema.uniqueGroups?.find(
+          (g) => constraintName(t.collection, uniqueGroupKey(g.fields), 'gruppe') === e.constraint
+        )?.fields ?? spalten;
+      if (!single && group && group.length > 1) {
+        const bound = group.join(', ');
         const msg = `the combination of ${bound} already exists`;
         return new RecordValidationError(
           [msg],
-          [{ field: spalten[0]!, fields: spalten, code: 'unique_combination', message: msg, bound }]
+          [{ field: group[0]!, fields: group, code: 'unique_combination', message: msg, bound }]
         );
       }
-      const field = byConstraint('eindeutig') ?? 'record_key';
+      const field =
+        single ?? spalten?.[0] ?? (/_pkey$|^$/.test(e.constraint ?? '') ? 'record_key' : undefined);
+      if (field === undefined) {
+        // An index nobody declared in the data model (console, hand-written DDL): it belongs to no field.
+        const msg = `a value must be unique ('${e.constraint}')`;
+        return new RecordValidationError([msg], [{ code: 'unique', message: msg }]);
+      }
       // Writing with the key of a row one does not see (ADR 0627): the update found nothing, the
       // insert hit the key. Said as what it is — not “must be unique”, which reads like a typo.
       if (field === 'record_key' && rowAccessActive(t.schema.rowAccess)) {
@@ -352,7 +385,7 @@ export function toRecordError(err: unknown, t: CollectionTable): unknown {
           403,
           'FORBIDDEN',
           `This row of '${t.collection}' is not one of the rows you may change — you can only change those`
-        );
+        ).withMessageKey('serverErrors.records.rowNotYours');
       }
       const value = /=\((.*)\)/.exec(e.detail ?? '')?.[1] ?? '';
       return new RecordValidationError(
@@ -422,7 +455,9 @@ export function toRecordError(err: unknown, t: CollectionTable): unknown {
     }
     case '23503': {
       const field = byConstraint('verweis');
-      if (field) {
+      // The constraint alone does not tell the direction: authored SQL is reported at the referring
+      // table in both, and a table may point to itself. The detail does.
+      if (field && !/still referenced/i.test(e.detail ?? '')) {
         const msg = `${field}: the referenced record does not exist`;
         return new RecordValidationError([msg], [{ field, code: 'reference', message: msg }]);
       }
@@ -475,9 +510,10 @@ export function toRecordError(err: unknown, t: CollectionTable): unknown {
             ...(felder.length > 1 ? { fields: felder } : {}),
             code: 'group_rule',
             message,
-            // `bound` only with a rule found: then `message` is the admin's text (GL7) — the
-            // UI shows it instead of the catch-all sentence. Without a rule the trigger text stays technical.
-            ...(rule ? { bound: rule.name } : {}),
+            // `bound` names the rule: then `message` is the admin's text (GL7) — the UI shows it
+            // instead of the catch-all sentence. The trigger carries both itself, so it also works
+            // where the model is not at hand (ADR 0641).
+            ...(rule || detail.rule ? { bound: rule?.name ?? detail.rule! } : {}),
           },
         ]
       );
@@ -485,8 +521,11 @@ export function toRecordError(err: unknown, t: CollectionTable): unknown {
     case '22P02':
     case '22007':
     case '22008':
-    case '22003':
-      return new RecordValidationError([`invalid value: ${String((err as Error).message)}`]);
+    case '22003': {
+      // Postgres names neither column nor field here — the finding is one of the whole record.
+      const message = `invalid value: ${String((err as Error).message)}`;
+      return new RecordValidationError([message], [{ code: 'invalid_value', message }]);
+    }
     default:
       return err;
   }

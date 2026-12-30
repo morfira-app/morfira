@@ -293,7 +293,7 @@ export const DESIGN_SPECS: Record<string, HelpSpec> = {
       '(Hauptaktion, Formular, Theme) prüft, wer baut, an dieser Liste selbst. Was eine Seite gliedert ' +
       '— Kopf, Kacheln, Reiter — regelt `design.seiten-anatomie`, welcher Baustein `design.element-wahl`; ' +
       'hier steht nur, wie er fertig aussieht.\n\n' +
-      '**1. Auswahlwerte lesbar anlegen.** Ein Auswahlfeld speichert, was Anwender lesen sollen: ' +
+      '**1. Auswahlwerte lesbar anlegen, Verweise auflösen.** Ein Auswahlfeld speichert, was Anwender lesen sollen: ' +
       '„In Arbeit“, nicht `in_arbeit`. Regeln, Abfragen, Zeilenformate und Statusketten vergleichen ' +
       "dann mit dem lesbaren Wert (`status = 'In Arbeit'`). Eine Kennung sieht jeder roh — im " +
       'Formular, im Filter, in der Plakette. Vorhandene Daten nie umbenennen: Dort zeigt die Spalte ' +
@@ -302,6 +302,14 @@ export const DESIGN_SPECS: Record<string, HelpSpec> = {
       '```jsonc\n' +
       '// define_collection: ein Feld\n' +
       '{ "name": "status", "type": "select", "label": "Status", "options": ["Offen", "In Arbeit", "Erledigt"] }\n' +
+      '```\n\n' +
+      'Auch ein **Verweis** speichert eine Kennung: den Schlüssel des Zieldatensatzes. Hat die Zieltabelle ' +
+      'kein Schlüsselfeld, ist er technisch (`sample-7`, eine UUID) und gehört in keine sichtbare Spalte. ' +
+      'Dort steht `<feld>_label`: Eine `record`-Quelle löst ihn mit `resolveReferences: true` auf, wenn das ' +
+      'Verweisfeld ein Anzeigefeld hat (`reference.display`); eine SQL-Quelle holt das Anzeigefeld per ' +
+      '`JOIN`. Braucht das Anlegen den Schlüssel, bleibt seine Spalte ausgeblendet (`visible: false`).\n\n' +
+      '```jsonc\n' +
+      '{ "type": "table", "config": { "columns": [{ "field": "auftrag_label", "title": "Auftrag" }] }, "dataSource": { "type": "record", "collection": "stundenzettel", "resolveReferences": true } }\n' +
       '```\n\n' +
       '**2. Status als Plakette, nach Bedeutung gefärbt.** Eine Spalte, die einen Zustand nennt ' +
       '(Status, Ergebnis, Dringlichkeit, Phase), trägt das Format `badge` mit lesbarer Beschriftung; die ' +
